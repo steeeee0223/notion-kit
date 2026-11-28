@@ -51,7 +51,7 @@
     "@notion-kit/ui": "workspace:*",
     "@notion-kit/utils": "workspace:*",
     "lodash.groupby": "catalog:fns",
-    "maplibre-gl": "^6.19.0"
+    "maplibre-gl": "^6.20.0"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
