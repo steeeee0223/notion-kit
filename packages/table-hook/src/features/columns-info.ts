@@ -15,8 +15,10 @@ import type {
   InferConfig,
   InferData,
   InferPlugin,
+  RelationConfig,
   UnknownCellPlugin,
 } from "@/plugins";
+import { getFilterOperators } from "@/plugins/utils";
 import type {
   DataResourceAction,
   PropertiesResourceAction,
@@ -74,6 +76,8 @@ export interface ColumnsInfoTableApi {
     name: string;
     type: string;
     width?: string;
+    /** Overrides the plugin's default config for the new column. */
+    config?: unknown;
     operationId?: string;
     getInitialValue?: (row: Row) => unknown;
     at?: {
@@ -364,7 +368,8 @@ export const ColumnsInfoFeature: TableFeature = {
       return Object.values(columnsInfo).filter(
         (property) =>
           !property.isDeleted &&
-          Boolean(plugins[property.type]?.filtering?.operators.length),
+          getFilterOperators(plugins[property.type], property.config).length >
+            0,
       );
     };
     instance.getTitleFilterRule = () => {
@@ -516,6 +521,7 @@ export const ColumnsInfoFeature: TableFeature = {
         throw new Error(`[TableView] Plugin not found: ${type}`);
       }
       const config: unknown =
+        payload.config ??
         suggestIdConfig(type, instance.options.propertySources?.databaseName) ??
         plugin.default.config;
       const property = { id, name, type, width, config };
@@ -567,6 +573,12 @@ export const ColumnsInfoFeature: TableFeature = {
       instance._addColumnInfo(
         {
           ...src,
+          ...(src.type === "relation" && {
+            config: {
+              ...(src.config as RelationConfig),
+              reciprocalPropertyId: undefined,
+            },
+          }),
           id: newColId,
           name: instance.generateUniqueColumnName(src.name),
         },
@@ -712,13 +724,23 @@ export const ColumnsInfoFeature: TableFeature = {
       );
       if (!changed) return;
       // Update all cells
-      const projectRow = createRowProjector(
-        [source],
-        instance.options.propertySources?.people,
+      const columns = Object.values(instance.atoms.columnsInfo.get()).map(
+        (column) => (column.id === colId ? source : column),
       );
+      const { propertySources } = instance.options;
       instance.setTableData(
-        (prev) =>
-          prev.map((row) => {
+        (prev) => {
+          const projectRow = createRowProjector(
+            [source],
+            propertySources?.people,
+            {
+              columns,
+              plugins: instance.atoms.cellPlugins.get(),
+              sources: propertySources,
+              rows: prev,
+            },
+          );
+          return prev.map((row) => {
             const cell = (projectRow?.(row) ?? row).properties[colId];
             if (!cell) return row;
             return {
@@ -734,7 +756,8 @@ export const ColumnsInfoFeature: TableFeature = {
                 },
               },
             };
-          }),
+          });
+        },
         (_previous, next): DataResourceAction => ({
           id: actionId,
           type: "data.cell.update",

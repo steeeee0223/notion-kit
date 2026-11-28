@@ -187,25 +187,29 @@ Old resources without these fields must resolve to the same effective defaults t
 Custom arbitrary numeric ranges, dependency additions, and removal of legacy
 method fields are outside the scope of the method registry.
 
-## ID, people, and places
+## ID, people, places, and related rows
 
 `useTableView` and `TableView` accept `propertySources` for data owned by the
-application. Pass an updated directory when its accounts change. Cells, sorting, grouping, filters, and footer calculations read the
+application. Pass updated directory and database snapshots when source data
+changes. Cells, sorting, grouping, filters, and footer calculations read the
 same resolved row values.
 
-| Property                       | Stored data                                    | Application input                                                         |
-| ------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------- |
-| `id`                           | Immutable `Row.sequence` and a column `prefix` | A persisted database-wide `allocateRowNumber` for shared or restored data |
-| `person`                       | An array of references with stable IDs         | `people` supplies labels and avatars                                      |
-| `created-by`, `last-edited-by` | Optional row metadata                          | `currentActor` supplies attribution for table edits                       |
-| `location`                     | Place name, address, and optional coordinates  | `searchLocations` and `reverseGeocode` supply place lookup                |
+| Property                       | Stored data                                                 | Application input                                                         |
+| ------------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `id`                           | Immutable `Row.sequence` and a column `prefix`              | A persisted database-wide `allocateRowNumber` for shared or restored data |
+| `person`                       | An array of references with stable IDs                      | `people` supplies labels and avatars                                      |
+| `created-by`, `last-edited-by` | Optional row metadata                                       | `currentActor` supplies attribution for table edits                       |
+| `location`                     | Place name, address, and optional coordinates               | `searchLocations` and `reverseGeocode` supply place lookup                |
+| `relation`                     | An array of related row references                          | `databases` supplies available rows, properties, and their optional URLs  |
+| `rollup`                       | Relation, source property, and calculation in column config | The related database snapshot supplies the values                         |
 
 Tables with the ID plugin can add one ID property or change an existing property
 to ID. An archived ID still counts toward the limit and can be restored.
 Permanently deleting the ID property or changing it to another type frees the
 slot. Supply `databaseName` to suggest the prefix when adding or converting to ID.
 
-Rows carry their sequence independently of column visibility. Local tables
+Supply `databaseId` and `databaseName` to give a table a stable identity across
+views. Rows carry their sequence independently of column visibility. Local tables
 number older rows in creation order and keep a high-water mark for the
 lifetime of the table. Save and hydrate `Row.sequence`.
 For shared data, reserve numbers by row ID, return the same number on retries,
@@ -222,3 +226,19 @@ The `person`, `createdBy`, and `lastEditedBy` data plugin factories accept
 `{ accounts }` to supply filter choices. If omitted, choices come from
 `propertySources.people`. Use `propertySources.currentActor` for row attribution
 and `propertySources.people` to resolve the latest labels and avatars.
+
+Self-relations can update both fields in the table's data resource. For two-way
+relations across databases, `createReciprocalRelation` returns the target field
+ID, and `onRelationChanges` receives accepted link changes. The host can use
+`applyRelationChanges` to update the target row resource and then supply its
+updated snapshot. For cross-database creation, renaming, and removal, wire
+`createRelatedRow`, `renameReciprocalRelation`, and `removeReciprocalRelation`
+to the respective target resources. A one-page relation keeps the first link
+when a row is created with several initial links. In the editor, remove extra
+links before choosing a one-page limit.
+
+Rollups derive their result from relation references on each data refresh. The
+calculation picker lists the operations allowed by the target property type.
+Only numeric results can sort. List results use `Any`, `Every`, or `None` with an
+operator from the target property. The filter rule stores the inner operator ID
+and its JSON operand in `value`.

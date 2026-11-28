@@ -41,6 +41,9 @@ import {
   resolveSortingAccessorValue,
   resolveSortingFn,
 } from "@/methods";
+import type { TablePropertySources } from "@/plugins/property-sources";
+import { rollupListOperandSchema, type RollupConfig } from "@/plugins/rollup";
+import { getFilterOperators } from "@/plugins/utils";
 import type {
   DataResourceAction,
   PropertiesResourceAction,
@@ -54,9 +57,16 @@ import { createRuntimePluginMethodContext } from "@/table-contexts/plugin-method
 import {
   assignRowSequences,
   createRowProjector,
+  getLocalDatabase,
+  getLocalDatabaseId,
+  getRollupTarget,
   nextRowSequence,
   reuseRowSequences,
 } from "@/table-contexts/property-data";
+import {
+  applyRelationChanges,
+  getRelationChanges,
+} from "@/table-contexts/relation-sync";
 import type {
   BaseTableProps,
   PartialTableViewState,
@@ -121,19 +131,38 @@ function hasRelativeDateFilter(
   filters: TableViewState["filters"],
   properties: Record<string, ColumnInfo>,
   plugins: Record<string, CellPlugin>,
+  sources?: TablePropertySources,
 ) {
   if (!validateTableFilterState(filters) || filters === null) return false;
+  const local = getLocalDatabase(sources, Object.values(properties), []);
 
   const hasRelativeRule = (group: FilterGroup): boolean =>
     group.children.some((child) => {
       if (child.kind === "group") return hasRelativeRule(child);
       const property = properties[child.propertyId];
-      const operator = property
-        ? plugins[property.type]?.filtering?.operators.find(
-            ({ id }) => id === child.operator,
-          )
-        : undefined;
-      return operator?.operand.kind === "relative-date";
+      if (!property || property.isDeleted) return false;
+      const operator = getFilterOperators(
+        plugins[property.type],
+        property.config,
+      ).find(({ id }) => id === child.operator);
+      if (operator?.operand.kind === "relative-date") return true;
+      if (operator?.operand.kind !== "rollup-list") return false;
+      const operand = rollupListOperandSchema.safeParse(child.value);
+      if (!operand.success) return false;
+      const target = getRollupTarget(
+        property.config as RollupConfig,
+        local,
+        sources,
+      );
+      if (!target) return false;
+      const plugin = plugins[target.property.type];
+      return getFilterOperators(
+        plugin,
+        target.property.config ?? plugin?.default.config,
+      ).some(
+        ({ id, operand: metadata }) =>
+          id === operand.data.operator && metadata.kind === "relative-date",
+      );
     });
 
   return hasRelativeRule(filters);
@@ -167,6 +196,7 @@ function useResourceState<TResource, TAction>({
   defaultValue: TResource;
   onChange: ResourceChangeHandler<TResource, TAction> | undefined;
   onProposalSettled?: (settlement: {
+    previous: TResource;
     authoritative: TResource;
     proposals: { next: TResource; action: TAction }[];
   }) => void;
@@ -175,6 +205,7 @@ function useResourceState<TResource, TAction>({
 
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
   const resource = controlled ? value : uncontrolledValue;
+  const committedResourceRef = useRef(resource);
   const pendingResourceRef = useRef(resource);
   const pendingProposalsRef = useRef<{ next: TResource; action: TAction }[]>(
     [],
@@ -183,11 +214,13 @@ function useResourceState<TResource, TAction>({
   useLayoutEffect(() => {
     // A committed render is the controlled owner's acceptance/rejection
     // boundary. Same-render calls compose until this authoritative rebase.
+    const previous = committedResourceRef.current;
+    committedResourceRef.current = resource;
     pendingResourceRef.current = resource;
     const proposals = pendingProposalsRef.current;
     if (proposals.length === 0) return;
     pendingProposalsRef.current = [];
-    onProposalSettled?.({ authoritative: resource, proposals });
+    onProposalSettled?.({ previous, authoritative: resource, proposals });
   });
 
   const setResource = useCallback<ResourceChangeFn<TResource, TAction>>(
@@ -342,15 +375,46 @@ export function useTableView<TPlugins extends CellPlugin[]>(
     value: inputData,
     defaultValue: inputData,
     onChange: onDataChange,
+    onProposalSettled: ({ previous, authoritative }) => {
+      if (!propertySources?.onRelationChanges || previous === authoritative)
+        return;
+      const databaseId = getLocalDatabaseId(propertySources);
+      const changes = getRelationChanges(
+        previous,
+        authoritative,
+        columnEntity.items,
+        databaseId,
+      ).filter(({ targetDatabaseId }) => targetDatabaseId !== databaseId);
+      if (changes.length) propertySources.onRelationChanges(changes);
+    },
   });
   const people = propertySources?.people;
+  const hasRelatedProperties = Object.values(columnEntity.items).some(
+    ({ type, isDeleted }) =>
+      !isDeleted && (type === "relation" || type === "rollup"),
+  );
+  // Relations and rollups read sibling rows, so only they re-project on data changes.
+  const relatedRows = hasRelatedProperties ? dataResource : undefined;
   const projectRow = useMemo(
     () =>
       createRowProjector<Row<TPlugins>>(
         Object.values(columnEntity.items),
         people,
+        {
+          plugins: plugins.items,
+          sources: propertySources,
+          rows: relatedRows,
+          getRowUrl,
+        },
       ),
-    [columnEntity.items, people],
+    [
+      columnEntity.items,
+      people,
+      plugins.items,
+      propertySources,
+      relatedRows,
+      getRowUrl,
+    ],
   );
   const dataEntity = useMemo(
     () => (projectRow ? dataResource.map(projectRow) : dataResource),
@@ -368,10 +432,21 @@ export function useTableView<TPlugins extends CellPlugin[]>(
     (updater, action) =>
       setDataResource((previous) => {
         const proposed = functionalUpdate(updater, previous);
-        if (proposed === previous || !hasIdPlugin) return proposed;
+        if (proposed === previous) return proposed;
+        const databaseId = getLocalDatabaseId(propertySources);
+        const selfRelations = getRelationChanges(
+          previous,
+          proposed,
+          columnEntity.items,
+          databaseId,
+        ).filter(({ targetDatabaseId }) => targetDatabaseId === databaseId);
+        const linked = selfRelations.length
+          ? applyRelationChanges(proposed, selfRelations)
+          : proposed;
+        if (!hasIdPlugin) return linked;
         if (
-          proposed.length === previous.length &&
-          proposed.every(({ id, sequence }, index) => {
+          linked.length === previous.length &&
+          linked.every(({ id, sequence }, index) => {
             const row = previous[index];
             return (
               row?.id === id &&
@@ -380,12 +455,12 @@ export function useTableView<TPlugins extends CellPlugin[]>(
             );
           })
         )
-          return proposed;
+          return linked;
         const prior = assignRowSequences(previous, 1, allocateRowNumber);
         const sequences = new Map(
           prior.map(({ id, sequence }) => [id, sequence]),
         );
-        const rows = proposed.map((row) => {
+        const rows = linked.map((row) => {
           const sequence = sequences.get(row.id);
           return row.sequence === sequence ? row : { ...row, sequence };
         });
@@ -394,7 +469,13 @@ export function useTableView<TPlugins extends CellPlugin[]>(
         nextSequenceRef.current = nextRowSequence(next, minimum);
         return next;
       }, action),
-    [allocateRowNumber, hasIdPlugin, setDataResource],
+    [
+      allocateRowNumber,
+      columnEntity.items,
+      hasIdPlugin,
+      propertySources,
+      setDataResource,
+    ],
   );
   const columns = useMemo(
     () =>
@@ -406,6 +487,9 @@ export function useTableView<TPlugins extends CellPlugin[]>(
           enableGlobalFilter:
             !property.isDeleted && (property.type !== "id" || !property.hidden),
           ...(plugin.canGroup === false && { enableGrouping: false }),
+          ...(plugin.canSort?.(property.config) === false && {
+            enableSorting: false,
+          }),
           accessorFn: (row) => {
             const cell = row.properties[colId];
             const value: unknown = cell ? cell.value : plugin.default.data;
@@ -471,6 +555,7 @@ export function useTableView<TPlugins extends CellPlugin[]>(
     tableGlobalState.filters,
     columnEntity.items,
     plugins.items,
+    propertySources,
   );
 
   useEffect(() => {

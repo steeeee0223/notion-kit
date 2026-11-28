@@ -12,11 +12,12 @@ import type { IconData } from "@notion-kit/ui/icon-block";
 import { pruneRowSelection } from "@/features/row-selection";
 import type { _TableInstance } from "@/features/types";
 import { createGroupId } from "@/features/utils";
-import type { Cell, Row } from "@/lib/types";
+import type { Cell, ColumnInfo, Row } from "@/lib/types";
 import { getDefaultCell, insertAt } from "@/lib/utils";
 import type { PersonConfig } from "@/plugins/person";
 import type { TablePropertySources } from "@/plugins/property-sources";
 import { readReferences } from "@/plugins/references";
+import type { RelationConfig } from "@/plugins/relation";
 import type { DataResourceAction, ResourceChangeFn } from "@/table-contexts";
 import { createRuntimePluginMethodContext } from "@/table-contexts/plugin-method-context";
 import {
@@ -95,6 +96,17 @@ export interface RowActionsRowApi {
   getIsLastChild: () => boolean;
 }
 
+function normalizeRelation(value: unknown, config: RelationConfig) {
+  const references = readReferences(value);
+  return config.limit === "one"
+    ? references.slice(0, 1)
+    : [
+        ...new Map(
+          references.map((reference) => [reference.id, reference]),
+        ).values(),
+      ];
+}
+
 function getRowPosition(rows: Row[], rowId: string) {
   return rows.findIndex((row) => row.id === rowId);
 }
@@ -105,15 +117,23 @@ export const RowActionsFeature: TableFeature = {
   },
   constructTableAPIs: (_table) => {
     const table = _table as unknown as _TableInstance;
+    const createGroupedRowProjector = (
+      info: ColumnInfo,
+      rows: readonly Row[],
+    ) =>
+      createRowProjector([info], table.options.propertySources?.people, {
+        columns: Object.values(table.atoms.columnsInfo.get()),
+        plugins: table.atoms.cellPlugins.get(),
+        sources: table.options.propertySources,
+        rows,
+        getRowUrl: table.options.getRowUrl,
+      });
     const scheduleGroupingStateSync = (rows: Row[]) => {
       if (table.atoms.grouping.get().length > 0) {
         queueMicrotask(() => {
           const grouped = table.getGroupedColumnInfo();
           if (!grouped) return;
-          const projectRow = createRowProjector(
-            [grouped],
-            table.options.propertySources?.people,
-          );
+          const projectRow = createGroupedRowProjector(grouped, rows);
           table._syncGroupingStateFromData(
             projectRow ? rows.map(projectRow) : rows,
           );
@@ -143,6 +163,8 @@ export const RowActionsFeature: TableFeature = {
     });
     const normalizeCellValue = (colId: string, value: unknown) => {
       const property = table.getColumnInfo(colId);
+      if (property.type === "relation")
+        return normalizeRelation(value, property.config as RelationConfig);
       if (
         property.type === "person" &&
         (property.config as PersonConfig | undefined)?.limit === "one"
@@ -462,10 +484,7 @@ export const RowActionsFeature: TableFeature = {
         info.config,
         table.options.weekStartsOn ?? 1,
       );
-      const projectRow = createRowProjector(
-        [info],
-        table.options.propertySources?.people,
-      );
+      const projectRow = createGroupedRowProjector(info, table.options.data);
       const getValue = (row: Row): unknown => {
         const cell = (projectRow?.(row) ?? row).properties[info.id];
         return cell ? cell.value : plugin.default.data;
