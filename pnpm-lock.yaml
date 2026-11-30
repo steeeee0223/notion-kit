@@ -461,8 +461,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/auth
       '@vercel/functions':
-        specifier: ^3.9.8
-        version: 3.11.4(ws@8.23.0)
+        specifier: ^3.12.0
+        version: 3.12.0(ws@8.23.0)
       fastify:
         specifier: catalog:fastify
         version: 5.12.8
@@ -6369,8 +6369,8 @@ packages:
     resolution: {integrity: sha512-g9XerViJ/paZujufXYcu5XYI2vU2rtB4sgdpjUHde5RnOkdmpu0ngH46LCFGHoPXO/C+qDPSczIHIRN+8Q2YKQ==}
     engines: {node: '>= 18'}
 
-  '@vercel/functions@3.11.4':
-    resolution: {integrity: sha512-2qi3V2qLE57l62CXUKwriRAFa4l5/HIbeRkoRpuIvmGYHqJWXdUKoTMxJP5efSRJtU0x9qV/u0iBHpm+8mGevA==}
+  '@vercel/functions@3.12.0':
+    resolution: {integrity: sha512-nblcv/WNBBgiqPbD0bYywmPsQ8gYzfqDmuWFHnGSoD1kkO29C6AfTyQ5ZBpv0mpeaw9XK5dkfMvWAyw8TBogyA==}
     engines: {node: '>= 20'}
     peerDependencies:
       '@aws-sdk/credential-provider-web-identity': '*'
@@ -14556,7 +14556,7 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/functions@3.11.4(ws@8.23.0)':
+  '@vercel/functions@3.12.0(ws@8.23.0)':
     dependencies:
       '@vercel/oidc': 5.0.0
     optionalDependencies:
