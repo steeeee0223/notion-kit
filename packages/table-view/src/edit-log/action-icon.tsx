@@ -36,6 +36,7 @@ const actionIcons: Record<
   "change-row-display": Icon.Sliders,
   "change-date-range": Icon.TypesDate,
   "change-date-property": Icon.TypesDate,
+  "change-map-property": Icon.MapPinAlternate,
 };
 
 export function ActionIcon({

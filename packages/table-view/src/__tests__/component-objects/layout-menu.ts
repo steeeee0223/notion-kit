@@ -3,7 +3,7 @@ import type { UserEvent } from "@testing-library/user-event";
 
 import { MenuSurfaceObject } from "./menu-surface";
 
-type Layout = "Table" | "Board" | "Timeline" | "Calendar" | "List";
+type Layout = "Table" | "Board" | "Timeline" | "Calendar" | "List" | "Map";
 type RowView = "Side peek" | "Center peek" | "Full page";
 
 export class LayoutMenuObject extends MenuSurfaceObject {
@@ -38,6 +38,18 @@ export class LayoutMenuObject extends MenuSurfaceObject {
     });
   }
 
+  propertyTrigger(label: "Group by" | "Map by") {
+    return within(this.root).getByRole("menuitem", {
+      name: new RegExp(`^${label}`),
+    });
+  }
+
+  rangeTrigger() {
+    return within(this.root).getByRole("menuitem", {
+      name: /Show (timeline|calendar) as/i,
+    });
+  }
+
   datePropertyOption(name: string) {
     return screen.getByRole("menuitemradio", { name });
   }
@@ -63,6 +75,11 @@ export class LayoutMenuObject extends MenuSurfaceObject {
   async selectDateProperty(name: string) {
     await this.openDatePropertyOptions();
     fireEvent.click(this.datePropertyOption(name));
+  }
+
+  async openSubmenu(trigger: HTMLElement, firstOption: string) {
+    await this.user.hover(trigger);
+    await screen.findByRole("menuitemradio", { name: firstOption });
   }
 
   async selectRowView(name: RowView) {

@@ -5,6 +5,7 @@ import {
   LAYOUT_OPTIONS,
   ROW_VIEW_OPTIONS,
   type ColumnInfo,
+  type DateViewState,
   type LayoutType,
   type RowViewType,
   type TableInstance,
@@ -24,6 +25,24 @@ import { LayoutIcon, MenuHeader, RowViewIcon } from "@/common";
 import { isUsableDateProperty } from "@/date-view/date-property";
 import { useTableViewCtx } from "@/table-contexts";
 
+import { getGroupableColumns } from "./select-group-menu";
+
+const DATE_VIEW_RANGE_OPTIONS = {
+  timeline: [
+    { value: "daily", label: "Day" },
+    { value: "monthly", label: "Month" },
+    { value: "quarterly", label: "Quarter" },
+  ],
+  calendar: [
+    { value: "monthly", label: "Month" },
+    { value: "weekly", label: "Week" },
+    { value: "daily", label: "Day" },
+  ],
+} satisfies Record<
+  "timeline" | "calendar",
+  { value: DateViewState["range"]; label: string }[]
+>;
+
 export function LayoutMenu() {
   const { table } = useTableViewCtx();
 
@@ -32,7 +51,9 @@ export function LayoutMenu() {
       selector={(state) => ({
         currentLayout: state.tableGlobal.layout,
         locked: Boolean(state.tableGlobal.locked),
-        datePropertyId: state.tableGlobal.dateView!.datePropertyId,
+        dateView: state.tableGlobal.dateView!,
+        locationPropertyId: state.tableGlobal.mapView!.locationPropertyId,
+        groupingColId: state.grouping.at(0),
         columnOrder: state.columnOrder,
         columnsInfo: state.columnsInfo,
       })}
@@ -45,21 +66,26 @@ export function LayoutMenu() {
 function LayoutMenuContent({
   locked,
   currentLayout,
-  datePropertyId,
+  dateView,
+  locationPropertyId,
+  groupingColId,
   columnOrder,
   columnsInfo,
 }: {
   locked: boolean;
   currentLayout: LayoutType;
-  datePropertyId: string | null;
+  dateView: DateViewState;
+  locationPropertyId: string | null;
+  groupingColId: string | undefined;
   columnOrder: string[];
   columnsInfo: ReturnType<TableInstance["atoms"]["columnsInfo"]["get"]>;
 }) {
   const { table } = useTableViewCtx();
-  const dateProperties = columnOrder.flatMap((id) => {
-    const property = columnsInfo[id];
-    return property && isUsableDateProperty(property) ? [property] : [];
-  });
+  const usableProperties = (isUsable: (property: ColumnInfo) => boolean) =>
+    columnOrder.flatMap((id) => {
+      const property = columnsInfo[id];
+      return property && isUsable(property) ? [property] : [];
+    });
 
   return (
     <>
@@ -95,52 +121,96 @@ function LayoutMenuContent({
         </div>
       </DropdownMenuGroup>
       <DropdownMenuGroup>
-        {(currentLayout === "timeline" || currentLayout === "calendar") &&
-          dateProperties.length > 0 && (
-            <DatePropertyMenu
+        {currentLayout === "board" && (
+          <PropertyMenu
+            label="Group by"
+            locked={locked}
+            current={groupingColId}
+            properties={getGroupableColumns(table, columnOrder, columnsInfo)}
+            onSelect={table.setGroupingColumn}
+          />
+        )}
+        {(currentLayout === "timeline" || currentLayout === "calendar") && (
+          <>
+            <PropertyMenu
+              label={
+                currentLayout === "calendar" ? "Calendar by" : "Timeline by"
+              }
+              locked={locked}
+              current={dateView.datePropertyId}
+              properties={usableProperties(isUsableDateProperty)}
+              fallbackToFirst
+              onSelect={(propertyId) =>
+                table.setDateViewDateProperty(propertyId)
+              }
+            />
+            <DateRangeMenu
               locked={locked}
               layout={currentLayout}
-              current={datePropertyId}
-              properties={dateProperties}
+              current={dateView.range}
             />
-          )}
+          </>
+        )}
+        {currentLayout === "map" && (
+          <PropertyMenu
+            label="Map by"
+            locked={locked}
+            current={locationPropertyId}
+            properties={usableProperties(isUsableLocationProperty)}
+            fallbackToFirst
+            onSelect={(propertyId) =>
+              table.setMapViewLocationProperty(propertyId)
+            }
+          />
+        )}
         <RowViewMenu locked={locked} />
       </DropdownMenuGroup>
     </>
   );
 }
 
-function DatePropertyMenu({
+function isUsableLocationProperty(property: ColumnInfo) {
+  return (
+    property.type === "location" && !property.hidden && !property.isDeleted
+  );
+}
+
+function PropertyMenu({
+  label,
   locked,
-  layout,
   current,
   properties,
+  fallbackToFirst = false,
+  onSelect,
 }: {
+  label: string;
   locked: boolean;
-  layout: "calendar" | "timeline";
-  current: string | null;
+  current: string | null | undefined;
   properties: ColumnInfo[];
+  /** Show the first property when `current` is unset or no longer usable. */
+  fallbackToFirst?: boolean;
+  onSelect: (propertyId: string) => void;
 }) {
-  const { table } = useTableViewCtx();
   const currentProperty =
-    properties.find((property) => property.id === current) ?? properties[0]!;
+    properties.find((property) => property.id === current) ??
+    (fallbackToFirst ? properties.at(0) : undefined);
 
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger
-        disabled={locked}
-        label={layout === "calendar" ? "Calendar by" : "Timeline by"}
+        disabled={locked || properties.length === 0}
+        label={label}
       >
         <MenuItemAction className="flex items-center text-muted">
-          {currentProperty.name}
+          {currentProperty?.name ?? "None"}
         </MenuItemAction>
       </DropdownMenuSubTrigger>
       <DropdownMenuContent sideOffset={-4} className="w-64">
         <DropdownMenuRadioGroup
-          value={currentProperty.id}
+          value={currentProperty?.id ?? ""}
           onValueChange={(propertyId: string) => {
-            if (locked || propertyId === currentProperty.id) return;
-            table.setDateViewDateProperty(propertyId);
+            if (locked || propertyId === currentProperty?.id) return;
+            onSelect(propertyId);
           }}
         >
           {properties.map((property) => (
@@ -149,6 +219,50 @@ function DatePropertyMenu({
               value={property.id}
               closeOnClick={false}
               label={property.name}
+            />
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenuSub>
+  );
+}
+
+function DateRangeMenu({
+  locked,
+  layout,
+  current,
+}: {
+  locked: boolean;
+  layout: "calendar" | "timeline";
+  current: DateViewState["range"];
+}) {
+  const { table } = useTableViewCtx();
+  const options = DATE_VIEW_RANGE_OPTIONS[layout];
+
+  return (
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger
+        disabled={locked}
+        label={layout === "calendar" ? "Show calendar as" : "Show timeline as"}
+      >
+        <MenuItemAction className="flex items-center text-muted">
+          {options.find((option) => option.value === current)?.label}
+        </MenuItemAction>
+      </DropdownMenuSubTrigger>
+      <DropdownMenuContent sideOffset={-4} className="w-64">
+        <DropdownMenuRadioGroup
+          value={current}
+          onValueChange={(range: DateViewState["range"]) => {
+            if (locked || range === current) return;
+            table.setDateViewRange(range);
+          }}
+        >
+          {options.map((option) => (
+            <DropdownMenuRadioItem
+              key={option.value}
+              value={option.value}
+              closeOnClick={false}
+              label={option.label}
             />
           ))}
         </DropdownMenuRadioGroup>

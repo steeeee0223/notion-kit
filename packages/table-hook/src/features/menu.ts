@@ -36,7 +36,14 @@ export interface TableMenuState {
 }
 
 export type LayoutType =
-  "table" | "board" | "timeline" | "calendar" | "list" | "gallery" | "chart";
+  | "table"
+  | "board"
+  | "timeline"
+  | "calendar"
+  | "list"
+  | "gallery"
+  | "chart"
+  | "map";
 
 export const LAYOUT_OPTIONS: {
   label: string;
@@ -49,6 +56,7 @@ export const LAYOUT_OPTIONS: {
   { label: "List", value: "list" },
   { label: "Gallery", value: "gallery" },
   { label: "Chart", value: "chart" },
+  { label: "Map", value: "map" },
 ];
 
 export type RowViewType = "center" | "side" | "full";
@@ -56,6 +64,10 @@ export type RowViewType = "center" | "side" | "full";
 export interface DateViewState {
   range: "daily" | "weekly" | "monthly" | "quarterly";
   datePropertyId: string | null;
+}
+
+export interface MapViewState {
+  locationPropertyId: string | null;
 }
 
 export function resolveDateViewRange(
@@ -77,6 +89,7 @@ export interface TableViewState {
   rowView: RowViewType;
   openedRowId: string | null;
   dateView?: DateViewState;
+  mapView?: MapViewState;
   pluginMethods?: Partial<PluginMethodState>;
   filters?: TableFilterState;
 }
@@ -118,6 +131,10 @@ export interface TableMenuTableApi {
     datePropertyId: string | null,
     operationId?: string,
   ) => void;
+  setMapViewLocationProperty: (
+    locationPropertyId: string | null,
+    operationId?: string,
+  ) => void;
   openRow: (id: string | null) => void;
   openRowInFullPage: (id: string) => void;
   openRowInTab: (id: string) => void;
@@ -133,6 +150,7 @@ export const TableMenuFeature: TableFeature = {
         rowView: "side",
         openedRowId: null,
         dateView: { range: "monthly", datePropertyId: null },
+        mapView: { locationPropertyId: null },
       },
       ...state,
     };
@@ -344,6 +362,23 @@ export const TableMenuFeature: TableFeature = {
           payload: {
             previousDatePropertyId: previous.dateView!.datePropertyId,
             nextDatePropertyId: next.dateView!.datePropertyId,
+          },
+        }),
+      );
+    };
+    instance.setMapViewLocationProperty = (locationPropertyId, operationId) => {
+      const actionId = operationId ?? v4();
+      instance.setTableGlobalState(
+        (view) => ({
+          ...view,
+          mapView: { ...view.mapView!, locationPropertyId },
+        }),
+        (previous, next) => ({
+          id: actionId,
+          type: "view.map_view_property.change",
+          payload: {
+            previousLocationPropertyId: previous.mapView!.locationPropertyId,
+            nextLocationPropertyId: next.mapView!.locationPropertyId,
           },
         }),
       );

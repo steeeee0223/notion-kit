@@ -21,9 +21,10 @@ export interface TableState<TPlugins extends CellPlugin[]> {
 
 export type PartialTableViewState = Omit<
   Partial<TableViewState>,
-  "dateView" | "pluginMethods"
+  "dateView" | "mapView" | "pluginMethods"
 > & {
   dateView?: Partial<NonNullable<TableViewState["dateView"]>>;
+  mapView?: Partial<NonNullable<TableViewState["mapView"]>>;
   pluginMethods?: Partial<NonNullable<TableViewState["pluginMethods"]>>;
 };
 

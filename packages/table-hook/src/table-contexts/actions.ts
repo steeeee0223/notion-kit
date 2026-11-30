@@ -178,6 +178,13 @@ export type ViewResourceAction =
       }
     >
   | TableAction<
+      "view.map_view_property.change",
+      {
+        previousLocationPropertyId: string | null;
+        nextLocationPropertyId: string | null;
+      }
+    >
+  | TableAction<
       "view.plugin_sorting_method.change",
       {
         propertyId: string;
