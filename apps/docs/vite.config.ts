@@ -12,4 +12,6 @@ export default defineConfig({
     dedupe: ["react", "react-dom", "lucide-react"],
   },
   ssr: { noExternal: ["lucide-react"] },
+  // MapLibre loads its worker next to its own module; pre-bundling moves it.
+  optimizeDeps: { exclude: ["maplibre-gl"] },
 });
