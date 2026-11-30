@@ -61,15 +61,18 @@ describe("LayoutMenu", () => {
     );
   });
 
-  it("LayoutMenu_CalendarSelection_EnablesAndSelectsCalendar", async () => {
-    const layout = await openLayoutMenu();
-    expect(layout.layoutButton("Calendar")).toBeEnabled();
-    await layout.selectLayout("Calendar");
-    expect(layout.layoutButton("Calendar")).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-  });
+  it.each(["Calendar", "Map"] as const)(
+    "LayoutMenu_%sSelection_EnablesAndSelectsLayout",
+    async (name) => {
+      const layout = await openLayoutMenu();
+      expect(layout.layoutButton(name)).toBeEnabled();
+      await layout.selectLayout(name);
+      expect(layout.layoutButton(name)).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+    },
+  );
 
   it.each(["timeline", "calendar"] as const)(
     "LayoutMenu_%sDateSelector_ListsOnlyUsableDateProperties",
@@ -244,7 +247,7 @@ describe("LayoutMenu", () => {
     const tableView = renderTableView({
       data: [],
       properties: mapProperties,
-      view: { layout: "map" },
+      view: { layout: "map", mapView: { locationPropertyId: "place" } },
       onViewChange,
     });
     const layout = await (await tableView.openViewSettings()).openLayout();
@@ -263,18 +266,18 @@ describe("LayoutMenu", () => {
       action: {
         type: "view.map_view_property.change",
         payload: {
-          previousLocationPropertyId: null,
+          previousLocationPropertyId: "place",
           nextLocationPropertyId: "office",
         },
       },
     });
   });
 
-  it("LayoutMenu_MapWithoutLocationProperty_ShowsDisabledNone", async () => {
+  it("LayoutMenu_LockedMapWithoutLocationProperty_ShowsDisabledNone", async () => {
     const tableView = renderTableView({
       data: [],
       properties: timelineProperties.slice(0, 1),
-      view: { layout: "map" },
+      view: { layout: "map", locked: true },
     });
     const layout = await (await tableView.openViewSettings()).openLayout();
 

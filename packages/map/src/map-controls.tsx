@@ -1,4 +1,5 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useEffectEvent, useState } from "react";
+import type * as MapLibreGL from "maplibre-gl";
 
 import { cn, cva, type VariantProps } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
@@ -245,6 +246,60 @@ function MapFullScreen({ className }: MapControlProps) {
   );
 }
 
+interface MapAddPinProps extends MapControlProps {
+  /** Callback with the clicked coordinates; add pin mode then ends */
+  onAddPin: (coords: { lng: number; lat: number }) => void;
+}
+
+/**
+ * Toggles add pin mode. While it is on, the next map click reports its
+ * coordinates. Escape or a pointer press outside the map cancels the mode.
+ */
+function MapAddPin({ className, onAddPin }: MapAddPinProps) {
+  const { map } = useMap();
+  const [active, setActive] = useState(false);
+
+  const handleMapClick = useEffectEvent((event: MapLibreGL.MapMouseEvent) => {
+    setActive(false);
+    onAddPin({ lng: event.lngLat.lng, lat: event.lngLat.lat });
+  });
+
+  useEffect(() => {
+    if (!map || !active) return;
+    const canvas = map.getCanvas();
+    const container = map.getContainer();
+    const cancel = () => setActive(false);
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!container.contains(event.target as Node)) cancel();
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") cancel();
+    };
+
+    canvas.style.cursor = "crosshair";
+    map.on("click", handleMapClick);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      canvas.style.cursor = "";
+      map.off("click", handleMapClick);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [map, active]);
+
+  return (
+    <MapControlButton
+      onClick={() => setActive(!active)}
+      aria-label={active ? "Cancel add pin" : "Add pin"}
+      aria-pressed={active}
+      className={className}
+    >
+      {active ? <Icon.Close className="size-3.5!" /> : <Icon.MapPinPlusSmall />}
+    </MapControlButton>
+  );
+}
+
 function MapCompass({ className }: MapControlProps) {
   const { map } = useMap();
   const bearing = useMapBearing();
@@ -275,6 +330,7 @@ function MapCompass({ className }: MapControlProps) {
 
 export {
   MapControls,
+  MapAddPin,
   MapControlGroup,
   MapCompass,
   MapFullScreen,

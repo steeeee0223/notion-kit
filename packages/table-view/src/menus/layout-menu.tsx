@@ -22,7 +22,7 @@ import {
 } from "@notion-kit/ui/primitives";
 
 import { LayoutIcon, MenuHeader, RowViewIcon } from "@/common";
-import { isUsableDateProperty } from "@/date-view/date-property";
+import { isUsableViewProperty } from "@/common/use-view-property";
 import { useTableViewCtx } from "@/table-contexts";
 
 import { getGroupableColumns } from "./select-group-menu";
@@ -111,7 +111,8 @@ function LayoutMenuContent({
                   layout.value !== "list" &&
                   layout.value !== "board" &&
                   layout.value !== "timeline" &&
-                  layout.value !== "calendar")
+                  layout.value !== "calendar" &&
+                  layout.value !== "map")
               }
             >
               <LayoutIcon layout={layout.value} />
@@ -138,7 +139,7 @@ function LayoutMenuContent({
               }
               locked={locked}
               current={dateView.datePropertyId}
-              properties={usableProperties(isUsableDateProperty)}
+              properties={usableProperties(isUsableViewProperty("date"))}
               fallbackToFirst
               onSelect={(propertyId) =>
                 table.setDateViewDateProperty(propertyId)
@@ -156,7 +157,7 @@ function LayoutMenuContent({
             label="Map by"
             locked={locked}
             current={locationPropertyId}
-            properties={usableProperties(isUsableLocationProperty)}
+            properties={usableProperties(isUsableViewProperty("location"))}
             fallbackToFirst
             onSelect={(propertyId) =>
               table.setMapViewLocationProperty(propertyId)
@@ -166,12 +167,6 @@ function LayoutMenuContent({
         <RowViewMenu locked={locked} />
       </DropdownMenuGroup>
     </>
-  );
-}
-
-function isUsableLocationProperty(property: ColumnInfo) {
-  return (
-    property.type === "location" && !property.hidden && !property.isDeleted
   );
 }
 

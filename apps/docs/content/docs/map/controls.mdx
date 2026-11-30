@@ -104,6 +104,29 @@ Uses the browser geolocation API, flies the map to the current location, and opt
   }}
 />
 
+### MapAddPin
+
+Toggles add pin mode. While it is on, the map shows a crosshair cursor and the next map click reports its coordinates. Escape or a pointer press outside the map cancels the mode.
+
+<TypeTable
+  type={{
+    onAddPin: {
+      type: "(coords: { lng: number; lat: number }) => void",
+      parameters: [
+        {
+          name: "coords",
+          type: "{ lng: number; lat: number }",
+          description: "The clicked longitude and latitude.",
+        },
+      ],
+      returns: "void",
+      description:
+        "Called with the clicked coordinates; add pin mode then ends.",
+      required: true,
+    },
+  }}
+/>
+
 ### MapCompass
 
 Shows the current bearing and pitch, then resets the map to north-up with zero pitch when clicked.

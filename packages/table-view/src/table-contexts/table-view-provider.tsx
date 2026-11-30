@@ -16,6 +16,7 @@ import { DateViewNavigationProvider } from "@/date-view/date-view-navigation-pro
 import { EditLogProvider } from "@/edit-log/edit-log-provider";
 import type { EditLogProps } from "@/edit-log/types";
 import { ListViewContent } from "@/list-view";
+import { MapViewContent } from "@/map-view";
 import {
   createPluginRegistry,
   DEFAULT_PLUGINS,
@@ -146,6 +147,8 @@ function Content() {
             );
           case "calendar":
             return <CalendarViewContent />;
+          case "map":
+            return <MapViewContent />;
           case "timeline":
             return (
               <ScrollableContent>

@@ -1926,6 +1926,9 @@ importers:
       '@notion-kit/icons':
         specifier: workspace:*
         version: link:../icons
+      '@notion-kit/map':
+        specifier: workspace:*
+        version: link:../map
       '@notion-kit/table-hook':
         specifier: workspace:*
         version: link:../table-hook
