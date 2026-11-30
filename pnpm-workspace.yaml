@@ -72,7 +72,7 @@ catalogs:
     "@t3-oss/env-nextjs": ^0.13.11
     "@t3-oss/env-core": ^0.13.11
   build:
-    "@rollup/plugin-babel": ^7.1.0
+    "@rollup/plugin-babel": ^7.2.0
   supabase:
     "@supabase/supabase-js": ^2.119.2
   stripe:
