@@ -15,9 +15,11 @@
   "dependencies": {
     "@notion-kit/cn": "workspace:*",
     "@notion-kit/icons": "workspace:*",
+    "@notion-kit/map": "workspace:*",
     "@notion-kit/table-view": "workspace:*",
     "@notion-kit/ui": "workspace:*",
     "lucide-react": "catalog:ui",
+    "maplibre-gl": "^6.19.0",
     "next": "catalog:next16",
     "react": "catalog:react19",
     "react-dom": "catalog:react19"

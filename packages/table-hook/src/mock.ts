@@ -168,9 +168,9 @@ const basicFixture = {
     {
       id: "col1",
       name: "Name",
-      type: "text",
+      type: "title",
       width: "200",
-      config: undefined,
+      config: { showIcon: true },
     },
     {
       id: "col2",

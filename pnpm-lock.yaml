@@ -1000,6 +1000,9 @@ importers:
       '@notion-kit/icons':
         specifier: workspace:*
         version: link:../../packages/icons
+      '@notion-kit/map':
+        specifier: workspace:*
+        version: link:../../packages/map
       '@notion-kit/table-view':
         specifier: workspace:*
         version: link:../../packages/table-view
@@ -1009,6 +1012,9 @@ importers:
       lucide-react:
         specifier: catalog:ui
         version: 1.74.0(@types/react@19.3.1)(react@19.3.1)
+      maplibre-gl:
+        specifier: ^6.19.0
+        version: 6.19.0(@types/react@19.3.1)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       next:
         specifier: catalog:next16
         version: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.65.1)(@types/node@26.6.6)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

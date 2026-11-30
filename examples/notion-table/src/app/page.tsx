@@ -21,6 +21,8 @@ import { ViewHistory } from "@/components/view-history";
 import { systemAccount, useVisitorAccount } from "@/lib/accounts";
 import { useTableWithEditLogs } from "@/lib/use-table-with-edit-logs";
 
+import "@/lib/maplibre-worker";
+
 export default function Page() {
   const { onSortingChange, onGroupingChange, ...table } =
     useTableWithEditLogs();

@@ -24,7 +24,7 @@ import { useEditLog } from "./edit-log-provider";
 mockResizeObserver();
 
 const properties: ColumnDefs<DefaultPlugins> = [
-  { ...mockProperties[0]!, type: "title", config: { showIcon: false } },
+  { ...mockProperties[0]!, config: { showIcon: false } },
   mockProperties[1]!,
 ];
 

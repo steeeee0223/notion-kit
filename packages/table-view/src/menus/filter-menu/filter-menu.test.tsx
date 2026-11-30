@@ -150,7 +150,12 @@ describe("FilterMenu", () => {
 
     await filter.chooseLogic("level-2", "Or");
     expect(filter.logic("level-2")).toHaveTextContent("Or");
-    expect(filter.addRule("level-3")).toHaveAttribute("aria-disabled", "true");
+    await filter.openAddMenu("level-3");
+    expect(await filter.addMenuItem("Add filter rule")).toBeVisible();
+    expect(
+      screen.queryByRole("menuitem", { name: "Add filter group" }),
+    ).not.toBeInTheDocument();
+    await tableView.user.keyboard("{Escape}");
 
     await filter.deleteNode("nested-rule");
     expect(

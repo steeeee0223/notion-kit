@@ -1,7 +1,7 @@
 "use client";
 
 import { createMockTableFixture } from "@notion-kit/table-hook/mock";
-import { TableView } from "@notion-kit/table-view";
+import { photonPlaceSources, TableView } from "@notion-kit/table-view";
 import { createMockEditLogApi } from "@notion-kit/table-view/mock";
 
 const { properties: mockProps, data: mockData } = createMockTableFixture();
@@ -20,7 +20,15 @@ export default function Demo() {
         {...editLogs}
         defaultProperties={mockProps}
         defaultData={mockData}
+        propertySources={photonPlaceSources}
       />
+      <p className="mt-2 text-xs text-secondary">
+        Place search uses Photon and{" "}
+        <a className="underline" href="https://www.openstreetmap.org/copyright">
+          OpenStreetMap data
+        </a>
+        .
+      </p>
     </div>
   );
 }

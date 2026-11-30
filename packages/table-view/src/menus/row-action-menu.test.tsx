@@ -74,11 +74,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const titleProperties = [
-  { ...mockProperties[0]!, type: "title" as const, config: { showIcon: true } },
-  mockProperties[1]!,
-];
-
 async function openRowActionMenu(props: Partial<TableViewProps> = {}) {
   const tableView = renderTableView({
     getRowUrl: (rowId) => `/${rowId}`,
@@ -183,7 +178,7 @@ describe("RowActionMenu", () => {
     const { menu, tableView } = await openRowActionMenu({
       fetchRowEditLogs,
       onDataChange,
-      properties: titleProperties,
+      properties: mockProperties,
     });
 
     await menu.openEditLog();
@@ -338,7 +333,7 @@ describe("RowActionMenu", () => {
     // Arrange
     const onDataChange = vi.fn();
     const { menu } = await openRowActionMenu({
-      properties: titleProperties,
+      properties: mockProperties,
       onDataChange,
     });
 
@@ -371,7 +366,7 @@ describe("RowActionMenu", () => {
     const error = vi
       .spyOn(console, "error")
       .mockImplementation(() => undefined);
-    const { menu } = await openRowActionMenu({ properties: titleProperties });
+    const { menu } = await openRowActionMenu({ properties: mockProperties });
 
     menu.choose("Edit icon");
     await screen.findByRole("tab", { name: "Upload" });
@@ -388,7 +383,7 @@ describe("RowActionMenu", () => {
     // Arrange
     const onDataChange = vi.fn();
     const { menu, tableView } = await openRowActionMenu({
-      properties: titleProperties,
+      properties: mockProperties,
       onDataChange,
     });
 
@@ -427,7 +422,7 @@ describe("RowActionMenu", () => {
         },
         ...mockData.slice(1),
       ],
-      properties: titleProperties,
+      properties: mockProperties,
       onDataChange,
     });
 

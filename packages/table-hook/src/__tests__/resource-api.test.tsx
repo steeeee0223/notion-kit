@@ -1458,14 +1458,7 @@ describe("useTableView resource API", () => {
       useTableView({
         plugins,
         defaultData: mockData,
-        properties: [
-          {
-            ...mockProperties[0]!,
-            type: "title",
-            config: { showIcon: true },
-          },
-          mockProperties[1]!,
-        ],
+        properties: mockProperties,
         onPropertiesChange,
       }),
     );

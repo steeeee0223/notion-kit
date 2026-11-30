@@ -197,6 +197,13 @@ function LocationEditor({
   };
   const items = [
     { id: "current", label: "Current Location", location: null },
+    {
+      id: "coordinates",
+      label: "Use exact coordinates",
+      location: value?.coordinates
+        ? { ...emptyLocation, coordinates: value.coordinates }
+        : null,
+    },
     ...suggestions.map((location, index) => ({
       id: String(index),
       label: locationLabel(location),
@@ -269,7 +276,13 @@ function LocationEditor({
                           )}
                         </>
                       }
-                      icon={item.location ? undefined : <Icon.Locate />}
+                      icon={
+                        {
+                          current: <Icon.Locate />,
+                          coordinates: <Icon.MapPinAlternate />,
+                        }[item.id]
+                      }
+                      disabled={item.id === "coordinates" && !item.location}
                       showIndicator={false}
                     />
                   );

@@ -371,7 +371,7 @@ const boardProperties = [
 ] satisfies ColumnDefs<DefaultPlugins>;
 
 const mapProperties = [
-  { id: "name", name: "Name", type: "text", config: undefined },
+  { id: "name", name: "Name", type: "title", config: { showIcon: true } },
   { id: "place", name: "Place", type: "location", config: undefined },
   { id: "office", name: "Office", type: "location", config: undefined },
   {

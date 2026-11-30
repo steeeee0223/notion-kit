@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { expect, it } from "vitest";
 
 import type { Row } from "@notion-kit/table-hook";
-import { text } from "@notion-kit/table-hook/plugins";
+import { title } from "@notion-kit/table-hook/plugins";
 
 import { NumberConfigMenuObject } from "@/__tests__/component-objects/number-config-menu";
 import {
@@ -16,8 +16,8 @@ import { useTableViewCtx } from "@/table-contexts";
 
 mockResizeObserver();
 
-const customCountingTextPlugin: ReturnType<typeof text> = {
-  ...text(),
+const customCountingTitlePlugin: ReturnType<typeof title> = {
+  ...title(),
   counting: [
     {
       group: "Metrics",
@@ -40,8 +40,8 @@ const customCountingTextPlugin: ReturnType<typeof text> = {
 
 const customCountingPlugins = {
   data: [
-    ...DEFAULT_PLUGINS.data.filter((plugin) => plugin.id !== "text"),
-    customCountingTextPlugin,
+    ...DEFAULT_PLUGINS.data.filter((plugin) => plugin.id !== "title"),
+    customCountingTitlePlugin,
   ],
   ui: DEFAULT_PLUGINS.ui,
 };
@@ -286,7 +286,7 @@ it("CalcMenu_RowAdd_RecomputesFooterResult", async () => {
   );
 
   // Act
-  await tableView.user.click(screen.getByRole("button", { name: "New page" }));
+  await tableView.user.click(tableView.addRowButton());
 
   // Assert
   await waitFor(() =>

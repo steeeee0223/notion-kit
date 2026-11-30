@@ -15,14 +15,7 @@ mockResizeObserver();
 
 it("TitleCell_QuickActionAppears_AccessibleNameRemainsStable", async () => {
   const table = renderTableView({
-    properties: [
-      {
-        ...mockProperties[0]!,
-        type: "title",
-        config: { showIcon: true },
-      },
-      mockProperties[1]!,
-    ],
+    properties: mockProperties,
     getRowUrl: (rowId) => `/rows/${rowId}`,
   });
   const title = table.cellButton("Task 1", "Task 1");
@@ -35,14 +28,7 @@ it("TitleCell_QuickActionAppears_AccessibleNameRemainsStable", async () => {
 it("TitleListCell_EditCommit_UpdatesRenderedTitleAndResource", async () => {
   const dataProbe = createResourceProbe<Row[], DataResourceAction>();
   const table = renderTableView({
-    properties: [
-      {
-        ...mockProperties[0]!,
-        type: "title",
-        config: { showIcon: true },
-      },
-      mockProperties[1]!,
-    ],
+    properties: mockProperties,
     onDataChange: dataProbe.onChange,
   });
   const settings = await table.openViewSettings();
@@ -73,7 +59,6 @@ it("TitleListCell_EmptyValue_RendersNewPagePlaceholder", async () => {
     properties: [
       {
         ...mockProperties[0]!,
-        type: "title",
         config: { showIcon: false },
       },
       mockProperties[1]!,
