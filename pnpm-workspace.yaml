@@ -96,7 +96,7 @@ catalogs:
     "@scalar/fastify-api-reference": ^1.85.0
   tanstack-router:
     "@tanstack/react-router": ^1.170.46
-    "@tanstack/router-plugin": ^1.169.0
+    "@tanstack/router-plugin": ^1.170.0
 
 nodeLinker: hoisted
 linkWorkspacePackages: true
