@@ -28,22 +28,9 @@ import {
 
 mockResizeObserver();
 
-const titleProperties = [
-  {
-    ...mockProperties[0]!,
-    type: "title" as const,
-    config: { showIcon: true },
-  },
-  {
-    ...mockProperties[1]!,
-    type: "checkbox" as const,
-    config: undefined,
-  },
-];
-
 type DataChange = ResourceChange<Row[], DataResourceAction>;
 type PropertiesChange = ResourceChange<
-  typeof titleProperties,
+  typeof mockProperties,
   PropertiesResourceAction
 >;
 
@@ -97,7 +84,7 @@ it("TableBody_EmptyData_RendersNoRowsAndCreatesFirstRow", async () => {
   const onDataChange = vi.fn<(change: DataChange) => void>();
   const tableView = renderTableView({
     data: [],
-    properties: titleProperties,
+    properties: mockProperties,
     onDataChange,
   });
 
@@ -118,7 +105,7 @@ it.each([
   "TableRow_%sBoundaryAdd_CreatesAtExpectedPosition",
   async (_boundary, actionIndex, altKey, expectedPosition) => {
     const onDataChange = vi.fn<(change: DataChange) => void>();
-    renderTableView({ properties: titleProperties, onDataChange });
+    renderTableView({ properties: mockProperties, onDataChange });
 
     fireEvent.click(
       screen.getAllByRole("button", { name: "Add row" })[actionIndex]!,
@@ -131,7 +118,7 @@ it.each([
 );
 
 it("TableBody_GroupedData_RendersGroupRowsAndExpandedChildren", async () => {
-  const tableView = renderTableView({ properties: titleProperties });
+  const tableView = renderTableView({ properties: mockProperties });
 
   await groupTableByDone(tableView);
 
@@ -169,10 +156,10 @@ it("TableHeader_ResizeStartAndEnd_PersistsExactColumnWidth", async () => {
     render(
       <TableView
         data={mockData}
-        properties={titleProperties}
+        properties={mockProperties}
         view={{}}
         onPropertiesChange={(change) => {
-          propertyChanges.push(change as PropertiesChange);
+          propertyChanges.push(change);
         }}
       />,
     );
@@ -212,7 +199,7 @@ it("ListLayout_EmptyData_RendersNoRowsAndCreatesFirstRow", async () => {
   render(
     <TableView
       data={[]}
-      properties={titleProperties}
+      properties={mockProperties}
       view={{ layout: "list" }}
       onDataChange={onDataChange}
     />,
@@ -258,7 +245,7 @@ it("ListLayout_ControlledParentRefresh_RendersLatestRows", async () => {
         </button>
         <TableView
           data={data}
-          properties={titleProperties}
+          properties={mockProperties}
           view={{ layout: "list" }}
         />
       </>
@@ -288,7 +275,7 @@ it.each([
     render(
       <TableView
         data={mockData}
-        properties={titleProperties}
+        properties={mockProperties}
         view={{ layout: "list" }}
         onDataChange={onDataChange}
       />,
@@ -304,7 +291,7 @@ it.each([
 );
 
 it("ListRow_Click_OpensConfiguredRowView", async () => {
-  const tableView = renderTableView({ properties: titleProperties });
+  const tableView = renderTableView({ properties: mockProperties });
   await selectList(tableView);
 
   await tableView.user.click(
@@ -315,7 +302,7 @@ it("ListRow_Click_OpensConfiguredRowView", async () => {
 });
 
 it("BoardWithoutGrouping_SelectGroupingAction_OpensPropertyPicker", async () => {
-  const tableView = renderTableView({ properties: titleProperties });
+  const tableView = renderTableView({ properties: mockProperties });
   const settings = await tableView.openViewSettings();
   const layout = await settings.openLayout();
   await layout.selectLayout("Board");
@@ -333,7 +320,7 @@ it("BoardWithoutGrouping_SelectGroupingAction_OpensPropertyPicker", async () => 
 it("BoardCard_EditCommit_UpdatesTitleCellResource", async () => {
   const onDataChange = vi.fn<(change: DataChange) => void>();
   const tableView = renderTableView({
-    properties: titleProperties,
+    properties: mockProperties,
     onDataChange,
   });
   await selectGroupedBoard(tableView);
@@ -360,7 +347,7 @@ it("BoardCard_EditCommit_UpdatesTitleCellResource", async () => {
 it("BoardGroup_NewPage_CreatesRowInsideSelectedGroup", async () => {
   const onDataChange = vi.fn<(change: DataChange) => void>();
   const tableView = renderTableView({
-    properties: titleProperties,
+    properties: mockProperties,
     onDataChange,
   });
   await selectGroupedBoard(tableView);
@@ -375,7 +362,7 @@ it("BoardGroup_NewPage_CreatesRowInsideSelectedGroup", async () => {
 });
 
 it("BoardCard_Click_OpensConfiguredRowView", async () => {
-  const tableView = renderTableView({ properties: titleProperties });
+  const tableView = renderTableView({ properties: mockProperties });
   await selectGroupedBoard(tableView);
 
   await tableView.user.click(screen.getByRole("button", { name: /Task 1/ }));

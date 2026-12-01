@@ -8,7 +8,7 @@ import { mockResizeObserver } from "@/__tests__/mock";
 mockResizeObserver();
 
 const propertiesWithDeleted: ColumnInfo[] = [
-  { id: "col1", name: "Title", type: "text", width: "200", config: {} },
+  { id: "col1", name: "Title", type: "title", width: "200", config: {} },
   { id: "col2", name: "Status", type: "checkbox", width: "100", config: {} },
   {
     id: "col3",

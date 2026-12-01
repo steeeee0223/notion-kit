@@ -50,6 +50,7 @@
     "@notion-kit/cn": "workspace:*",
     "@notion-kit/hooks": "workspace:*",
     "@notion-kit/icons": "workspace:*",
+    "@notion-kit/map": "workspace:*",
     "@notion-kit/table-hook": "workspace:*",
     "@notion-kit/ui": "workspace:*",
     "@notion-kit/utils": "workspace:*",

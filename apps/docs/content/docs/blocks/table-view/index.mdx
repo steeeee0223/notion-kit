@@ -488,7 +488,7 @@ bulk editing.
     layout: {
       type: "LayoutType",
       description:
-        "The active layout. Table, List, Board, Timeline, and Calendar have dedicated renderers; other layout values currently use the table renderer.",
+        "The active layout. Table, List, Board, Timeline, Calendar, and Map have dedicated renderers; other layout values currently use the table renderer.",
       required: true,
     },
     locked: {
@@ -510,6 +510,11 @@ bulk editing.
       type: "DateViewState",
       description:
         "Shared Calendar and Timeline configuration containing range and datePropertyId.",
+    },
+    mapView: {
+      type: "MapViewState",
+      description:
+        "Map configuration containing locationPropertyId, the Location property that places rows on the map.",
     },
     pluginMethods: {
       type: "Partial<PluginMethodState>",
@@ -550,3 +555,20 @@ Shared by Calendar and Timeline through `view.dateView` or
 
 The viewed date is navigation state within the mounted table. It is not a
 field in `DateViewState` and is not persisted by `onViewChange`.
+
+### MapViewState
+
+Used by Map through `view.mapView` or `defaultView.mapView`. The field can be
+omitted in `PartialTableViewState`.
+
+<TypeTable
+  type={{
+    locationPropertyId: {
+      type: "string | null",
+      required: true,
+      default: "null",
+      description:
+        "ID of the Location property whose coordinates place rows on the map. Resolves to an existing or newly created Location property when editable.",
+    },
+  }}
+/>

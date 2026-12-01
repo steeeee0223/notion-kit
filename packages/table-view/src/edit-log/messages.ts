@@ -17,6 +17,7 @@ export const actionMessages = {
   "change-row-display": "Changed row display",
   "change-date-range": "Changed date range",
   "change-date-property": "Changed date property",
+  "change-map-property": "Changed map property",
   "create-row": "Created row",
   "update-row": "Updated row details",
   "delete-rows": "Deleted rows",

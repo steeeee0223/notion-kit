@@ -19,6 +19,8 @@ import {
   useTableViewCtx,
 } from "@/table-contexts";
 
+import { MissingValueRows } from "./missing-value-rows";
+
 interface ToolbarProps {
   className?: string;
 }
@@ -39,6 +41,7 @@ function ToolbarContent({ className }: ToolbarProps) {
 
   return (
     <div className={cn("flex items-center justify-end gap-0.5", className)}>
+      <MissingValueRows />
       <TooltipPreset description="Filter" side="top">
         <PopoverTrigger
           id={FILTER_MENU_TOOLBAR_TRIGGER_ID}

@@ -180,6 +180,7 @@ export function useTableWithEditLogs() {
       "view.row_display.change": "change-row-display",
       "view.date_view_range.change": "change-date-range",
       "view.date_view_property.change": "change-date-property",
+      "view.map_view_property.change": "change-map-property",
       "view.plugin_sorting_method.change": "sort",
       "view.plugin_grouping_method.change": "update-grouping",
       "view.group_sort.change": "sort-groups",

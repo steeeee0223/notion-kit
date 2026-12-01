@@ -797,7 +797,7 @@ describe("useTableView - Column Custom APIs", () => {
       expect(info).toBeDefined();
       expect(info.id).toBe("col1");
       expect(info.name).toBe("Name");
-      expect(info.type).toBe("text");
+      expect(info.type).toBe("title");
     });
 
     it("should get column plugin by id", () => {
@@ -808,7 +808,24 @@ describe("useTableView - Column Custom APIs", () => {
       const plugin = table.getColumnPlugin("col1");
 
       expect(plugin).toBeDefined();
-      expect(plugin.id).toBe("text");
+      expect(plugin.id).toBe("title");
+    });
+
+    it("TitleColumnId_PropertiesChange_ResolvesCurrentTitleColumn", () => {
+      const renamed = mockProperties.map((property) =>
+        property.type === "title" ? { ...property, id: "name" } : property,
+      );
+      const { result, rerender } = renderHook(
+        ({ properties }) =>
+          useTableView({ data: [], properties, plugins }).table,
+        { initialProps: { properties: mockProperties } },
+      );
+
+      expect(result.current.getTitleColumnId()).toBe("col1");
+
+      rerender({ properties: renamed });
+
+      expect(result.current.getTitleColumnId()).toBe("name");
     });
 
     it("should count visible columns", () => {

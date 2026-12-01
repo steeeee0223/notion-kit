@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import type { ColumnInfo } from "@notion-kit/table-hook";
 
-import { getDatePropertyTimeZone, resolveDateProperty } from "./date-property";
+import { resolveViewProperty } from "@/common/use-view-property";
+
+import { getDatePropertyTimeZone } from "./date-property";
 
 const dateProperty = {
   id: "due",
@@ -25,7 +27,7 @@ describe("shared date property selection", () => {
     ["deleted", "deleted"],
     ["wrong type", "title"],
   ])(
-    "ResolveDateProperty_%sPersistedId_ReturnsFirstUsableDate",
+    "ResolveViewProperty_%sPersistedId_ReturnsFirstUsableDate",
     (_scenario, persistedId) => {
       const candidates: ColumnInfo[] = [
         properties[0]!,
@@ -34,12 +36,14 @@ describe("shared date property selection", () => {
         ...properties.slice(1),
       ];
 
-      expect(resolveDateProperty(candidates, persistedId)?.id).toBe("due");
+      expect(resolveViewProperty(candidates, "date", persistedId)?.id).toBe(
+        "due",
+      );
     },
   );
 
-  it("ResolveDateProperty_UsablePersistedLastProperty_ReturnsPersistedProperty", () => {
-    expect(resolveDateProperty(properties, "later")?.id).toBe("later");
+  it("ResolveViewProperty_UsablePersistedLastProperty_ReturnsPersistedProperty", () => {
+    expect(resolveViewProperty(properties, "date", "later")?.id).toBe("later");
   });
 
   it.each([
@@ -54,10 +58,11 @@ describe("shared date property selection", () => {
     },
   );
 
-  it("ResolveDateProperty_NoUsableDate_ReturnsNull", () => {
+  it("ResolveViewProperty_NoUsableDate_ReturnsNull", () => {
     expect(
-      resolveDateProperty(
+      resolveViewProperty(
         [properties[0]!, { ...dateProperty, hidden: true }],
+        "date",
         null,
       ),
     ).toBeNull();

@@ -244,6 +244,38 @@ describe("useTableView resource API", () => {
     });
   });
 
+  it("ResourceActions_MapViewProperty_DefaultsToNullAndEmitsPreviousAndNextIds", () => {
+    const onViewChange = vi.fn();
+    const { result } = renderHook(() =>
+      useTableView({
+        plugins,
+        defaultData: mockData,
+        defaultProperties: mockProperties,
+        onViewChange,
+      }),
+    );
+    expect(result.current.table.getTableGlobalState().mapView).toEqual({
+      locationPropertyId: null,
+    });
+
+    act(() =>
+      result.current.table.setMapViewLocationProperty("place", "map-operation"),
+    );
+
+    const change = getLastResourceChange<TableViewState, ViewResourceAction>(
+      onViewChange,
+    );
+    expect(change?.next.mapView).toEqual({ locationPropertyId: "place" });
+    expect(change?.action).toEqual({
+      id: "map-operation",
+      type: "view.map_view_property.change",
+      payload: {
+        previousLocationPropertyId: null,
+        nextLocationPropertyId: "place",
+      },
+    });
+  });
+
   it("ResourceActions_CallbacksReceiveCompleteReplacementEnvelope", () => {
     const onDataChange = vi.fn();
     const { result } = renderHook(() =>
@@ -996,6 +1028,7 @@ describe("useTableView resource API", () => {
         ...initialView,
         locked: false,
         dateView: { range: "monthly", datePropertyId: null },
+        mapView: { locationPropertyId: null },
         pluginMethods: {
           ...initialView.pluginMethods,
           sortingMethodByColumn: { col1: "alternate" },
@@ -1425,14 +1458,7 @@ describe("useTableView resource API", () => {
       useTableView({
         plugins,
         defaultData: mockData,
-        properties: [
-          {
-            ...mockProperties[0]!,
-            type: "title",
-            config: { showIcon: true },
-          },
-          mockProperties[1]!,
-        ],
+        properties: mockProperties,
         onPropertiesChange,
       }),
     );

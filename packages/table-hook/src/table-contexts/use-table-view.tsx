@@ -78,6 +78,7 @@ const DEFAULT_VIEW_STATE = {
     range: "monthly",
     datePropertyId: null,
   },
+  mapView: { locationPropertyId: null },
 } satisfies TableViewState;
 
 function resolveViewState(view?: PartialTableViewState): TableViewState {
@@ -91,6 +92,7 @@ function resolveViewState(view?: PartialTableViewState): TableViewState {
       ...dateView,
       range: resolveDateViewRange(layout, dateView.range),
     },
+    mapView: { ...DEFAULT_VIEW_STATE.mapView, ...view?.mapView },
     pluginMethods: {
       ...pluginMethods,
       ...view?.pluginMethods,

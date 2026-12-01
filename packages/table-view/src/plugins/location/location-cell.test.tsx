@@ -203,3 +203,64 @@ it("saves the browser location after reverse geocoding", async () => {
     }
   }
 });
+
+function renderPlace(place: LocationValue) {
+  const onDataChange =
+    vi.fn<ResourceChangeHandler<Row[], DataResourceAction>>();
+  const table = renderTableView({
+    properties: [
+      { id: "title", name: "Name", type: "title" },
+      { id: "place", name: "Place", type: "location" },
+    ],
+    data: [
+      {
+        id: "row",
+        createdAt: 0,
+        lastEditedAt: 0,
+        properties: {
+          title: { id: "name-cell", value: "Trip" },
+          place: { id: "place-cell", value: place },
+        },
+      },
+    ],
+    onDataChange,
+  });
+  return { table, onDataChange };
+}
+
+it("UseExactCoordinates_PlaceWithCoordinates_SavesCoordinatesOnly", async () => {
+  const coordinates = { latitude: 25.046, longitude: 121.517 };
+  const { table, onDataChange } = renderPlace({
+    name: "Main Station",
+    address: "Taipei",
+    coordinates,
+  });
+
+  await table.user.click(
+    within(table.propertyCell("Trip", "place")).getByRole("button"),
+  );
+  await table.user.click(
+    screen.getByRole("option", { name: "Use exact coordinates" }),
+  );
+
+  expect(onDataChange.mock.lastCall?.[0].action).toMatchObject({
+    type: "data.cell.update",
+    payload: { nextValue: { name: "", address: "", coordinates } },
+  });
+  expect(
+    within(table.propertyCell("Trip", "place")).getByText("25.046, 121.517"),
+  ).toBeVisible();
+});
+
+it("UseExactCoordinates_PlaceWithoutCoordinates_IsDisabled", async () => {
+  const { table, onDataChange } = renderPlace({ name: "Home", address: "" });
+
+  await table.user.click(
+    within(table.propertyCell("Trip", "place")).getByRole("button"),
+  );
+  const option = screen.getByRole("option", { name: "Use exact coordinates" });
+  await table.user.click(option);
+
+  expect(option).toHaveAttribute("aria-disabled", "true");
+  expect(onDataChange).not.toHaveBeenCalled();
+});

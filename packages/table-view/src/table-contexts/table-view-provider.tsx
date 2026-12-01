@@ -1,4 +1,4 @@
-import { createContext, use, useMemo } from "react";
+import { createContext, lazy, Suspense, use, useMemo } from "react";
 
 import {
   arrayToEntity,
@@ -30,6 +30,11 @@ import { ViewControls } from "@/tools";
 import { defaultColumn } from "./default-column";
 import { MenuCoordinatorProvider } from "./menu-coordinator-provider";
 import { TableViewContent } from "./table-view-content";
+
+// Keep MapLibre out of the initial bundle for non-map layouts.
+const MapViewContent = lazy(() =>
+  import("@/map-view").then((module) => ({ default: module.MapViewContent })),
+);
 
 interface TableViewCtx<TPlugins extends CellPlugin[] = CellPlugin[]> {
   table: ReturnType<typeof useTableView<TPlugins>>["table"];
@@ -146,6 +151,12 @@ function Content() {
             );
           case "calendar":
             return <CalendarViewContent />;
+          case "map":
+            return (
+              <Suspense fallback={<Table.Content aria-busy="true" />}>
+                <MapViewContent />
+              </Suspense>
+            );
           case "timeline":
             return (
               <ScrollableContent>

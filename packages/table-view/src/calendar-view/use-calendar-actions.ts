@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback } from "react";
 
 import type {
   CalendarEventChange,
   CalendarEventValue,
 } from "@notion-kit/ui/calendar";
 
+import { useAddRowAndOpen } from "@/common/use-add-row-and-open";
 import { useTableViewCtx } from "@/table-contexts";
 
 import {
@@ -22,32 +23,14 @@ export function useCalendarActions({
   locked: boolean;
 }) {
   const { table } = useTableViewCtx();
-  const pendingIds = useRef(new Set<string>());
-  const [lastProposedRowId, setLastProposedRowId] = useState<string | null>(
-    null,
-  );
-  const data = table.options.data;
-
-  useEffect(() => {
-    if (lastProposedRowId === null) return;
-    for (const row of data) {
-      if (!pendingIds.current.delete(row.id)) continue;
-      table.openRow(row.id);
-    }
-  }, [data, table, lastProposedRowId]);
+  const addRowAndOpen = useAddRowAndOpen();
 
   const onCreate = useCallback(
     (value: CalendarEventValue) => {
       if (locked) return;
-      const id = table.addRow({
-        initialValues: { [propertyId]: calendarValueToDate(value, timeZone) },
-      });
-      pendingIds.current.add(id);
-      // A controlled owner may synchronously accept before addRow returns.
-      // Reconcile again after registering the returned proposal ID.
-      setLastProposedRowId(id);
+      addRowAndOpen({ [propertyId]: calendarValueToDate(value, timeZone) });
     },
-    [locked, propertyId, table, timeZone],
+    [addRowAndOpen, locked, propertyId, timeZone],
   );
 
   const onEventChange = useCallback(

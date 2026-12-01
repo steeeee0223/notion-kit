@@ -21,6 +21,21 @@ export class TableViewObject {
     return screen.getByRole("button", { name });
   }
 
+  /** A "New page" button that adds a row; empty-title rows are not buttons. */
+  queryAddRowButton() {
+    return (
+      screen
+        .queryAllByRole("button", { name: /new page/i })
+        .find((element) => element.tagName === "BUTTON") ?? null
+    );
+  }
+
+  addRowButton() {
+    const button = this.queryAddRowButton();
+    if (!button) throw new Error("Unable to find the add row button");
+    return button;
+  }
+
   searchInput() {
     return screen.getByRole("textbox", { name: "Search table" });
   }

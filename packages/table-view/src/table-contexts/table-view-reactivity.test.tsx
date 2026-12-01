@@ -237,7 +237,7 @@ describe("TableViewReactivity", () => {
       plugins: {
         data: DEFAULT_PLUGINS.data,
         ui: DEFAULT_PLUGINS.ui.map((plugin) =>
-          plugin.id === "text" ? { ...plugin, renderCell } : plugin,
+          plugin.id === "title" ? { ...plugin, renderCell } : plugin,
         ),
       },
     });
@@ -277,14 +277,12 @@ describe("TableViewReactivity", () => {
     const tableView = renderTableView();
     const settings = await tableView.openViewSettings();
 
-    expect(screen.getByRole("button", { name: /new page/i })).toBeVisible();
+    expect(tableView.addRowButton()).toBeVisible();
 
     await settings.toggleLock();
 
     await waitFor(() => {
-      expect(
-        screen.queryByRole("button", { name: /new page/i }),
-      ).not.toBeInTheDocument();
+      expect(tableView.queryAddRowButton()).not.toBeInTheDocument();
     });
     expect(settings.item("Unlock database")).toBeVisible();
   });
@@ -360,14 +358,7 @@ describe("TableViewReactivity", () => {
 
   it("TableViewReactivity_RowOpenAndModeChange_RendersSelectedRowView", async () => {
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
       children: <DataUpdateControls />,
     });
     const openCenterPeek = tableView.button("Open first row center peek");
@@ -390,14 +381,7 @@ describe("TableViewReactivity", () => {
         (change: ResourceChange<TableViewState, ViewResourceAction>) => unknown
       >();
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
       onViewChange,
     });
     const rowActions = await tableView.openRowActions("Task 1");
@@ -421,14 +405,7 @@ describe("TableViewReactivity", () => {
         (change: ResourceChange<TableViewState, ViewResourceAction>) => unknown
       >();
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
       onViewChange,
     });
     const rowActions = await tableView.openRowActions("Task 1");
@@ -456,14 +433,7 @@ describe("TableViewReactivity", () => {
 
   it("ViewNav_EscapeShortcut_ClosesOpenedRow", async () => {
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
     });
     const rowActions = await tableView.openRowActions("Task 1");
     rowActions.choose("Open in side peek");
@@ -484,14 +454,7 @@ describe("TableViewReactivity", () => {
         (change: ResourceChange<TableViewState, ViewResourceAction>) => unknown
       >();
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
       onViewChange,
     });
     const rowActions = await tableView.openRowActions("Task 1");
@@ -519,14 +482,7 @@ describe("TableViewReactivity", () => {
 
   it("ViewNav_LastRow_DisablesNextAndNavigatesToPreviousRow", async () => {
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
     });
     const rowActions = await tableView.openRowActions("Task 3");
     rowActions.choose("Open in side peek");
@@ -546,14 +502,7 @@ describe("TableViewReactivity", () => {
 
   it("ViewNav_OpenFullPageButton_OpensCurrentRowFullPage", async () => {
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
     });
     const rowActions = await tableView.openRowActions("Task 1");
     rowActions.choose("Open in side peek");
@@ -582,14 +531,7 @@ describe("TableViewReactivity", () => {
             col1: { ...row.properties.col1!, value: "" },
           },
         })),
-        properties: [
-          {
-            ...mockProperties[0]!,
-            type: "title",
-            config: { showIcon: true },
-          },
-          ...mockProperties.slice(1),
-        ],
+        properties: mockProperties,
         onDataChange,
         children: <DataUpdateControls />,
       });
@@ -618,14 +560,7 @@ describe("TableViewReactivity", () => {
     "RowView_%sOpenedRowDeleted_ClosesWithoutRenderingStaleData",
     async (mode, openButtonName, containerType) => {
       const tableView = renderTableView({
-        properties: [
-          {
-            ...mockProperties[0]!,
-            type: "title",
-            config: { showIcon: true },
-          },
-          ...mockProperties.slice(1),
-        ],
+        properties: mockProperties,
         children: <DataUpdateControls />,
       });
       const deleteButton = tableView.button("Delete first row");
@@ -669,14 +604,7 @@ describe("TableViewReactivity", () => {
     "RowView_%sOpenedRowGroupHidden_RemainsOpenWithCoreRowData",
     async (_mode, openButtonName, containerType) => {
       const tableView = renderTableView({
-        properties: [
-          {
-            ...mockProperties[0]!,
-            type: "title",
-            config: { showIcon: true },
-          },
-          ...mockProperties.slice(1),
-        ],
+        properties: mockProperties,
         children: <DataUpdateControls />,
       });
       const hideGroupButton = tableView.button("Hide done group");
@@ -702,14 +630,7 @@ describe("TableViewReactivity", () => {
   it("RowView_ConfiguredUrl_NavigatesWithoutRenderingInlineFullView", async () => {
     const open = vi.spyOn(window, "open").mockImplementation(() => null);
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
       getRowUrl: (rowId) => `/rows/${rowId}`,
       children: <DataUpdateControls />,
     });
@@ -730,7 +651,7 @@ describe("TableViewReactivity", () => {
     const tableView = renderTableView();
     const initialRowCount = tableView.rows().length;
 
-    await tableView.clickButton(/new page/i);
+    await tableView.user.click(tableView.addRowButton());
 
     await waitFor(() => {
       expect(tableView.rows()).toHaveLength(initialRowCount + 1);
@@ -758,14 +679,7 @@ describe("TableViewReactivity", () => {
     "TableViewReactivity_DataChange_Refreshes%sRowView",
     async (_view, rowAction) => {
       const tableView = renderTableView({
-        properties: [
-          {
-            ...mockProperties[0]!,
-            type: "title",
-            config: { showIcon: true },
-          },
-          ...mockProperties.slice(1),
-        ],
+        properties: mockProperties,
         children: <DataUpdateControls />,
       });
       const renameButton = tableView.button("Rename first row");
@@ -805,22 +719,13 @@ describe("TableViewReactivity", () => {
     await listSettings.toggleLock();
 
     await waitFor(() => {
-      expect(
-        screen.queryByRole("button", { name: /new page/i }),
-      ).not.toBeInTheDocument();
+      expect(tableView.queryAddRowButton()).not.toBeInTheDocument();
     });
   });
 
   it("TableViewReactivity_BoardLock_DisablesColumns", async () => {
     const tableView = renderTableView({
-      properties: [
-        {
-          ...mockProperties[0]!,
-          type: "title",
-          config: { showIcon: true },
-        },
-        ...mockProperties.slice(1),
-      ],
+      properties: mockProperties,
     });
     const settings = await tableView.openViewSettings();
     const grouping = await settings.openSelectGrouping();
@@ -841,10 +746,7 @@ describe("TableViewReactivity", () => {
       for (const column of columns) {
         expect(column).toHaveAttribute("disabled");
       }
-      const addButtons = screen
-        .queryAllByRole("button", { name: /new page/i })
-        .filter((element) => element.tagName === "BUTTON");
-      expect(addButtons).toHaveLength(0);
+      expect(tableView.queryAddRowButton()).not.toBeInTheDocument();
     });
   });
 

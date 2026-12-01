@@ -2,15 +2,18 @@ import type { ReactNode } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { ColumnInfo, Row } from "@notion-kit/table-hook";
+import type { ColumnDefs, Row } from "@notion-kit/table-hook";
 import type { SelectConfig } from "@notion-kit/table-hook/plugins";
 
+import { mockProperties } from "@/__tests__/mock";
+import type { DefaultPlugins } from "@/plugins";
 import { TableViewWrapper } from "@/table-contexts";
 
 import { selectConfig } from "../__tests__/utils";
 import { useSelectMenu } from "./use-select-menu";
 
-const properties: ColumnInfo[] = [
+const properties: ColumnDefs<DefaultPlugins> = [
+  mockProperties[0]!,
   {
     id: "status",
     name: "Status",
@@ -32,6 +35,7 @@ const data: Row[] = [
     createdAt: 0,
     lastEditedAt: 0,
     properties: {
+      col1: { id: "title-cell", value: "Task" },
       status: { id: "cell", value: "Option A" },
       tags: { id: "tags-cell", value: ["Option A", "Option B"] },
     },

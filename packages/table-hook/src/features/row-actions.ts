@@ -176,15 +176,9 @@ export const RowActionsFeature: TableFeature = {
       return cell;
     };
     table.getTitleCell = (rowId) => {
-      const columnOrder = table.atoms.columnOrder.get();
+      const colId = table.getTitleColumnId();
       const cells = table.getRow(rowId).original.properties;
-      for (const colId of columnOrder) {
-        const plugin = table.getColumnPlugin(colId);
-        if (plugin.id === "title") {
-          return { colId, cell: cells[colId] as Cell<TitlePlugin> };
-        }
-      }
-      throw new Error(`[TableView] Title cell not found: ${rowId}`);
+      return { colId, cell: cells[colId] as Cell<TitlePlugin> };
     };
     table.updateCell = <TPlugin extends CellPlugin>(
       rowId: string,

@@ -294,7 +294,7 @@ it("PropMenu_Duplicate_ReportsExactPropertyAction", async () => {
   const onPropertiesChange = vi.fn();
   const tableView = renderTableView({ onPropertiesChange });
 
-  const menu = await openHeader(tableView, "Name");
+  const menu = await openHeader(tableView, "Done");
 
   // Act
   await tableView.user.click(menu.item("Duplicate property"));
@@ -302,7 +302,7 @@ it("PropMenu_Duplicate_ReportsExactPropertyAction", async () => {
   // Assert
   const change = lastResourceChange<ColumnInfo[]>(onPropertiesChange);
   const action = change?.action;
-  const duplicatedProperty = change?.next[1];
+  const duplicatedProperty = change?.next[2];
   expect(action?.payload.propertyId).toEqual(anyString);
   expect(duplicatedProperty?.id).toEqual(anyString);
   expect(action?.payload.propertyId).toBe(duplicatedProperty?.id);
@@ -310,17 +310,17 @@ it("PropMenu_Duplicate_ReportsExactPropertyAction", async () => {
     id: anyString,
     type: "properties.duplicate",
     payload: {
-      sourcePropertyId: "col1",
+      sourcePropertyId: "col2",
       propertyId: duplicatedProperty?.id,
-      nextPosition: 1,
+      nextPosition: 2,
     },
   });
   expect(duplicatedProperty).toEqual({
-    ...mockProperties[0],
+    ...mockProperties[1],
     id: anyString,
-    name: "Name 1",
+    name: "Done 1",
   });
-  expect(screen.getByRole("button", { name: "Name 1" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Done 1" })).toBeVisible();
 });
 
 it("PropMenu_Hide_UpdatesVisibilityAndCanBeRestored", async () => {
@@ -328,7 +328,7 @@ it("PropMenu_Hide_UpdatesVisibilityAndCanBeRestored", async () => {
   const onPropertiesChange = vi.fn();
   const tableView = renderTableView({ onPropertiesChange });
 
-  const menu = await openHeader(tableView, "Name");
+  const menu = await openHeader(tableView, "Done");
 
   // Act
   await tableView.user.click(menu.item("Hide in view"));
@@ -338,13 +338,13 @@ it("PropMenu_Hide_UpdatesVisibilityAndCanBeRestored", async () => {
     id: anyString,
     type: "properties.visibility.change",
     payload: {
-      propertyIds: ["col1"],
-      previousHidden: { col1: false },
-      nextHidden: { col1: true },
+      propertyIds: ["col2"],
+      previousHidden: { col2: false },
+      nextHidden: { col2: true },
     },
   });
   expect(
-    screen.queryByRole("button", { name: "Name" }),
+    screen.queryByRole("button", { name: "Done" }),
   ).not.toBeInTheDocument();
 
   const settings = screen.getByRole("button", { name: "Settings" });
@@ -356,8 +356,8 @@ it("PropMenu_Hide_UpdatesVisibilityAndCanBeRestored", async () => {
     tableView.user,
     "Properties",
   );
-  await tableView.user.click(propertiesMenu.button("Toggle Name visibility"));
-  expect(screen.getByRole("button", { name: "Name" })).toBeVisible();
+  await tableView.user.click(propertiesMenu.button("Toggle Done visibility"));
+  expect(screen.getByRole("button", { name: "Done" })).toBeVisible();
 });
 
 it("PropMenu_Delete_ReportsExactPropertyAction", async () => {
@@ -365,7 +365,7 @@ it("PropMenu_Delete_ReportsExactPropertyAction", async () => {
   const onPropertiesChange = vi.fn();
   const tableView = renderTableView({ onPropertiesChange });
 
-  const menu = await openHeader(tableView, "Name");
+  const menu = await openHeader(tableView, "Done");
 
   // Act
   await tableView.user.click(menu.item("Delete property"));
@@ -374,7 +374,7 @@ it("PropMenu_Delete_ReportsExactPropertyAction", async () => {
   expect(lastResourceChange(onPropertiesChange)?.action).toEqual({
     id: anyString,
     type: "properties.delete",
-    payload: { propertyId: "col1", previousPosition: 0 },
+    payload: { propertyId: "col2", previousPosition: 1 },
   });
 });
 
@@ -445,7 +445,7 @@ it("PropertyMenu_ChangeType_ReportsExactTypeAndCellBoundary", async () => {
   const tableView = renderTableView({ onDataChange, onPropertiesChange });
   const settings = await tableView.openViewSettings();
   const properties = await settings.openProperties();
-  await tableView.user.click(properties.property("Name"));
+  await tableView.user.click(properties.property("Done"));
   const edit = await MenuSurfaceObject.findByHeading(
     tableView.user,
     "Edit property",
@@ -457,7 +457,7 @@ it("PropertyMenu_ChangeType_ReportsExactTypeAndCellBoundary", async () => {
     tableView.user,
     "Change property type",
   );
-  await tableView.user.click(types.item("Checkbox"));
+  await tableView.user.click(types.item("Text"));
 
   // Assert
   const propertiesChange = lastResourceChange(onPropertiesChange);
@@ -466,28 +466,23 @@ it("PropertyMenu_ChangeType_ReportsExactTypeAndCellBoundary", async () => {
     id: anyString,
     type: "properties.type.change",
     payload: {
-      propertyId: "col1",
-      previousType: "text",
-      nextType: "checkbox",
+      propertyId: "col2",
+      previousType: "checkbox",
+      nextType: "text",
     },
   });
   expect(dataChange?.action).toEqual({
     id: propertiesChange?.action.id,
     type: "data.cell.update",
-    payload: { rowIds: ["row1", "row2", "row3"], propertyId: "col1" },
+    payload: { rowIds: ["row1", "row2", "row3"], propertyId: "col2" },
   });
 });
 
 it("PropMenu_TitleConfigToggle_ReportsExactPropertyPayload", async () => {
   // Arrange
-  const titleProperty = {
-    ...mockProperties[0]!,
-    type: "title" as const,
-    config: { showIcon: true },
-  };
+  const titleProperty = mockProperties[0]!;
   const onPropertiesChange = vi.fn();
   const tableView = renderTableView({
-    properties: [titleProperty, mockProperties[1]!],
     onPropertiesChange,
   });
   const menu = await openHeader(tableView, "Name");
@@ -528,10 +523,7 @@ it("PropMenu_LockedView_DisablesHeaderMutationBoundary", async () => {
 });
 
 it("PropMenu_TitleColumn_HidesDestructiveTypeActions", async () => {
-  const properties = [
-    { ...mockProperties[0]!, type: "title", config: { showIcon: true } },
-    mockProperties[1]!,
-  ];
+  const properties = mockProperties;
   const data = mockData.map<Row>((row) => ({
     ...row,
     properties: { ...row.properties },

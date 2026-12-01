@@ -81,6 +81,8 @@ export function LayoutIcon({ layout, className }: LayoutIconProps) {
       return <Icon.SquareGrid2x2 className={className} />;
     case "chart":
       return <Icon.ViewChart className={className} />;
+    case "map":
+      return <Icon.Map className={className} />;
     default:
       return null;
   }

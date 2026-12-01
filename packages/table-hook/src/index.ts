@@ -78,6 +78,7 @@ export { ROW_VIEW_OPTIONS } from "@/features";
 export { LAYOUT_OPTIONS } from "@/features/menu";
 export type {
   DateViewState,
+  MapViewState,
   TableGlobalState,
   TableViewState,
   RowViewType,

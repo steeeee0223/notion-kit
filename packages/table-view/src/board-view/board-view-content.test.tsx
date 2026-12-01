@@ -11,15 +11,6 @@ import {
 
 mockResizeObserver();
 
-const titleProperties = [
-  {
-    ...mockProperties[0]!,
-    type: "title",
-    config: { showIcon: true },
-  },
-  mockProperties[1]!,
-];
-
 async function selectGroupedBoard(
   tableView: TableViewObject,
   propertyName = "Done",
@@ -40,7 +31,7 @@ it.each([
   { key: "Space", input: " " },
 ])("BoardCard_$key_OpensConfiguredRowView", async ({ input }) => {
   // Arrange
-  const tableView = renderTableView({ properties: titleProperties });
+  const tableView = renderTableView({ properties: mockProperties });
   await selectGroupedBoard(tableView);
   const card = screen.getByRole("button", { name: /Task 1/ });
 
@@ -55,7 +46,7 @@ it.each([
 
 it("BoardCard_NestedControlKeyDown_DoesNotOpenRowView", async () => {
   // Arrange
-  const tableView = renderTableView({ properties: titleProperties });
+  const tableView = renderTableView({ properties: mockProperties });
   await selectGroupedBoard(tableView);
   const card = screen.getByRole("button", { name: /Task 1/ });
   const editButton = within(card).getByRole("button", { name: "Edit" });
@@ -103,7 +94,7 @@ it.each([
 
 it("BoardGroup_HideAggregation_RemovesCurrentCardCount", async () => {
   // Arrange
-  const tableView = renderTableView({ properties: titleProperties });
+  const tableView = renderTableView({ properties: mockProperties });
   await selectGroupedBoard(tableView);
   const group = screen.getAllByRole("group", { name: /^Group / })[0]!;
   const cardCount = within(group).getAllByRole("button", {
@@ -125,7 +116,7 @@ it("BoardGroup_HideAggregation_RemovesCurrentCardCount", async () => {
 
 it("BoardGroup_HideGroup_RemovesOnlySelectedColumn", async () => {
   // Arrange
-  const tableView = renderTableView({ properties: titleProperties });
+  const tableView = renderTableView({ properties: mockProperties });
   await selectGroupedBoard(tableView);
   const groups = screen.getAllByRole("group", { name: /^Group / });
   const group = groups[0]!;

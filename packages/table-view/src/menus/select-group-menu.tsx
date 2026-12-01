@@ -1,5 +1,5 @@
 import { TableViewMenuPage } from "@notion-kit/table-hook";
-import type { ColumnInfo } from "@notion-kit/table-hook";
+import type { ColumnInfo, TableInstance } from "@notion-kit/table-hook";
 import { IconBlock } from "@notion-kit/ui/icon-block";
 import {
   DropdownMenuEmpty,
@@ -12,6 +12,22 @@ import {
 
 import { DefaultIcon, MenuHeader } from "@/common";
 import { useTableViewCtx } from "@/table-contexts";
+
+export function getGroupableColumns(
+  table: TableInstance,
+  columnOrder: string[],
+  columnsInfo: Record<string, ColumnInfo>,
+) {
+  return columnOrder.flatMap((colId) => {
+    const col = columnsInfo[colId];
+    return col &&
+      !col.hidden &&
+      !col.isDeleted &&
+      table.getColumn(colId)?.getCanGroup()
+      ? [col]
+      : [];
+  });
+}
 
 export function SelectGroupMenu() {
   const { table } = useTableViewCtx();
@@ -35,25 +51,13 @@ export function SelectGroupMenu() {
     >
       {({ columnOrder, columnsInfo, grouping, tableGlobal }) => {
         const groupingColId = grouping.at(0);
-        const options = columnOrder.reduce<(ColumnInfo & { kind: "column" })[]>(
-          (acc, colId) => {
-            const col = columnsInfo[colId]!;
-            if (
-              col.hidden ||
-              col.isDeleted ||
-              !table.getColumn(colId)?.getCanGroup()
-            )
-              return acc;
-            acc.push({ ...col, kind: "column" });
-            return acc;
-          },
-          [],
-        );
         const groupOptions = [
           ...(tableGlobal.layout !== "board"
             ? [{ kind: "none" as const, id: null, name: "None" }]
             : []),
-          ...options,
+          ...getGroupableColumns(table, columnOrder, columnsInfo).map(
+            (col) => ({ ...col, kind: "column" as const }),
+          ),
         ];
 
         return (
