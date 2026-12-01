@@ -110,7 +110,13 @@ allowBuilds:
   prisma: false
   protobufjs: false
   sharp: false
+packageExtensions:
+  "@fumadocs/story@1.5.5":
+    dependencies:
+      "@ungap/structured-clone": 1.4.0
+      react-error-boundary: 6.1.6
 patchedDependencies:
+  "@fumadocs/story@1.5.5": patches/@fumadocs__story@1.5.5.patch
   "@testing-library/jest-dom@6.9.1": patches/@testing-library__jest-dom@6.9.1.patch
 minimumReleaseAgeExclude:
   - "@hookform/resolvers@7.0.7"

@@ -420,7 +420,10 @@ catalogs:
       specifier: ^14.0.3
       version: 14.0.3
 
+packageExtensionsChecksum: sha256-TDsSktT0aGnom6pulbVQbybtJBuTJ1M49Pq9bY5A2Wg=
+
 patchedDependencies:
+  '@fumadocs/story@1.5.5': 38700e91ebcb8c2387930e9ca6fb28149e573cfbbf38d97f3a33175c75add33c
   '@testing-library/jest-dom@6.9.1': c11e9cf5e96618d60b9b660b98c9d75058b1673ff40648f0d802b7cc1f88fb7f
 
 importers:
@@ -508,7 +511,7 @@ importers:
         version: 0.5.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fumadocs/story':
         specifier: ^1.5.5
-        version: 1.5.5(24ac1b97c311b71f722fe585bb9f27de)
+        version: 1.5.5(patch_hash=38700e91ebcb8c2387930e9ca6fb28149e573cfbbf38d97f3a33175c75add33c)(24ac1b97c311b71f722fe585bb9f27de)
       '@notion-kit/auth-ui':
         specifier: workspace:*
         version: link:../../packages/auth-ui
@@ -9808,6 +9811,15 @@ packages:
       '@types/react':
         optional: true
 
+  react-error-boundary@6.1.6:
+    resolution: {integrity: sha512-CDXPnXDGyFIbkwaaJ6u+xgsRmJhSi6YdgUDW1vnyKHfXp1a9pfAlM+ZET2CDu80/A+8iRcmXN0NSY9BCCoWP5A==}
+    peerDependencies:
+      '@types/react': ^18.0.0 || ^19.0.0
+      react: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   react-hook-form@7.92.0:
     resolution: {integrity: sha512-O5ILyY5fYHN7N13Pfxpe55KboyNFsJdM03BHpshQkClJd8raugiAUGY7VjifITrfhVxyx81ko25azXCoayhf1w==}
     engines: {node: '>=18.0.0'}
@@ -12087,17 +12099,19 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.1
 
-  '@fumadocs/story@1.5.5(24ac1b97c311b71f722fe585bb9f27de)':
+  '@fumadocs/story@1.5.5(patch_hash=38700e91ebcb8c2387930e9ca6fb28149e573cfbbf38d97f3a33175c75add33c)(24ac1b97c311b71f722fe585bb9f27de)':
     dependencies:
       '@base-ui/react': 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.1)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fuma-translate/react': 1.0.2(@types/react@19.3.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fumari/stf': 1.1.2(@types/react@19.3.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@ungap/structured-clone': 1.4.0
       cn: 0.5.2
       fumadocs-core: 16.19.7(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.1)(lucide-react@1.74.0(@types/react@19.3.1)(react@19.3.1))(next@16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.65.1)(@types/node@26.6.6)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.1))(@types/react@19.3.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(zod@4.6.7)
       fumadocs-ui: 16.19.7(f80b2af9be7f6a731ea2b23e45d051ea)
       lucide-react: 1.74.0(@types/react@19.3.1)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+      react-error-boundary: 6.1.6(@types/react@19.3.1)(react@19.3.1)
       typescript: 7.1.0-beta
     optionalDependencies:
       '@types/react': 19.3.1
@@ -18585,6 +18599,12 @@ snapshots:
     dependencies:
       attr-accept: 4.0.1
       file-selector: 5.0.2
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.1
+
+  react-error-boundary@6.1.6(@types/react@19.3.1)(react@19.3.1):
+    dependencies:
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.1
