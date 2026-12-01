@@ -50,6 +50,8 @@ export interface ColumnsInfoTableApi {
   // Column Getters
   getColumnInfo: (colId: string) => ColumnInfo<UnknownCellPlugin>;
   getColumnPlugin: (colId: string) => UnknownCellPlugin;
+  /** The title column's ID. Cached until the column order or info changes. */
+  getTitleColumnId: () => string;
   getDeletedColumns: () => ColumnInfo[];
   countVisibleColumns: () => number;
   getFilterProperties: () => ColumnInfo[];
@@ -320,6 +322,24 @@ export const ColumnsInfoFeature: TableFeature = {
         throw new Error(`[TableView] Plugin not found: ${type}`);
       }
       return plugin;
+    };
+    let titleColumn:
+      { columnOrder: string[]; columnsInfo: object; id: string } | undefined;
+    instance.getTitleColumnId = () => {
+      const columnOrder = instance.atoms.columnOrder.get();
+      const columnsInfo = instance.atoms.columnsInfo.get();
+      if (
+        titleColumn?.columnOrder === columnOrder &&
+        titleColumn.columnsInfo === columnsInfo
+      ) {
+        return titleColumn.id;
+      }
+      const id = columnOrder.find(
+        (colId) => columnsInfo[colId]?.type === "title",
+      );
+      if (!id) throw new Error("[TableView] Title column not found");
+      titleColumn = { columnOrder, columnsInfo, id };
+      return id;
     };
     instance.getDeletedColumns = () => {
       const columnOrder = instance.atoms.columnOrder.get();

@@ -494,6 +494,16 @@ export const MapPinAlternate = (props: IconProps) => (
   </svg>
 );
 
+export const MapPinFill = (props: IconProps) => (
+  <svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 22 26" {...props}>
+    <path
+      d="M11 .5C16.6.5 21.2 5 21.2 10.6v.2c0 2.3-.8 4.5-2.2 6.4l-6.1 7.8a2.4 2.4 0 0 1-3.8 0L3 17.2A10.4 10.4 0 0 1 .8 10.8v-.2C.8 5 5.4.5 11 .5Z"
+      fill="white"
+    />
+    <path d="M11 2C15.8 2 19.7 5.9 19.7 10.6v.2c0 2-.7 3.9-1.9 5.4l-6.1 7.9a.9.9 0 0 1-1.4 0l-6.1-7.9a8.7 8.7 0 0 1-1.9-5.4v-.2C2.3 5.9 6.2 2 11 2Zm0 11.9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+  </svg>
+);
+
 export const MapPinPlusSmall = (props: IconProps) => (
   <svg
     aria-hidden="true"

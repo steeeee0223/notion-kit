@@ -14,12 +14,12 @@ export class MissingValueRowsObject {
   }
   async open() {
     await this.user.click(this.trigger());
-    return screen.findByRole("combobox", { name: "Search pages" });
+    return screen.findByRole("searchbox", { name: "Search pages" });
   }
   rowNames() {
-    return screen.getAllByRole("option").map((option) => option.textContent);
+    return screen.getAllByRole("menuitem").map((item) => item.textContent);
   }
   async select(name: string) {
-    await this.user.click(screen.getByRole("option", { name }));
+    await this.user.click(screen.getByRole("menuitem", { name }));
   }
 }

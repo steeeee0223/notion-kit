@@ -1,18 +1,16 @@
-import { useMemo, useState } from "react";
-
 import type { LayoutType, Row } from "@notion-kit/table-hook";
+import { IconBlock } from "@notion-kit/ui/icon-block";
 import {
   Button,
-  Combobox,
-  ComboboxCollection,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxGroup,
-  ComboboxItem,
-  ComboboxList,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuEmpty,
+  DropdownMenuFilter,
+  DropdownMenuGroup,
+  DropdownMenuInput,
+  DropdownMenuItem,
+  DropdownMenuList,
+  DropdownMenuTrigger,
 } from "@notion-kit/ui/primitives";
 
 import {
@@ -21,7 +19,6 @@ import {
 } from "@/calendar-view/calendar-adapter";
 import { resolveViewProperty } from "@/common/use-view-property";
 import { toMapPlace } from "@/map-view/map-adapter";
-import { PropertySearch } from "@/plugins/property-cell";
 import { useTableViewCtx } from "@/table-contexts";
 import { toTimelineFeature } from "@/timeline-view/timeline-adapter";
 
@@ -55,6 +52,7 @@ const MISSING_VALUE: Partial<
 interface MissingRow {
   id: string;
   title: string;
+  icon: Row["icon"];
 }
 
 /** Lists the rows a date or map layout cannot place. */
@@ -87,18 +85,14 @@ export function MissingValueRows() {
           layout === "map" ? view.locationPropertyId : view.datePropertyId,
         );
         if (!property) return null;
-        const titleId = columnOrder.find(
-          (id) => columnsInfo[id]?.type === "title",
-        );
         const rows = getCalendarRows(table.getSortedRowModel().rows).flatMap(
           (row): MissingRow[] =>
             config.isMissing(row.original, property.id)
               ? [
                   {
                     id: row.id,
-                    title: titleId
-                      ? String(row.original.properties[titleId]?.value ?? "")
-                      : "",
+                    title: row.getTitleCell().cell.value,
+                    icon: row.original.icon,
                   },
                 ]
               : [],
@@ -118,60 +112,41 @@ function MissingValueRowsMenu({
   rows: MissingRow[];
 }) {
   const { table } = useTableViewCtx();
-  const [open, setOpen] = useState(false);
-  const items = useMemo(
-    () =>
-      Combobox.createItems(rows, {
-        getValue: ({ id }) => id,
-        getLabel: ({ title }) => title || "New page",
-      }),
-    [rows],
-  );
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        render={
-          <Button variant="hint" size="sm" className="h-7 px-2">
-            {label} ({rows.length > 99 ? "99+" : rows.length})
-          </Button>
-        }
-      />
-      <PopoverContent align="end" className="w-72 p-0">
-        <Combobox
-          inline
-          open
-          items={items}
-          value={null}
-          onValueChange={(id: string | null) => {
-            if (!id) return;
-            setOpen(false);
-            table.openRow(id);
-          }}
-        >
-          <PropertySearch
-            label="Search pages"
+    <DropdownMenuFilter>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button variant="hint" size="sm" className="h-7 px-2">
+              {label} ({rows.length > 99 ? "99+" : rows.length})
+            </Button>
+          }
+        />
+        <DropdownMenuContent align="end" className="w-72">
+          <DropdownMenuInput
+            aria-label="Search pages"
             placeholder="Search for a page..."
           />
-          <ComboboxContent variant="inline">
-            <ComboboxEmpty>No matches.</ComboboxEmpty>
-            <ComboboxList>
-              <ComboboxGroup>
-                <ComboboxCollection>
-                  {(row: MissingRow) => (
-                    <ComboboxItem
-                      key={row.id}
-                      value={row.id}
-                      label={row.title || "New page"}
-                      showIndicator={false}
-                    />
-                  )}
-                </ComboboxCollection>
-              </ComboboxGroup>
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox>
-      </PopoverContent>
-    </Popover>
+          <DropdownMenuEmpty>No matches.</DropdownMenuEmpty>
+          <DropdownMenuList>
+            <DropdownMenuGroup>
+              {rows.map((row) => (
+                <DropdownMenuItem
+                  key={row.id}
+                  icon={
+                    row.icon && (
+                      <IconBlock icon={row.icon} className="size-4 p-0" />
+                    )
+                  }
+                  label={row.title.trim() || "New page"}
+                  onClick={() => table.openRow(row.id)}
+                />
+              ))}
+            </DropdownMenuGroup>
+          </DropdownMenuList>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </DropdownMenuFilter>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
+import { Icon } from "@notion-kit/icons";
 import {
   Map,
   MapAddPin,
@@ -12,6 +13,7 @@ import {
 } from "@notion-kit/map";
 import type { ColumnInfo, TableViewState } from "@notion-kit/table-hook";
 import { locationLabel } from "@notion-kit/table-hook/plugins";
+import { Button } from "@notion-kit/ui/primitives";
 
 import { getCalendarRows } from "@/calendar-view/calendar-adapter";
 import { Table } from "@/common";
@@ -78,23 +80,15 @@ function MapViewContentInner({ resources }: { resources: MapViewResources }) {
       </Table.Content>
     );
   return (
-    <MapViewReady
-      property={resolution.property}
-      titleId={resources.columnOrder.find(
-        (id) => resources.columnsInfo[id]?.type === "title",
-      )}
-      locked={resources.locked}
-    />
+    <MapViewReady property={resolution.property} locked={resources.locked} />
   );
 }
 
 function MapViewReady({
   property,
-  titleId,
   locked,
 }: {
   property: ColumnInfo;
-  titleId: string | undefined;
   locked: boolean;
 }) {
   const { table, propertySources } = useTableViewCtx();
@@ -106,13 +100,10 @@ function MapViewReady({
     (row): MapPin[] => {
       const place = toMapPlace(row.original, property.id);
       if (!place) return [];
-      const title = titleId
-        ? String(row.original.properties[titleId]?.value ?? "")
-        : "";
       return [
         {
           id: row.id,
-          title: title || "New page",
+          title: row.getTitleCell().cell.value.trim() || "New page",
           address: locationLabel(place),
           ...place.coordinates,
         },
@@ -133,7 +124,7 @@ function MapViewReady({
     const address = found?.address ?? "";
     addRowAndOpen({
       [property.id]: { name, address, coordinates },
-      ...(titleId && (name || address) ? { [titleId]: name || address } : {}),
+      [table.getTitleColumnId()]: name || address,
     });
   };
 
@@ -161,7 +152,14 @@ function MapViewReady({
               onClick={() => table.openRow(pin.id)}
             >
               <MapMarkerContent>
-                <MapPinIcon title={pin.title} />
+                <Button
+                  type="button"
+                  variant="hint"
+                  aria-label={pin.title}
+                  className="drop-shadow-md hover:bg-transparent"
+                >
+                  <Icon.MapPinFill className="size-6.5 fill-blue" />
+                </Button>
               </MapMarkerContent>
               <MapMarkerTooltip offset={30}>
                 <div className="font-medium">{pin.title}</div>
@@ -221,25 +219,4 @@ function FitPins({ pins }: { pins: MapPin[] }) {
   }, [map, isLoaded, moved, west, south, east, north]);
 
   return null;
-}
-
-function MapPinIcon({ title }: { title: string }) {
-  return (
-    <button
-      type="button"
-      aria-label={title}
-      className="block cursor-pointer drop-shadow-md"
-    >
-      <svg aria-hidden="true" viewBox="0 0 22 26" className="h-[26px] w-[22px]">
-        <path
-          d="M11 .5C16.6.5 21.2 5 21.2 10.6v.2c0 2.3-.8 4.5-2.2 6.4l-6.1 7.8a2.4 2.4 0 0 1-3.8 0L3 17.2A10.4 10.4 0 0 1 .8 10.8v-.2C.8 5 5.4.5 11 .5Z"
-          className="fill-white"
-        />
-        <path
-          d="M11 2C15.8 2 19.7 5.9 19.7 10.6v.2c0 2-.7 3.9-1.9 5.4l-6.1 7.9a.9.9 0 0 1-1.4 0l-6.1-7.9a8.7 8.7 0 0 1-1.9-5.4v-.2C2.3 5.9 6.2 2 11 2Zm0 11.9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
-          className="fill-blue"
-        />
-      </svg>
-    </button>
-  );
 }

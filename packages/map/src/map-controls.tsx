@@ -71,6 +71,7 @@ function MapControlButton({
   return (
     <TooltipPreset description={label} collisionPadding={16} side="left">
       <Button
+        type="button"
         variant="hint"
         className={cn("size-6 [&_svg]:fill-current", className)}
         aria-label={label}

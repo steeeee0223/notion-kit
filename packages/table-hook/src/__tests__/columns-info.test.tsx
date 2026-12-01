@@ -811,6 +811,23 @@ describe("useTableView - Column Custom APIs", () => {
       expect(plugin.id).toBe("title");
     });
 
+    it("TitleColumnId_PropertiesChange_ResolvesCurrentTitleColumn", () => {
+      const renamed = mockProperties.map((property) =>
+        property.type === "title" ? { ...property, id: "name" } : property,
+      );
+      const { result, rerender } = renderHook(
+        ({ properties }) =>
+          useTableView({ data: [], properties, plugins }).table,
+        { initialProps: { properties: mockProperties } },
+      );
+
+      expect(result.current.getTitleColumnId()).toBe("col1");
+
+      rerender({ properties: renamed });
+
+      expect(result.current.getTitleColumnId()).toBe("name");
+    });
+
     it("should count visible columns", () => {
       const { table } = renderTableHook({
         data: mockData,

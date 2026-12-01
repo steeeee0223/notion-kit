@@ -30,9 +30,10 @@ const data: Row[] = [
     due: { start: Date.parse("2026-09-16T00:00:00Z") },
   },
   { name: "Remote", place: { name: "Remote", address: "" } },
-  { name: "Inbox", place: null },
-].map(({ name, place, due }, index) => ({
+  { name: "Inbox", place: null, icon: { type: "emoji", src: "📥" } as const },
+].map(({ name, place, due, icon }, index) => ({
   id: `row-${index}`,
+  icon,
   createdAt: 0,
   lastEditedAt: 0,
   properties: {
@@ -52,8 +53,10 @@ it("MissingValueRows_MapRowsWithoutCoordinates_ListsAndOpensSelectedRow", async 
   const missing = new MissingValueRowsObject(tableView.user);
 
   expect(missing.trigger()).toHaveTextContent("No place (2)");
-  await missing.open();
-  expect(missing.rowNames()).toEqual(["Remote", "Inbox"]);
+  const search = await missing.open();
+  expect(missing.rowNames()).toEqual(["Remote", "📥Inbox"]);
+  await tableView.user.type(search, "inb");
+  expect(missing.rowNames()).toEqual(["📥Inbox"]);
   await missing.select("Inbox");
 
   expect(await screen.findByRole("heading", { name: "Inbox" })).toBeVisible();
