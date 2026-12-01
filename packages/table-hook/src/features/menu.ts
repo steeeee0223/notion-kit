@@ -26,6 +26,7 @@ export enum TableViewMenuPage {
   ChangePropType,
   EditGroupBy,
   SelectGroupBy,
+  Source,
 }
 
 export interface TableMenuState {

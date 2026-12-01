@@ -9,6 +9,7 @@ export type {
 } from "@/table-contexts/types";
 export * from "@/lib/types";
 export * from "@/lib/utils";
+export * from "@/database";
 export {
   AdvancedFilteringFeature,
   appendFilterNode,

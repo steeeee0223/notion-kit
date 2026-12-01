@@ -6,6 +6,8 @@ import {
 } from "@notion-kit/ui/primitives";
 
 import { BulkEditBar } from "@/common/bulk-edit/bulk-edit-bar";
+import { useDatabaseCtx } from "@/database/database-context";
+import { ViewTabs } from "@/database/view-tabs";
 import { FilterMenu, SortMenu } from "@/menus";
 import { useMenuCoordinator } from "@/table-contexts";
 
@@ -14,10 +16,14 @@ import { Toolbar } from "./toolbar";
 
 export function ViewControls() {
   const { filterMenu, sortMenu } = useMenuCoordinator();
+  const database = useDatabaseCtx();
 
   return (
     <>
-      <Toolbar />
+      <div className="@container/toolbar flex items-center gap-2">
+        {database && <ViewTabs />}
+        <Toolbar className="ml-auto shrink-0" />
+      </div>
       <ActiveBar />
       <BulkEditBar />
       <Popover handle={filterMenu.handle}>
