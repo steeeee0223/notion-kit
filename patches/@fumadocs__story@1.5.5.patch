@@ -1,0 +1,35 @@
+diff --git a/dist/client/with-control.js b/dist/client/with-control.js
+index 9bd592728dc76063b5baeb11db417fa72633c7c4..7edc13881a8fa7cf740716a4a54bebc5061ca006 100644
+--- a/dist/client/with-control.js
++++ b/dist/client/with-control.js
+@@ -1,7 +1,7 @@
+ "use client";
+ import { cn } from "../utils/cn.js";
+ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./components/select.js";
+-import { ErrorBoundary as C } from "../node_modules/.pnpm/react-error-boundary@6.1.6_@types_react@19.3.0_react@19.3.1/node_modules/react-error-boundary/dist/react-error-boundary.js";
++import { ErrorBoundary as C } from "react-error-boundary";
+ import { Controls } from "./controls.js";
+ import { StoryProvider, useStory, useStoryArgs, useStoryFrame } from "../provider.js";
+ import { Suspense, createElement, useCallback, useRef, useState, useSyncExternalStore } from "react";
+diff --git a/dist/node_modules/.pnpm/@ungap_structured-clone@1.4.0/node_modules/@ungap/structured-clone/esm/deserialize.js b/dist/node_modules/.pnpm/@ungap_structured-clone@1.4.0/node_modules/@ungap/structured-clone/esm/deserialize.js
+deleted file mode 100644
+index e7ad80c230e2c82687d75151b4f6ca2b0533abe2..0000000000000000000000000000000000000000
+diff --git a/dist/node_modules/.pnpm/@ungap_structured-clone@1.4.0/node_modules/@ungap/structured-clone/esm/json.js b/dist/node_modules/.pnpm/@ungap_structured-clone@1.4.0/node_modules/@ungap/structured-clone/esm/json.js
+deleted file mode 100644
+index 9a733476791e21330826e971c7eb9d30ba48aa5e..0000000000000000000000000000000000000000
+diff --git a/dist/node_modules/.pnpm/@ungap_structured-clone@1.4.0/node_modules/@ungap/structured-clone/esm/serialize.js b/dist/node_modules/.pnpm/@ungap_structured-clone@1.4.0/node_modules/@ungap/structured-clone/esm/serialize.js
+deleted file mode 100644
+index d698724393bd347d442322f65b7042898f52203a..0000000000000000000000000000000000000000
+diff --git a/dist/node_modules/.pnpm/react-error-boundary@6.1.6_@types_react@19.3.0_react@19.3.1/node_modules/react-error-boundary/dist/react-error-boundary.js b/dist/node_modules/.pnpm/react-error-boundary@6.1.6_@types_react@19.3.0_react@19.3.1/node_modules/react-error-boundary/dist/react-error-boundary.js
+deleted file mode 100644
+index e24d38bec3d1115ed54fd10b27a00d94b37ec37f..0000000000000000000000000000000000000000
+diff --git a/dist/utils/serialization.js b/dist/utils/serialization.js
+index 94cda35d664bd22b1a332157bf5833f696ab91e5..6eb7944d7719bd0b78112cda4cb18affb9507f6f 100644
+--- a/dist/utils/serialization.js
++++ b/dist/utils/serialization.js
+@@ -1,4 +1,4 @@
+-import { parse, stringify } from "../node_modules/.pnpm/@ungap_structured-clone@1.4.0/node_modules/@ungap/structured-clone/esm/json.js";
++import { parse, stringify } from "@ungap/structured-clone/json";
+ // src/utils/serialization.ts
+ function serialize(value) {
+ 	return stringify(value);
