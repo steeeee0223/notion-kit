@@ -67,6 +67,9 @@ function useVisibleViewIds(views: DatabaseView[], activeViewId: string) {
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(container);
+    // The "N more" trigger widens once tabs overflow, which shrinks the space.
+    const menu = container.lastElementChild;
+    if (menu) observer.observe(menu);
     return () => observer.disconnect();
   }, [views, activeViewId]);
 
@@ -104,9 +107,12 @@ function ViewTabsContent({ database }: { database: DatabaseCtx }) {
           const active = view.id === activeViewId;
           const props = {
             "data-view-id": view.id,
-            // Only the active tab shrinks; its name truncates when space runs out.
+            // The active tab truncates only once it is the last visible tab,
+            // so measured widths stay natural while other tabs still fit.
             className: cn(
-              active ? "min-w-0 *:min-w-0" : "shrink-0",
+              active && visibleIds?.length === 1
+                ? "min-w-0 *:min-w-0"
+                : "shrink-0",
               isHidden(view.id) && "invisible absolute",
             ),
           };

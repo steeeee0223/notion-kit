@@ -5,10 +5,17 @@ import { BookTextIcon } from "lucide-react";
 
 import { Icon } from "@notion-kit/icons";
 import {
+  Database,
   DEFAULT_PLUGINS,
   person,
   photonPlaceSources,
-  TableView,
+  type DatabaseAction,
+  type DatabaseState,
+  type DatabaseTableAction,
+  type DataResourceAction,
+  type PropertiesResourceAction,
+  type ResourceChange,
+  type TableViewState,
 } from "@notion-kit/table-view";
 import {
   Button,
@@ -19,13 +26,51 @@ import {
 
 import { ViewHistory } from "@/components/view-history";
 import { systemAccount, useVisitorAccount } from "@/lib/accounts";
+import { defaultDatabase, TASKS_SOURCE_ID } from "@/lib/database";
 import { useTableWithEditLogs } from "@/lib/use-table-with-edit-logs";
 
 import "@/lib/maplibre-worker";
 
+function isDataAction(
+  action: DatabaseTableAction,
+): action is DataResourceAction {
+  return action.type.startsWith("data.");
+}
+
+function isPropertiesAction(
+  action: DatabaseTableAction,
+): action is PropertiesResourceAction {
+  return action.type.startsWith("properties.");
+}
+
 export default function Page() {
-  const { onSortingChange, onGroupingChange, ...table } =
-    useTableWithEditLogs();
+  const {
+    onSortingChange,
+    onGroupingChange,
+    onDataChange,
+    onPropertiesChange,
+    onViewChange,
+    fetchTableEditLogs,
+    fetchRowEditLogs,
+  } = useTableWithEditLogs();
+  /** Edit logs in this example only record the Tasks data source. */
+  const onDatabaseChange = ({
+    next,
+    action,
+  }: ResourceChange<DatabaseState, DatabaseAction>) => {
+    if (action.type !== "database.table.change") return;
+    const { dataSourceId, viewId, action: tableAction } = action.payload;
+    if (dataSourceId !== TASKS_SOURCE_ID) return;
+    const source = next.dataSources.find(({ id }) => id === dataSourceId)!;
+    if (isDataAction(tableAction)) {
+      onDataChange({ next: source.data, action: tableAction });
+    } else if (isPropertiesAction(tableAction)) {
+      onPropertiesChange({ next: source.properties, action: tableAction });
+    } else {
+      const view = next.views.find(({ id }) => id === viewId)!;
+      onViewChange({ next: view.view as TableViewState, action: tableAction });
+    }
+  };
   const visitor = useVisitorAccount();
   const plugins = useMemo(
     () => ({
@@ -77,11 +122,14 @@ export default function Page() {
             </Button>
           </Tooltip>
         </div>
-        <div className="text-3xl text-primary">Notion Clone - Table View</div>
+        <div className="text-3xl text-primary">Notion Clone - Database</div>
         <div className="relative flex max-h-150 w-screen grow flex-col justify-center">
           <div className="h-full shrink-0 overflow-auto">
-            <TableView
-              {...table}
+            <Database
+              defaultDatabase={defaultDatabase}
+              onDatabaseChange={onDatabaseChange}
+              fetchTableEditLogs={fetchTableEditLogs}
+              fetchRowEditLogs={fetchRowEditLogs}
               plugins={plugins}
               propertySources={propertySources}
             >
@@ -89,7 +137,7 @@ export default function Page() {
                 onSortingChange={onSortingChange}
                 onGroupingChange={onGroupingChange}
               />
-            </TableView>
+            </Database>
           </div>
         </div>
       </main>
