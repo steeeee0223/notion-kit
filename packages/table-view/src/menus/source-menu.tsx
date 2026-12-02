@@ -1,9 +1,7 @@
-import { useState } from "react";
-
 import { Icon } from "@notion-kit/icons";
 import { IconBlock } from "@notion-kit/ui/icon-block";
 import {
-  DropdownMenu,
+  DropdownMenuEmpty,
   DropdownMenuGroup,
   DropdownMenuInput,
   DropdownMenuItem,
@@ -17,16 +15,12 @@ import { MenuHeader } from "@/common";
 import { useDatabaseCtx } from "@/database/database-context";
 import { useTableViewCtx } from "@/table-contexts";
 
-const MAX_COLLAPSED_SOURCES = 5;
-
 /**
  * @summary The menu that links the current view to a data source
  */
-export function SourceMenu({ query }: { query: string }) {
+export function SourceMenu() {
   const { table } = useTableViewCtx();
   const database = useDatabaseCtx();
-  const { contains } = DropdownMenu.useFilter();
-  const [expanded, setExpanded] = useState(false);
   if (!database) return null;
 
   const { activeView, changeViewSource, createDataSource } = database;
@@ -36,14 +30,7 @@ export function SourceMenu({ query }: { query: string }) {
     link();
     table.setTableMenuState({ open: true, page: null });
   };
-  const dataSources = database.database.dataSources.filter(({ name }) =>
-    contains(name, query),
-  );
-  const collapsed = !expanded && query.length === 0;
-  const shownDataSources = collapsed
-    ? dataSources.slice(0, MAX_COLLAPSED_SOURCES)
-    : dataSources;
-  const hiddenCount = dataSources.length - shownDataSources.length;
+  const { dataSources } = database.database;
 
   return (
     <>
@@ -58,7 +45,7 @@ export function SourceMenu({ query }: { query: string }) {
       <DropdownMenuList>
         <DropdownMenuGroup>
           <DropdownMenuLabel title="Existing data sources" />
-          {shownDataSources.map((dataSource) => (
+          {dataSources.map((dataSource) => (
             <DropdownMenuItem
               key={dataSource.id}
               label={dataSource.name}
@@ -70,6 +57,9 @@ export function SourceMenu({ query }: { query: string }) {
                 )
               }
               closeOnClick={false}
+              disabled={
+                !database.canEdit && dataSource.id !== activeView.dataSourceId
+              }
               onClick={() =>
                 dataSource.id === activeView.dataSourceId
                   ? table.setTableMenuState({ open: true, page: null })
@@ -81,32 +71,19 @@ export function SourceMenu({ query }: { query: string }) {
               {dataSource.id === activeView.dataSourceId && <MenuItemCheck />}
             </DropdownMenuItem>
           ))}
-          {hiddenCount > 0 && (
-            <DropdownMenuItem
-              variant="secondary"
-              closeOnClick={false}
-              icon={<Icon.Dots />}
-              label={`Show ${hiddenCount} more`}
-              onClick={() => setExpanded(true)}
-            />
-          )}
         </DropdownMenuGroup>
-        {dataSources.length === 0 && (
-          <div className="flex min-h-7 items-center px-3 py-2 text-start text-sm/tight text-muted">
-            No results
-          </div>
-        )}
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem
-            variant="secondary"
-            closeOnClick={false}
-            icon={<Icon.SquareOnSquarePlus />}
-            label="New data source"
-            onClick={() => linkSource(() => createDataSource(activeView.id))}
-          />
-        </DropdownMenuGroup>
+        <DropdownMenuEmpty>No results</DropdownMenuEmpty>
       </DropdownMenuList>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem
+          variant="secondary"
+          closeOnClick={false}
+          icon={<Icon.SquareOnSquarePlus />}
+          label="New data source"
+          onClick={() => linkSource(() => createDataSource(activeView.id))}
+        />
+      </DropdownMenuGroup>
     </>
   );
 }

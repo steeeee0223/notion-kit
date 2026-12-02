@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { atom, createStore, useAtomValue } from "jotai";
 import { BookTextIcon } from "lucide-react";
 
 import { Icon } from "@notion-kit/icons";
@@ -9,12 +10,10 @@ import {
   DEFAULT_PLUGINS,
   person,
   photonPlaceSources,
-  type DatabaseAction,
-  type DatabaseState,
   type DatabaseTableAction,
+  type DatabaseUpdate,
   type DataResourceAction,
   type PropertiesResourceAction,
-  type ResourceChange,
 } from "@notion-kit/table-view";
 import {
   Button,
@@ -30,6 +29,8 @@ import { useTableWithEditLogs } from "@/lib/use-table-with-edit-logs";
 
 import "@/lib/maplibre-worker";
 
+const databaseAtom = atom(defaultDatabase);
+
 function isDataAction(
   action: DatabaseTableAction,
 ): action is DataResourceAction {
@@ -43,6 +44,8 @@ function isPropertiesAction(
 }
 
 export default function Page() {
+  const [databaseStore] = useState(createStore);
+  const database = useAtomValue(databaseAtom, { store: databaseStore });
   const {
     onSortingChange,
     onGroupingChange,
@@ -52,10 +55,11 @@ export default function Page() {
     fetchTableEditLogs,
     fetchRowEditLogs,
   } = useTableWithEditLogs();
-  const onDatabaseChange = ({
-    next,
-    action,
-  }: ResourceChange<DatabaseState, DatabaseAction>) => {
+  const onDatabaseChange = (update: DatabaseUpdate) => {
+    const change = update(databaseStore.get(databaseAtom));
+    if (!change) return;
+    const { next, action } = change;
+    databaseStore.set(databaseAtom, next);
     if (action.type !== "database.table.change") return;
     const { dataSourceId, viewId, action: tableAction } = action.payload;
     if (dataSourceId !== TASKS_SOURCE_ID) return;
@@ -127,7 +131,7 @@ export default function Page() {
         <div className="relative flex max-h-150 w-screen grow flex-col justify-center">
           <div className="h-full shrink-0 overflow-auto">
             <Database
-              defaultDatabase={defaultDatabase}
+              database={database}
               onDatabaseChange={onDatabaseChange}
               fetchTableEditLogs={fetchTableEditLogs}
               fetchRowEditLogs={fetchRowEditLogs}

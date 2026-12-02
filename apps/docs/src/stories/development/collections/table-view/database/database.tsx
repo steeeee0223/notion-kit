@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { DatabaseIcon } from "lucide-react";
 
 import {
@@ -39,6 +40,7 @@ const defaultDatabase: DatabaseState = {
 };
 
 export const Database = () => {
+  const [database, setDatabase] = useState(defaultDatabase);
   return (
     <div className="relative mt-1 w-full">
       <div className="mx-1 flex items-center gap-1 pb-2">
@@ -50,7 +52,10 @@ export const Database = () => {
       <ViewWrapper>
         <DatabaseView
           {...mockEditLogs}
-          defaultDatabase={defaultDatabase}
+          database={database}
+          onDatabaseChange={(update) =>
+            setDatabase((previous) => update(previous)?.next ?? previous)
+          }
           propertySources={photonPlaceSources}
         />
         <p className="text-xs text-secondary">

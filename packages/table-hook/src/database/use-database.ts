@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { atom, createStore, useAtom } from "jotai";
 import { v4 } from "uuid";
 
 import type { CellPlugin } from "@notion-kit/table-hook/plugins";
@@ -15,7 +16,6 @@ import type {
   ResourceChange,
   ViewResourceAction,
 } from "@/table-contexts/actions";
-import { useResourceState } from "@/table-contexts/use-resource-state";
 
 import type {
   DatabaseAction,
@@ -27,11 +27,11 @@ import type {
 } from "./types";
 import {
   changeViewSource as changeDatabaseViewSource,
+  createInitialDataSource,
   deleteView as deleteDatabaseView,
   findDataSource,
   findView,
   getViewTable,
-  insertDataSource,
   insertView,
   moveViews,
   setViewData,
@@ -53,25 +53,46 @@ function createTableView(id: string, dataSourceId: string): DatabaseView {
 export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
   props: DatabaseProps<TPlugins>,
 ) {
-  const isControlled = props.database !== undefined;
-  const [database, setDatabase] = useResourceState<
-    DatabaseState<TPlugins>,
-    DatabaseAction
-  >({
-    name: "database",
-    controlled: isControlled,
-    value: props.database ?? props.defaultDatabase,
-    defaultValue: props.database ?? props.defaultDatabase,
-    onChange: props.onDatabaseChange,
-  });
+  const { database, onDatabaseChange } = props;
+  const canEdit = onDatabaseChange !== undefined;
+  const [{ store, activeViewIdAtom }] = useState(() => ({
+    store: createStore(),
+    activeViewIdAtom: atom(props.defaultActiveViewId),
+  }));
+  const setDatabase = useCallback(
+    (
+      update: (previous: DatabaseState<TPlugins>) => DatabaseState<TPlugins>,
+      action:
+        | DatabaseAction
+        | ((
+            id: string,
+            previous: DatabaseState<TPlugins>,
+            next: DatabaseState<TPlugins>,
+          ) => DatabaseAction),
+    ) => {
+      if (!onDatabaseChange) return;
+      const id = typeof action === "function" ? v4() : action.id;
+      onDatabaseChange((previous) => {
+        const next = update(previous);
+        if (next === previous) return;
+        return {
+          next,
+          action:
+            typeof action === "function" ? action(id, previous, next) : action,
+        };
+      });
+    },
+    [onDatabaseChange],
+  );
   const [firstView] = database.views;
   if (!firstView) {
     throw new Error("[TableView] A database requires at least one view");
   }
 
   const { activeViewId: controlledActiveViewId, onActiveViewChange } = props;
-  const [uncontrolledActiveViewId, setUncontrolledActiveViewId] = useState(
-    props.defaultActiveViewId,
+  const [uncontrolledActiveViewId, setUncontrolledActiveViewId] = useAtom(
+    activeViewIdAtom,
+    { store },
   );
   const requestedViewId = controlledActiveViewId ?? uncontrolledActiveViewId;
   const activeView =
@@ -85,16 +106,17 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
       }
       onActiveViewChange?.(viewId);
     },
-    [controlledActiveViewId, onActiveViewChange],
+    [controlledActiveViewId, onActiveViewChange, setUncontrolledActiveViewId],
   );
 
   const createView = useCallback(
     (dataSourceId: string) => {
+      if (!canEdit) return;
       const viewId = v4();
       setDatabase(
         (prev) => insertView(prev, createTableView(viewId, dataSourceId)),
-        (_, next) => ({
-          id: v4(),
+        (id, _, next) => ({
+          id,
           type: "database.view.create",
           payload: {
             viewId,
@@ -105,11 +127,12 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
       );
       setActiveView(viewId);
     },
-    [setActiveView, setDatabase],
+    [canEdit, setActiveView, setDatabase],
   );
 
   const duplicateView = useCallback(
     (sourceViewId: string) => {
+      if (!canEdit) return;
       const viewId = v4();
       setDatabase(
         (prev) =>
@@ -118,8 +141,8 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
             { ...findView(prev, sourceViewId), id: viewId },
             getViewPosition(prev, sourceViewId) + 1,
           ),
-        (_, next) => ({
-          id: v4(),
+        (id, _, next) => ({
+          id,
           type: "database.view.duplicate",
           payload: {
             sourceViewId,
@@ -130,14 +153,14 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
       );
       setActiveView(viewId);
     },
-    [setActiveView, setDatabase],
+    [canEdit, setActiveView, setDatabase],
   );
 
   const updateView = useCallback(
     (viewId: string, meta: DatabaseViewMeta) =>
       setDatabase(
         (prev) => setViewMeta(prev, viewId, meta),
-        (prev) => {
+        (id, prev) => {
           const view = findView(prev, viewId);
           const previous: DatabaseViewMeta = {
             ...(Object.hasOwn(meta, "name") && { name: view.name }),
@@ -147,7 +170,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
             }),
           };
           return {
-            id: v4(),
+            id,
             type: "database.view.update",
             payload: { viewId, previous, next: meta },
           };
@@ -158,11 +181,12 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
 
   const deleteView = useCallback(
     (viewId: string) => {
+      if (!canEdit) return;
       const position = getViewPosition(database, viewId);
       setDatabase(
         (prev) => deleteDatabaseView(prev, viewId),
-        (prev) => ({
-          id: v4(),
+        (id, prev) => ({
+          id,
           type: "database.view.delete",
           payload: { viewId, previousPosition: getViewPosition(prev, viewId) },
         }),
@@ -173,24 +197,21 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
         if (fallback) setActiveView(fallback.id);
       }
     },
-    [activeView.id, database, setActiveView, setDatabase],
+    [activeView.id, canEdit, database, setActiveView, setDatabase],
   );
 
   const handleViewDragEnd = useCallback(
     (e: DragEndEvent) => {
       const viewId = e.operation.source?.id;
-      if (e.canceled || viewId == null) return;
+      if (!canEdit || e.canceled || viewId == null) return;
+      const order = getSortableItemsAfterDrag(
+        database.views.map(({ id }) => id),
+        e,
+      );
       setDatabase(
-        (prev) =>
-          moveViews(
-            prev,
-            getSortableItemsAfterDrag(
-              prev.views.map(({ id }) => id),
-              e,
-            ),
-          ),
-        (prev, next) => ({
-          id: v4(),
+        (prev) => moveViews(prev, order),
+        (id, prev, next) => ({
+          id,
           type: "database.view.move",
           payload: {
             viewId: String(viewId),
@@ -200,7 +221,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
         }),
       );
     },
-    [setDatabase],
+    [canEdit, database.views, setDatabase],
   );
 
   const changeViewSource = useCallback(
@@ -210,8 +231,8 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
           findView(prev, viewId).dataSourceId === dataSourceId
             ? prev
             : changeDatabaseViewSource(prev, viewId, dataSourceId),
-        (prev) => ({
-          id: v4(),
+        (id, prev) => ({
+          id,
           type: "database.view.source.change",
           payload: {
             viewId,
@@ -226,17 +247,25 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
   /** Links `linkedViewId` to the new source, or adds a table view for it. */
   const createDataSource = useCallback(
     (linkedViewId?: string) => {
+      if (!canEdit) return;
       const dataSourceId = v4();
       const viewId = linkedViewId ?? v4();
+      const dataSource = createInitialDataSource<TPlugins>(
+        dataSourceId,
+        "New data source",
+      );
       setDatabase(
         (prev) => {
-          const next = insertDataSource(prev, dataSourceId, "New data source");
+          const next = {
+            ...prev,
+            dataSources: [...prev.dataSources, dataSource],
+          };
           return linkedViewId
             ? changeDatabaseViewSource(next, linkedViewId, dataSourceId)
             : insertView(next, createTableView(viewId, dataSourceId));
         },
-        (_, next) => ({
-          id: v4(),
+        (id, _, next) => ({
+          id,
           type: "database.source.create",
           payload: {
             dataSourceId,
@@ -247,7 +276,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
       );
       if (!linkedViewId) setActiveView(viewId);
     },
-    [setActiveView, setDatabase],
+    [canEdit, setActiveView, setDatabase],
   );
 
   const viewId = activeView.id;
@@ -294,6 +323,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
 
   return {
     database,
+    canEdit,
     activeView,
     activeDataSource,
     setActiveView,

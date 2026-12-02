@@ -63,56 +63,46 @@ function TableViewMenuRootContent({
 }: TableViewMenuRootProps) {
   const { table } = useTableViewCtx();
   const menu = table.getTableMenuState();
-  const [search, setSearch] = useState({
-    page: menu.page,
-    id: menu.id,
-    query: "",
-  });
-  let query = search.query;
-  if (search.page !== menu.page || search.id !== menu.id) {
-    query = "";
-    setSearch({ page: menu.page, id: menu.id, query });
-  }
-  const searchable =
+  const observeQuery =
     menu.page === TableViewMenuPage.Props ||
-    menu.page === TableViewMenuPage.CreateProp ||
+    menu.page === TableViewMenuPage.CreateProp;
+  const searchable =
+    observeQuery ||
     menu.page === TableViewMenuPage.ChangePropType ||
     menu.page === TableViewMenuPage.SelectGroupBy ||
     menu.page === TableViewMenuPage.Source;
-  const needsQuery =
-    menu.page === TableViewMenuPage.Props ||
-    menu.page === TableViewMenuPage.CreateProp ||
-    menu.page === TableViewMenuPage.Source;
-  const manualFilter =
-    menu.page === TableViewMenuPage.Props ||
-    menu.page === TableViewMenuPage.Source;
-  const root = (
+  const renderRoot = (query: string) => (
     <DropdownMenu
       {...props}
       open={menu.open}
       onOpenChange={(open) => {
-        if (!open) setSearch({ page: menu.page, id: menu.id, query: "" });
         table.setTableMenuState({ open, page: open ? menu.page : null });
       }}
     >
       {children(query)}
     </DropdownMenu>
   );
+  const key = `${menu.page}:${menu.id ?? ""}`;
+  if (observeQuery) {
+    return <TableViewMenuSearch key={key}>{renderRoot}</TableViewMenuSearch>;
+  }
   return searchable ? (
-    <DropdownMenuFilter
-      key={`${menu.page}:${menu.id ?? ""}`}
-      value={needsQuery ? query : undefined}
-      onValueChange={
-        needsQuery
-          ? (query) => setSearch({ page: menu.page, id: menu.id, query })
-          : undefined
-      }
-      filter={manualFilter ? null : undefined}
-    >
-      {root}
-    </DropdownMenuFilter>
+    <DropdownMenuFilter key={key}>{renderRoot("")}</DropdownMenuFilter>
   ) : (
-    root
+    renderRoot("")
+  );
+}
+
+function TableViewMenuSearch({
+  children,
+}: {
+  children: TableViewMenuRootProps["children"];
+}) {
+  const [query, setQuery] = useState("");
+  return (
+    <DropdownMenuFilter onValueChange={setQuery}>
+      {children(query)}
+    </DropdownMenuFilter>
   );
 }
 
@@ -178,7 +168,7 @@ function TableViewMenuContent({ query, ...props }: TableViewMenuProps) {
     case TableViewMenuPage.EditGroupBy:
       return <EditGroupMenu />;
     case TableViewMenuPage.Source:
-      return <SourceMenu query={query} />;
+      return <SourceMenu />;
     default:
       return <TableMenu {...props} />;
   }
@@ -202,7 +192,9 @@ function TableMenu({
   return (
     <>
       <MenuHeader id="view-settings" title="View Settings" />
-      {database && <ViewMeta database={database} view={database.activeView} />}
+      {database?.canEdit && (
+        <ViewMeta database={database} view={database.activeView} />
+      )}
       <DropdownMenuGroup>
         <DropdownMenuItem
           closeOnClick={false}

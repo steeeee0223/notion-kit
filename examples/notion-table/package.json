@@ -18,6 +18,7 @@
     "@notion-kit/map": "workspace:*",
     "@notion-kit/table-view": "workspace:*",
     "@notion-kit/ui": "workspace:*",
+    "jotai": "catalog:ui",
     "lucide-react": "catalog:ui",
     "maplibre-gl": "^6.19.0",
     "next": "catalog:next16",

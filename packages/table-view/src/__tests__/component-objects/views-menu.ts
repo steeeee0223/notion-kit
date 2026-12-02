@@ -8,8 +8,7 @@ export class ViewsMenuObject extends MenuSurfaceObject {
     await user.click(
       screen.getByRole("button", { name: /^(More views|Add view)$/ }),
     );
-    const menu = await MenuSurfaceObject.findByItem(user, "New view");
-    return new ViewsMenuObject(user, menu.root);
+    return new ViewsMenuObject(user, await screen.findByRole("dialog"));
   }
 
   /** Opens the menu of the active view tab. */

@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 
 import { cn } from "@notion-kit/cn";
 import { useInputField } from "@notion-kit/hooks";
@@ -8,6 +8,7 @@ import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuEmpty,
   DropdownMenuFilter,
   DropdownMenuGroup,
   DropdownMenuInput,
@@ -28,7 +29,11 @@ import {
 import { MenuHeader } from "@/common";
 import { useTableViewCtx } from "@/table-contexts";
 
-import { useDatabaseCtx, type DatabaseCtx } from "./database-context";
+import {
+  useDatabaseCtx,
+  useDatabaseUiState,
+  type DatabaseCtx,
+} from "./database-context";
 import { getViewName, ViewIcon, ViewMeta } from "./view-meta";
 
 /**
@@ -37,7 +42,7 @@ import { getViewName, ViewIcon, ViewMeta } from "./view-meta";
  */
 function useVisibleViewIds(views: DatabaseView[], activeViewId: string) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [visibleIds, setVisibleIds] = useState<string[] | null>(null);
+  const [visibleIds, setVisibleIds] = useDatabaseUiState<string[] | null>(null);
 
   useLayoutEffect(() => {
     const container = containerRef.current;
@@ -71,7 +76,7 @@ function useVisibleViewIds(views: DatabaseView[], activeViewId: string) {
     const menu = container.lastElementChild;
     if (menu) observer.observe(menu);
     return () => observer.disconnect();
-  }, [views, activeViewId]);
+  }, [views, activeViewId, setVisibleIds]);
 
   return { containerRef, visibleIds };
 }
@@ -113,7 +118,7 @@ function ViewTabsContent({ database }: { database: DatabaseCtx }) {
               isHidden(view.id) && "invisible absolute",
             ),
           };
-          return active ? (
+          return active && database.canEdit ? (
             <ViewTabMenu
               key={view.id}
               database={database}
@@ -155,19 +160,18 @@ function ViewTabMenu({
   ...props
 }: ViewMenuProps & Omit<React.ComponentProps<typeof TabsTrigger>, "value">) {
   const { table } = useTableViewCtx();
-  const [open, setOpen] = useState(false);
-  const [renaming, setRenaming] = useState(false);
+  const actionsRef: React.ComponentProps<typeof DropdownMenu>["actionsRef"] =
+    useRef(null);
+  const [renaming, setRenaming] = useDatabaseUiState(false);
   const openTableMenu = (page: TableViewMenuPage | null) => {
-    setOpen(false);
     table.setTableMenuState({ open: true, page });
   };
 
   return (
     <DropdownMenu
-      open={open}
-      onOpenChange={(nextOpen) => {
-        setOpen(nextOpen);
-        if (!nextOpen) setRenaming(false);
+      actionsRef={actionsRef}
+      onOpenChange={(open) => {
+        if (!open) setRenaming(false);
       }}
     >
       <DropdownMenuTrigger
@@ -182,7 +186,7 @@ function ViewTabMenu({
           <ViewNameInput
             database={database}
             view={view}
-            onUpdate={() => setOpen(false)}
+            onUpdate={() => actionsRef.current?.close()}
           />
         ) : (
           <>
@@ -270,21 +274,21 @@ interface ViewsMenuProps {
 }
 
 function ViewsMenu({ database, hiddenCount }: ViewsMenuProps) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [editingViewId, setEditingViewId] = useState<string | null>(null);
-  const editingView = database.database.views.find(
-    ({ id }) => id === editingViewId,
+  const actionsRef: React.ComponentProps<typeof DropdownMenu>["actionsRef"] =
+    useRef(null);
+  const [query, setQuery] = useDatabaseUiState("");
+  const [editingViewId, setEditingViewId] = useDatabaseUiState<string | null>(
+    null,
   );
-  const close = () => setOpen(false);
-
+  const editingView = database.database.views.find(
+    ({ id }) => database.canEdit && id === editingViewId,
+  );
+  const close = () => actionsRef.current?.close();
   const root = (
     <DropdownMenu
-      open={open}
+      actionsRef={actionsRef}
       onOpenChange={(nextOpen) => {
-        setOpen(nextOpen);
         if (nextOpen) return;
-        setQuery("");
         setEditingViewId(null);
       }}
     >
@@ -297,10 +301,10 @@ function ViewsMenu({ database, hiddenCount }: ViewsMenuProps) {
           ) : (
             <Button
               variant="nav-icon"
-              aria-label="Add view"
+              aria-label={database.canEdit ? "Add view" : "More views"}
               className="[&_svg]:fill-current"
             >
-              <Icon.Plus />
+              {database.canEdit ? <Icon.Plus /> : <Icon.Dots />}
             </Button>
           )
         }
@@ -316,19 +320,19 @@ function ViewsMenu({ database, hiddenCount }: ViewsMenuProps) {
         ) : (
           <ViewListMenu
             database={database}
-            query={query}
-            onEdit={setEditingViewId}
-            onClose={close}
+            isSearching={query.trim().length > 0}
+            onEdit={(viewId) => {
+              setQuery("");
+              setEditingViewId(viewId);
+            }}
           />
         )}
       </DropdownMenuContent>
     </DropdownMenu>
   );
 
-  return editingView ? (
-    root
-  ) : (
-    <DropdownMenuFilter value={query} onValueChange={setQuery} filter={null}>
+  return (
+    <DropdownMenuFilter value={query} onValueChange={setQuery}>
       {root}
     </DropdownMenuFilter>
   );
@@ -336,17 +340,13 @@ function ViewsMenu({ database, hiddenCount }: ViewsMenuProps) {
 
 interface ViewListMenuProps {
   database: DatabaseCtx;
-  query: string;
+  isSearching: boolean;
   onEdit: (viewId: string) => void;
-  onClose: () => void;
 }
 
-function ViewListMenu({ database, query, onEdit, onClose }: ViewListMenuProps) {
-  const { contains } = DropdownMenu.useFilter();
+function ViewListMenu({ database, isSearching, onEdit }: ViewListMenuProps) {
   const { views } = database.database;
-  const filteredViews = views.filter((view) =>
-    contains(getViewName(view), query),
-  );
+  const draggable = database.canEdit && !isSearching;
 
   return (
     <>
@@ -354,58 +354,50 @@ function ViewListMenu({ database, query, onEdit, onClose }: ViewListMenuProps) {
         aria-label="Search views"
         placeholder="Search for a view..."
       />
-      <DropdownMenuList className="max-h-none overflow-visible">
-        <div className="max-h-75 overflow-x-hidden overflow-y-auto">
-          {filteredViews.length > 0 && (
-            <DropdownMenuGroup>
-              <Sortable.Root
-                disabled={query.length > 0}
-                onDragEnd={database.handleViewDragEnd}
-              >
-                <Sortable.List>
-                  {filteredViews.map((view) => (
-                    <ViewItem
-                      key={view.id}
-                      index={views.indexOf(view)}
-                      draggable={query.length === 0}
-                      view={view}
-                      active={view.id === database.activeView.id}
-                      onClick={() => {
-                        database.setActiveView(view.id);
-                        onClose();
-                      }}
-                      onEdit={() => onEdit(view.id)}
-                    />
-                  ))}
-                </Sortable.List>
-              </Sortable.Root>
-            </DropdownMenuGroup>
-          )}
-          {filteredViews.length === 0 && (
-            <div className="flex min-h-7 items-center px-3 py-2 text-start text-sm/tight text-muted">
-              No results
-            </div>
-          )}
-        </div>
-
-        <DropdownMenuSeparator />
+      <DropdownMenuList>
         <DropdownMenuGroup>
-          <DropdownMenuItem
-            variant="secondary"
-            icon={<Icon.Plus className="size-4" />}
-            label="New view"
-            onClick={() =>
-              database.createView(database.activeView.dataSourceId)
-            }
-          />
-          <DropdownMenuItem
-            variant="secondary"
-            icon={<Icon.SquareOnSquarePlus />}
-            label="New data source"
-            onClick={() => database.createDataSource()}
-          />
+          <Sortable.Root
+            disabled={!draggable}
+            onDragEnd={database.handleViewDragEnd}
+          >
+            <Sortable.List>
+              {views.map((view, index) => (
+                <ViewItem
+                  key={view.id}
+                  index={index}
+                  draggable={draggable}
+                  view={view}
+                  active={view.id === database.activeView.id}
+                  onClick={() => database.setActiveView(view.id)}
+                  onEdit={database.canEdit ? () => onEdit(view.id) : undefined}
+                />
+              ))}
+            </Sortable.List>
+          </Sortable.Root>
         </DropdownMenuGroup>
+        <DropdownMenuEmpty>No results</DropdownMenuEmpty>
       </DropdownMenuList>
+      {database.canEdit && (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup>
+            <DropdownMenuItem
+              variant="secondary"
+              icon={<Icon.Plus className="size-4" />}
+              label="New view"
+              onClick={() =>
+                database.createView(database.activeView.dataSourceId)
+              }
+            />
+            <DropdownMenuItem
+              variant="secondary"
+              icon={<Icon.SquareOnSquarePlus />}
+              label="New data source"
+              onClick={() => database.createDataSource()}
+            />
+          </DropdownMenuGroup>
+        </>
+      )}
     </>
   );
 }
@@ -416,7 +408,7 @@ interface ViewItemProps {
   index: number;
   view: DatabaseView;
   onClick: () => void;
-  onEdit: () => void;
+  onEdit?: () => void;
 }
 
 function ViewItem({
@@ -438,11 +430,13 @@ function ViewItem({
           label={name}
           onClick={onClick}
           icon={[
-            <Sortable.Handle
-              key="drag-handle"
-              aria-label={`Move ${name}`}
-              className={cn("mr-2 hidden h-6 w-4.5", draggable && "flex")}
-            />,
+            draggable && (
+              <Sortable.Handle
+                key="drag-handle"
+                aria-label={`Move ${name}`}
+                className="mr-2 flex h-6 w-4.5"
+              />
+            ),
             <React.Fragment key="icon">
               <ViewIcon view={view} className="block size-4 shrink-0" />
             </React.Fragment>,
@@ -452,20 +446,22 @@ function ViewItem({
       }
     >
       {active && <MenuItemCheck />}
-      <MenuItemAction className="ml-1.5 flex items-center text-muted [&_svg]:fill-current">
-        <Button
-          tabIndex={0}
-          aria-label={`Edit ${name}`}
-          variant="hint"
-          className="size-6 p-0"
-          onClick={(e) => {
-            e.stopPropagation();
-            onEdit();
-          }}
-        >
-          <Icon.Dots />
-        </Button>
-      </MenuItemAction>
+      {onEdit && (
+        <MenuItemAction className="ml-1.5 flex items-center text-muted [&_svg]:fill-current">
+          <Button
+            tabIndex={0}
+            aria-label={`Edit ${name}`}
+            variant="hint"
+            className="size-6 p-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              onEdit();
+            }}
+          >
+            <Icon.Dots />
+          </Button>
+        </MenuItemAction>
+      )}
     </Sortable.Item>
   );
 }

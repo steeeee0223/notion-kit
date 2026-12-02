@@ -397,6 +397,9 @@ catalogs:
     class-variance-authority:
       specifier: ^0.7.1
       version: 0.7.1
+    jotai:
+      specifier: ^3.0.2
+      version: 3.0.2
     lucide-react:
       specifier: ^1.74.0
       version: 1.74.0
@@ -1012,6 +1015,9 @@ importers:
       '@notion-kit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      jotai:
+        specifier: catalog:ui
+        version: 3.0.2(@types/react@19.3.1)(react@19.3.1)
       lucide-react:
         specifier: catalog:ui
         version: 1.74.0(@types/react@19.3.1)(react@19.3.1)
@@ -1853,6 +1859,9 @@ importers:
       date-fns:
         specifier: catalog:fns
         version: 4.4.0
+      jotai:
+        specifier: catalog:ui
+        version: 3.0.2(@types/react@19.3.1)(react@19.3.1)
       react:
         specifier: catalog:react19
         version: 19.3.1
@@ -1950,6 +1959,9 @@ importers:
       '@tanstack/react-table':
         specifier: catalog:ui
         version: 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      jotai:
+        specifier: catalog:ui
+        version: 3.0.2(@types/react@19.3.1)(react@19.3.1)
       react:
         specifier: catalog:react19
         version: 19.3.1
@@ -2072,7 +2084,7 @@ importers:
         specifier: catalog:fns
         version: 4.4.0
       jotai:
-        specifier: ^3.0.2
+        specifier: catalog:ui
         version: 3.0.2(@types/react@19.3.1)(react@19.3.1)
       lodash.throttle:
         specifier: catalog:fns

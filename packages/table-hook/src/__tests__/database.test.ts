@@ -1,15 +1,21 @@
+import { useState } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { useDatabase, type DatabaseState } from "@/database";
+import {
+  useDatabase,
+  type DatabaseAction,
+  type DatabaseState,
+  type DatabaseUpdate,
+} from "@/database";
 import {
   changeViewSource,
   getViewTable,
-  setViewData,
   setViewProperties,
 } from "@/database/utils";
 import { createTableViewState } from "@/features/menu";
 import type { Row } from "@/lib/types";
+import type { ResourceChangeHandler } from "@/table-contexts/actions";
 
 function row(id: string): Row {
   return { id, properties: {}, createdAt: 0, lastEditedAt: 0 };
@@ -99,19 +105,6 @@ describe("database view tables", () => {
     ]);
   });
 
-  it("keeps row order in the edited view and shares row values", () => {
-    const state = createDatabase();
-    const updated = { ...row("r1"), lastEditedAt: 1 };
-    const next = setViewData(state, "a", [row("r2"), updated, row("r3")]);
-
-    expect(viewTable(next, "a").data.map(({ id }) => id)).toEqual([
-      "r2",
-      "r1",
-      "r3",
-    ]);
-    expect(viewTable(next, "b").data).toEqual([updated, row("r2"), row("r3")]);
-  });
-
   it("resets view settings bound to the previous data source", () => {
     const state = setViewProperties(
       {
@@ -146,14 +139,73 @@ describe("database view tables", () => {
   });
 });
 
+function useEditableDatabase(
+  defaultActiveViewId?: string,
+  onChange?: ResourceChangeHandler<DatabaseState, DatabaseAction>,
+) {
+  const [database, setDatabase] = useState(createDatabase);
+  return useDatabase({
+    database,
+    defaultActiveViewId,
+    onDatabaseChange: (update) => {
+      const change = update(database);
+      if (!change) return;
+      setDatabase(change.next);
+      onChange?.(change);
+    },
+  });
+}
+
 describe("useDatabase", () => {
-  it("activates a neighbor after deleting the active view", () => {
-    const { result } = renderHook(() =>
-      useDatabase({
-        defaultDatabase: createDatabase(),
-        defaultActiveViewId: "a",
-      }),
+  it("lets the owner compose updates against its latest database", () => {
+    const database = createDatabase();
+    const onDatabaseChange = vi.fn<(update: DatabaseUpdate) => void>();
+    const onActiveViewChange = vi.fn<(viewId: string) => void>();
+    const { result, rerender } = renderHook(
+      (props) =>
+        useDatabase({ ...props, onDatabaseChange, onActiveViewChange }),
+      { initialProps: { database, activeViewId: "a" } },
     );
+
+    act(() => {
+      result.current.createView("tasks");
+      result.current.createView("notes");
+    });
+
+    expect(result.current.database).toBe(database);
+    expect(result.current.activeView.id).toBe("a");
+    const [firstId, secondId] = onActiveViewChange.mock.calls.map(([id]) => id);
+    expect(onActiveViewChange).toHaveBeenCalledTimes(2);
+    const [firstUpdate, secondUpdate] = onDatabaseChange.mock.calls.map(
+      ([update]) => update,
+    );
+    const first = firstUpdate?.(database);
+    if (!first) throw new Error("Expected a database update");
+    expect(firstUpdate?.(database)).toEqual(first);
+    expect(secondUpdate?.(first.next)?.next.views.map(({ id }) => id)).toEqual([
+      "a",
+      "b",
+      firstId,
+      secondId,
+    ]);
+
+    rerender({ database, activeViewId: "b" });
+    act(() => result.current.updateView("b", { name: "Renamed" }));
+
+    const accepted = onDatabaseChange.mock.lastCall?.[0](database)?.next;
+    if (!accepted) throw new Error("Expected a database update proposal");
+    expect(accepted.views).toMatchObject([
+      { id: "a" },
+      { id: "b", name: "Renamed" },
+    ]);
+    expect(result.current.activeView.name).toBe("");
+
+    rerender({ database: accepted, activeViewId: "b" });
+    expect(result.current.activeView.name).toBe("Renamed");
+  });
+
+  it("activates a neighbor after deleting the active view", () => {
+    const { result } = renderHook(() => useEditableDatabase("a"));
 
     act(() => result.current.deleteView("a"));
 
@@ -164,7 +216,7 @@ describe("useDatabase", () => {
   it("creates a data source with an active table view", () => {
     const onDatabaseChange = vi.fn();
     const { result } = renderHook(() =>
-      useDatabase({ defaultDatabase: createDatabase(), onDatabaseChange }),
+      useEditableDatabase(undefined, onDatabaseChange),
     );
 
     act(() => result.current.createDataSource());
@@ -182,17 +234,14 @@ describe("useDatabase", () => {
     );
   });
 
-  it("routes table changes to the active view", () => {
-    const { result } = renderHook(() =>
-      useDatabase({
-        defaultDatabase: createDatabase(),
-        defaultActiveViewId: "b",
-      }),
-    );
+  it("keeps the edited row order in the active view and shares row values", () => {
+    const { result } = renderHook(() => useEditableDatabase("b"));
+    const updated = { ...row("r1"), lastEditedAt: 1 };
+    const newRow = row("r3");
 
     act(() =>
       result.current.table.onDataChange({
-        next: [row("r2"), row("r1")],
+        next: [row("r2"), updated, newRow],
         action: {
           id: "move",
           type: "data.row.move",
@@ -201,10 +250,10 @@ describe("useDatabase", () => {
       }),
     );
 
-    expect(result.current.table.data.map(({ id }) => id)).toEqual(["r2", "r1"]);
+    expect(result.current.table.data).toEqual([row("r2"), updated, newRow]);
 
     act(() => result.current.setActiveView("a"));
 
-    expect(result.current.table.data.map(({ id }) => id)).toEqual(["r1", "r2"]);
+    expect(result.current.table.data).toEqual([updated, row("r2"), newRow]);
   });
 });

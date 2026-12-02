@@ -7,7 +7,7 @@ import type { ColumnInfo } from "@notion-kit/table-hook";
 import { IconBlock } from "@notion-kit/ui/icon-block";
 import {
   Button,
-  DropdownMenu,
+  DropdownMenuEmpty,
   DropdownMenuGroup,
   DropdownMenuInput,
   DropdownMenuItem,
@@ -25,14 +25,14 @@ import { useTableViewCtx } from "@/table-contexts";
  * @summary The menu of all properties
  */
 export function PropsMenu({
-  query: search,
+  query,
   onNavigate,
 }: {
   query: string;
   onNavigate?: () => void;
 }) {
   const { table } = useTableViewCtx();
-  const { contains } = DropdownMenu.useFilter();
+  const isSearching = query.trim().length > 0;
   const navigate = (state: Parameters<typeof table.setTableMenuState>[0]) => {
     table.setTableMenuState(state);
     onNavigate?.();
@@ -69,10 +69,6 @@ export function PropsMenu({
           { deletedCount: 0, props: [] as ColumnInfo[] },
         );
 
-        const visibleProps = props.filter((prop) =>
-          contains(prop.name, search),
-        );
-
         return (
           <>
             <MenuHeader
@@ -84,91 +80,78 @@ export function PropsMenu({
               placeholder="Search for a property..."
             />
 
-            <DropdownMenuList className="max-h-none overflow-visible">
-              <div className="max-h-75 overflow-x-hidden overflow-y-auto">
-                {visibleProps.length > 0 && (
-                  <DropdownMenuGroup>
-                    <MenuGroupHeader
-                      title="Properties"
-                      action={
-                        search ? null : noShownProps ? "Show all" : "Hide all"
-                      }
-                      onActionClick={table.toggleAllColumnsVisible}
-                    />
-                    <Sortable.Root
-                      disabled={search.length > 0}
-                      onDragEnd={table.handleColumnDragEnd}
-                    >
-                      <Sortable.List>
-                        {visibleProps.map((prop) => (
-                          <PropertyItem
-                            key={prop.id}
-                            index={props.findIndex(
-                              (item) => item.id === prop.id,
-                            )}
-                            draggable={search.length === 0}
-                            info={prop}
-                            onClick={() => openEditPropMenu(prop.id)}
-                            onVisibilityChange={() =>
-                              table.setColumnInfo(prop.id, {
-                                hidden: !prop.hidden,
-                              })
-                            }
-                          />
-                        ))}
-                      </Sortable.List>
-                    </Sortable.Root>
-                  </DropdownMenuGroup>
-                )}
-                {visibleProps.length === 0 && (
-                  <div className="flex min-h-7 items-center px-3 py-2 text-start text-sm/tight text-muted">
-                    No results
-                  </div>
-                )}
-              </div>
-
-              <DropdownMenuSeparator />
+            <DropdownMenuList>
               <DropdownMenuGroup>
+                <MenuGroupHeader
+                  title="Properties"
+                  action={
+                    isSearching ? null : noShownProps ? "Show all" : "Hide all"
+                  }
+                  onActionClick={table.toggleAllColumnsVisible}
+                />
+                <Sortable.Root
+                  disabled={isSearching}
+                  onDragEnd={table.handleColumnDragEnd}
+                >
+                  <Sortable.List>
+                    {props.map((prop, index) => (
+                      <PropertyItem
+                        key={prop.id}
+                        index={index}
+                        draggable={!isSearching}
+                        info={prop}
+                        onClick={() => openEditPropMenu(prop.id)}
+                        onVisibilityChange={() =>
+                          table.setColumnInfo(prop.id, {
+                            hidden: !prop.hidden,
+                          })
+                        }
+                      />
+                    ))}
+                  </Sortable.List>
+                </Sortable.Root>
+              </DropdownMenuGroup>
+              <DropdownMenuEmpty>No results</DropdownMenuEmpty>
+            </DropdownMenuList>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                variant="secondary"
+                icon={<Icon.Plus className="size-4" />}
+                label="New property"
+                closeOnClick={false}
+                onClick={() =>
+                  navigate({
+                    open: true,
+                    page: TableViewMenuPage.CreateProp,
+                  })
+                }
+              />
+              {deletedCount > 0 && (
                 <DropdownMenuItem
                   variant="secondary"
-                  icon={<Icon.Plus className="size-4" />}
-                  label="New property"
+                  icon={<Icon.Trash />}
+                  label="Deleted properties"
                   closeOnClick={false}
                   onClick={() =>
                     navigate({
                       open: true,
-                      page: TableViewMenuPage.CreateProp,
+                      page: TableViewMenuPage.DeletedProps,
                     })
                   }
-                />
-                {deletedCount > 0 && (
-                  <DropdownMenuItem
-                    variant="secondary"
-                    icon={<Icon.Trash />}
-                    label="Deleted properties"
-                    closeOnClick={false}
-                    onClick={() =>
-                      navigate({
-                        open: true,
-                        page: TableViewMenuPage.DeletedProps,
-                      })
-                    }
-                  >
-                    <MenuItemSelect>{deletedCount}</MenuItemSelect>
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuItem
-                  variant="secondary"
-                  onClick={() =>
-                    window.open(
-                      "https://www.notion.com/help/database-properties",
-                    )
-                  }
-                  icon={<Icon.Help className="size-4" />}
-                  label="Learn about properties"
-                />
-              </DropdownMenuGroup>
-            </DropdownMenuList>
+                >
+                  <MenuItemSelect>{deletedCount}</MenuItemSelect>
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem
+                variant="secondary"
+                onClick={() =>
+                  window.open("https://www.notion.com/help/database-properties")
+                }
+                icon={<Icon.Help className="size-4" />}
+                label="Learn about properties"
+              />
+            </DropdownMenuGroup>
           </>
         );
       }}

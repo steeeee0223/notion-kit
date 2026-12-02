@@ -216,22 +216,15 @@ export function changeViewSource<TPlugins extends CellPlugin[]>(
   };
 }
 
-export function insertDataSource<TPlugins extends CellPlugin[]>(
-  state: DatabaseState<TPlugins>,
-  dataSourceId: string,
+export function createInitialDataSource<TPlugins extends CellPlugin[]>(
+  id: string,
   name: string,
-): DatabaseState<TPlugins> {
+): DataSource<TPlugins> {
   const { properties, data } = createInitialTable();
   return {
-    ...state,
-    dataSources: [
-      ...state.dataSources,
-      {
-        id: dataSourceId,
-        name,
-        properties: properties as ColumnDefs<TPlugins>,
-        data: data as Row<TPlugins>[],
-      },
-    ],
+    id,
+    name,
+    properties: properties as ColumnDefs<TPlugins>,
+    data: data as Row<TPlugins>[],
   };
 }

@@ -35,7 +35,6 @@ export function Database<TPlugins extends CellPlugin[] = DefaultPlugins>(
   const ctx = useDatabase<TPlugins>(props);
   const {
     database: _database,
-    defaultDatabase: _defaultDatabase,
     onDatabaseChange: _onDatabaseChange,
     activeViewId: _activeViewId,
     defaultActiveViewId: _defaultActiveViewId,

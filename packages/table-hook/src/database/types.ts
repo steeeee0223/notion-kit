@@ -6,7 +6,7 @@ import type { ColumnDefs } from "@/lib/types";
 import type {
   DataResourceAction,
   PropertiesResourceAction,
-  ResourceChangeHandler,
+  ResourceChange,
   TableAction,
   ViewResourceAction,
 } from "@/table-contexts/actions";
@@ -91,15 +91,9 @@ export type DatabaseAction =
       { viewId: string; dataSourceId: string; action: DatabaseTableAction }
     >;
 
-type DatabaseResourceProps<TPlugins extends CellPlugin[]> =
-  | {
-      database: DatabaseState<TPlugins>;
-      defaultDatabase?: never;
-    }
-  | {
-      database?: never;
-      defaultDatabase: DatabaseState<TPlugins>;
-    };
+export type DatabaseUpdate<TPlugins extends CellPlugin[] = CellPlugin[]> = (
+  previous: DatabaseState<TPlugins>,
+) => ResourceChange<DatabaseState<TPlugins>, DatabaseAction> | undefined;
 
 type ActiveViewProps =
   | {
@@ -112,11 +106,9 @@ type ActiveViewProps =
     };
 
 export type DatabaseProps<TPlugins extends CellPlugin[] = CellPlugin[]> =
-  DatabaseResourceProps<TPlugins> &
-    ActiveViewProps & {
-      onDatabaseChange?: ResourceChangeHandler<
-        DatabaseState<TPlugins>,
-        DatabaseAction
-      >;
-      onActiveViewChange?: (viewId: string) => void;
-    };
+  ActiveViewProps & {
+    database: DatabaseState<TPlugins>;
+    /** Apply the update to the latest database. Omit this to make it read-only. */
+    onDatabaseChange?: (update: DatabaseUpdate<TPlugins>) => void;
+    onActiveViewChange?: (viewId: string) => void;
+  };

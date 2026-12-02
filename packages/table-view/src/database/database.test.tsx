@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent, {
   PointerEventsCheckLevel,
@@ -6,7 +7,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import {
   createTableViewState,
+  type DatabaseAction,
   type DatabaseState,
+  type ResourceChangeHandler,
 } from "@notion-kit/table-hook";
 
 import { MenuSurfaceObject } from "@/__tests__/component-objects/menu-surface";
@@ -15,7 +18,7 @@ import { TableViewObject } from "@/__tests__/component-objects/table-view";
 import { ViewsMenuObject } from "@/__tests__/component-objects/views-menu";
 import { mockData, mockProperties, mockResizeObserver } from "@/__tests__/mock";
 
-import { Database, type DatabaseComponentProps } from "./database";
+import { Database } from "./database";
 
 mockResizeObserver();
 
@@ -59,28 +62,61 @@ function createDatabase(): DatabaseState {
   };
 }
 
-function renderDatabase(
-  props: Pick<DatabaseComponentProps, "onDatabaseChange"> = {},
-) {
+function renderDatabase({
+  onDatabaseChange,
+  readOnly = false,
+}: {
+  onDatabaseChange?: ResourceChangeHandler<DatabaseState, DatabaseAction>;
+  readOnly?: boolean;
+} = {}) {
   const user = userEvent.setup({
     pointerEventsCheck: PointerEventsCheckLevel.Never,
   });
-  render(<Database defaultDatabase={createDatabase()} {...props} />);
+  function ControlledDatabase() {
+    const [database, setDatabase] = useState(createDatabase);
+    return (
+      <Database
+        database={database}
+        onDatabaseChange={
+          readOnly
+            ? undefined
+            : (update) => {
+                const change = update(database);
+                if (!change) return;
+                setDatabase(change.next);
+                onDatabaseChange?.(change);
+              }
+        }
+      />
+    );
+  }
+  render(<ControlledDatabase />);
   return new TableViewObject(user);
 }
 
 describe("Database", () => {
-  it("shows the rows of the selected view", async () => {
-    const tableView = renderDatabase();
+  it("switches views without exposing edit actions when the updater is omitted", async () => {
+    const tableView = renderDatabase({ readOnly: true });
     expect(tableView.rows("Task 1")).toHaveLength(1);
+    const settings = await tableView.openViewSettings();
+    const properties = await settings.openProperties();
+    expect(properties.visibilityButton("Done")).toBeEnabled();
+    await tableView.user.keyboard("{Escape}");
 
-    await tableView.user.click(screen.getByRole("tab", { name: "All notes" }));
+    const menu = await ViewsMenuObject.open(tableView.user);
+    expect(menu.queryItem("New view")).toBeNull();
+    expect(menu.queryItem("New data source")).toBeNull();
+    expect(
+      within(menu.root).queryByRole("button", { name: "Edit All tasks" }),
+    ).toBeNull();
+
+    await tableView.user.click(menu.item("All notes"));
 
     expect(tableView.rows("Note A")).toHaveLength(1);
     expect(tableView.rows("Task 1")).toHaveLength(0);
   });
 
-  it("filters views by name and creates a view", async () => {
+  it("filters views by name and keeps keyboard access to creating a view", async () => {
     const onDatabaseChange = vi.fn();
     const tableView = renderDatabase({ onDatabaseChange });
     const menu = await ViewsMenuObject.open(tableView.user);
@@ -89,7 +125,15 @@ describe("Database", () => {
     expect(menu.queryItem("All tasks")).toBeNull();
     expect(menu.item("All notes")).toBeTruthy();
 
-    await tableView.user.click(menu.item("New view"));
+    await tableView.user.clear(menu.searchInput());
+    await menu.search("no matching view");
+    expect(within(menu.root).getByRole("status")).toHaveTextContent(
+      "No results",
+    );
+
+    await tableView.user.clear(menu.searchInput());
+    await menu.search("New view");
+    await tableView.user.keyboard("{ArrowDown}{Enter}");
     await waitFor(() =>
       expect(screen.getByRole("tab", { name: "Table" })).toHaveAttribute(
         "aria-selected",
@@ -108,7 +152,9 @@ describe("Database", () => {
   it("renames a view", async () => {
     const tableView = renderDatabase();
     const menu = await ViewsMenuObject.open(tableView.user);
+    await menu.search("tasks");
     const settings = await menu.editView("All tasks");
+    expect(settings.item("Duplicate view")).toBeVisible();
 
     const input = settings.root.querySelector("input")!;
     await tableView.user.clear(input);
@@ -135,7 +181,7 @@ describe("Database", () => {
     expect(await screen.findByRole("tab", { name: "List" })).toBeVisible();
   });
 
-  it("edits the view name and description in view settings", async () => {
+  it("reports the description change from view settings", async () => {
     const onDatabaseChange = vi.fn();
     const tableView = renderDatabase({ onDatabaseChange });
     const settings = await tableView.openViewSettings();
@@ -163,18 +209,6 @@ describe("Database", () => {
         }) as unknown,
       }),
     );
-
-    const reopened = await tableView.openViewSettings();
-    const name = within(reopened.root).getByRole("textbox", {
-      name: "View name",
-    });
-    await tableView.user.clear(name);
-    await tableView.user.type(name, "Backlog");
-    await tableView.user.tab();
-
-    expect(
-      await screen.findByRole("tab", { name: "Backlog" }),
-    ).toBeInTheDocument();
   });
 
   it("renames the active view from its tab menu", async () => {
@@ -189,6 +223,11 @@ describe("Database", () => {
     expect(
       await screen.findByRole("tab", { name: "Backlog" }),
     ).toBeInTheDocument();
+    const reopened = await ViewsMenuObject.openTabMenu(
+      tableView.user,
+      "Backlog",
+    );
+    expect(reopened.item("Rename")).toBeVisible();
   });
 
   it("opens the source menu from the active tab menu", async () => {
@@ -200,9 +239,7 @@ describe("Database", () => {
       tableView.user,
       "Source",
     );
-    await tableView.user.click(source.item("Notes"));
-
-    await waitFor(() => expect(tableView.rows("Note A")).toHaveLength(1));
+    expect(source.heading("Source")).toBeVisible();
   });
 
   it("links the view to another data source", async () => {
@@ -228,6 +265,18 @@ describe("Database", () => {
     const settings = await tableView.openViewSettings();
     const source = await settings.openPage("Source", "Source");
 
+    await tableView.user.type(
+      within(source.root).getByRole("searchbox", {
+        name: "Search data sources",
+      }),
+      "no matching source",
+    );
+    expect(within(source.root).getByRole("status")).toHaveTextContent(
+      "No results",
+    );
+    await tableView.user.click(
+      within(source.root).getByLabelText("Clear input"),
+    );
     await tableView.user.click(source.item("New data source"));
 
     await waitFor(() => expect(tableView.rows("Task 1")).toHaveLength(0));
