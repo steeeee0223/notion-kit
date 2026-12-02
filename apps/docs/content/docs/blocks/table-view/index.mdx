@@ -1,6 +1,6 @@
 ---
 title: Table View
-description: An editable table with list, board, timeline, and calendar layouts.
+description: An editable collection of rows with typed properties, filters, sorting, and multiple layouts.
 ---
 
 <RegistryStory name="table-view-uncontrolled" />
@@ -12,379 +12,126 @@ description: An editable table with list, board, timeline, and calendar layouts.
   registryName="table-view-uncontrolled"
 />
 
-## Features
+## Usage
 
-- Controlled or uncontrolled resources for rows, properties, and view state
-- Create, edit, duplicate, reorder, hide, and resize properties and rows
-- Search rows, build nested AND/OR filters, sort, group, calculate, and bulk-edit selected rows
-- Table, List, Board, Timeline, and Calendar layouts
-- Open rows in a center dialog, side pane, or full page
-- Built-in plugins for title, text, number, checkbox, select, multi-select, links, and dates
-- Optional table and row edit logs with historical values and manual pagination
-
-## Requirements
-
-`TableView` uses `DEFAULT_PLUGINS` when no `plugins` prop is supplied. When you
-provide `plugins`, include the plugin factories your properties use. Every table
-needs exactly one `title` property so rows have a label in every layout.
-
-## Examples
-
-### Uncontrolled Table
-
-Use `defaultData`, `defaultProperties`, and `defaultView` when the table owns
-its state. These defaults are read once when the component mounts; remount with
-a different `key` to reset the table.
-
-<RegistryStory name="table-view-uncontrolled" />
+Define the properties, then add rows keyed by property ID. Include one `title`
+property to label rows across layouts.
 
 ```tsx
-<TableView defaultProperties={properties} defaultData={data} />
-```
+import { TableView } from "@notion-kit/table-view";
 
-### Controlled Table
+const now = Date.now();
 
-Pass a resource and apply each callback's `next` value to keep it authoritative.
-Rows, properties, and view state can be controlled independently.
-
-<RegistryStory name="table-view-controlled" />
-
-```tsx
-<TableView
-  properties={properties}
-  data={data}
-  onDataChange={({ next }) => setData(next)}
-  onPropertiesChange={({ next }) => setProperties(next)}
-  view={view}
-  onViewChange={({ next }) => setView(next)}
-/>
-```
-
-Do not switch a resource between controlled and uncontrolled during one mount.
-
-### Edit logs
-
-Pass `fetchTableEditLogs` to show **Edit log** in **View Settings**. Pass
-`fetchRowEditLogs` to show it in a row's action menu. Each callback enables its
-own entry, including in accessible menus of locked tables. Both props also
-work with `TableViewWrapper` when you compose your own content.
-
-The examples above show static sample history. To use the same mock API:
-
-```tsx
-import { useState } from "react";
-
-import {
-  TableView,
-  type ColumnDefs,
-  type DefaultPlugins,
-  type Row,
-} from "@notion-kit/table-view";
-import { createMockEditLogApi } from "@notion-kit/table-view/mock";
-
-function Example({
-  data,
-  properties,
-}: {
-  data: Row<DefaultPlugins>[];
-  properties: ColumnDefs<DefaultPlugins>;
-}) {
-  const [editLogs] = useState(() => createMockEditLogApi({ data, properties }));
-
+export function Tasks() {
   return (
     <TableView
-      defaultData={data}
-      defaultProperties={properties}
-      {...editLogs}
+      defaultProperties={[
+        { id: "name", name: "Task", type: "title" },
+        { id: "done", name: "Done", type: "checkbox" },
+      ]}
+      defaultData={[
+        {
+          id: "task-1",
+          createdAt: now,
+          lastEditedAt: now,
+          properties: {
+            name: { id: "task-1-name", value: "Review the design" },
+            done: { id: "task-1-done", value: false },
+          },
+        },
+      ]}
     />
   );
 }
 ```
 
-The factory copies the initial fixtures and defaults to 10 records per page.
-It returns stable callbacks, supports `AbortSignal`, and returns no history for
-new or unknown rows. Editing a demo never adds log entries.
+Use **View Settings** to switch between Table, List, Board, Timeline, Calendar,
+and Map. Use the toolbar to search, filter, sort, and group rows. Select rows
+to edit them in bulk, or open a row to edit its properties.
 
-For a backend, provide callbacks with these exported types:
+## Examples
 
-```ts
-import type {
-  EditLogPage,
-  FetchRowEditLogs,
-  FetchTableEditLogs,
-  RowEditLog,
-  TableEditLog,
-} from "@notion-kit/table-view";
+### Controlled table
 
-const tablePage: EditLogPage<TableEditLog> = {
-  items: [
-    {
-      id: "log-1",
-      editedAt: Date.UTC(2026, 8, 17, 9),
-      action: "update-config",
-      target: { id: "score", name: "Score" },
-      property: { id: "score", name: "Score", type: "number" },
-    },
-  ],
-  nextCursor: null,
-};
+Pass the current value and a change callback for each resource you own. The
+callback includes the next value and the action that produced it.
 
-const rowPage: EditLogPage<RowEditLog> = {
-  items: [
-    {
-      id: "log-2",
-      editedAt: Date.UTC(2026, 8, 17, 10),
-      rowId: "row-1",
-      property: { id: "notes", name: "Notes", type: "text" },
-      value: "Ready for review",
-      textValue: "Ready for review",
-    },
-  ],
-  nextCursor: null,
-};
-
-const fetchTableEditLogs: FetchTableEditLogs = async ({ cursor, signal }) => {
-  signal.throwIfAborted();
-  return cursor ? { items: [], nextCursor: null } : tablePage;
-};
-
-const fetchRowEditLogs: FetchRowEditLogs = async ({
-  rowId,
-  cursor,
-  signal,
-}) => {
-  signal.throwIfAborted();
-  return rowId === "row-1" && !cursor
-    ? rowPage
-    : { items: [], nextCursor: null };
-};
-```
-
-Replace these sample responses with your endpoint adapter and pass `signal` to
-its fetch request. Your application owns log storage, authorization, and
-historical snapshots. The viewer does not record edits, restore values, or
-provide undo.
-
-Requests run only when the user opens history, clicks **Load more**, or retries
-a failed request. `cursor` is omitted for the first page. Return records newest
-first, with stable IDs and ordering, and set `nextCursor` to `null` at the end.
-Keep pagination boundaries stable when new records arrive. Scrolling does not
-fetch another page.
-
-Closing history, switching rows, removing a callback, or unmounting cancels the
-request and discards its session. Reopening fetches the first page. Changing a
-callback reference alone does not refetch; the next action uses the latest
-callback. A failed additional page keeps the visible records and retries the
-same cursor. Repeated IDs are ignored, while a repeated cursor or invalid page
-shows an error.
-
-Table records can include a historical `property` snapshot for field edits.
-The viewer uses its icon, or the default icon for its type. Omit `property`
-for table-level actions such as creating a property or changing the layout
-to display the action icon. Both table and row history display entries on
-one line, with horizontal scrolling for long content.
-
-Table-view generates messages from the record's action and snapshots.
-`TableEditLogAction` defines the supported actions. Unknown actions and records
-missing required snapshots fail page validation. Callers store structured
-records without composing display messages.
-
-For cell edits in table history, use `action: "update"` and include
-`cell: { property, value, textValue }`. Other actions omit `cell`.
-The viewer uses the same read-only renderer as row history. The cell's property
-snapshot supplies the leading icon. Set `target.name` to the historical row name.
-The viewer combines the property and row names, such as **Released · TODO 1**.
-
-The `lock`, `unlock`, `filter`, `sort`, and `group` actions use their corresponding
-icons. For `change-layout`, include `layout` to display the destination view's
-icon. The generated messages are **Locked database**, **Unlocked database**,
-**Changed to Board view**, **Updated filters**, and **Updated sorting rules**.
-For `group`, include `groupBy` with the historical property snapshot. The viewer
-displays **Grouped by** followed by its icon and name. Omit `groupBy` when grouping
-is removed. `change-type` requires a `property` snapshot and displays
-**Changed to &lt;type&gt; type**. `update-config` displays **Updated property settings**,
-while `rename` uses the new historical name in `target.name`.
-
-Row records carry the historical property name, optional `IconData`, type,
-config, value, and `textValue`. Include historical option metadata for select
-values and formatting settings for numbers and dates. Created-time and
-last-edited-time values contain resolved Unix timestamps in milliseconds.
-Current columns and row metadata never replace these snapshots. Unknown types,
-invalid values, missing renderers, and renderer errors display `textValue`.
-See [read-only history renderers](/docs/blocks/table-view/cell-plugins#read-only-history-renderers)
-for custom plugins.
-
-### Timeline layout
-
-Set the layout to `"timeline"` and select a Date property for the timeline.
-The range can be daily, monthly, or quarterly.
-
-```tsx
-const view: PartialTableViewState = {
-  layout: "timeline",
-  dateView: {
-    range: "monthly",
-    datePropertyId: "due-date",
-  },
-};
-
-<TableView
-  defaultProperties={properties}
-  defaultData={data}
-  defaultView={view}
-/>;
-```
-
-### Calendar layout
-
-Calendar displays rows with valid dates in Month, Week, or Day. Click an event
-to open its row. Click an empty date or time to create a row and its initial
-date in one data update. Drag events to move them, resize their true edges,
-or move between the all-day area and time grid.
-
-<RegistryStory name="table-view-calendar" />
+<RegistryStory name="table-view-controlled" />
 
 ```tsx
 <TableView
-  defaultProperties={properties}
-  defaultData={data}
-  defaultView={{
-    layout: "calendar",
-    dateView: { range: "monthly", datePropertyId: "date" },
-  }}
+  data={rows}
+  onDataChange={({ next }) => setRows(next)}
+  properties={properties}
+  onPropertiesChange={({ next }) => setProperties(next)}
 />
 ```
 
-Set `dateView.datePropertyId` to the ID of a property whose type is `"date"`.
-The calendar uses that property's `config.tz` as the display timezone and
-the table's `weekStartsOn` setting for week boundaries. The title property
-supplies event labels.
+Rows, properties, and view settings can each be controlled independently.
+Choose a mode for each resource when the component mounts.
 
-Calendar respects row search, filters, and sorting. Rows without a valid
-start date are omitted from the calendar but remain in the data resource.
-The example includes an unscheduled task that appears in Table layout.
+| Resource      | Initial value       | Controlled value | Change callback      |
+| ------------- | ------------------- | ---------------- | -------------------- |
+| Rows          | `defaultData`       | `data`           | `onDataChange`       |
+| Properties    | `defaultProperties` | `properties`     | `onPropertiesChange` |
+| View settings | `defaultView`       | `view`           | `onViewChange`       |
 
-#### Date values
+### Calendar layout
 
-Store dates in the selected property's `value` using `DateData` from
-`@notion-kit/table-hook/plugins`:
+Set `layout: "calendar"` and point `dateView.datePropertyId` to a Date property.
+[Layouts](/docs/blocks/table-view/layouts) covers all six layouts and includes an
+interactive Calendar example.
 
-```ts
-import type { DateData } from "@notion-kit/table-hook/plugins";
+### Edit logs
 
-const allDay: DateData = {
-  start: Date.UTC(2026, 8, 16),
-  end: Date.UTC(2026, 8, 18),
-  endDate: true,
-  includeTime: false,
-};
+Pass [edit log callbacks](/docs/blocks/table-view/edit-logs) to show paginated
+table and row history.
 
-const timed: DateData = {
-  start: Date.UTC(2026, 8, 16, 10),
-  end: Date.UTC(2026, 8, 16, 11),
-  endDate: true,
-  includeTime: true,
-};
-```
+## Guides
 
-With `config.tz: "UTC"`, the all-day value covers September 16 through
-September 18, including the end date. The timed value covers 10:00 to 11:00 UTC.
-Set `endDate: false` to store a date without an explicit end. Calendar displays
-one day for an all-day value or one hour for a timed value in that case.
-
-The table adapter converts the inclusive all-day end to the exclusive
-`endAt` used by the standalone [Calendar block](/docs/blocks/calendar).
-Event gestures write the result back as `DateData`.
-
-#### Shared date settings
-
-Calendar and Timeline share `dateView.datePropertyId` and `dateView.range`.
-Switching to Calendar replaces `quarterly` with `monthly`; switching to
-Timeline replaces `weekly` with `monthly`. Supported ranges stay selected.
-The viewed date survives layout changes within a mounted table, including a
-visit to Table or Board. Scrolling does not call `onViewChange`.
-
-When the selected property is missing, Calendar selects an existing Date
-property or creates one with empty values. If you control `properties`,
-`data`, or `view`, accept the corresponding resource callbacks so
-initialization and event edits can complete. Timeline initializes a newly
-created Date property from each row's creation and last-edited timestamps.
-
-Set `view.locked` to prevent creation, date edits, and range changes while
-keeping Previous, Today, Next, and row opening available. Locked tables do
-not create a missing Date property.
-
-For a calendar whose events are independent of table rows, use the
-[Calendar block](/docs/blocks/calendar).
+<Cards>
+  <Card
+    title="Database"
+    description="Switch between named views that share rows and properties."
+    href="/docs/blocks/table-view/database"
+  />
+  <Card
+    title="Create a cell plugin"
+    description="Add a custom property type and its editor."
+    href="/docs/blocks/table-view/tutorial"
+  />
+</Cards>
 
 ### Migrate Timeline settings
 
-| Previous API                    | Current API                      |
-| ------------------------------- | -------------------------------- |
-| `view.timeline`                 | `view.dateView`                  |
-| `TimelineViewState`             | `DateViewState`                  |
-| `setTimelineRange`              | `setDateViewRange`               |
-| `setTimelineDateProperty`       | `setDateViewDateProperty`        |
-| `view.timeline_range.change`    | `view.date_view_range.change`    |
-| `view.timeline_property.change` | `view.date_view_property.change` |
+Use [the Timeline migration guide](/docs/blocks/table-view/layouts#migrate-timeline-settings)
+to update persisted settings to `view.dateView`.
 
-Migrate persisted settings and controlled resources to the current names.
-The standalone `@notion-kit/ui/timeline` exports remain available.
-`addRow({ initialValues: { [propertyId]: value } })` returns the proposed row
-ID. A controlled owner must accept the data before the row can be opened.
-
-## Custom cell plugins
-
-Create a custom data plugin when a property needs its own storage or table
-semantics, then register a matching UI adapter for display, editing, or
-configuration. An adapter that provides `renderBulkEditor` participates in
-bulk editing.
-
-<Cards>
-  <Card title="Create a Cell Plugin" href="/docs/blocks/table-view/tutorial" />
-  <Card title="Cell Plugin API" href="/docs/blocks/table-view/cell-plugins" />
-</Cards>
-
-## API Reference
+## API reference
 
 ### TableView
 
 <TypeTable
   type={{
-    plugins: {
-      type: "TablePluginPair",
-      typeDescriptionLink: "/docs/blocks/table-view/cell-plugins#registration",
-      description: (
-        <>
-          {" "}
-          Paired data/UI plugin registration. Defaults to{" "}
-          <code>DEFAULT_PLUGINS</code>.{" "}
-        </>
-      ),
-    },
-    data: {
-      type: "Row[]",
-      description: "Controlled rows resource.",
-    },
-    defaultData: {
-      type: "Row[]",
-      description: "Initial rows for an uncontrolled table.",
-    },
+    data: { type: "Row[]", description: "Controlled rows." },
+    defaultData: { type: "Row[]", description: "Initial uncontrolled rows." },
     properties: {
       type: "ColumnDefs",
-      description: "Controlled properties resource.",
+      description: "Controlled property definitions.",
     },
     defaultProperties: {
       type: "ColumnDefs",
-      description: "Initial properties for an uncontrolled table.",
+      description: "Initial uncontrolled property definitions.",
     },
     view: {
       type: "PartialTableViewState",
-      description: "Controlled layout and presentation state.",
+      typeDescriptionLink: "/docs/blocks/table-view#tableviewstate",
+      description: "Controlled view settings.",
     },
     defaultView: {
       type: "PartialTableViewState",
-      description: "Initial view state for an uncontrolled table.",
+      typeDescriptionLink: "/docs/blocks/table-view#tableviewstate",
+      description: "Initial uncontrolled view settings.",
     },
     onDataChange: {
       type: "(change: ResourceChange<Row[], DataResourceAction>) => unknown",
@@ -392,11 +139,11 @@ bulk editing.
         {
           name: "change",
           type: "ResourceChange<Row[], DataResourceAction>",
-          description: "The next resource and the action that produced it.",
+          description: "Next rows and the action that changed them.",
         },
       ],
       returns: "unknown",
-      description: "Receives the next rows resource and its action.",
+      description: "Called when rows change.",
     },
     onPropertiesChange: {
       type: "(change: ResourceChange<ColumnDefs, PropertiesResourceAction>) => unknown",
@@ -404,11 +151,11 @@ bulk editing.
         {
           name: "change",
           type: "ResourceChange<ColumnDefs, PropertiesResourceAction>",
-          description: "The next resource and the action that produced it.",
+          description: "Next properties and the action that changed them.",
         },
       ],
       returns: "unknown",
-      description: "Receives the next properties resource and its action.",
+      description: "Called when property definitions change.",
     },
     onViewChange: {
       type: "(change: ResourceChange<TableViewState, ViewResourceAction>) => unknown",
@@ -416,43 +163,52 @@ bulk editing.
         {
           name: "change",
           type: "ResourceChange<TableViewState, ViewResourceAction>",
-          description: "The next resource and the action that produced it.",
+          description: "Next view settings and the action that changed them.",
         },
       ],
       returns: "unknown",
-      description: "Receives the next view resource and its action.",
+      description: "Called when view settings change.",
+    },
+    plugins: {
+      type: "TablePluginPair",
+      typeDescriptionLink: "/docs/blocks/table-view/cell-plugins#registration",
+      default: "DEFAULT_PLUGINS",
+      description: "Data plugins and their matching UI adapters.",
+    },
+    propertySources: {
+      type: "TablePropertySources",
+      description:
+        "Supplies people, the current actor, row numbering, and place lookup.",
     },
     fetchTableEditLogs: {
       type: "FetchTableEditLogs",
       typeDescription:
         "(request: { cursor?: string; signal: AbortSignal }) => Promise<EditLogPage<TableEditLog>>",
+      typeDescriptionLink: "/docs/blocks/table-view/edit-logs#callbacks",
       parameters: [
         {
           name: "request",
           type: "{ cursor?: string; signal: AbortSignal }",
-          description: "The pagination request and abort signal.",
+          description: "Page cursor and abort signal.",
         },
       ],
       returns: "Promise<EditLogPage<TableEditLog>>",
-      typeDescriptionLink: "/docs/blocks/table-view#edit-logs",
-      description:
-        "Optional paginated table history callback. Enables the table Edit log entry.",
+      description: "Enables table history.",
     },
     fetchRowEditLogs: {
       type: "FetchRowEditLogs",
       typeDescription:
         "(request: { rowId: string; cursor?: string; signal: AbortSignal }) => Promise<EditLogPage<RowEditLog>>",
+      typeDescriptionLink: "/docs/blocks/table-view/edit-logs#callbacks",
       parameters: [
         {
           name: "request",
           type: "{ rowId: string; cursor?: string; signal: AbortSignal }",
-          description: "The pagination request and abort signal.",
+          description: "Row ID, page cursor, and abort signal.",
         },
       ],
       returns: "Promise<EditLogPage<RowEditLog>>",
-      typeDescriptionLink: "/docs/blocks/table-view#edit-logs",
-      description:
-        "Optional paginated row history callback. Enables row Edit log entries.",
+      description: "Enables row history.",
     },
     getRowUrl: {
       type: "(rowId: string) => string",
@@ -460,115 +216,77 @@ bulk editing.
         {
           name: "rowId",
           type: "string",
-          description: "The row ID.",
+          description: "ID of the row to open.",
         },
       ],
       returns: "string",
-      description: "Returns the URL used when opening a row in a new tab.",
+      description: "Builds the URL for opening a row in a new tab.",
     },
     weekStartsOn: {
       type: "Weekday",
-      description: "Sets the first day of the week for date-based features.",
+      default: "1",
+      description: "First day of the week. 0 is Sunday and 1 is Monday.",
     },
     defaultColumn: {
-      type: "Partial<ColumnDef>",
-      description: "Overrides the default TanStack Table column options.",
+      type: "Partial<ColumnDef<TableFeatures, Row>>",
+      description: "Default TanStack Table column options.",
     },
     children: {
       type: "ReactNode",
-      description: "Content rendered inside the Table View provider.",
+      description: "Additional content after the active layout.",
     },
   }}
 />
 
 ### TableViewState
 
+`view` and `defaultView` accept `PartialTableViewState`, including partial
+`dateView` and `mapView` settings. Use `createTableViewState(layout)` when you
+need a complete initial state, such as for a [Database view](/docs/blocks/table-view/database#databaseview).
+
 <TypeTable
   type={{
     layout: {
       type: "LayoutType",
-      description:
-        "The active layout. Table, List, Board, Timeline, Calendar, and Map have dedicated renderers; other layout values currently use the table renderer.",
+      typeDescriptionLink: "/docs/blocks/table-view/layouts",
+      default: '"table"',
       required: true,
-    },
-    locked: {
-      type: "boolean",
-      description:
-        "Prevents table edits while leaving existing rows navigable.",
+      description: "Active layout.",
     },
     rowView: {
-      type: "RowViewType",
-      description: "Where an opened row appears: center, side, or full.",
+      type: '"center" | "side" | "full"',
+      default: '"side"',
       required: true,
+      description: "Where to open a row.",
     },
     openedRowId: {
       type: "string | null",
-      description: "The currently opened row, or null.",
+      default: "null",
       required: true,
+      description: "ID of the open row.",
     },
-    dateView: {
-      type: "DateViewState",
-      description:
-        "Shared Calendar and Timeline configuration containing range and datePropertyId.",
-    },
-    mapView: {
-      type: "MapViewState",
-      description:
-        "Map configuration containing locationPropertyId, the Location property that places rows on the map.",
-    },
-    pluginMethods: {
-      type: "Partial<PluginMethodState>",
-      description:
-        "Persisted sorting, grouping, and group-sort choices for plugins.",
+    locked: {
+      type: "boolean",
+      default: "false",
+      description: "Locks table editing.",
     },
     filters: {
       type: "TableFilterState",
-      description:
-        "Persisted advanced filter tree (TableFilterState); use null to clear all filters.",
+      description: "Advanced filter tree. Use null to clear it.",
     },
-  }}
-/>
-
-### DateViewState
-
-Shared by Calendar and Timeline through `view.dateView` or
-`defaultView.dateView`. Both fields can be omitted in `PartialTableViewState`.
-
-<TypeTable
-  type={{
-    range: {
-      type: '"daily" | "weekly" | "monthly" | "quarterly"',
-      required: true,
-      default: '"monthly"',
-      description:
-        "Calendar supports daily, weekly, and monthly. Timeline supports daily, monthly, and quarterly. An unsupported range becomes monthly.",
+    pluginMethods: {
+      type: "Partial<PluginMethodState>",
+      description: "Plugin sorting and grouping choices.",
     },
-    datePropertyId: {
-      type: "string | null",
-      required: true,
-      default: "null",
-      description:
-        "ID of the Date property used for event values. Resolves to an existing or newly created Date property when editable.",
+    dateView: {
+      type: "DateViewState",
+      typeDescriptionLink: "/docs/blocks/table-view/layouts#calendar",
+      description: "Calendar and Timeline date property and range.",
     },
-  }}
-/>
-
-The viewed date is navigation state within the mounted table. It is not a
-field in `DateViewState` and is not persisted by `onViewChange`.
-
-### MapViewState
-
-Used by Map through `view.mapView` or `defaultView.mapView`. The field can be
-omitted in `PartialTableViewState`.
-
-<TypeTable
-  type={{
-    locationPropertyId: {
-      type: "string | null",
-      required: true,
-      default: "null",
-      description:
-        "ID of the Location property whose coordinates place rows on the map. Resolves to an existing or newly created Location property when editable.",
+    mapView: {
+      type: "MapViewState",
+      typeDescriptionLink: "/docs/blocks/table-view/layouts#map",
+      description: "Location property used by Map.",
     },
   }}
 />

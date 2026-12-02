@@ -1,0 +1,11 @@
+{
+  "title": "Table View",
+  "pages": [
+    "index",
+    "database",
+    "layouts",
+    "edit-logs",
+    "tutorial",
+    "cell-plugins"
+  ]
+}

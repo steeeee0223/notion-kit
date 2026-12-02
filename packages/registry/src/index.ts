@@ -93,6 +93,7 @@ export const registryIndex = [
   "switch-sizes",
   "table-view-calendar",
   "table-view-controlled",
+  "table-view-database",
   "table-view-uncontrolled",
   "tabs-demo",
   "tags-input-default",

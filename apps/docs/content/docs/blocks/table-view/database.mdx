@@ -1,0 +1,213 @@
+---
+title: Database
+description: Switch between named Table View layouts backed by one or more data sources.
+---
+
+<RegistryStory name="table-view-database" />
+
+**Tasks** and **Task list** show the same rows. Toggle a checkbox in **Tasks**
+and open the row in **Task list** to see the change. **Notes** uses its own data
+source.
+
+## Installation
+
+<Installation
+  packages="@notion-kit/table-view"
+  registryName="table-view-database"
+/>
+
+## Usage
+
+Pass at least one view. Each view's `dataSourceId` must match a source in
+`dataSources`. Views own their layout, filters, and display order. Data sources
+own shared rows and property definitions.
+
+```tsx
+import { useState } from "react";
+
+import {
+  createTableViewState,
+  Database,
+  type DatabaseState,
+} from "@notion-kit/table-view";
+
+const initialDatabase: DatabaseState = {
+  views: [
+    {
+      id: "table",
+      name: "Tasks",
+      dataSourceId: "tasks",
+      view: createTableViewState(),
+    },
+    {
+      id: "list",
+      name: "Task list",
+      dataSourceId: "tasks",
+      view: createTableViewState("list"),
+    },
+  ],
+  dataSources: [
+    {
+      id: "tasks",
+      name: "Tasks",
+      properties: [{ id: "title", name: "Task", type: "title" }],
+      data: [],
+    },
+  ],
+};
+
+export function TasksDatabase() {
+  const [database, setDatabase] = useState(initialDatabase);
+
+  return (
+    <Database
+      database={database}
+      onDatabaseChange={(update) => {
+        setDatabase((previous) => update(previous)?.next ?? previous);
+      }}
+    />
+  );
+}
+```
+
+Apply each update to the latest state. The update returns `{ next, action }`
+when the state changes, so your application can inspect what changed.
+
+## Examples
+
+### Fixed views
+
+Omit `onDatabaseChange` to show a fixed set of views. Users can switch views.
+Changes to views, rows, or properties require the callback to persist.
+
+```tsx
+<Database database={database} defaultActiveViewId="list" />
+```
+
+### Controlled selection
+
+Use `activeViewId` with `onActiveViewChange` to store the selected view in your
+application. If the requested ID is missing, Database shows the first view.
+
+```tsx
+<Database
+  database={database}
+  activeViewId={viewId}
+  onActiveViewChange={setViewId}
+/>
+```
+
+## API reference
+
+### Database
+
+<TypeTable
+  type={{
+    database: {
+      type: "DatabaseState",
+      typeDescription: "{ views: DatabaseView[]; dataSources: DataSource[] }",
+      required: true,
+      description: "Controlled views and their data sources.",
+    },
+    onDatabaseChange: {
+      type: "(update: DatabaseUpdate) => void",
+      parameters: [
+        {
+          name: "update",
+          type: "(previous: DatabaseState) => ResourceChange<DatabaseState, DatabaseAction> | undefined",
+          description: "Applies the change to the latest database.",
+        },
+      ],
+      returns: "void",
+      description: "Enables view management and receives table updates.",
+    },
+    activeViewId: {
+      type: "string",
+      description: "Controlled selected view ID.",
+    },
+    defaultActiveViewId: {
+      type: "string",
+      description: "Initial selected view ID for uncontrolled selection.",
+    },
+    onActiveViewChange: {
+      type: "(viewId: string) => void",
+      parameters: [
+        {
+          name: "viewId",
+          type: "string",
+          description: "ID of the newly selected view.",
+        },
+      ],
+      returns: "void",
+      description: "Called when the selection changes.",
+    },
+  }}
+/>
+
+Database also accepts the [TableView props](/docs/blocks/table-view#tableview)
+`plugins`, `propertySources`, `getRowUrl`, `weekStartsOn`, `defaultColumn`,
+`fetchTableEditLogs`, `fetchRowEditLogs`, and `children`.
+
+### DatabaseView
+
+<TypeTable
+  type={{
+    id: { type: "string", required: true, description: "Stable view ID." },
+    name: {
+      type: "string",
+      required: true,
+      description: "Tab label. An empty name uses the layout label.",
+    },
+    dataSourceId: {
+      type: "string",
+      required: true,
+      description: "ID of the source that supplies rows and properties.",
+    },
+    view: {
+      type: "TableViewState",
+      typeDescriptionLink: "/docs/blocks/table-view#tableviewstate",
+      required: true,
+      description: "Settings for this view.",
+    },
+    icon: {
+      type: "IconData | null",
+      description: "Tab icon. Defaults to the layout icon.",
+    },
+    description: { type: "string", description: "View description." },
+    propertyLayout: {
+      type: "{ id: string; width?: string; hidden?: boolean; wrapped?: boolean }[]",
+      description: "Property order and display overrides for this view.",
+    },
+    rowOrder: {
+      type: "string[]",
+      description: "Manual row order for this view.",
+    },
+  }}
+/>
+
+### DataSource
+
+<TypeTable
+  type={{
+    id: {
+      type: "string",
+      required: true,
+      description: "Stable data source ID.",
+    },
+    name: {
+      type: "string",
+      required: true,
+      description: "Name in the data source menu.",
+    },
+    properties: {
+      type: "ColumnDefs",
+      required: true,
+      description: "Shared property definitions.",
+    },
+    data: { type: "Row[]", required: true, description: "Shared rows." },
+    icon: {
+      type: "IconData | null",
+      description: "Icon in the data source menu.",
+    },
+  }}
+/>

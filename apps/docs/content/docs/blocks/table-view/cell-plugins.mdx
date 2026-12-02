@@ -1,14 +1,32 @@
 ---
-title: Cell Plugins
-description: Define a table property's data semantics and its matching UI adapter.
+title: Cell plugins
+description: API reference for custom Table View property types.
 ---
 
-A custom property is registered as a matched pair: a pure
-`CellPlugin<Key, Data, Config>` from `@notion-kit/table-hook` and a
-`TableUiPlugin` from `@notion-kit/table-view`. Both use the same property type
-ID.
+A property type pairs a data plugin with a React adapter. For a working
+example, see [Create a cell plugin](/docs/blocks/table-view/tutorial).
 
-## Data plugin definition
+## Registration
+
+Register both parts with the same ID. Keep `DEFAULT_PLUGINS` to use the
+built-in property types alongside your own.
+
+```tsx
+const plugins = {
+  data: [...DEFAULT_PLUGINS.data, effort],
+  ui: [...DEFAULT_PLUGINS.ui, effortUi],
+};
+
+<TableView plugins={plugins} />;
+```
+
+Each ID must occur once in each list.
+
+## API reference
+
+### Data plugin definition
+
+Import `CellPlugin<Key, Data, Config>` from `@notion-kit/table-hook/plugins`.
 
 <TypeTable
   type={{
@@ -21,6 +39,14 @@ ID.
       type: "{ config: Config; data: Data }",
       description: "Default cell data and property configuration.",
       required: true,
+    },
+    readOnly: {
+      type: "boolean",
+      description: "Prevents edits to property values.",
+    },
+    canGroup: {
+      type: "false",
+      description: "Excludes this property type from grouping.",
     },
     fromValue: {
       type: "(value: ComparableValue, config: Config) => Data",
@@ -73,8 +99,7 @@ ID.
         },
       ],
       returns: "ComparableValue",
-      description:
-        "Optionally converts cell data to a grouping value; falls back to toValue.",
+      description: "Groups by a separate value. Defaults to toValue.",
     },
     isEmpty: {
       type: "(data: Data) => boolean",
@@ -144,8 +169,7 @@ ID.
         },
       ],
       returns: "number",
-      description:
-        "Legacy row comparator used as a sorting fallback when no registered sorting method resolves.",
+      description: "Compares rows when no registered sorting method resolves.",
     },
     transferConfig: {
       type: "(column: ColumnInfo, data: Row[]) => Config",
@@ -158,19 +182,19 @@ ID.
         {
           name: "data",
           type: "Row[]",
-          description: "The cell data.",
+          description: "Rows with the existing values.",
         },
       ],
       returns: "Config",
       description:
-        "Optionally derives configuration when a property changes to this type, using its existing rows.",
+        "Derives configuration when a property changes to this type.",
     },
   }}
 />
 
-Data plugins do not render React, carry icons, or decide cell presentation.
+### UI adapter definition
 
-## UI adapter definition
+Import `TableUiPlugin<TPlugin>` from `@notion-kit/table-view`.
 
 <TypeTable
   type={{
@@ -189,13 +213,17 @@ Data plugins do not render React, carry icons, or decide cell presentation.
       description: "Default property name, icon, and optional width.",
       required: true,
     },
+    disablePropertyTooltip: {
+      type: "boolean",
+      description: "Hides the default tooltip for this property.",
+    },
     renderCell: {
       type: "(props: CellProps) => ReactNode",
       parameters: [
         {
           name: "props",
           type: "CellProps",
-          description: "The cell or column context for the renderer.",
+          description: "The live cell.",
         },
       ],
       returns: "ReactNode",
@@ -208,12 +236,11 @@ Data plugins do not render React, carry icons, or decide cell presentation.
         {
           name: "props",
           type: "ReadOnlyValueProps",
-          description: "The cell or column context for the renderer.",
+          description: "The stored value and property snapshot.",
         },
       ],
       returns: "ReactNode",
-      description:
-        "Optional historical value renderer. Receives snapshots without a live cell or mutation callbacks.",
+      description: "Renders an edit log value from a historical snapshot.",
     },
     renderBulkEditor: {
       type: "(props: BulkEditorProps) => ReactNode",
@@ -221,11 +248,11 @@ Data plugins do not render React, carry icons, or decide cell presentation.
         {
           name: "props",
           type: "BulkEditorProps",
-          description: "The cell or column context for the renderer.",
+          description: "The column with the selected rows.",
         },
       ],
       returns: "ReactNode",
-      description: "Optional. Its presence enables bulk editing.",
+      description: "Enables bulk editing for this property.",
     },
     renderConfigMenu: {
       type: "(props: ConfigMenuProps) => ReactNode",
@@ -233,11 +260,11 @@ Data plugins do not render React, carry icons, or decide cell presentation.
         {
           name: "props",
           type: "ConfigMenuProps",
-          description: "The cell or column context for the renderer.",
+          description: "The column being configured.",
         },
       ],
       returns: "ReactNode",
-      description: "Optional property configuration UI.",
+      description: "Renders the property configuration menu.",
     },
     renderGroupingValue: {
       type: "(props: GroupingValueProps) => ReactNode",
@@ -245,7 +272,7 @@ Data plugins do not render React, carry icons, or decide cell presentation.
         {
           name: "props",
           type: "GroupingValueProps",
-          description: "The cell or column context for the renderer.",
+          description: "The group value, table, and optional class name.",
         },
       ],
       returns: "ReactNode",
@@ -255,141 +282,29 @@ Data plugins do not render React, carry icons, or decide cell presentation.
   }}
 />
 
-`renderCell` receives `CellProps`, containing only a TanStack `cell` instance.
-Use `cell.getInfo()`, `cell.getPlugin()`, `cell.getData()`,
-`cell.getTextValue()`, and `cell.update()` to read and change the cell.
-`renderBulkEditor` and `renderConfigMenu` receive `BulkEditorProps` and
-`ConfigMenuProps`, each containing only a TanStack `column` instance. The
-column exposes `getInfo()`, `getPlugin()`, `getSelectedRowIds()`, `getCell()`,
-`updateCells()`, and `updateConfig()`. Adapters own their triggers, popovers,
-empty states, copy affordances, and layout classes.
+Use `cell.getInfo()`, `cell.getData()`, and `cell.update()` in a cell
+renderer. In a bulk editor, pass `column.getSelectedRowIds()` to
+`column.updateCells(ids, value)`. In a configuration menu, use
+`column.updateConfig()`.
 
 ## Read-only history renderers
 
-`renderReadOnlyValue` is optional. Existing adapters remain compatible and use
-the record's `textValue` when the renderer is absent. The renderer receives
-`ReadOnlyValueProps`:
-
-<TypeTable
-  type={{
-    value: {
-      type: "unknown",
-      description: "Historical cell value, typed as unknown.",
-      required: true,
-    },
-    config: {
-      type: "unknown",
-      description: "Historical property configuration, typed as unknown.",
-      required: true,
-    },
-    property: {
-      type: 'RowEditLog["property"]',
-      description:
-        "Historical ID, name, icon, type, and optional configuration.",
-      required: true,
-    },
-    textValue: {
-      type: "string",
-      description: "Historical plain-text representation used for fallback.",
-      required: true,
-    },
-  }}
-/>
-
-Validate the snapshot with Zod before rendering it. Return `textValue` when the
-value or configuration is unsupported. Return **Empty** for an empty value;
-keep false checkboxes and numeric zero visible. A text adapter can provide:
+`renderReadOnlyValue` receives the stored `value` and `config` as `unknown`,
+the historical `property` snapshot, and a `textValue` string. Validate the
+snapshot before rendering. The edit log shows `textValue` when the adapter
+has no renderer or rendering fails.
 
 ```tsx
 import { z } from "zod";
 
 import type { ReadOnlyValueProps } from "@notion-kit/table-view";
 
-function HistoricalText({ value, textValue }: ReadOnlyValueProps) {
-  const result = z.string().safeParse(value);
-  if (!result.success) return textValue;
-  return (
-    <span className="wrap-anywhere whitespace-pre-wrap">
-      {result.data || "Empty"}
-    </span>
-  );
+const effortValue = z.enum(["Small", "Large"]);
+
+function renderReadOnlyValue({ value, textValue }: ReadOnlyValueProps) {
+  const result = effortValue.safeParse(value);
+  return result.success ? result.data : textValue;
 }
-
-// In the UI adapter:
-// renderReadOnlyValue: (props) => <HistoricalText {...props} />
 ```
 
-A renderer receives no table, cell, editor, or mutation callback. It uses only
-the stored metadata, even after the current property or an option is renamed,
-reconfigured, or removed. Keep it read-only and reuse your value component
-without mounting its editor. Built-in adapters follow this contract for text,
-tags, checkboxes, numbers, links, dates, and resolved timestamps.
-
-Unknown property types use `textValue`. A rendering error is isolated to the
-individual value and also shows `textValue`; other records remain visible.
-
-## Registration
-
-```tsx
-const plugins = {
-  data: [tagPlugin],
-  ui: [tagPluginUi],
-};
-
-<TableView plugins={plugins} />;
-```
-
-The registry rejects missing, duplicate, and unmatched IDs. There is no
-combined-plugin registration path.
-
-## Types
-
-<TypeTable
-  type={{
-    "CellPlugin<Key, Data, Config>": {
-      type: "CellPlugin<Key, Data, Config>",
-      typeDescriptionLink:
-        "/docs/blocks/table-view/cell-plugins#data-plugin-definition",
-      description: "Pure table-hook data semantics and capabilities.",
-    },
-    "TableUiPlugin<TPlugin>": {
-      type: "TableUiPlugin<TPlugin>",
-      typeDescriptionLink:
-        "/docs/blocks/table-view/cell-plugins#ui-adapter-definition",
-      description: "React adapter coupled to one data plugin.",
-    },
-    CellProps: {
-      type: "CellProps",
-      typeDescriptionLink:
-        "/docs/blocks/table-view/cell-plugins#read-only-history-renderers",
-      description: "A TanStack cell instance for direct rendering.",
-    },
-    BulkEditorProps: {
-      type: "BulkEditorProps",
-      typeDescriptionLink:
-        "/docs/blocks/table-view/cell-plugins#ui-adapter-definition",
-      description: "A TanStack column instance for bulk rendering.",
-    },
-    ReadOnlyValueProps: {
-      type: "ReadOnlyValueProps",
-      typeDescriptionLink:
-        "/docs/blocks/table-view/cell-plugins#read-only-history-renderers",
-      description:
-        "Historical value, config, property metadata, and fallback text.",
-    },
-    ConfigMenuProps: {
-      type: "ConfigMenuProps",
-      typeDescriptionLink:
-        "/docs/blocks/table-view/cell-plugins#ui-adapter-definition",
-      description: "A TanStack column instance for configuration UI.",
-    },
-  }}
-/>
-
-<Cards>
-  <Card title="Create a Cell Plugin" href="/docs/blocks/table-view/tutorial" />
-</Cards>
-
-Calendar title cards use the `calendar` cell surface. Custom title adapters can
-render a compact label for this surface, as they do for `timeline`; the Calendar
-event owns opening, dragging, and resizing.
+Add the renderer to the UI adapter to use it in [edit logs](/docs/blocks/table-view/edit-logs).
