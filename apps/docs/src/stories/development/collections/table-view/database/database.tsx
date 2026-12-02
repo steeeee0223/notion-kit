@@ -1,6 +1,7 @@
 import { DatabaseIcon } from "lucide-react";
 
 import {
+  createTableViewState,
   Database as DatabaseView,
   photonPlaceSources,
   type DatabaseState,
@@ -11,12 +12,17 @@ import { ViewWrapper } from "./view-wrapper";
 
 const defaultDatabase: DatabaseState = {
   views: [
-    { id: "members-table", name: "Members", dataSourceId: "members" },
+    {
+      id: "members-table",
+      name: "Members",
+      dataSourceId: "members",
+      view: createTableViewState(),
+    },
     {
       id: "members-board",
       name: "Board",
       dataSourceId: "members",
-      view: { layout: "board" },
+      view: createTableViewState("board"),
     },
   ],
   dataSources: [

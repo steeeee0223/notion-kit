@@ -4,7 +4,10 @@ import userEvent, {
 } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import type { DatabaseState } from "@notion-kit/table-hook";
+import {
+  createTableViewState,
+  type DatabaseState,
+} from "@notion-kit/table-hook";
 
 import { MenuSurfaceObject } from "@/__tests__/component-objects/menu-surface";
 import { renderTableView } from "@/__tests__/component-objects/render-table-view";
@@ -19,8 +22,18 @@ mockResizeObserver();
 function createDatabase(): DatabaseState {
   return {
     views: [
-      { id: "tasks-table", name: "All tasks", dataSourceId: "tasks" },
-      { id: "notes-table", name: "All notes", dataSourceId: "notes" },
+      {
+        id: "tasks-table",
+        name: "All tasks",
+        dataSourceId: "tasks",
+        view: createTableViewState(),
+      },
+      {
+        id: "notes-table",
+        name: "All notes",
+        dataSourceId: "notes",
+        view: createTableViewState(),
+      },
     ],
     dataSources: [
       {
@@ -104,6 +117,22 @@ describe("Database", () => {
     expect(
       await screen.findByRole("tab", { name: "Backlog" }),
     ).toBeInTheDocument();
+  });
+
+  it("uses the current layout name after clearing a view name", async () => {
+    const tableView = renderDatabase();
+    const settings = await tableView.openViewSettings();
+    const name = within(settings.root).getByRole("textbox", {
+      name: "View name",
+    });
+    await tableView.user.clear(name);
+    await tableView.user.tab();
+    expect(screen.getByRole("tab", { name: "Table" })).toBeVisible();
+
+    const layout = await settings.openLayout();
+    await layout.selectLayout("List");
+
+    expect(await screen.findByRole("tab", { name: "List" })).toBeVisible();
   });
 
   it("edits the view name and description in view settings", async () => {

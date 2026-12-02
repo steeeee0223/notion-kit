@@ -8,6 +8,7 @@ import {
   setViewData,
   setViewProperties,
 } from "@/database/utils";
+import { createTableViewState } from "@/features/menu";
 import type { Row } from "@/lib/types";
 
 function row(id: string): Row {
@@ -17,8 +18,18 @@ function row(id: string): Row {
 function createDatabase(): DatabaseState {
   return {
     views: [
-      { id: "a", dataSourceId: "tasks" },
-      { id: "b", dataSourceId: "tasks" },
+      {
+        id: "a",
+        name: "",
+        dataSourceId: "tasks",
+        view: createTableViewState(),
+      },
+      {
+        id: "b",
+        name: "",
+        dataSourceId: "tasks",
+        view: createTableViewState(),
+      },
     ],
     dataSources: [
       {
@@ -108,10 +119,11 @@ describe("database view tables", () => {
         views: [
           {
             id: "a",
+            name: "",
             dataSourceId: "tasks",
             rowOrder: ["r2", "r1"],
             view: {
-              layout: "board",
+              ...createTableViewState("board"),
               filters: null,
               dateView: { range: "weekly", datePropertyId: "due" },
             },
@@ -124,8 +136,12 @@ describe("database view tables", () => {
 
     expect(changeViewSource(state, "a", "notes").views[0]).toEqual({
       id: "a",
+      name: "",
       dataSourceId: "notes",
-      view: { layout: "board", dateView: { range: "weekly" } },
+      view: {
+        ...createTableViewState("board"),
+        dateView: { range: "weekly", datePropertyId: null },
+      },
     });
   });
 });
@@ -185,7 +201,10 @@ describe("useDatabase", () => {
       }),
     );
 
-    expect(result.current.database.views[1]?.rowOrder).toEqual(["r2", "r1"]);
-    expect(result.current.database.views[0]?.rowOrder).toBeUndefined();
+    expect(result.current.table.data.map(({ id }) => id)).toEqual(["r2", "r1"]);
+
+    act(() => result.current.setActiveView("a"));
+
+    expect(result.current.table.data.map(({ id }) => id)).toEqual(["r1", "r2"]);
   });
 });

@@ -1,7 +1,8 @@
 import type { CellPlugin } from "@notion-kit/table-hook/plugins";
 import type { IconData } from "@notion-kit/ui/icon-block";
 
-import type { ColumnDefs, Row } from "@/lib/types";
+import type { TableViewState } from "@/features/menu";
+import type { ColumnDefs } from "@/lib/types";
 import type {
   DataResourceAction,
   PropertiesResourceAction,
@@ -9,39 +10,35 @@ import type {
   TableAction,
   ViewResourceAction,
 } from "@/table-contexts/actions";
-import type { PartialTableViewState } from "@/table-contexts/types";
+import type { TableState } from "@/table-contexts/types";
 
-export interface DataSource<TPlugins extends CellPlugin[] = CellPlugin[]> {
+export interface DataSource<
+  TPlugins extends CellPlugin[] = CellPlugin[],
+> extends TableState<TPlugins> {
   id: string;
   name: string;
   icon?: IconData | null;
-  properties: ColumnDefs<TPlugins>;
-  data: Row<TPlugins>[];
 }
-
-/** Property settings owned by a view rather than its data source. */
-export type ViewPropertyLayout = Pick<
-  ColumnDefs[number],
-  "width" | "hidden" | "wrapped"
->;
 
 export interface DatabaseView {
   id: string;
-  /** Falls back to the layout label when empty. */
-  name?: string;
-  /** Falls back to the layout icon when empty. */
+  /** An empty name displays the current layout label. */
+  name: string;
+  /** Uses the current layout icon when empty. */
   icon?: IconData | null;
   description?: string;
   dataSourceId: string;
-  view?: PartialTableViewState;
-  propertyOrder?: string[];
-  properties?: Record<string, ViewPropertyLayout>;
+  view: TableViewState;
+  /** Property order and display overrides for this view. */
+  propertyLayout?: Pick<
+    ColumnDefs[number],
+    "id" | "width" | "hidden" | "wrapped"
+  >[];
   rowOrder?: string[];
 }
 
-export type DatabaseViewMeta = Pick<
-  DatabaseView,
-  "name" | "icon" | "description"
+export type DatabaseViewMeta = Partial<
+  Pick<DatabaseView, "name" | "icon" | "description">
 >;
 
 export interface DatabaseState<TPlugins extends CellPlugin[] = CellPlugin[]> {
@@ -98,31 +95,28 @@ type DatabaseResourceProps<TPlugins extends CellPlugin[]> =
   | {
       database: DatabaseState<TPlugins>;
       defaultDatabase?: never;
-      onDatabaseChange?: ResourceChangeHandler<
-        DatabaseState<TPlugins>,
-        DatabaseAction
-      >;
     }
   | {
       database?: never;
       defaultDatabase: DatabaseState<TPlugins>;
-      onDatabaseChange?: ResourceChangeHandler<
-        DatabaseState<TPlugins>,
-        DatabaseAction
-      >;
     };
 
 type ActiveViewProps =
   | {
       activeViewId: string;
       defaultActiveViewId?: never;
-      onActiveViewChange?: (viewId: string) => void;
     }
   | {
       activeViewId?: never;
       defaultActiveViewId?: string;
-      onActiveViewChange?: (viewId: string) => void;
     };
 
 export type DatabaseProps<TPlugins extends CellPlugin[] = CellPlugin[]> =
-  DatabaseResourceProps<TPlugins> & ActiveViewProps;
+  DatabaseResourceProps<TPlugins> &
+    ActiveViewProps & {
+      onDatabaseChange?: ResourceChangeHandler<
+        DatabaseState<TPlugins>,
+        DatabaseAction
+      >;
+      onActiveViewChange?: (viewId: string) => void;
+    };

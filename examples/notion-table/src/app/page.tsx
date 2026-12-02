@@ -15,7 +15,6 @@ import {
   type DataResourceAction,
   type PropertiesResourceAction,
   type ResourceChange,
-  type TableViewState,
 } from "@notion-kit/table-view";
 import {
   Button,
@@ -53,7 +52,6 @@ export default function Page() {
     fetchTableEditLogs,
     fetchRowEditLogs,
   } = useTableWithEditLogs();
-  /** Edit logs in this example only record the Tasks data source. */
   const onDatabaseChange = ({
     next,
     action,
@@ -68,7 +66,7 @@ export default function Page() {
       onPropertiesChange({ next: source.properties, action: tableAction });
     } else {
       const view = next.views.find(({ id }) => id === viewId)!;
-      onViewChange({ next: view.view as TableViewState, action: tableAction });
+      onViewChange({ next: view.view, action: tableAction });
     }
   };
   const visitor = useVisitorAccount();

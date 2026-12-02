@@ -1,21 +1,13 @@
 import { cn } from "@notion-kit/cn";
-import { LAYOUT_OPTIONS, type DatabaseView } from "@notion-kit/table-hook";
+import { LAYOUT_LABELS, type DatabaseView } from "@notion-kit/table-hook";
 import { IconBlock } from "@notion-kit/ui/icon-block";
 
 import { LayoutIcon, MetaFields } from "@/common";
 
 import type { DatabaseCtx } from "./database-context";
 
-export function getViewLayout(view: DatabaseView) {
-  return view.view?.layout ?? "table";
-}
-
-export function getViewName(view: DatabaseView) {
-  return (
-    (view.name?.trim() ? view.name : undefined) ??
-    LAYOUT_OPTIONS.find(({ value }) => value === getViewLayout(view))?.label ??
-    ""
-  );
+export function getViewName({ name, view }: DatabaseView) {
+  return name.trim() ? name : LAYOUT_LABELS[view.layout];
 }
 
 interface ViewIconProps {
@@ -28,7 +20,7 @@ export function ViewIcon({ view, className }: ViewIconProps) {
     <IconBlock icon={view.icon} className={className} />
   ) : (
     <LayoutIcon
-      layout={getViewLayout(view)}
+      layout={view.view.layout}
       className={cn("fill-current text-icon", className)}
     />
   );
@@ -39,9 +31,6 @@ interface ViewMetaProps {
   view: DatabaseView;
 }
 
-/**
- * @summary The icon, name, and description fields of a view
- */
 export function ViewMeta({ database, view }: ViewMetaProps) {
   return (
     <MetaFields
@@ -49,7 +38,12 @@ export function ViewMeta({ database, view }: ViewMetaProps) {
       kind="view"
       nameLabel="View name"
       value={{ ...view, name: getViewName(view) }}
-      defaultIcon={<ViewIcon view={{ ...view, icon: null }} />}
+      defaultIcon={
+        <LayoutIcon
+          layout={view.view.layout}
+          className="fill-current text-icon"
+        />
+      }
       onUpdate={(meta) => database.updateView(view.id, meta)}
     />
   );

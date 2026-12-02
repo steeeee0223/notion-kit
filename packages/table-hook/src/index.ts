@@ -76,7 +76,11 @@ export type {
 } from "@/methods";
 export type { PluginMethodState } from "@/features";
 export { ROW_VIEW_OPTIONS } from "@/features";
-export { LAYOUT_OPTIONS } from "@/features/menu";
+export {
+  createTableViewState,
+  LAYOUT_LABELS,
+  LAYOUT_OPTIONS,
+} from "@/features/menu";
 export type {
   DateViewState,
   MapViewState,

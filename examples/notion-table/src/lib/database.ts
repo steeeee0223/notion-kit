@@ -1,4 +1,7 @@
-import type { DatabaseState } from "@notion-kit/table-view";
+import {
+  createTableViewState,
+  type DatabaseState,
+} from "@notion-kit/table-view";
 
 import { mockData, mockProps } from "./data";
 
@@ -6,26 +9,42 @@ export const TASKS_SOURCE_ID = "tasks";
 
 export const defaultDatabase: DatabaseState = {
   views: [
-    { id: "all-tasks", name: "All tasks", dataSourceId: TASKS_SOURCE_ID },
+    {
+      id: "all-tasks",
+      name: "All tasks",
+      dataSourceId: TASKS_SOURCE_ID,
+      view: createTableViewState(),
+    },
     {
       id: "board",
       name: "Board",
       dataSourceId: TASKS_SOURCE_ID,
-      view: { layout: "board" },
+      view: createTableViewState("board"),
     },
     {
       id: "calendar",
       name: "Calendar",
       dataSourceId: TASKS_SOURCE_ID,
-      view: { layout: "calendar", dateView: { datePropertyId: "col-6" } },
+      view: {
+        ...createTableViewState("calendar"),
+        dateView: { range: "monthly", datePropertyId: "col-6" },
+      },
     },
     {
       id: "map",
       name: "Map",
       dataSourceId: TASKS_SOURCE_ID,
-      view: { layout: "map", mapView: { locationPropertyId: "place" } },
+      view: {
+        ...createTableViewState("map"),
+        mapView: { locationPropertyId: "place" },
+      },
     },
-    { id: "notes", name: "Notes", dataSourceId: "notes" },
+    {
+      id: "notes",
+      name: "Notes",
+      dataSourceId: "notes",
+      view: createTableViewState(),
+    },
   ],
   dataSources: [
     {

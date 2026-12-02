@@ -7,7 +7,7 @@ import {
   type SortableRootProps,
 } from "@notion-kit/ui/primitives";
 
-import type { TableViewState } from "@/features/menu";
+import { createTableViewState, type TableViewState } from "@/features/menu";
 import type { ColumnDefs, Row } from "@/lib/types";
 import type {
   DataResourceAction,
@@ -22,6 +22,7 @@ import type {
   DatabaseProps,
   DatabaseState,
   DatabaseTableAction,
+  DatabaseView,
   DatabaseViewMeta,
 } from "./types";
 import {
@@ -45,6 +46,10 @@ function getViewPosition(state: DatabaseState, viewId: string) {
   return state.views.findIndex(({ id }) => id === viewId);
 }
 
+function createTableView(id: string, dataSourceId: string): DatabaseView {
+  return { id, dataSourceId, name: "", view: createTableViewState() };
+}
+
 export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
   props: DatabaseProps<TPlugins>,
 ) {
@@ -59,7 +64,8 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
     defaultValue: props.database ?? props.defaultDatabase,
     onChange: props.onDatabaseChange,
   });
-  if (database.views.length === 0) {
+  const [firstView] = database.views;
+  if (!firstView) {
     throw new Error("[TableView] A database requires at least one view");
   }
 
@@ -69,8 +75,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
   );
   const requestedViewId = controlledActiveViewId ?? uncontrolledActiveViewId;
   const activeView =
-    database.views.find(({ id }) => id === requestedViewId) ??
-    database.views[0]!;
+    database.views.find(({ id }) => id === requestedViewId) ?? firstView;
   const activeDataSource = findDataSource(database, activeView.dataSourceId);
 
   const setActiveView = useCallback(
@@ -87,12 +92,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
     (dataSourceId: string) => {
       const viewId = v4();
       setDatabase(
-        (prev) =>
-          insertView(prev, {
-            id: viewId,
-            dataSourceId,
-            view: { layout: "table" },
-          }),
+        (prev) => insertView(prev, createTableView(viewId, dataSourceId)),
         (_, next) => ({
           id: v4(),
           type: "database.view.create",
@@ -139,12 +139,13 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
         (prev) => setViewMeta(prev, viewId, meta),
         (prev) => {
           const view = findView(prev, viewId);
-          const previous = Object.fromEntries(
-            Object.keys(meta).map((key) => [
-              key,
-              view[key as keyof DatabaseViewMeta],
-            ]),
-          ) as DatabaseViewMeta;
+          const previous: DatabaseViewMeta = {
+            ...(Object.hasOwn(meta, "name") && { name: view.name }),
+            ...(Object.hasOwn(meta, "icon") && { icon: view.icon }),
+            ...(Object.hasOwn(meta, "description") && {
+              description: view.description,
+            }),
+          };
           return {
             id: v4(),
             type: "database.view.update",
@@ -232,11 +233,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
           const next = insertDataSource(prev, dataSourceId, "New data source");
           return linkedViewId
             ? changeDatabaseViewSource(next, linkedViewId, dataSourceId)
-            : insertView(next, {
-                id: viewId,
-                dataSourceId,
-                view: { layout: "table" },
-              });
+            : insertView(next, createTableView(viewId, dataSourceId));
         },
         (_, next) => ({
           id: v4(),
@@ -310,7 +307,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
     table: {
       properties,
       data,
-      view: activeView.view ?? {},
+      view: activeView.view,
       onPropertiesChange,
       onDataChange,
       onViewChange,

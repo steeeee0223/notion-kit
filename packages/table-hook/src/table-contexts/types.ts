@@ -19,13 +19,10 @@ export interface TableState<TPlugins extends CellPlugin[]> {
   data: RowModel<TPlugins>[];
 }
 
-export type PartialTableViewState = Omit<
-  Partial<TableViewState>,
-  "dateView" | "mapView" | "pluginMethods"
-> & {
-  dateView?: Partial<NonNullable<TableViewState["dateView"]>>;
-  mapView?: Partial<NonNullable<TableViewState["mapView"]>>;
-  pluginMethods?: Partial<NonNullable<TableViewState["pluginMethods"]>>;
+export type PartialTableViewState = {
+  [K in keyof TableViewState]?: K extends "dateView" | "mapView"
+    ? Partial<TableViewState[K]>
+    : TableViewState[K];
 };
 
 type DataResourceProps<TPlugins extends CellPlugin[]> =

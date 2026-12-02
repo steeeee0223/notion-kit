@@ -76,9 +76,6 @@ function useVisibleViewIds(views: DatabaseView[], activeViewId: string) {
   return { containerRef, visibleIds };
 }
 
-/**
- * @summary The view tabs of a database
- */
 export function ViewTabs() {
   const database = useDatabaseCtx();
   if (!database) return null;
@@ -152,9 +149,6 @@ interface ViewMenuProps {
   view: DatabaseView;
 }
 
-/**
- * @summary The menu of the active view tab
- */
 function ViewTabMenu({
   database,
   view,
