@@ -188,6 +188,34 @@ describe("Database", () => {
       "aria-selected",
       "true",
     );
+    expect(
+      await screen.findByRole("heading", { name: "View Settings" }),
+    ).toBeInTheDocument();
+  });
+
+  it("links the view to a new data source", async () => {
+    const onDatabaseChange = vi.fn();
+    const tableView = renderDatabase({ onDatabaseChange });
+    const settings = await tableView.openViewSettings();
+    const source = await settings.openPage("Source", "Source");
+
+    await tableView.user.click(source.item("New data source"));
+
+    await waitFor(() => expect(tableView.rows("Task 1")).toHaveLength(0));
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
+    expect(onDatabaseChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        action: expect.objectContaining({
+          type: "database.source.create",
+          payload: expect.objectContaining({
+            viewId: "tasks-table",
+          }) as unknown,
+        }) as unknown,
+      }),
+    );
+    expect(
+      await screen.findByRole("heading", { name: "View Settings" }),
+    ).toBeInTheDocument();
   });
 });
 

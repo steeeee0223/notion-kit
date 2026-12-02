@@ -46,13 +46,13 @@ export function Database<TPlugins extends CellPlugin[] = DefaultPlugins>({
     defaultActiveViewId,
     onActiveViewChange,
   } as DatabaseProps<TPlugins>);
-  const { activeView, activeDataSource, table } = ctx;
+  const { activeView, table } = ctx;
 
   return (
     <DatabaseContext value={ctx as unknown as DatabaseCtx}>
       <TableView<TPlugins>
-        // Remount to reset table-local state such as sorting and grouping.
-        key={`${activeView.id}:${activeDataSource.id}`}
+        // Remount per view to reset table-local state such as sorting.
+        key={activeView.id}
         {...props}
         {...table}
       />

@@ -9,6 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuList,
+  DropdownMenuSeparator,
   MenuItemCheck,
 } from "@notion-kit/ui/primitives";
 
@@ -28,7 +29,13 @@ export function SourceMenu({ query }: { query: string }) {
   const [expanded, setExpanded] = useState(false);
   if (!database) return null;
 
-  const { activeView, changeViewSource } = database;
+  const { activeView, changeViewSource, createDataSource } = database;
+  /** Table-local state such as sorting refers to the previous source. */
+  const linkSource = (link: () => void) => {
+    table.reset();
+    link();
+    table.setTableMenuState({ open: true, page: null });
+  };
   const dataSources = database.database.dataSources.filter(({ name }) =>
     contains(name, query),
   );
@@ -62,7 +69,14 @@ export function SourceMenu({ query }: { query: string }) {
                   <Icon.ViewTable />
                 )
               }
-              onClick={() => changeViewSource(activeView.id, dataSource.id)}
+              closeOnClick={false}
+              onClick={() =>
+                dataSource.id === activeView.dataSourceId
+                  ? table.setTableMenuState({ open: true, page: null })
+                  : linkSource(() =>
+                      changeViewSource(activeView.id, dataSource.id),
+                    )
+              }
             >
               {dataSource.id === activeView.dataSourceId && <MenuItemCheck />}
             </DropdownMenuItem>
@@ -82,6 +96,16 @@ export function SourceMenu({ query }: { query: string }) {
             No results
           </div>
         )}
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem
+            variant="secondary"
+            closeOnClick={false}
+            icon={<Icon.SquareOnSquarePlus />}
+            label="New data source"
+            onClick={() => linkSource(() => createDataSource(activeView.id))}
+          />
+        </DropdownMenuGroup>
       </DropdownMenuList>
     </>
   );

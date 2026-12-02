@@ -222,17 +222,22 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
     [setDatabase],
   );
 
+  /** Links `linkedViewId` to the new source, or adds a table view for it. */
   const createDataSource = useCallback(
-    (name = "New data source") => {
+    (linkedViewId?: string) => {
       const dataSourceId = v4();
-      const viewId = v4();
+      const viewId = linkedViewId ?? v4();
       setDatabase(
-        (prev) =>
-          insertView(insertDataSource(prev, dataSourceId, name), {
-            id: viewId,
-            dataSourceId,
-            view: { layout: "table" },
-          }),
+        (prev) => {
+          const next = insertDataSource(prev, dataSourceId, "New data source");
+          return linkedViewId
+            ? changeDatabaseViewSource(next, linkedViewId, dataSourceId)
+            : insertView(next, {
+                id: viewId,
+                dataSourceId,
+                view: { layout: "table" },
+              });
+        },
         (_, next) => ({
           id: v4(),
           type: "database.source.create",
@@ -243,7 +248,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
           },
         }),
       );
-      setActiveView(viewId);
+      if (!linkedViewId) setActiveView(viewId);
     },
     [setActiveView, setDatabase],
   );

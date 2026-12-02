@@ -296,12 +296,19 @@ function ViewsMenu({ database, hiddenCount }: ViewsMenuProps) {
     >
       <DropdownMenuTrigger
         render={
-          <Button
-            variant="hint"
-            aria-label={hiddenCount > 0 ? "More views" : "Add view"}
-          >
-            {hiddenCount > 0 ? `${hiddenCount} more...` : <Icon.Plus />}
-          </Button>
+          hiddenCount > 0 ? (
+            <Button variant="hint" aria-label="More views">
+              {hiddenCount} more...
+            </Button>
+          ) : (
+            <Button
+              variant="nav-icon"
+              aria-label="Add view"
+              className="[&_svg]:fill-current"
+            >
+              <Icon.Plus />
+            </Button>
+          )
         }
       />
       <DropdownMenuContent align="start" side="bottom" className="w-62.5">

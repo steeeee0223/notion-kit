@@ -1,3 +1,4 @@
+import { cn } from "@notion-kit/cn";
 import { LAYOUT_OPTIONS, type DatabaseView } from "@notion-kit/table-hook";
 import { IconBlock } from "@notion-kit/ui/icon-block";
 
@@ -26,7 +27,10 @@ export function ViewIcon({ view, className }: ViewIconProps) {
   return view.icon ? (
     <IconBlock icon={view.icon} className={className} />
   ) : (
-    <LayoutIcon layout={getViewLayout(view)} className={className} />
+    <LayoutIcon
+      layout={getViewLayout(view)}
+      className={cn("fill-current text-icon", className)}
+    />
   );
 }
 
@@ -45,7 +49,7 @@ export function ViewMeta({ database, view }: ViewMetaProps) {
       kind="view"
       nameLabel="View name"
       value={{ ...view, name: getViewName(view) }}
-      defaultIcon={<LayoutIcon layout={getViewLayout(view)} />}
+      defaultIcon={<ViewIcon view={{ ...view, icon: null }} />}
       onUpdate={(meta) => database.updateView(view.id, meta)}
     />
   );

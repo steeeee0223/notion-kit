@@ -101,7 +101,10 @@ export default function Page() {
       <main className="relative flex h-screen w-screen flex-col items-center justify-center gap-10 bg-main p-10">
         <div className="absolute top-10 right-10 z-10 flex items-center gap-2">
           <Tooltip description="Change theme">
-            <ThemeToggle />
+            {/* The toggle's sun/moon icons use fill, unlike the stroked lucide icons. */}
+            <span className="flex [&_svg]:fill-current">
+              <ThemeToggle />
+            </span>
           </Tooltip>
           <Tooltip description="View documentation">
             <Button
