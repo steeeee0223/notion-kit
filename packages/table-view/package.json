@@ -55,6 +55,7 @@
     "@notion-kit/ui": "workspace:*",
     "@notion-kit/utils": "workspace:*",
     "@tanstack/react-table": "catalog:ui",
+    "jotai": "catalog:ui",
     "react-hotkeys-hook": "catalog:ui",
     "uuid": "catalog:uuid",
     "zod": "catalog:"

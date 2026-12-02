@@ -26,7 +26,11 @@ import {
   canSelectDataCell,
   useCellSelectionDomain,
 } from "@/features/cell-selection";
-import { resolveDateViewRange, type TableViewState } from "@/features/menu";
+import {
+  createTableViewState,
+  resolveDateViewRange,
+  type TableViewState,
+} from "@/features/menu";
 import { pruneRowSelection } from "@/features/row-selection";
 import type { _TableInstance } from "@/features/types";
 import type { ColumnDefs, ColumnInfo, Row } from "@/lib/types";
@@ -69,30 +73,19 @@ type UseTableViewOptions<TPlugins extends CellPlugin[]> =
     plugins: Entity<TPlugins[number]>;
   };
 
-const DEFAULT_VIEW_STATE = {
-  locked: false,
-  layout: "table",
-  rowView: "side",
-  openedRowId: null,
-  dateView: {
-    range: "monthly",
-    datePropertyId: null,
-  },
-  mapView: { locationPropertyId: null },
-} satisfies TableViewState;
-
 function resolveViewState(view?: PartialTableViewState): TableViewState {
+  const defaults = createTableViewState(view?.layout);
   const pluginMethods = createPluginMethodState();
-  const layout = view?.layout ?? DEFAULT_VIEW_STATE.layout;
-  const dateView = { ...DEFAULT_VIEW_STATE.dateView, ...view?.dateView };
+  const dateView = { ...defaults.dateView, ...view?.dateView };
   return {
-    ...DEFAULT_VIEW_STATE,
+    ...defaults,
     ...view,
+    layout: defaults.layout,
     dateView: {
       ...dateView,
-      range: resolveDateViewRange(layout, dateView.range),
+      range: resolveDateViewRange(defaults.layout, dateView.range),
     },
-    mapView: { ...DEFAULT_VIEW_STATE.mapView, ...view?.mapView },
+    mapView: { ...defaults.mapView, ...view?.mapView },
     pluginMethods: {
       ...pluginMethods,
       ...view?.pluginMethods,

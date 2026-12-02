@@ -196,7 +196,7 @@ function TableHeaderRowContent() {
 function HeaderTypesMenu() {
   const [query, setQuery] = useState("");
   return (
-    <DropdownMenuFilter value={query} onValueChange={setQuery}>
+    <DropdownMenuFilter onValueChange={setQuery}>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -227,7 +227,7 @@ function HeaderPropsMenu() {
   const actionsRef: React.ComponentProps<typeof DropdownMenu>["actionsRef"] =
     React.useRef(null);
   return (
-    <DropdownMenuFilter value={query} onValueChange={setQuery} filter={null}>
+    <DropdownMenuFilter onValueChange={setQuery}>
       <DropdownMenu actionsRef={actionsRef}>
         <DropdownMenuTrigger
           render={

@@ -1,14 +1,19 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { atom, createStore, useAtomValue } from "jotai";
 import { BookTextIcon } from "lucide-react";
 
 import { Icon } from "@notion-kit/icons";
 import {
+  Database,
   DEFAULT_PLUGINS,
   person,
   photonPlaceSources,
-  TableView,
+  type DatabaseTableAction,
+  type DatabaseUpdate,
+  type DataResourceAction,
+  type PropertiesResourceAction,
 } from "@notion-kit/table-view";
 import {
   Button,
@@ -19,13 +24,55 @@ import {
 
 import { ViewHistory } from "@/components/view-history";
 import { systemAccount, useVisitorAccount } from "@/lib/accounts";
+import { defaultDatabase, TASKS_SOURCE_ID } from "@/lib/database";
 import { useTableWithEditLogs } from "@/lib/use-table-with-edit-logs";
 
 import "@/lib/maplibre-worker";
 
+const databaseAtom = atom(defaultDatabase);
+
+function isDataAction(
+  action: DatabaseTableAction,
+): action is DataResourceAction {
+  return action.type.startsWith("data.");
+}
+
+function isPropertiesAction(
+  action: DatabaseTableAction,
+): action is PropertiesResourceAction {
+  return action.type.startsWith("properties.");
+}
+
 export default function Page() {
-  const { onSortingChange, onGroupingChange, ...table } =
-    useTableWithEditLogs();
+  const [databaseStore] = useState(createStore);
+  const database = useAtomValue(databaseAtom, { store: databaseStore });
+  const {
+    onSortingChange,
+    onGroupingChange,
+    onDataChange,
+    onPropertiesChange,
+    onViewChange,
+    fetchTableEditLogs,
+    fetchRowEditLogs,
+  } = useTableWithEditLogs();
+  const onDatabaseChange = (update: DatabaseUpdate) => {
+    const change = update(databaseStore.get(databaseAtom));
+    if (!change) return;
+    const { next, action } = change;
+    databaseStore.set(databaseAtom, next);
+    if (action.type !== "database.table.change") return;
+    const { dataSourceId, viewId, action: tableAction } = action.payload;
+    if (dataSourceId !== TASKS_SOURCE_ID) return;
+    const source = next.dataSources.find(({ id }) => id === dataSourceId)!;
+    if (isDataAction(tableAction)) {
+      onDataChange({ next: source.data, action: tableAction });
+    } else if (isPropertiesAction(tableAction)) {
+      onPropertiesChange({ next: source.properties, action: tableAction });
+    } else {
+      const view = next.views.find(({ id }) => id === viewId)!;
+      onViewChange({ next: view.view, action: tableAction });
+    }
+  };
   const visitor = useVisitorAccount();
   const plugins = useMemo(
     () => ({
@@ -56,7 +103,10 @@ export default function Page() {
       <main className="relative flex h-screen w-screen flex-col items-center justify-center gap-10 bg-main p-10">
         <div className="absolute top-10 right-10 z-10 flex items-center gap-2">
           <Tooltip description="Change theme">
-            <ThemeToggle />
+            {/* The toggle's sun/moon icons use fill, unlike the stroked lucide icons. */}
+            <span className="flex [&_svg]:fill-current">
+              <ThemeToggle />
+            </span>
           </Tooltip>
           <Tooltip description="View documentation">
             <Button
@@ -77,11 +127,14 @@ export default function Page() {
             </Button>
           </Tooltip>
         </div>
-        <div className="text-3xl text-primary">Notion Clone - Table View</div>
+        <div className="text-3xl text-primary">Notion Clone - Database</div>
         <div className="relative flex max-h-150 w-screen grow flex-col justify-center">
           <div className="h-full shrink-0 overflow-auto">
-            <TableView
-              {...table}
+            <Database
+              database={database}
+              onDatabaseChange={onDatabaseChange}
+              fetchTableEditLogs={fetchTableEditLogs}
+              fetchRowEditLogs={fetchRowEditLogs}
               plugins={plugins}
               propertySources={propertySources}
             >
@@ -89,7 +142,7 @@ export default function Page() {
                 onSortingChange={onSortingChange}
                 onGroupingChange={onGroupingChange}
               />
-            </TableView>
+            </Database>
           </div>
         </div>
       </main>

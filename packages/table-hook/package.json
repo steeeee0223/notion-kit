@@ -57,6 +57,7 @@
     "@tanstack/react-table": "catalog:ui",
     "@tanstack/table-core": "9.3.1",
     "date-fns": "catalog:fns",
+    "jotai": "catalog:ui",
     "uuid": "catalog:uuid",
     "zod": "catalog:"
   },

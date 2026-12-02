@@ -17,6 +17,8 @@ import {
 } from "@notion-kit/ui/primitives";
 
 import { LayoutIcon, MenuHeader } from "@/common";
+import { useDatabaseCtx } from "@/database/database-context";
+import { ViewMeta } from "@/database/view-meta";
 import { useEditLog } from "@/edit-log/edit-log-provider";
 import {
   FILTER_MENU_TOOLBAR_TRIGGER_ID,
@@ -31,6 +33,7 @@ import { LayoutMenu } from "./layout-menu";
 import { PropsMenu } from "./props-menu";
 import { SelectGroupMenu } from "./select-group-menu";
 import { SortMenu } from "./sort-menu";
+import { SourceMenu } from "./source-menu";
 import { TypesMenu } from "./types-menu";
 
 interface TableViewMenuProps {
@@ -60,51 +63,46 @@ function TableViewMenuRootContent({
 }: TableViewMenuRootProps) {
   const { table } = useTableViewCtx();
   const menu = table.getTableMenuState();
-  const [search, setSearch] = useState({
-    page: menu.page,
-    id: menu.id,
-    query: "",
-  });
-  let query = search.query;
-  if (search.page !== menu.page || search.id !== menu.id) {
-    query = "";
-    setSearch({ page: menu.page, id: menu.id, query });
-  }
-  const searchable =
-    menu.page === TableViewMenuPage.Props ||
-    menu.page === TableViewMenuPage.CreateProp ||
-    menu.page === TableViewMenuPage.ChangePropType ||
-    menu.page === TableViewMenuPage.SelectGroupBy;
-  const needsQuery =
+  const observeQuery =
     menu.page === TableViewMenuPage.Props ||
     menu.page === TableViewMenuPage.CreateProp;
-  const root = (
+  const searchable =
+    observeQuery ||
+    menu.page === TableViewMenuPage.ChangePropType ||
+    menu.page === TableViewMenuPage.SelectGroupBy ||
+    menu.page === TableViewMenuPage.Source;
+  const renderRoot = (query: string) => (
     <DropdownMenu
       {...props}
       open={menu.open}
       onOpenChange={(open) => {
-        if (!open) setSearch({ page: menu.page, id: menu.id, query: "" });
         table.setTableMenuState({ open, page: open ? menu.page : null });
       }}
     >
       {children(query)}
     </DropdownMenu>
   );
+  const key = `${menu.page}:${menu.id ?? ""}`;
+  if (observeQuery) {
+    return <TableViewMenuSearch key={key}>{renderRoot}</TableViewMenuSearch>;
+  }
   return searchable ? (
-    <DropdownMenuFilter
-      key={`${menu.page}:${menu.id ?? ""}`}
-      value={needsQuery ? query : undefined}
-      onValueChange={
-        needsQuery
-          ? (query) => setSearch({ page: menu.page, id: menu.id, query })
-          : undefined
-      }
-      filter={menu.page === TableViewMenuPage.Props ? null : undefined}
-    >
-      {root}
-    </DropdownMenuFilter>
+    <DropdownMenuFilter key={key}>{renderRoot("")}</DropdownMenuFilter>
   ) : (
-    root
+    renderRoot("")
+  );
+}
+
+function TableViewMenuSearch({
+  children,
+}: {
+  children: TableViewMenuRootProps["children"];
+}) {
+  const [query, setQuery] = useState("");
+  return (
+    <DropdownMenuFilter onValueChange={setQuery}>
+      {children(query)}
+    </DropdownMenuFilter>
   );
 }
 
@@ -169,6 +167,8 @@ function TableViewMenuContent({ query, ...props }: TableViewMenuProps) {
       return <SelectGroupMenu />;
     case TableViewMenuPage.EditGroupBy:
       return <EditGroupMenu />;
+    case TableViewMenuPage.Source:
+      return <SourceMenu />;
     default:
       return <TableMenu {...props} />;
   }
@@ -180,7 +180,8 @@ function TableMenu({
   const { filterMenu } = useMenuCoordinator();
   const { canViewTableLogs, openTableLog } = useEditLog();
 
-  const { table } = useTableViewCtx();
+  const { table, propertySources } = useTableViewCtx();
+  const database = useDatabaseCtx();
   const { locked, layout } = table.getTableGlobalState();
   const groupedColumn = table.getGroupedColumnInfo();
   const filterCount = countFilterRules(table.getFilters());
@@ -191,6 +192,9 @@ function TableMenu({
   return (
     <>
       <MenuHeader id="view-settings" title="View Settings" />
+      {database?.canEdit && (
+        <ViewMeta database={database} view={database.activeView} />
+      )}
       <DropdownMenuGroup>
         <DropdownMenuItem
           closeOnClick={false}
@@ -235,6 +239,17 @@ function TableMenu({
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <DropdownMenuLabel title="Data source settings" />
+        <DropdownMenuItem
+          closeOnClick={false}
+          icon={<Icon.PathRoundEnds />}
+          label="Source"
+          disabled={!database}
+          onClick={() => openMenu(TableViewMenuPage.Source)}
+        >
+          <MenuItemSelect>
+            {database?.activeDataSource.name ?? propertySources?.databaseName}
+          </MenuItemSelect>
+        </DropdownMenuItem>
         <DropdownMenuItem
           closeOnClick={false}
           icon={<Icon.Sliders />}

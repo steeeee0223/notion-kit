@@ -70,9 +70,9 @@ describe("PropsMenu", () => {
     await properties.search("nonexistent");
 
     expect(properties.noResults()).toBeVisible();
-    expect(properties.queryGroupHeader()).not.toBeInTheDocument();
-    expect(properties.newPropertyItem()).toBeVisible();
-    expect(properties.helpItem()).toBeVisible();
+    expect(properties.noResults()).toHaveTextContent("No results");
+    expect(properties.queryGroupHeader()).not.toBeVisible();
+    expect(properties.queryItem("New property")).not.toBeInTheDocument();
   });
 
   it("PropertiesMenu_ClearSearch_RestoresPropertiesWithoutClosing", async () => {
@@ -87,7 +87,7 @@ describe("PropsMenu", () => {
 
   it("PropertiesMenu_NavigateBetweenSearchPages_ResetsQueryAndKeepsHostOpen", async () => {
     const { properties } = await openPropertiesMenu();
-    await properties.search("Name");
+    await properties.search("New property");
     const types = await properties.openNewProperty();
     expect(types.searchInput()).toHaveValue("");
     const next = await types.backToProperties();

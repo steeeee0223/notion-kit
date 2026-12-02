@@ -1,166 +1,111 @@
 ---
-title: Creating a Cell Plugin
-description: Build a custom property type for Table View.
+title: Create a cell plugin
+description: Add an Effort property that stores and edits a task's size.
 ---
 
-A custom property has two parts: a pure data plugin and a matching UI adapter.
-The data plugin defines storage and table behavior; the UI adapter renders and
-edits the property.
+## Define the data plugin
 
-## Create a Tag plugin
-
-### Define the plugin
+In `effort-plugin.tsx`, define the stored value and how Table View converts it.
+Use the plugin ID as the property's `type`.
 
 ```tsx
 import type { CellPlugin } from "@notion-kit/table-hook/plugins";
-import { createCompareFn } from "@notion-kit/table-hook/plugins";
-import type {
-  BulkEditorProps,
-  CellProps,
-  TableUiPlugin,
-} from "@notion-kit/table-view";
 
-type TagData = string[];
-type TagConfig = { options: string[] };
-type TagPlugin = CellPlugin<"tag", TagData, TagConfig>;
+type Effort = "Small" | "Large";
+type EffortPlugin = CellPlugin<"effort", Effort, undefined>;
 
-const TagIcon = <span aria-hidden>🏷️</span>;
+export const effort: EffortPlugin = {
+  id: "effort",
+  default: { data: "Small", config: undefined },
+  fromValue: (value) => (value === "Large" ? "Large" : "Small"),
+  toValue: (data) => data,
+  toTextValue: (data) => data,
+  isEmpty: () => false,
+  canGroup: false,
+};
+```
 
-function TagCell({ cell }: CellProps) {
-  const data = cell.getData<TagPlugin>();
-  const config = cell.getInfo().config as TagConfig;
+## Add a UI adapter
+
+In the same file, add an adapter with the same ID. Read the value with
+`cell.getData()` and commit edits with `cell.update()`. Show the value directly
+when the view is locked.
+
+```tsx
+import { Icon } from "@notion-kit/icons";
+import type { CellProps, TableUiPlugin } from "@notion-kit/table-view";
+import { Button } from "@notion-kit/ui/primitives";
+
+function EffortCell({ cell }: CellProps) {
+  const value = cell.getData<EffortPlugin>();
+
+  if (cell.getContext().table.getTableGlobalState().locked) return value;
 
   return (
-    <div>
-      <span>{data.join(", ") || "—"}</span>
-      {config.options.map((tag) => {
-        const selected = data.includes(tag);
-
-        return (
-          <button
-            key={tag}
-            type="button"
-            aria-pressed={selected}
-            onClick={() =>
-              cell.update<TagPlugin>(
-                selected
-                  ? data.filter((value) => value !== tag)
-                  : [...data, tag],
-              )
-            }
-          >
-            {tag}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function ClearTags({ column }: BulkEditorProps) {
-  return (
-    <button
-      type="button"
+    <Button
+      size="sm"
+      aria-label="Toggle effort"
+      aria-pressed={value === "Large"}
       onClick={() =>
-        column.updateCells<TagPlugin>(column.getSelectedRowIds(), [])
+        cell.update<EffortPlugin>(value === "Small" ? "Large" : "Small")
       }
     >
-      Clear selected tags
-    </button>
+      {value}
+    </Button>
   );
 }
 
-export const tagPlugin: TagPlugin = {
-  id: "tag",
-  default: {
-    config: { options: [] },
-    data: [],
-  },
-  fromValue: (value) =>
-    typeof value === "string"
-      ? value
-          .split(",")
-          .map((tag) => tag.trim())
-          .filter(Boolean)
-      : [],
-  toValue: (data) => data.join(", "),
-  isEmpty: (data) => data.length === 0,
-  toTextValue: (data) => data.join(", "),
-  compare: createCompareFn<TagPlugin>((a, b) =>
-    a.join(", ").localeCompare(b.join(", ")),
-  ),
-};
+const icon = <Icon.Star />;
 
-export const tagPluginUi: TableUiPlugin<typeof tagPlugin> = {
-  id: "tag",
-  meta: {
-    name: "Tag",
-    desc: "A multi-select tag property",
-    icon: TagIcon,
-  },
-  default: { name: "Tags", icon: TagIcon },
-  renderCell: (props) => <TagCell {...props} />,
-  renderBulkEditor: (props) => <ClearTags {...props} />,
+export const effortUi: TableUiPlugin<EffortPlugin> = {
+  id: "effort",
+  meta: { name: "Effort", desc: "Task size", icon },
+  default: { name: "Effort", icon },
+  renderCell: (props) => <EffortCell {...props} />,
   renderGroupingValue: () => null,
 };
 ```
 
-`renderCell` receives only a TanStack cell instance. Its `getData()`,
-`getInfo()`, `getTextValue()`, and `update()` APIs provide the value and
-mutation behavior required by the renderer. `renderBulkEditor` is optional;
-including it makes the property available in the bulk-edit bar. Its column
-instance exposes `getSelectedRowIds()` and `updateCells()` for bulk changes.
+## Register the plugin
 
-### Register the plugin
-
-Add the plugin to the list passed to `TableView`, then include a matching
-property in the table data.
+Keep the built-in plugins and append the new pair. Add an `"effort"` property
+to make it available in the table.
 
 ```tsx
-import type { ColumnDefs, Row } from "@notion-kit/table-hook";
 import { DEFAULT_PLUGINS, TableView } from "@notion-kit/table-view";
 
-import { tagPlugin, tagPluginUi } from "./tag-plugin";
+import { effort, effortUi } from "./effort-plugin";
 
 const plugins = {
-  data: [...DEFAULT_PLUGINS.data, tagPlugin],
-  ui: [...DEFAULT_PLUGINS.ui, tagPluginUi],
+  data: [...DEFAULT_PLUGINS.data, effort],
+  ui: [...DEFAULT_PLUGINS.ui, effortUi],
 };
 
-const properties: ColumnDefs<typeof plugins.data> = [
-  { id: "name", name: "Name", type: "title" },
-  {
-    id: "tags",
-    name: "Tags",
-    type: "tag",
-    config: { options: ["Bug", "Feature"] },
-  },
-];
-
 const now = Date.now();
-const data: Row<typeof plugins.data>[] = [
-  {
-    id: "task-1",
-    createdAt: now,
-    lastEditedAt: now,
-    properties: {
-      name: { id: "task-1-name", value: "Ship Table View" },
-      tags: { id: "task-1-tags", value: ["Feature"] },
-    },
-  },
-];
 
-export function DatabaseView() {
+export function Tasks() {
   return (
     <TableView
       plugins={plugins}
-      defaultProperties={properties}
-      defaultData={data}
+      defaultProperties={[
+        { id: "name", name: "Task", type: "title" },
+        { id: "size", name: "Effort", type: "effort" },
+      ]}
+      defaultData={[
+        {
+          id: "task-1",
+          createdAt: now,
+          lastEditedAt: now,
+          properties: {
+            name: { id: "task-1-name", value: "Review the design" },
+            size: { id: "task-1-size", value: "Small" },
+          },
+        },
+      ]}
     />
   );
 }
 ```
 
-Add `renderConfigMenu` when users need to edit the property configuration, and
-add sorting, grouping, or counting methods only when the property needs those
-capabilities.
+See [Cell plugins](/docs/blocks/table-view/cell-plugins) for filtering,
+bulk editing, and other optional hooks.

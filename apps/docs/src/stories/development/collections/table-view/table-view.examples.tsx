@@ -7,7 +7,7 @@ import type { ColumnDefs, DefaultPlugins, Row } from "@notion-kit/table-view";
 import { Database, mockData, mockEditLogs, mockProps } from "./database";
 
 const ExampleLayout = ({ children }: { children: ReactNode }) => (
-  <div className="py-24">
+  <div className="w-full min-w-0 py-24">
     <p className="mb-3 px-24 text-sm text-secondary">
       Edit logs show static sample history. New edits do not add log entries.
     </p>

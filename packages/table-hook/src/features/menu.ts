@@ -26,6 +26,7 @@ export enum TableViewMenuPage {
   ChangePropType,
   EditGroupBy,
   SelectGroupBy,
+  Source,
 }
 
 export interface TableMenuState {
@@ -35,29 +36,22 @@ export interface TableMenuState {
   data?: Record<string, unknown>;
 }
 
-export type LayoutType =
-  | "table"
-  | "board"
-  | "timeline"
-  | "calendar"
-  | "list"
-  | "gallery"
-  | "chart"
-  | "map";
+export const LAYOUT_LABELS = {
+  table: "Table",
+  board: "Board",
+  timeline: "Timeline",
+  calendar: "Calendar",
+  list: "List",
+  gallery: "Gallery",
+  chart: "Chart",
+  map: "Map",
+};
 
-export const LAYOUT_OPTIONS: {
-  label: string;
-  value: LayoutType;
-}[] = [
-  { label: "Table", value: "table" },
-  { label: "Board", value: "board" },
-  { label: "Timeline", value: "timeline" },
-  { label: "Calendar", value: "calendar" },
-  { label: "List", value: "list" },
-  { label: "Gallery", value: "gallery" },
-  { label: "Chart", value: "chart" },
-  { label: "Map", value: "map" },
-];
+export type LayoutType = keyof typeof LAYOUT_LABELS;
+
+export const LAYOUT_OPTIONS = Object.entries(LAYOUT_LABELS).map(
+  ([value, label]) => ({ label, value: value as LayoutType }),
+);
 
 export type RowViewType = "center" | "side" | "full";
 
@@ -92,6 +86,17 @@ export interface TableViewState {
   mapView?: MapViewState;
   pluginMethods?: Partial<PluginMethodState>;
   filters?: TableFilterState;
+}
+
+export function createTableViewState(layout: LayoutType = "table") {
+  return {
+    locked: false,
+    layout,
+    rowView: "side",
+    openedRowId: null,
+    dateView: { range: "monthly", datePropertyId: null },
+    mapView: { locationPropertyId: null },
+  } satisfies TableViewState;
 }
 
 export type TableGlobalState = TableViewState;
@@ -144,14 +149,7 @@ export const TableMenuFeature: TableFeature = {
   getInitialState: (state): TableMenuTableState => {
     return {
       menu: { open: false, page: null },
-      tableGlobal: {
-        locked: false,
-        layout: "table",
-        rowView: "side",
-        openedRowId: null,
-        dateView: { range: "monthly", datePropertyId: null },
-        mapView: { locationPropertyId: null },
-      },
+      tableGlobal: createTableViewState(),
       ...state,
     };
   },

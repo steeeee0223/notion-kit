@@ -40,7 +40,7 @@ function ToolbarContent({ className }: ToolbarProps) {
   const { filterMenu, sortMenu } = useMenuCoordinator();
 
   return (
-    <div className={cn("flex items-center justify-end gap-0.5", className)}>
+    <div className={cn("flex items-center gap-0.5", className)}>
       <MissingValueRows />
       <TooltipPreset description="Filter" side="top">
         <PopoverTrigger
@@ -164,13 +164,14 @@ interface ToolbarItemProps {
   label: string;
 }
 
+/** Placeholder actions that give way first in narrow containers. */
 function ToolbarItem({ icon, label }: ToolbarItemProps) {
   return (
     <TooltipPreset description={label} side="top">
       <Button
         variant="nav-icon"
         aria-label={label}
-        className="[&_svg]:fill-current"
+        className="@max-md/toolbar:hidden [&_svg]:fill-current"
       >
         {icon}
       </Button>

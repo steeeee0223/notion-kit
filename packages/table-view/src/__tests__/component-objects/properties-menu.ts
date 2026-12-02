@@ -28,7 +28,7 @@ export class PropertiesMenuObject extends MenuSurfaceObject {
   }
 
   noResults() {
-    return within(this.root).getByText("No results");
+    return within(this.root).getByRole("status");
   }
   queryGroupHeader() {
     return within(this.root).queryByText("Properties", { selector: "div" });
