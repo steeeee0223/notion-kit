@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent, {
   PointerEventsCheckLevel,
@@ -13,6 +13,7 @@ import {
 } from "@notion-kit/table-hook";
 
 import { MenuSurfaceObject } from "@/__tests__/component-objects/menu-surface";
+import { RelatedToMenuObject } from "@/__tests__/component-objects/relation-menus";
 import { renderTableView } from "@/__tests__/component-objects/render-table-view";
 import { TableViewObject } from "@/__tests__/component-objects/table-view";
 import { ViewsMenuObject } from "@/__tests__/component-objects/views-menu";
@@ -74,6 +75,8 @@ function renderDatabase({
   });
   function ControlledDatabase() {
     const [database, setDatabase] = useState(createDatabase);
+    // One event can send several updates; each applies to the latest result.
+    const latest = useRef(database);
     return (
       <Database
         database={database}
@@ -81,8 +84,9 @@ function renderDatabase({
           readOnly
             ? undefined
             : (update) => {
-                const change = update(database);
+                const change = update(latest.current);
                 if (!change) return;
+                latest.current = change.next;
                 setDatabase(change.next);
                 onDatabaseChange?.(change);
               }
@@ -306,5 +310,40 @@ describe("standalone TableView", () => {
 
     expect(settings.item(/Source/)).toHaveAttribute("aria-disabled", "true");
     expect(settings.item(/Source/)).toHaveTextContent("Tasks");
+  });
+
+  it("relates rows to another data source of the same database", async () => {
+    const onDatabaseChange = vi.fn();
+    const tableView = renderDatabase({ onDatabaseChange });
+    const settings = await tableView.openViewSettings();
+    const properties = await settings.openProperties();
+    const types = await properties.openNewProperty();
+    await tableView.user.click(types.type("Relation"));
+    const relatedTo = await RelatedToMenuObject.find(tableView.user);
+    expect(relatedTo.dataSources("Suggested")).toEqual(["Tasks", "Notes"]);
+
+    const newRelation = await relatedTo.choose("Notes");
+    await newRelation.add();
+    await tableView.clickOutside();
+    const relation = (
+      onDatabaseChange.mock.lastCall?.[0] as { next: DatabaseState }
+    ).next.dataSources[0]!.properties.find(({ name }) => name === "Notes");
+    expect(relation?.config).toMatchObject({ databaseId: "notes" });
+
+    await tableView.user.click(
+      within(tableView.propertyCell("Task 1", relation!.id)).getByRole(
+        "button",
+      ),
+    );
+    await tableView.user.click(
+      await screen.findByRole("option", { name: "Note A" }),
+    );
+    await tableView.clickOutside();
+
+    expect(
+      within(tableView.propertyCell("Task 1", relation!.id)).getByText(
+        "Note A",
+      ),
+    ).toBeVisible();
   });
 });

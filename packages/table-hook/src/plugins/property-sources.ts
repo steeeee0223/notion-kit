@@ -1,3 +1,5 @@
+import type { IconData } from "@notion-kit/ui/icon-block";
+
 import type { PropertyReference } from "@/lib/property-reference";
 import type { ColumnDefs, Row } from "@/lib/types";
 
@@ -6,6 +8,7 @@ import type { LocationValue } from "./location";
 export interface RelatedDatabase {
   id: string;
   name: string;
+  icon?: IconData | null;
   properties: ColumnDefs;
   rows: readonly Row[];
   getRowUrl?: (rowId: string) => string;
