@@ -36,7 +36,7 @@
     "@react-router/node": "^8.5.3",
     "@react-router/serve": "^8.5.3",
     "@stripe/stripe-js": "catalog:stripe",
-    "fumadocs-core": "^16.19.7",
+    "fumadocs-core": "^16.19.11",
     "fumadocs-mdx": "^15.6.4",
     "fumadocs-ui": "^16.19.7",
     "isbot": "^5.2.4",
