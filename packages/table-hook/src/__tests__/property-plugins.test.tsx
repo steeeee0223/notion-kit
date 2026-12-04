@@ -1,7 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { appendFilterNode, createFilterRule } from "@/features";
 import type { ColumnDefs, Row } from "@/lib/types";
 import { arrayToEntity } from "@/lib/utils";
 import {
@@ -12,10 +11,8 @@ import {
   number,
   person,
   relation,
-  rollup,
   title,
   type RelationConfig,
-  type RollupConfig,
 } from "@/plugins";
 import type { TablePropertySources } from "@/plugins/property-sources";
 import {
@@ -34,7 +31,6 @@ const plugins = arrayToEntity([
   lastEditedBy(),
   location(),
   relation(),
-  rollup(),
 ]);
 
 function row(
@@ -81,21 +77,6 @@ const idProperty = {
 };
 const ada = { id: "ada", name: "Ada Lovelace" };
 const grace = { id: "grace", name: "Grace Hopper" };
-
-const sumConfig = {
-  relationPropertyId: "related",
-  targetPropertyId: "price",
-  calculation: "sum",
-  format: "number",
-  round: "default",
-} satisfies RollupConfig;
-
-const rollupProperty = {
-  id: "total",
-  name: "Total",
-  type: "rollup",
-  config: sumConfig,
-};
 
 const relationProperty = {
   id: "related",
@@ -294,11 +275,10 @@ describe("New table property plugins", () => {
     expect(allocateRowNumber).toHaveBeenCalledTimes(1);
   });
 
-  it("synchronizes self-relations, recomputes rollups on target edits, and filters lists by the target operator", () => {
+  it("synchronizes both sides of a self-relation", () => {
     const { table } = renderProperties(
       [
         { id: "title", name: "Name", type: "title" },
-        { id: "price", name: "Price", type: "number" },
         relationProperty,
         {
           id: "reverse",
@@ -310,12 +290,8 @@ describe("New table property plugins", () => {
             reciprocalPropertyId: "related",
           } satisfies RelationConfig,
         },
-        rollupProperty,
       ],
-      [
-        row("source", { title: "Order" }),
-        row("target", { title: "Item", price: "18" }),
-      ],
+      [row("source", { title: "Order" }), row("target", { title: "Item" })],
     );
 
     act(() =>
@@ -326,36 +302,8 @@ describe("New table property plugins", () => {
     expect(table.getCell("reverse", "target").value).toEqual([
       { id: "source", name: "Order" },
     ]);
-    expect(table.getCell("total", "source").value).toMatchObject({
-      kind: "number",
-      value: 18,
-    });
-    act(() => table.getColumn("price")?.updateCell("target", "25"));
-    expect(table.getCell("total", "source").value).toMatchObject({
-      kind: "number",
-      value: 25,
-    });
-
-    act(() =>
-      table
-        .getColumn("total")
-        ?.updateConfig({ ...sumConfig, calculation: "original" }),
-    );
-    expect(table.getColumn("total")?.getCanSort()).toBe(false);
-    act(() =>
-      table.setFilters(
-        appendFilterNode(undefined, "", {
-          ...createFilterRule("total", "list-any"),
-          value: { operator: "greater-than", value: 20 },
-        }),
-      ),
-    );
-    expect(table.getFilteredRowModel().rows.map(({ id }) => id)).toEqual([
-      "source",
-    ]);
     act(() => table.getColumn("related")?.updateCell("source", []));
     expect(table.getCell("reverse", "target").value).toEqual([]);
-    expect(table.getFilteredRowModel().rows).toHaveLength(0);
   });
 
   it("emits accepted cross-database changes and applies a reciprocal update only once", () => {

@@ -1,35 +1,21 @@
-import {
-  createContext,
-  use,
-  useCallback,
-  useMemo,
-  useRef,
-  useState,
-  type FocusEvent,
-  type KeyboardEvent,
-} from "react";
+import { useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { addDays, addMonths, addWeeks } from "date-fns";
 
 import { useInputField } from "@notion-kit/hooks";
 import {
-  getFilterOperators,
   getRelatedDatabase,
   getRelatedRowOptions,
-  getRollupTarget,
   updateFilterNode,
 } from "@notion-kit/table-hook";
 import type {
-  ColumnInfo,
   FilterGroup,
   FilterRule,
   FilterValue,
 } from "@notion-kit/table-hook";
-import { rollupListOperandSchema } from "@notion-kit/table-hook/plugins";
 import type {
   DateConfig,
   FilterOperandMetadata,
   PropertyReference,
-  RollupConfig,
   SelectConfig,
 } from "@notion-kit/table-hook/plugins";
 import {
@@ -77,17 +63,6 @@ import {
 } from "./utils";
 import type { FilterOption } from "./utils";
 
-const NestedOperandContext = createContext<{
-  property: ColumnInfo;
-  update: (value: FilterValue | undefined) => void;
-} | null>(null);
-
-function useOperandProperty(propertyId: string) {
-  const nested = use(NestedOperandContext);
-  const { table } = useTableViewCtx();
-  return nested?.property ?? table.getColumnInfo(propertyId);
-}
-
 export function OperandControl({
   rule,
   root,
@@ -95,25 +70,48 @@ export function OperandControl({
   rule: FilterRule;
   root: FilterGroup;
 }) {
-  const { table } = useTableViewCtx();
+  const { table, propertySources, local } = useRelatedDatabases();
   const property = table.getColumnInfo(rule.propertyId);
-  const operator = getFilterOperators(
-    table.getColumnPlugin(rule.propertyId),
-    property.config,
-  ).find(({ id }) => id === rule.operator);
+  const operator = table
+    .getColumnPlugin(rule.propertyId)
+    .filtering?.operators.find(({ id }) => id === rule.operator);
 
   if (!operator) return null;
 
+  const metadata = operator.operand;
+  const key = `${rule.id}:${rule.operator}:${operandDraftKey(
+    rule.value,
+    metadata,
+    property.config as DateConfig,
+  )}`;
+  if (metadata.kind === "option" && metadata.getOptions)
+    return (
+      <ReferenceOperand
+        key={key}
+        rule={rule}
+        root={root}
+        options={metadata.getOptions({
+          config: property.config,
+          sources: propertySources,
+          getRelatedRows: (databaseId) => {
+            const database = getRelatedDatabase(
+              databaseId,
+              local,
+              propertySources,
+            );
+            return database ? getRelatedRowOptions(database) : [];
+          },
+        })}
+        multiple={metadata.multiple}
+      />
+    );
+
   return (
     <OperandControlContent
-      key={`${rule.id}:${rule.operator}:${operandDraftKey(
-        rule.value,
-        operator.operand,
-        property.config as DateConfig,
-      )}`}
+      key={key}
       rule={rule}
       root={root}
-      metadata={operator.operand}
+      metadata={metadata}
     />
   );
 }
@@ -130,17 +128,7 @@ function OperandControlContent({
   switch (metadata.kind) {
     case "none":
       return null;
-    case "rollup-list":
-      return <RollupListOperand rule={rule} root={root} />;
     case "option":
-      if (metadata.getOptions)
-        return (
-          <ReferenceOptionsOperand
-            rule={rule}
-            root={root}
-            metadata={metadata}
-          />
-        );
       return (
         <OptionOperand rule={rule} root={root} multiple={metadata.multiple} />
       );
@@ -293,106 +281,6 @@ function getRelativeDateUnit(
     : "day";
 }
 
-function RollupListOperand({
-  rule,
-  root,
-}: {
-  rule: FilterRule;
-  root: FilterGroup;
-}) {
-  const { table, local, propertySources } = useRelatedDatabases();
-  const update = useFilterRuleUpdate(root, rule.id);
-  const config = table.getColumnInfo(rule.propertyId).config as RollupConfig;
-  const target = getRollupTarget(config, local, propertySources)?.property;
-  const plugin = target && table.atoms.cellPlugins.get()[target.type];
-  const property = useMemo(() => {
-    if (!target) return undefined;
-    const config: unknown = target.config ?? plugin?.default.config;
-    return { ...target, config };
-  }, [target, plugin]);
-  const operators = getFilterOperators(plugin, property?.config);
-  const { operand, nested } = useMemo(() => {
-    const parsed = rollupListOperandSchema.safeParse(rule.value);
-    if (!parsed.success || !property)
-      return { operand: undefined, nested: null };
-    const operand = parsed.data;
-    const operator = operand.operator;
-    return {
-      operand,
-      nested: {
-        property,
-        update: (value: FilterValue | undefined) =>
-          update(value === undefined ? { operator } : { operator, value }),
-      },
-    };
-  }, [property, rule.value, update]);
-  const selected = operators.find(({ id }) => id === operand?.operator);
-  if (!property) return null;
-  const items = operators.map(({ id, name }) => ({ value: id, label: name }));
-  return (
-    <>
-      <Select
-        items={items}
-        value={selected?.id ?? null}
-        onValueChange={(operator) => {
-          if (operator) update({ operator });
-        }}
-      >
-        <SelectTrigger aria-label="Related property operator">
-          <SelectValue placeholder="Operator" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            {items.map(({ value, label }) => (
-              <SelectItem key={value} value={value} label={label} />
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
-      {selected && (
-        <NestedOperandContext value={nested}>
-          <OperandControlContent
-            key={selected.id}
-            rule={{ ...rule, operator: selected.id, value: operand?.value }}
-            root={root}
-            metadata={selected.operand}
-          />
-        </NestedOperandContext>
-      )}
-    </>
-  );
-}
-
-function ReferenceOptionsOperand({
-  rule,
-  root,
-  metadata,
-}: {
-  rule: FilterRule;
-  root: FilterGroup;
-  metadata: Extract<FilterOperandMetadata, { kind: "option" }>;
-}) {
-  const { propertySources, local } = useRelatedDatabases();
-  const property = useOperandProperty(rule.propertyId);
-  const options =
-    metadata.getOptions?.({
-      config: property.config,
-      sources: propertySources,
-      getRelatedRows: (databaseId) => {
-        const database = getRelatedDatabase(databaseId, local, propertySources);
-        return database ? getRelatedRowOptions(database) : [];
-      },
-    }) ?? [];
-  return (
-    <ReferenceOperand
-      rule={rule}
-      root={root}
-      options={options}
-      multiple={metadata.multiple}
-    />
-  );
-}
-
 function ReferenceOperand({
   rule,
   root,
@@ -443,8 +331,9 @@ function OptionOperand({
   root: FilterGroup;
   multiple?: boolean;
 }) {
+  const { table } = useTableViewCtx();
   const updateRule = useFilterRuleUpdate(root, rule.id);
-  const property = useOperandProperty(rule.propertyId);
+  const property = table.getColumnInfo(rule.propertyId);
   const options = getFilterOptions(property.config as SelectConfig);
   const optionsByName = new Map(options.map((option) => [option.name, option]));
   const multipleValue =
@@ -646,8 +535,9 @@ function parseNumericDraft(value: string, relative: boolean) {
 }
 
 function DateOperand({ rule, root }: { rule: FilterRule; root: FilterGroup }) {
+  const { table } = useTableViewCtx();
   const updateRule = useFilterRuleUpdate(root, rule.id);
-  const property = useOperandProperty(rule.propertyId);
+  const property = table.getColumnInfo(rule.propertyId);
   const timeZone = getTimeZone(property.config as DateConfig);
   const [preset, setPreset] = useState<DatePreset | null>(
     getDatePreset(rule.value),
@@ -817,8 +707,9 @@ function DateRangeOperand({
   rule: FilterRule;
   root: FilterGroup;
 }) {
+  const { table } = useTableViewCtx();
   const updateRule = useFilterRuleUpdate(root, rule.id);
-  const property = useOperandProperty(rule.propertyId);
+  const property = table.getColumnInfo(rule.propertyId);
   const timeZone = getTimeZone(property.config as DateConfig);
   const authoritativeStart = formatDateValue(
     getRecordNumber(rule.value, "start"),
@@ -951,17 +842,12 @@ function DateRangeOperand({
 
 function useFilterRuleUpdate(root: FilterGroup, ruleId: string) {
   const { table } = useTableViewCtx();
-  const nested = use(NestedOperandContext);
-  const update = useCallback(
-    (value: FilterValue | undefined) => {
-      table.setFilters(
-        updateFilterNode(root, ruleId, (node) => {
-          if (node.kind !== "rule") return node;
-          return value === undefined ? omitRuleValue(node) : { ...node, value };
-        }),
-      );
-    },
-    [root, ruleId, table],
-  );
-  return nested?.update ?? update;
+
+  return (value: FilterValue | undefined) =>
+    table.setFilters(
+      updateFilterNode(root, ruleId, (node) => {
+        if (node.kind !== "rule") return node;
+        return value === undefined ? omitRuleValue(node) : { ...node, value };
+      }),
+    );
 }

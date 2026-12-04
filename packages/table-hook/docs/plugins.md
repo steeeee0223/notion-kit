@@ -194,14 +194,13 @@ application. Pass updated directory and database snapshots when source data
 changes. Cells, sorting, grouping, filters, and footer calculations read the
 same resolved row values.
 
-| Property                       | Stored data                                                 | Application input                                                         |
-| ------------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `id`                           | Immutable `Row.sequence` and a column `prefix`              | A persisted database-wide `allocateRowNumber` for shared or restored data |
-| `person`                       | An array of references with stable IDs                      | `people` supplies labels and avatars                                      |
-| `created-by`, `last-edited-by` | Optional row metadata                                       | `currentActor` supplies attribution for table edits                       |
-| `location`                     | Place name, address, and optional coordinates               | `searchLocations` and `reverseGeocode` supply place lookup                |
-| `relation`                     | An array of related row references                          | `databases` supplies available rows, properties, and their optional URLs  |
-| `rollup`                       | Relation, source property, and calculation in column config | The related database snapshot supplies the values                         |
+| Property                       | Stored data                                    | Application input                                                         |
+| ------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------- |
+| `id`                           | Immutable `Row.sequence` and a column `prefix` | A persisted database-wide `allocateRowNumber` for shared or restored data |
+| `person`                       | An array of references with stable IDs         | `people` supplies labels and avatars                                      |
+| `created-by`, `last-edited-by` | Optional row metadata                          | `currentActor` supplies attribution for table edits                       |
+| `location`                     | Place name, address, and optional coordinates  | `searchLocations` and `reverseGeocode` supply place lookup                |
+| `relation`                     | An array of related row references             | `databases` supplies available rows, properties, and their optional URLs  |
 
 Tables with the ID plugin can add one ID property or change an existing property
 to ID. An archived ID still counts toward the limit and can be restored.
@@ -236,9 +235,3 @@ updated snapshot. For cross-database creation, renaming, and removal, wire
 to the respective target resources. A one-page relation keeps the first link
 when a row is created with several initial links. In the editor, remove extra
 links before choosing a one-page limit.
-
-Rollups derive their result from relation references on each data refresh. The
-calculation picker lists the operations allowed by the target property type.
-Only numeric results can sort. List results use `Any`, `Every`, or `None` with an
-operator from the target property. The filter rule stores the inner operator ID
-and its JSON operand in `value`.

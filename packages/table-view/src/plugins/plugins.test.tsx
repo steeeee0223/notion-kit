@@ -34,7 +34,6 @@ describe("table-view plugin wrappers", () => {
       "last-edited-by",
       "location",
       "relation",
-      "rollup",
     ]);
   });
 
