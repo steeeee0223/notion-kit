@@ -37,6 +37,13 @@ export class CellEditorsObject {
     await this.option(name).click();
   }
 
+  /** Creates a row in the related data source from a relation cell */
+  async createRelatedRow(title: string) {
+    await this.open();
+    await this.combobox().fill(title);
+    await this.option(new RegExp(`^New ${title} in`)).click();
+  }
+
   async openOptionActions(name: string) {
     const option = this.option(name);
     await option.hover();

@@ -1,9 +1,6 @@
 import { useMemo } from "react";
 
-import {
-  referenceLabel,
-  type PropertyReference,
-} from "@notion-kit/table-hook/plugins";
+import type { PropertyReference } from "@notion-kit/table-hook/plugins";
 import {
   Avatar,
   AvatarFallback,
@@ -20,7 +17,29 @@ import {
   ComboboxValue,
 } from "@notion-kit/ui/primitives";
 
-import { PropertySearch } from "./property-cell";
+import { getReferenceColor, OptionTag } from "@/common";
+
+import { PropertyCellValues, PropertySearch } from "./property-cell";
+
+/**
+ * @summary People or related rows in a cell, shown like select options
+ */
+export function ReferenceTags({
+  references,
+  wrapped,
+}: {
+  references: readonly PropertyReference[];
+  wrapped?: boolean;
+}) {
+  if (references.length === 0) return null;
+  return (
+    <PropertyCellValues wrapped={wrapped}>
+      {references.map(({ id, name }) => (
+        <OptionTag key={id} name={name} color={getReferenceColor(name)} />
+      ))}
+    </PropertyCellValues>
+  );
+}
 
 export function ReferenceAvatar({
   reference,
@@ -31,7 +50,7 @@ export function ReferenceAvatar({
     <Avatar className="size-5">
       {reference.avatarUrl && <AvatarImage src={reference.avatarUrl} alt="" />}
       <AvatarFallback>
-        {referenceLabel(reference).slice(0, 1).toUpperCase()}
+        {reference.name.slice(0, 1).toUpperCase()}
       </AvatarFallback>
     </Avatar>
   );
@@ -64,7 +83,7 @@ export function ReferencePicker({
     () =>
       Combobox.createItems([...choices.values()], {
         getValue: ({ id }) => id,
-        getLabel: referenceLabel,
+        getLabel: ({ name }) => name,
       }),
     [choices],
   );
@@ -96,9 +115,7 @@ export function ReferencePicker({
                       {avatars && reference && (
                         <ReferenceAvatar reference={reference} />
                       )}
-                      <span className="truncate">
-                        {reference ? referenceLabel(reference) : id}
-                      </span>
+                      <span className="truncate">{reference?.name ?? id}</span>
                     </span>
                   </ComboboxChip>
                 );
@@ -117,7 +134,7 @@ export function ReferencePicker({
                 <ComboboxItem
                   key={item.id}
                   value={item.id}
-                  label={referenceLabel(item)}
+                  label={item.name}
                   icon={
                     avatars ? <ReferenceAvatar reference={item} /> : undefined
                   }

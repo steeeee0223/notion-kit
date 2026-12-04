@@ -11,18 +11,16 @@ import type { IconData } from "@notion-kit/ui/icon-block";
 
 import { pruneRowSelection } from "@/features/row-selection";
 import type { _TableInstance } from "@/features/types";
-import { createGroupId } from "@/features/utils";
+import { createGroupId, createTableRowProjector } from "@/features/utils";
 import type { Cell, Row } from "@/lib/types";
 import { getDefaultCell, insertAt } from "@/lib/utils";
 import type { PersonConfig } from "@/plugins/person";
 import type { TablePropertySources } from "@/plugins/property-sources";
 import { readReferences } from "@/plugins/references";
+import type { RelationConfig } from "@/plugins/relation";
 import type { DataResourceAction, ResourceChangeFn } from "@/table-contexts";
 import { createRuntimePluginMethodContext } from "@/table-contexts/plugin-method-context";
-import {
-  createRowProjector,
-  hasProjectedPropertyValue,
-} from "@/table-contexts/property-data";
+import { hasProjectedPropertyValue } from "@/table-contexts/property-data";
 
 export interface RowActionsOptions {
   propertySources?: TablePropertySources;
@@ -95,6 +93,17 @@ export interface RowActionsRowApi {
   getIsLastChild: () => boolean;
 }
 
+function normalizeRelation(value: unknown, config: RelationConfig) {
+  const references = readReferences(value);
+  return config.limit === "one"
+    ? references.slice(0, 1)
+    : [
+        ...new Map(
+          references.map((reference) => [reference.id, reference]),
+        ).values(),
+      ];
+}
+
 function getRowPosition(rows: Row[], rowId: string) {
   return rows.findIndex((row) => row.id === rowId);
 }
@@ -110,10 +119,7 @@ export const RowActionsFeature: TableFeature = {
         queueMicrotask(() => {
           const grouped = table.getGroupedColumnInfo();
           if (!grouped) return;
-          const projectRow = createRowProjector(
-            [grouped],
-            table.options.propertySources?.people,
-          );
+          const projectRow = createTableRowProjector(table, [grouped], rows);
           table._syncGroupingStateFromData(
             projectRow ? rows.map(projectRow) : rows,
           );
@@ -143,6 +149,8 @@ export const RowActionsFeature: TableFeature = {
     });
     const normalizeCellValue = (colId: string, value: unknown) => {
       const property = table.getColumnInfo(colId);
+      if (property.type === "relation")
+        return normalizeRelation(value, property.config as RelationConfig);
       if (
         property.type === "person" &&
         (property.config as PersonConfig | undefined)?.limit === "one"
@@ -168,13 +176,12 @@ export const RowActionsFeature: TableFeature = {
     /** Cell API */
     table.getCellValues = () =>
       table.getCoreRowModel().rows.map((row) => row.original);
-    table.getCell = (colId, rowId) => {
-      const cell = table.getRow(rowId).original.properties[colId];
-      if (!cell) {
-        throw new Error(`[TableView] Cell not found: ${rowId}, ${colId}`);
-      }
-      return cell;
-    };
+    table.getCell = (colId, rowId) =>
+      // Rows may lack cells, such as a row added to another data source.
+      table.getRow(rowId).original.properties[colId] ?? {
+        id: `${rowId}:${colId}`,
+        value: table.getColumnPlugin(colId).default.data,
+      };
     table.getTitleCell = (rowId) => {
       const colId = table.getTitleColumnId();
       const cells = table.getRow(rowId).original.properties;
@@ -462,9 +469,10 @@ export const RowActionsFeature: TableFeature = {
         info.config,
         table.options.weekStartsOn ?? 1,
       );
-      const projectRow = createRowProjector(
+      const projectRow = createTableRowProjector(
+        table,
         [info],
-        table.options.propertySources?.people,
+        table.options.data,
       );
       const getValue = (row: Row): unknown => {
         const cell = (projectRow?.(row) ?? row).properties[info.id];

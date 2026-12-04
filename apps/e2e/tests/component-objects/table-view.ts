@@ -10,7 +10,7 @@ import { RowActionsObject } from "./row-actions";
 import { SortMenuObject } from "./sort-menu";
 import { ViewSettingsMenuObject } from "./view-settings-menu";
 
-type TableMode = "controlled" | "uncontrolled";
+type TableMode = "controlled" | "uncontrolled" | "database";
 export type TableLayout = "table" | "list" | "board" | "timeline" | "calendar";
 
 function escapeRegExp(value: string) {
@@ -248,6 +248,19 @@ export class TableViewObject {
 
   cellEditor(rowName: AccessibleName, accessibleName: AccessibleName) {
     return new CellEditorsObject(this.page, this.cell(rowName, accessibleName));
+  }
+
+  propertyCellEditor(rowName: AccessibleName, propertyId: string) {
+    return new CellEditorsObject(
+      this.page,
+      this.propertyCell(rowName, propertyId).getByRole("button"),
+    );
+  }
+
+  viewTab(name: string) {
+    return this.page
+      .getByRole("tablist", { name: "Views" })
+      .getByRole("tab", { name, exact: true });
   }
 
   propertyCell(rowName: AccessibleName, propertyId: string) {

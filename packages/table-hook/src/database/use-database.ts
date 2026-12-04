@@ -17,6 +17,7 @@ import type {
   ViewResourceAction,
 } from "@/table-contexts/actions";
 
+import { syncTwoWayRelations } from "./two-way-relations";
 import type {
   DatabaseAction,
   DatabaseProps,
@@ -279,6 +280,49 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
     [canEdit, setActiveView, setDatabase],
   );
 
+  /** Adds a row with the title to a data source, such as the target of a relation, and returns its ID. */
+  const createDataSourceRow = useCallback(
+    (dataSourceId: string, title: string, actor?: Row["createdBy"]) => {
+      if (!canEdit) return undefined;
+      const rowId = v4();
+      setDatabase(
+        (prev) => ({
+          ...prev,
+          dataSources: prev.dataSources.map((dataSource) => {
+            const titleProperty = dataSource.properties.find(
+              ({ type, isDeleted }) => type === "title" && !isDeleted,
+            );
+            if (dataSource.id !== dataSourceId || !titleProperty)
+              return dataSource;
+            const now = Date.now();
+            const row = {
+              id: rowId,
+              createdAt: now,
+              lastEditedAt: now,
+              createdBy: actor,
+              lastEditedBy: actor,
+              properties: {
+                [titleProperty.id]: { id: v4(), value: title },
+              },
+            } as Row<TPlugins>;
+            return { ...dataSource, data: [...dataSource.data, row] };
+          }),
+        }),
+        (id, _, next) => ({
+          id,
+          type: "database.source.row.create",
+          payload: {
+            dataSourceId,
+            rowId,
+            nextPosition: findDataSource(next, dataSourceId).data.length - 1,
+          },
+        }),
+      );
+      return rowId;
+    },
+    [canEdit, setDatabase],
+  );
+
   const viewId = activeView.id;
   const dataSourceId = activeDataSource.id;
   const tableAction = useCallback(
@@ -295,18 +339,28 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
       action,
     }: ResourceChange<ColumnDefs<TPlugins>, PropertiesResourceAction>) =>
       setDatabase(
-        (prev) => setViewProperties(prev, viewId, next),
+        (prev) =>
+          syncTwoWayRelations(
+            prev,
+            setViewProperties(prev, viewId, next),
+            dataSourceId,
+          ),
         tableAction(action),
       ),
-    [setDatabase, tableAction, viewId],
+    [dataSourceId, setDatabase, tableAction, viewId],
   );
   const onDataChange = useCallback(
     ({ next, action }: ResourceChange<Row<TPlugins>[], DataResourceAction>) =>
       setDatabase(
-        (prev) => setViewData(prev, viewId, next),
+        (prev) =>
+          syncTwoWayRelations(
+            prev,
+            setViewData(prev, viewId, next),
+            dataSourceId,
+          ),
         tableAction(action),
       ),
-    [setDatabase, tableAction, viewId],
+    [dataSourceId, setDatabase, tableAction, viewId],
   );
   const onViewChange = useCallback(
     ({ next, action }: ResourceChange<TableViewState, ViewResourceAction>) =>
@@ -334,6 +388,7 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
     handleViewDragEnd,
     changeViewSource,
     createDataSource,
+    createDataSourceRow,
     table: {
       properties,
       data,

@@ -8,8 +8,11 @@ import {
   id,
   lastEditedBy,
   location,
+  number,
   person,
+  relation,
   title,
+  type RelationConfig,
 } from "@/plugins";
 import type { TablePropertySources } from "@/plugins/property-sources";
 import {
@@ -20,11 +23,13 @@ import {
 
 const plugins = arrayToEntity([
   title(),
+  number(),
   id(),
   person(),
   createdBy(),
   lastEditedBy(),
   location(),
+  relation(),
 ]);
 
 function row(
@@ -71,6 +76,17 @@ const idProperty = {
 };
 const ada = { id: "ada", name: "Ada Lovelace" };
 const grace = { id: "grace", name: "Grace Hopper" };
+
+const relationProperty = {
+  id: "related",
+  name: "Related",
+  type: "relation",
+  config: {
+    databaseId: "self",
+    limit: "unlimited",
+    reciprocalPropertyId: "reverse",
+  } satisfies RelationConfig,
+};
 
 describe("New table property plugins", () => {
   it("assigns IDs by creation order and never reuses a deleted row's sequence", () => {
@@ -159,6 +175,29 @@ describe("New table property plugins", () => {
     ]);
   });
 
+  it("applies the relation limit when creating a row with initial links", () => {
+    const { table } = renderProperties(
+      [{ ...relationProperty, config: { databaseId: "self", limit: "one" } }],
+      [row("first"), row("second")],
+    );
+
+    let id = "";
+    act(() => {
+      id = table.addRow({
+        initialValues: {
+          related: [
+            { id: "first", name: "First" },
+            { id: "second", name: "Second" },
+          ],
+        },
+      });
+    });
+
+    expect(table.getCell("related", id).value).toEqual([
+      { id: "first", name: "Untitled" },
+    ]);
+  });
+
   it("moves a row into a Person group using the current directory label", () => {
     const { table } = renderProperties(
       [{ id: "owner", name: "Owner", type: "person" }],
@@ -234,6 +273,37 @@ describe("New table property plugins", () => {
     });
     expect(allocateRowNumber).toHaveBeenCalledTimes(1);
   });
+
+  it("synchronizes both sides of a self-relation", () => {
+    const { table } = renderProperties(
+      [
+        { id: "title", name: "Name", type: "title" },
+        relationProperty,
+        {
+          id: "reverse",
+          name: "Referenced by",
+          type: "relation",
+          config: {
+            databaseId: "self",
+            limit: "unlimited",
+            reciprocalPropertyId: "related",
+          } satisfies RelationConfig,
+        },
+      ],
+      [row("source", { title: "Order" }), row("target", { title: "Item" })],
+    );
+
+    act(() =>
+      table
+        .getColumn("related")
+        ?.updateCell("source", [{ id: "target", name: "Item" }]),
+    );
+    expect(table.getCell("reverse", "target").value).toEqual([
+      { id: "source", name: "Order" },
+    ]);
+    act(() => table.getColumn("related")?.updateCell("source", []));
+    expect(table.getCell("reverse", "target").value).toEqual([]);
+  });
 });
 
 it("uses the Person creator default only when a new row has no explicit assignment", () => {
@@ -269,4 +339,20 @@ it("uses the Person creator default only when a new row has no explicit assignme
   expect(
     table.getCellValues().map((row): unknown => row.properties.owner?.value),
   ).toEqual([[ada], []]);
+});
+
+describe("rows without every cell", () => {
+  it("reads a missing cell as the property's default", () => {
+    // A row added to another data source lists only its title.
+    const { table } = renderProperties(
+      [
+        { id: "title", name: "Name", type: "title" },
+        { id: "points", name: "Points", type: "number" },
+      ],
+      [row("note", { title: "Brainstorm" })],
+    );
+
+    expect(table.getCell("points", "note").value).toBe(number().default.data);
+    expect(table.getCell("title", "note").value).toBe("Brainstorm");
+  });
 });

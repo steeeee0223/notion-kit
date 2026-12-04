@@ -20,6 +20,7 @@ import { LayoutIcon, MenuHeader } from "@/common";
 import { useDatabaseCtx } from "@/database/database-context";
 import { ViewMeta } from "@/database/view-meta";
 import { useEditLog } from "@/edit-log/edit-log-provider";
+import { isRelationTargetStep } from "@/plugins/relation/relation-menus";
 import {
   FILTER_MENU_TOOLBAR_TRIGGER_ID,
   useMenuCoordinator,
@@ -70,7 +71,8 @@ function TableViewMenuRootContent({
     observeQuery ||
     menu.page === TableViewMenuPage.ChangePropType ||
     menu.page === TableViewMenuPage.SelectGroupBy ||
-    menu.page === TableViewMenuPage.Source;
+    menu.page === TableViewMenuPage.Source ||
+    isRelationTargetStep(table, menu);
   const renderRoot = (query: string) => (
     <DropdownMenu
       {...props}
@@ -82,7 +84,7 @@ function TableViewMenuRootContent({
       {children(query)}
     </DropdownMenu>
   );
-  const key = `${menu.page}:${menu.id ?? ""}`;
+  const key = `${menu.page}:${menu.id ?? ""}:${searchable}`;
   if (observeQuery) {
     return <TableViewMenuSearch key={key}>{renderRoot}</TableViewMenuSearch>;
   }

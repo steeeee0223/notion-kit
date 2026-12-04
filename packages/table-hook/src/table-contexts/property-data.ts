@@ -1,7 +1,53 @@
 import type { ColumnInfo, Row } from "@/lib/types";
 import type { IdConfig } from "@/plugins/id";
-import type { TablePropertySources } from "@/plugins/property-sources";
+import type {
+  RelatedDatabase,
+  TablePropertySources,
+} from "@/plugins/property-sources";
 import { readReferences, type PropertyReference } from "@/plugins/references";
+import type { RelationConfig } from "@/plugins/relation";
+
+export function getLocalDatabaseId(sources?: TablePropertySources) {
+  return sources?.databaseId ?? "self";
+}
+
+export function getLocalDatabase(
+  sources: TablePropertySources | undefined,
+  properties: readonly ColumnInfo[],
+  rows: readonly Row[],
+): RelatedDatabase {
+  return {
+    id: getLocalDatabaseId(sources),
+    name: sources?.databaseName ?? "This table",
+    properties: [...properties],
+    rows,
+  };
+}
+
+export function getRelatedDatabase(
+  databaseId: string,
+  local: RelatedDatabase,
+  sources?: TablePropertySources,
+) {
+  return databaseId === local.id
+    ? local
+    : sources?.databases?.find((database) => database.id === databaseId);
+}
+
+export function getRelatedRowOptions(
+  database: RelatedDatabase,
+): PropertyReference[] {
+  const title = database.properties.find(
+    ({ type, isDeleted }) => type === "title" && !isDeleted,
+  );
+  return database.rows.map(({ id, properties }) => {
+    const name: unknown = title && properties[title.id]?.value;
+    return {
+      id,
+      name: (typeof name === "string" && name.trim()) || "Untitled",
+    };
+  });
+}
 
 export function nextRowSequence(rows: readonly Row[], minimum = 1) {
   return rows.reduce(
@@ -65,23 +111,51 @@ const projectedTypes = new Set([
   "created-by",
   "last-edited-by",
   "location",
+  "relation",
 ]);
 
 export function hasProjectedPropertyValue(type: string) {
   return projectedTypes.has(type);
 }
 
+export interface RowProjectionContext {
+  /** Every property of this table, used to resolve self relations. Defaults to the projected columns. */
+  columns?: readonly ColumnInfo[];
+  sources?: TablePropertySources;
+  /** Rows of this table, used to resolve self relations. */
+  rows?: readonly Row[];
+}
+
+/** Whether a relation links rows of this table, so projection reads its rows. */
+export function hasLocalRelation(
+  columns: readonly ColumnInfo[],
+  sources?: TablePropertySources,
+) {
+  const databaseId = getLocalDatabaseId(sources);
+  return columns.some(
+    ({ type, isDeleted, config }) =>
+      !isDeleted &&
+      type === "relation" &&
+      (config as RelationConfig).databaseId === databaseId,
+  );
+}
+
 export function createRowProjector<T extends Row = Row>(
   columns: readonly ColumnInfo[],
-  directory?: readonly PropertyReference[],
+  { columns: schema = columns, sources, rows = [] }: RowProjectionContext = {},
 ) {
   const properties = columns.filter(
     ({ type, isDeleted }) => !isDeleted && hasProjectedPropertyValue(type),
   );
   if (properties.length === 0) return undefined;
 
-  const people = new Map(directory?.map((person) => [person.id, person]));
+  const people = new Map(sources?.people?.map((person) => [person.id, person]));
   const cache = new WeakMap<T, T>();
+  const local = getLocalDatabase(sources, schema, rows);
+  const relatedRows = new Map<
+    RelatedDatabase,
+    Map<string, PropertyReference>
+  >();
   const resolve = (
     references: PropertyReference[],
     options: Map<string, PropertyReference>,
@@ -101,6 +175,21 @@ export function createRowProjector<T extends Row = Row>(
         return row.lastEditedBy ? resolve([row.lastEditedBy], people) : [];
       case "location":
         return data ?? null;
+      case "relation": {
+        const { databaseId } = property.config as RelationConfig;
+        const references = readReferences(data);
+        if (!references.length) return references;
+        const database = getRelatedDatabase(databaseId, local, sources);
+        if (!database) return references;
+        let options = relatedRows.get(database);
+        if (!options) {
+          options = new Map(
+            getRelatedRowOptions(database).map((option) => [option.id, option]),
+          );
+          relatedRows.set(database, options);
+        }
+        return resolve(references, options);
+      }
       default:
         return data;
     }

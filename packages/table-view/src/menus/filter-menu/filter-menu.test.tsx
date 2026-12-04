@@ -81,11 +81,7 @@ describe("FilterMenu", () => {
       children: <FilterMenu />,
     });
     const filter = tableView.filterMenu();
-    await tableView.user.click(
-      within(filter.rule("person")).getByRole("button", {
-        name: "Value select",
-      }),
-    );
+    await tableView.user.click(filter.selectOperand("person"));
     await tableView.user.click(
       await screen.findByRole("option", { name: "Ada" }),
     );
