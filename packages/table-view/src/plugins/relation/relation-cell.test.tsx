@@ -1,8 +1,11 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import type { Row } from "@notion-kit/table-hook";
-import type { RelationConfig } from "@notion-kit/table-hook/plugins";
+import type {
+  RelationConfig,
+  RollupConfig,
+} from "@notion-kit/table-hook/plugins";
 
 import { RelationEditorObject } from "@/__tests__/component-objects/relation-menus";
 import { renderTableView } from "@/__tests__/component-objects/render-table-view";
@@ -87,4 +90,62 @@ describe("relation cell editor", () => {
     ).not.toBeInTheDocument();
     expect(table.propertyCell("Order", "related")).toHaveTextContent(/^Hotel$/);
   });
+});
+
+it("links a related page through the cell picker and shows its value in a rollup", async () => {
+  const table = renderTableView({
+    properties: [
+      { id: "title", name: "Name", type: "title" },
+      { id: "price", name: "Price", type: "number" },
+      {
+        id: "related",
+        name: "Related",
+        type: "relation",
+        config: { databaseId: "self", limit: "one" } satisfies RelationConfig,
+      },
+      {
+        id: "total",
+        name: "Total",
+        type: "rollup",
+        config: {
+          relationPropertyId: "related",
+          targetPropertyId: "price",
+          calculation: "sum",
+          format: "number",
+          round: "default",
+        } satisfies RollupConfig,
+      },
+    ],
+    data: [
+      {
+        id: "order",
+        createdAt: 0,
+        lastEditedAt: 0,
+        properties: {
+          title: { id: "order-title", value: "Order" },
+          price: { id: "order-price", value: null },
+        },
+      },
+      {
+        id: "item",
+        createdAt: 0,
+        lastEditedAt: 0,
+        properties: {
+          title: { id: "item-title", value: "Train ticket" },
+          price: { id: "item-price", value: "125" },
+        },
+      },
+    ],
+  });
+
+  const editor = await RelationEditorObject.open(table, "Order", "related");
+  await editor.search("Train");
+  await editor.choose("Train ticket");
+
+  expect(
+    within(table.propertyCell("Order", "related")).getByText("Train ticket"),
+  ).toBeVisible();
+  expect(
+    within(table.propertyCell("Order", "total")).getByText("125"),
+  ).toBeVisible();
 });

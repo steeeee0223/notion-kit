@@ -75,9 +75,9 @@ live place suggestions and reverse lookup through Photon.
 
 Add an ID column from New property or Change type. The ID adapter edits the
 prefix in the property menu. An archived ID can be restored from Deleted
-properties and still counts toward the one-column limit. The relation adapter
-configures the target database and renders the linked rows in the same table
-and row surfaces as other properties. See the
+properties and still counts toward the one-column limit. Relation and rollup
+adapters configure the target database or calculation and render the resolved
+value in the same table and row surfaces as other properties. See the
 [table-hook property contracts](../../table-hook/docs/plugins.md#id-people-places-and-related-rows)
 for the cross-database callbacks and the sequence allocator.
 

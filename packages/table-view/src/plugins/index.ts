@@ -13,6 +13,7 @@ import {
   person as createPerson,
   phone as createPhone,
   relation as createRelation,
+  rollup as createRollup,
   select as createSelect,
   text as createText,
   title as createTitle,
@@ -28,6 +29,7 @@ import { number } from "./number";
 import { createdBy, lastEditedBy, person } from "./person";
 import { createPluginRegistry } from "./registry";
 import { relation } from "./relation";
+import { rollup } from "./rollup";
 import { multiSelect, select } from "./select";
 import { text } from "./text";
 import { title } from "./title";
@@ -51,6 +53,7 @@ export const DEFAULT_DATA_PLUGINS = [
   createLastEditedBy(),
   createLocation(),
   createRelation(),
+  createRollup(),
 ];
 
 export const DEFAULT_UI_PLUGINS = [
@@ -72,6 +75,7 @@ export const DEFAULT_UI_PLUGINS = [
   lastEditedBy(),
   location(),
   relation(),
+  rollup(),
 ];
 
 export const DEFAULT_PLUGINS = createPluginRegistry({
@@ -100,6 +104,7 @@ export {
   lastEditedBy,
   location,
   relation,
+  rollup,
 };
 export { DefaultGroupingValue } from "./utils";
 export { createPluginRegistry } from "./registry";

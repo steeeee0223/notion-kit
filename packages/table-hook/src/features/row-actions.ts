@@ -123,6 +123,7 @@ export const RowActionsFeature: TableFeature = {
     ) =>
       createRowProjector([info], table.options.propertySources?.people, {
         columns: Object.values(table.atoms.columnsInfo.get()),
+        plugins: table.atoms.cellPlugins.get(),
         sources: table.options.propertySources,
         rows,
         getRowUrl: table.options.getRowUrl,

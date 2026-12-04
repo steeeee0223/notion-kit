@@ -18,6 +18,7 @@ import type {
   RelationConfig,
   UnknownCellPlugin,
 } from "@/plugins";
+import { getFilterOperators } from "@/plugins/utils";
 import type {
   DataResourceAction,
   PropertiesResourceAction,
@@ -367,7 +368,8 @@ export const ColumnsInfoFeature: TableFeature = {
       return Object.values(columnsInfo).filter(
         (property) =>
           !property.isDeleted &&
-          Boolean(plugins[property.type]?.filtering?.operators.length),
+          getFilterOperators(plugins[property.type], property.config).length >
+            0,
       );
     };
     instance.getTitleFilterRule = () => {
@@ -733,6 +735,7 @@ export const ColumnsInfoFeature: TableFeature = {
             propertySources?.people,
             {
               columns,
+              plugins: instance.atoms.cellPlugins.get(),
               sources: propertySources,
               rows: prev,
             },
