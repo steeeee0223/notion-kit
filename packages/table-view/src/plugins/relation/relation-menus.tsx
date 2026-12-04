@@ -61,6 +61,17 @@ function getDraftDatabaseId(menu: TableMenuState) {
 }
 
 /** Whether the edit-property page shows the searchable related-to step. */
+/**
+ * @summary Opens the property menu where the relation chooses its data source
+ */
+export function openRelationSetup(table: Table, propId: string) {
+  table.setTableMenuState({
+    open: true,
+    page: TableViewMenuPage.EditProp,
+    id: propId,
+  });
+}
+
 export function isRelationTargetStep(table: Table, menu: TableMenuState) {
   if (menu.page !== TableViewMenuPage.EditProp || !menu.id) return false;
   const info = table.atoms.columnsInfo.get()[menu.id];
@@ -71,7 +82,7 @@ export function isRelationTargetStep(table: Table, menu: TableMenuState) {
   );
 }
 
-function DatabaseIcon({
+export function DatabaseIcon({
   database,
   className,
 }: {
