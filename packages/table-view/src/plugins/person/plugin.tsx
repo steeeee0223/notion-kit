@@ -13,8 +13,6 @@ import type {
 import {
   DropdownMenuContent,
   DropdownMenuGroup,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSub,
   DropdownMenuSubTrigger,
 } from "@notion-kit/ui/primitives";
@@ -27,6 +25,7 @@ import {
   PropertyEditorCell,
   propertyMetadata,
 } from "../property-cell";
+import { PropertySettingMenu } from "../property-setting-menu";
 import { ReferenceAvatar, ReferencePicker } from "../reference-picker";
 import type { ReadOnlyValueProps, TableUiPlugin } from "../registry";
 import {
@@ -78,41 +77,6 @@ const notificationOptions = [
   { value: "individuals-and-groups", label: "Individuals & groups" },
   { value: "none", label: "None" },
 ] as const;
-
-function PropertySettingMenu<Value extends string>({
-  label,
-  icon,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  icon?: ReactNode;
-  value: Value;
-  options: readonly { label: string; value: Value }[];
-  onChange: (value: Value) => void;
-}) {
-  return (
-    <DropdownMenuSub>
-      <DropdownMenuSubTrigger label={label} icon={icon}>
-        <span className="truncate text-muted">
-          {options.find((option) => option.value === value)?.label}
-        </span>
-      </DropdownMenuSubTrigger>
-      <DropdownMenuContent sideOffset={-4} className="w-56">
-        <DropdownMenuRadioGroup value={value} onValueChange={onChange}>
-          {options.map((option) => (
-            <DropdownMenuRadioItem
-              key={option.value}
-              {...option}
-              closeOnClick={false}
-            />
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenuSub>
-  );
-}
 
 function PersonConfigMenu({
   config,

@@ -1,6 +1,7 @@
 import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 import type { RowViewType } from "@notion-kit/table-hook";
+import { IconBlock, type IconData } from "@notion-kit/ui/icon-block";
 
 interface DefaultIconProps {
   type: string;
@@ -31,6 +32,8 @@ export function DefaultIcon({ type, className }: DefaultIconProps) {
       return <Icon.UserCircle className={iconClassName} />;
     case "location":
       return <Icon.MapPinAlternate className={iconClassName} />;
+    case "relation":
+      return <Icon.ArrowUpRightSquare className={iconClassName} />;
     case "email":
       return <Icon.Username className={iconClassName} />;
     case "phone":
@@ -105,4 +108,19 @@ export function RowViewIcon({ rowView, className }: RowViewIconProps) {
     default:
       return null as never;
   }
+}
+
+interface DataSourceIconProps {
+  icon?: IconData | null;
+  /** Sizes the icon to sit inside a line of text. */
+  inline?: boolean;
+}
+
+export function DataSourceIcon({ icon, inline }: DataSourceIconProps) {
+  const className = inline ? "size-4 shrink-0 fill-icon p-0" : undefined;
+  return icon ? (
+    <IconBlock icon={icon} className={className} />
+  ) : (
+    <Icon.ViewTable className={className} />
+  );
 }

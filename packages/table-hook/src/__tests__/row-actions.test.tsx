@@ -466,7 +466,7 @@ describe("useTableView - Row Custom APIs", () => {
       });
     });
 
-    it("should ignore updates for missing cells", () => {
+    it("reads the default and ignores updates for a missing cell", () => {
       const { table } = renderTableHook({
         data: [
           {
@@ -487,6 +487,7 @@ describe("useTableView - Row Custom APIs", () => {
       }).not.toThrow();
 
       expect(table.getRow("row1").original.properties.col2).toBeUndefined();
+      expect(table.getCell("col2", "row1").value).toBe(0);
     });
 
     it("should update lastEditedAt timestamp when cell changes", async () => {

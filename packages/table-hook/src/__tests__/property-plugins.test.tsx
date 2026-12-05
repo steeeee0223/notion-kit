@@ -9,7 +9,9 @@ import {
   lastEditedBy,
   location,
   person,
+  relation,
   title,
+  type RelationConfig,
 } from "@/plugins";
 import type { TablePropertySources } from "@/plugins/property-sources";
 import {
@@ -25,6 +27,7 @@ const plugins = arrayToEntity([
   createdBy(),
   lastEditedBy(),
   location(),
+  relation(),
 ]);
 
 function row(
@@ -233,6 +236,54 @@ describe("New table property plugins", () => {
       prefix: "",
     });
     expect(allocateRowNumber).toHaveBeenCalledTimes(1);
+  });
+
+  it("limits initial links and mirrors a self-relation when a link changes", () => {
+    const forward = {
+      databaseId: "self",
+      limit: "one",
+      reciprocalPropertyId: "reverse",
+    } satisfies RelationConfig;
+    const { table } = renderProperties(
+      [
+        { id: "title", name: "Name", type: "title" },
+        { id: "related", name: "Related", type: "relation", config: forward },
+        {
+          id: "reverse",
+          name: "Referenced by",
+          type: "relation",
+          config: {
+            ...forward,
+            limit: "unlimited",
+            reciprocalPropertyId: "related",
+          } satisfies RelationConfig,
+        },
+      ],
+      [row("first", { title: "First" }), row("second", { title: "Second" })],
+    );
+
+    let id = "";
+    act(() => {
+      id = table.addRow({
+        initialValues: {
+          title: "Order",
+          related: [
+            { id: "first", name: "First" },
+            { id: "second", name: "Second" },
+          ],
+        },
+      });
+    });
+
+    expect(table.getCell("related", id).value).toEqual([
+      { id: "first", name: "First" },
+    ]);
+    expect(table.getCell("reverse", "first").value).toEqual([
+      { id, name: "Order" },
+    ]);
+    expect(table.getCell("reverse", "second").value).toEqual([]);
+    act(() => table.getColumn("related")?.updateCell(id, []));
+    expect(table.getCell("reverse", "first").value).toEqual([]);
   });
 });
 

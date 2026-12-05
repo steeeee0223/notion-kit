@@ -3,6 +3,7 @@ export { CellEditorPopover, CellRenderer } from "./cell-renderer";
 export type { CellPopoverOptions } from "./cell-renderer";
 export { CopyButton } from "./copy-button";
 export {
+  DataSourceIcon,
   DefaultIcon,
   ColorIcon,
   LayoutIcon,
@@ -10,7 +11,7 @@ export {
 } from "./default-icon";
 export { GroupActions } from "./group-actions";
 export * from "./menu";
-export { OptionTag } from "./option-tag";
+export { getReferenceTagColor, OptionTag } from "./option-tag";
 export { PropertySelect } from "./property-select";
 export { MetaFields, PropMeta } from "./prop-meta";
 export { RowActionGroup } from "./row-action-group";

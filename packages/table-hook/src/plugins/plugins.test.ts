@@ -15,6 +15,7 @@ import {
   multiSelect,
   number,
   phone,
+  relation,
   select,
   text,
   textMethodCapabilities,
@@ -1084,5 +1085,28 @@ describe("Date-derived plugin contracts", () => {
     expect(edited.toTextValue(null, baseRow)).not.toBe("");
     expect(edited.toGroupValue!(null, baseRow)).not.toBeNull();
     expect(edited.compare!(baseRow, later, "value")).toBeLessThan(0);
+  });
+});
+
+describe("relation grouping", () => {
+  it("groups rows by their first related row with one Value method, like select", () => {
+    const { grouping } = relation();
+    const [method] = grouping!.methods;
+
+    expect(grouping!.defaultMethod).toBe("value");
+    expect(grouping!.methods.map(({ id, name }) => [id, name])).toEqual([
+      ["value", "Value"],
+    ]);
+    expect(
+      method!.function(
+        [
+          { id: "train", name: "Train" },
+          { id: "hotel", name: "Hotel" },
+        ],
+        {} as Row,
+        "related",
+        {} as never,
+      ),
+    ).toBe("Train");
   });
 });

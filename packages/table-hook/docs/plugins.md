@@ -222,3 +222,16 @@ The `person`, `createdBy`, and `lastEditedBy` data plugin factories accept
 `{ accounts }` to supply filter choices. If omitted, choices come from
 `propertySources.people`. Use `propertySources.currentActor` for row attribution
 and `propertySources.people` to resolve the latest labels and avatars.
+
+## Relation
+
+Relations store row references and resolve current titles through
+`propertySources.databases`. Supply `databaseId` and `databaseName` for the
+current table. Related databases can supply `createRow` to support creating and
+linking rows from the cell editor.
+
+Two-way relations also link rows back through a reciprocal property. The table
+handles self-relations and `Database` handles relations between its data
+sources. For an external database, the host handles the reciprocal property
+and links. Relations group by the first linked row. With a one-row limit,
+initial values keep the first link.

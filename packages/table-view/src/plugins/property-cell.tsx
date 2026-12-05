@@ -136,11 +136,14 @@ export function PropertySearch({
   children,
   label,
   placeholder,
+  addon,
   onClose,
 }: {
   children?: ReactNode;
   label: string;
   placeholder: string;
+  /** Content after the input, such as the search scope */
+  addon?: ReactNode;
   onClose?: () => void;
 }) {
   return (
@@ -157,6 +160,7 @@ export function PropertySearch({
           onClose();
         }}
       />
+      {addon}
     </ComboboxChips>
   );
 }

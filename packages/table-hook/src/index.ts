@@ -90,4 +90,12 @@ export type {
   LayoutType,
 } from "@/features/menu";
 
-export type { TablePropertySources } from "@/plugins/property-sources";
+export {
+  getRelatedRowOptions,
+  type RelatedDatabase,
+  type TablePropertySources,
+} from "@/plugins/property-sources";
+export {
+  getLocalDatabase,
+  getRelatedDatabase,
+} from "@/table-contexts/property-data";

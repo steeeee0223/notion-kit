@@ -1,5 +1,4 @@
 import { Icon } from "@notion-kit/icons";
-import { IconBlock } from "@notion-kit/ui/icon-block";
 import {
   DropdownMenuEmpty,
   DropdownMenuGroup,
@@ -11,7 +10,7 @@ import {
   MenuItemCheck,
 } from "@notion-kit/ui/primitives";
 
-import { MenuHeader } from "@/common";
+import { DataSourceIcon, MenuHeader } from "@/common";
 import { useDatabaseCtx } from "@/database/database-context";
 import { useTableViewCtx } from "@/table-contexts";
 
@@ -49,13 +48,7 @@ export function SourceMenu() {
             <DropdownMenuItem
               key={dataSource.id}
               label={dataSource.name}
-              icon={
-                dataSource.icon ? (
-                  <IconBlock icon={dataSource.icon} />
-                ) : (
-                  <Icon.ViewTable />
-                )
-              }
+              icon={<DataSourceIcon icon={dataSource.icon} />}
               closeOnClick={false}
               disabled={
                 !database.canEdit && dataSource.id !== activeView.dataSourceId
