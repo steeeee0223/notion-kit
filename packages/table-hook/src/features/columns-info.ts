@@ -7,7 +7,7 @@ import { getSortableItemsAfterDrag } from "@notion-kit/ui/primitives";
 
 import type { FilterRule } from "@/features/filtering";
 import type { _TableInstance } from "@/features/types";
-import { createIdsUpdater, createTableRowProjector } from "@/features/utils";
+import { createIdsUpdater } from "@/features/utils";
 import type { ColumnInfo, PluginType, Row } from "@/lib/types";
 import { getDefaultCell, getUniqueName, type Entity } from "@/lib/utils";
 import type {
@@ -23,6 +23,7 @@ import type {
   PropertiesResourceAction,
   ResourceChangeFn,
 } from "@/table-contexts";
+import { createTableRowProjector } from "@/table-contexts/property-data";
 
 export type ColumnsInfoState<TPlugins extends CellPlugin[] = CellPlugin[]> =
   Record<string, ColumnInfo<InferPlugin<TPlugins>>>;

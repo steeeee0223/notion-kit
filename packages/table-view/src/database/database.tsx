@@ -1,8 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import {
   useDatabase,
-  type ColumnDefs,
   type DatabaseProps,
   type RelatedDatabase,
   type TablePropertySources,
@@ -11,7 +10,11 @@ import {
 import type { CellPlugin } from "@notion-kit/table-hook/plugins";
 
 import type { EditLogProps } from "@/edit-log/types";
-import type { DefaultPlugins, TablePluginPair } from "@/plugins";
+import {
+  DEFAULT_DATA_PLUGINS,
+  type DefaultPlugins,
+  type TablePluginPair,
+} from "@/plugins";
 import { TableView } from "@/table-contexts";
 
 import { DatabaseContext, type DatabaseCtx } from "./database-context";
@@ -50,25 +53,21 @@ export function Database<TPlugins extends CellPlugin[] = DefaultPlugins>(
   const { activeView, activeDataSource, canEdit, createDataSourceRow, table } =
     ctx;
   const currentActor = propertySources?.currentActor;
-  // Edits replace only the active data source, which the table view reads directly.
-  const others = useSameItems(
-    database.dataSources.filter(({ id }) => id !== activeDataSource.id),
-  );
+  const plugins = tableProps.plugins?.data ?? DEFAULT_DATA_PLUGINS;
   const sources = useMemo<TablePropertySources>(() => {
-    // Other data sources of this database are relation targets alongside the application's databases.
-    const siblings = others.map((dataSource): RelatedDatabase => ({
-      id: dataSource.id,
-      name: dataSource.name,
-      icon: dataSource.icon,
-      properties: dataSource.properties as ColumnDefs,
-      rows: dataSource.data,
-      createRow: canEdit
-        ? (title) => {
-            const id = createDataSourceRow(dataSource.id, title, currentActor);
-            return id ? { id, name: title } : undefined;
-          }
-        : undefined,
-    }));
+    const siblings = database.dataSources
+      .filter(({ id }) => id !== activeDataSource.id)
+      .map((dataSource): RelatedDatabase => ({
+        id: dataSource.id,
+        name: dataSource.name,
+        icon: dataSource.icon,
+        properties: dataSource.properties,
+        rows: dataSource.data,
+        createRow: canEdit
+          ? (title) =>
+              createDataSourceRow(dataSource.id, title, plugins, currentActor)
+          : undefined,
+      }));
     const ids = new Set(siblings.map(({ id }) => id));
     return {
       ...propertySources,
@@ -85,7 +84,8 @@ export function Database<TPlugins extends CellPlugin[] = DefaultPlugins>(
     canEdit,
     createDataSourceRow,
     currentActor,
-    others,
+    database.dataSources,
+    plugins,
     propertySources,
   ]);
 
@@ -100,14 +100,4 @@ export function Database<TPlugins extends CellPlugin[] = DefaultPlugins>(
       />
     </DatabaseContext>
   );
-}
-
-/** Keeps the previous array while it holds the same items, so memos over it stay valid. */
-function useSameItems<T>(items: T[]) {
-  const [previous, setPrevious] = useState(items);
-  const changed =
-    items.length !== previous.length ||
-    items.some((item, index) => item !== previous[index]);
-  if (changed) setPrevious(items);
-  return changed ? items : previous;
 }

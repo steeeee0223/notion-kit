@@ -187,11 +187,10 @@ Old resources without these fields must resolve to the same effective defaults t
 Custom arbitrary numeric ranges, dependency additions, and removal of legacy
 method fields are outside the scope of the method registry.
 
-## ID, people, places, and related rows
+## ID, people, and places
 
 `useTableView` and `TableView` accept `propertySources` for data owned by the
-application. Pass updated directory and database snapshots when source data
-changes. Cells, sorting, grouping, filters, and footer calculations read the
+application. Pass an updated directory when its accounts change. Cells, sorting, grouping, filters, and footer calculations read the
 same resolved row values.
 
 | Property                       | Stored data                                    | Application input                                                         |
@@ -200,15 +199,13 @@ same resolved row values.
 | `person`                       | An array of references with stable IDs         | `people` supplies labels and avatars                                      |
 | `created-by`, `last-edited-by` | Optional row metadata                          | `currentActor` supplies attribution for table edits                       |
 | `location`                     | Place name, address, and optional coordinates  | `searchLocations` and `reverseGeocode` supply place lookup                |
-| `relation`                     | An array of related row references             | `databases` supplies the rows and properties of other databases           |
 
 Tables with the ID plugin can add one ID property or change an existing property
 to ID. An archived ID still counts toward the limit and can be restored.
 Permanently deleting the ID property or changing it to another type frees the
 slot. Supply `databaseName` to suggest the prefix when adding or converting to ID.
 
-Supply `databaseId` and `databaseName` to give a table a stable identity across
-views. Rows carry their sequence independently of column visibility. Local tables
+Rows carry their sequence independently of column visibility. Local tables
 number older rows in creation order and keep a high-water mark for the
 lifetime of the table. Save and hydrate `Row.sequence`.
 For shared data, reserve numbers by row ID, return the same number on retries,
@@ -226,13 +223,15 @@ The `person`, `createdBy`, and `lastEditedBy` data plugin factories accept
 `propertySources.people`. Use `propertySources.currentActor` for row attribution
 and `propertySources.people` to resolve the latest labels and avatars.
 
-A relation can be two-way: the related data source shows a reciprocal relation
-property, and linking a row also links it back. Within the same table, the
-table view adds the reciprocal property. `Database` adds it to its other data
-sources and keeps their links in sync. A standalone table view only sets
-`reciprocalPropertyId` for other databases; the host adds that property. The
-cell editor creates rows in the same table, or in a database that supplies
-`createRow`. `Database` supplies it for its other data sources. Relations group
-by their first related row, like select. A one-row relation keeps the first
-link when a row is created with several initial links. In the editor, remove
-extra links before choosing a one-row limit.
+## Relation
+
+Relations store row references and resolve current titles through
+`propertySources.databases`. Supply `databaseId` and `databaseName` for the
+current table. Related databases can supply `createRow` to support creating and
+linking rows from the cell editor.
+
+Two-way relations also link rows back through a reciprocal property. The table
+handles self-relations and `Database` handles relations between its data
+sources. For an external database, the host handles the reciprocal property
+and links. Relations group by the first linked row. With a one-row limit,
+initial values keep the first link.

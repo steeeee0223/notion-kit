@@ -88,10 +88,6 @@ export class RelationEditorObject {
       .map((option) => option.textContent);
   }
 
-  async search(value: string) {
-    await this.tableView.user.type(this.combobox(), value);
-  }
-
   async choose(name: string) {
     await this.tableView.user.click(
       await screen.findByRole("option", { name }),
@@ -111,7 +107,7 @@ export class RelationEditorObject {
   }
 
   async create(title: string) {
-    await this.search(title);
+    await this.tableView.user.type(this.combobox(), title);
     await this.tableView.user.click(
       screen.getByRole("option", { name: new RegExp(`^New ${title} in`) }),
     );

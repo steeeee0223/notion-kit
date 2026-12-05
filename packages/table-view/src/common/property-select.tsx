@@ -41,11 +41,7 @@ export function PropertySelect({
             value: id,
             label: (
               <span className="flex items-center gap-2 truncate">
-                {icon ? (
-                  <IconBlock icon={icon} />
-                ) : (
-                  <DefaultIcon type={type} className="fill-icon" />
-                )}
+                {icon ? <IconBlock icon={icon} /> : <DefaultIcon type={type} />}
                 {name}
               </span>
             ),

@@ -45,18 +45,12 @@ function renderRelation(limit: RelationConfig["limit"] = "unlimited") {
 }
 
 describe("relation cell editor", () => {
-  it("lists linked rows above the rows left to link", async () => {
+  it("links and unlinks rows with the row buttons", async () => {
     const table = renderRelation();
-
     const editor = await RelationEditorObject.open(table, "Order", "related");
 
     expect(editor.rows("1 selected")).toEqual(["Train"]);
     expect(editor.rows("Select more")).toEqual(["Order", "Hotel"]);
-  });
-
-  it("links and unlinks rows with the row buttons", async () => {
-    const table = renderRelation();
-    const editor = await RelationEditorObject.open(table, "Order", "related");
 
     await editor.link("Hotel");
     expect(editor.rows("2 selected")).toEqual(["Train", "Hotel"]);

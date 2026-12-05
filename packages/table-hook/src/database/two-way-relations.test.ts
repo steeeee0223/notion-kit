@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { expect, it } from "vitest";
 
 import type { Row } from "@/lib/types";
 import type { RelationConfig } from "@/plugins/relation";
@@ -6,119 +6,86 @@ import type { RelationConfig } from "@/plugins/relation";
 import { syncTwoWayRelations } from "./two-way-relations";
 import type { DatabaseState } from "./types";
 
-function row(id: string, links: string[] = []): Row {
+function row(id: string, targetId?: string): Row {
   return {
     id,
     createdAt: 0,
     lastEditedAt: 0,
-    properties: {
-      title: { id: `${id}-title`, value: id },
-      ...(links.length && {
-        notes: {
-          id: `${id}-notes`,
-          value: links.map((link) => ({ id: link, name: link })),
-        },
-      }),
-    },
+    properties: targetId
+      ? { notes: { id: "link", value: [{ id: targetId, name: targetId }] } }
+      : {},
   };
 }
 
-function database(
-  config: Partial<RelationConfig> = {},
-  tasks: Row[] = [row("task1", ["note1"])],
-): DatabaseState {
-  return {
-    views: [],
-    dataSources: [
-      {
-        id: "tasks",
-        name: "Tasks",
-        properties: [
-          { id: "title", name: "Name", type: "title" },
-          {
-            id: "notes",
-            name: "Notes",
-            type: "relation",
-            config: { databaseId: "notes", limit: "unlimited", ...config },
-          },
-        ],
-        data: tasks,
-      },
-      {
-        id: "notes",
-        name: "Notes",
-        properties: [{ id: "title", name: "Name", type: "title" }],
-        data: [row("note1"), row("note2")],
-      },
-    ],
-  };
-}
-
-const notesOf = (state: DatabaseState) => state.dataSources[1]!;
-const tasksOf = (state: DatabaseState) =>
-  notesOf(state).data.map(
-    ({ properties }): unknown => properties.reverse?.value ?? null,
-  );
-
-describe("syncTwoWayRelations", () => {
-  it("adds the reverse property and links the rows the relation links", () => {
-    const next = syncTwoWayRelations(
-      database(),
-      database({ reciprocalPropertyId: "reverse" }),
-      "tasks",
-    );
-
-    expect(notesOf(next).properties.at(-1)).toEqual({
-      id: "reverse",
+const config: RelationConfig = { databaseId: "notes", limit: "unlimited" };
+const database: DatabaseState = {
+  views: [],
+  dataSources: [
+    {
+      id: "tasks",
       name: "Tasks",
-      type: "relation",
-      config: {
-        databaseId: "tasks",
-        limit: "unlimited",
-        reciprocalPropertyId: "notes",
-      },
-    });
-    expect(tasksOf(next)).toEqual([[{ id: "task1", name: "" }], null]);
+      properties: [{ id: "notes", name: "Notes", type: "relation", config }],
+      data: [row("task", "note1")],
+    },
+    {
+      id: "notes",
+      name: "Notes",
+      properties: [],
+      data: [row("note1"), row("note2")],
+    },
+  ],
+};
+
+it("backfills and updates reciprocal links, then archives the reverse property", () => {
+  const [tasks, notes] = database.dataSources;
+  const relation = {
+    ...tasks!.properties[0]!,
+    config: { ...config, reciprocalPropertyId: "reverse" },
+  };
+  const source = { ...tasks!, properties: [relation] };
+  const linked = syncTwoWayRelations(
+    database,
+    { ...database, dataSources: [source, notes!] },
+    "tasks",
+  );
+  const target = linked.dataSources[1]!;
+  expect(target.properties[0]).toEqual({
+    id: "reverse",
+    name: "Tasks",
+    type: "relation",
+    config: {
+      databaseId: "tasks",
+      limit: "unlimited",
+      reciprocalPropertyId: "notes",
+    },
   });
+  expect(target.data[0]?.properties.reverse?.value).toEqual([
+    { id: "task", name: "" },
+  ]);
 
-  it("mirrors linking and unlinking rows", () => {
-    const twoWay = { reciprocalPropertyId: "reverse" };
-    const linked = syncTwoWayRelations(database(), database(twoWay), "tasks");
-    const moved = syncTwoWayRelations(
-      linked,
-      {
-        ...linked,
-        dataSources: [
-          {
-            ...database(twoWay).dataSources[0]!,
-            data: [row("task1", ["note2"])],
-          },
-          notesOf(linked),
-        ],
-      },
-      "tasks",
-    );
+  const moved = syncTwoWayRelations(
+    linked,
+    {
+      ...linked,
+      dataSources: [{ ...source, data: [row("task", "note2")] }, target],
+    },
+    "tasks",
+  );
+  expect(
+    moved.dataSources[1]?.data.map(
+      ({ properties }): unknown => properties.reverse?.value,
+    ),
+  ).toEqual([[], [{ id: "task", name: "" }]]);
 
-    expect(tasksOf(moved)).toEqual([[], [{ id: "task1", name: "" }]]);
-  });
-
-  it("archives the reverse property when the relation is no longer two-way", () => {
-    const linked = syncTwoWayRelations(
-      database(),
-      database({ reciprocalPropertyId: "reverse" }),
-      "tasks",
-    );
-    const oneWay = syncTwoWayRelations(
-      linked,
-      {
-        ...database(),
-        dataSources: [database().dataSources[0]!, notesOf(linked)],
-      },
-      "tasks",
-    );
-
-    expect(
-      notesOf(oneWay).properties.find(({ id }) => id === "reverse"),
-    ).toMatchObject({ isDeleted: true });
+  const disabled = syncTwoWayRelations(
+    moved,
+    {
+      ...moved,
+      dataSources: [tasks!, moved.dataSources[1]!],
+    },
+    "tasks",
+  );
+  expect(disabled.dataSources[1]?.properties[0]).toMatchObject({
+    isDeleted: true,
   });
 });

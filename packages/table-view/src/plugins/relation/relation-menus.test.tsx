@@ -55,8 +55,8 @@ function lastProperties(
 }
 
 describe("relation setup", () => {
-  it("lists this table as suggested and other databases as existing", async () => {
-    const { relatedTo } = await openRelatedToMenu({
+  it("adds the relation with its name and limit only after Add relation", async () => {
+    const { table, relatedTo, onPropertiesChange } = await openRelatedToMenu({
       propertySources: {
         databases: [
           { id: "projects", name: "Projects", properties: titleOnly, rows: [] },
@@ -68,16 +68,6 @@ describe("relation setup", () => {
     expect(relatedTo.dataSources("Existing data sources")).toEqual([
       "Projects",
     ]);
-  });
-
-  it("adds the relation with its name and limit only after Add relation", async () => {
-    const { table, relatedTo, onPropertiesChange } = await openRelatedToMenu({
-      propertySources: {
-        databases: [
-          { id: "projects", name: "Projects", properties: titleOnly, rows: [] },
-        ],
-      },
-    });
 
     const newRelation = await relatedTo.choose("Projects");
     expect(newRelation.nameInput()).toHaveValue("Projects");
@@ -92,6 +82,7 @@ describe("relation setup", () => {
     await table.user.click(
       await screen.findByRole("menuitemradio", { name: "1 row" }),
     );
+    await table.user.click(newRelation.twoWaySwitch());
     const edit = await newRelation.add();
 
     expect(
@@ -100,57 +91,20 @@ describe("relation setup", () => {
       ),
     ).toMatchObject({
       name: "Owner project",
-      config: { databaseId: "projects", limit: "one" },
-    });
-    expect(edit.item("Related to")).toHaveAttribute("aria-disabled", "true");
-    expect(edit.item("Related to")).toHaveTextContent("Projects");
-  });
-
-  it("creates the reverse property when two-way is on for this table", async () => {
-    const { table, relatedTo, onPropertiesChange } = await openRelatedToMenu();
-
-    const newRelation = await relatedTo.choose("This table");
-    await table.user.click(newRelation.twoWaySwitch());
-    await newRelation.add();
-
-    const properties = lastProperties(onPropertiesChange);
-    const relation = properties.find(({ name }) => name === "This table");
-    const reverse = properties.find(
-      ({ id, type }) => type === "relation" && id !== relation?.id,
-    );
-    expect(relation?.config).toMatchObject({
-      databaseId: "self",
-      reciprocalPropertyId: reverse?.id,
-    });
-    expect(reverse?.config).toMatchObject({
-      databaseId: "self",
-      reciprocalPropertyId: relation?.id,
-    });
-  });
-
-  it("names the reverse property of a two-way relation to another data source", async () => {
-    const { table, relatedTo, onPropertiesChange } = await openRelatedToMenu({
-      propertySources: {
-        databases: [
-          { id: "projects", name: "Projects", properties: titleOnly, rows: [] },
-        ],
+      config: {
+        databaseId: "projects",
+        limit: "one",
+        reciprocalPropertyId: expect.any(String) as unknown,
       },
     });
-
-    const newRelation = await relatedTo.choose("Projects");
-    await table.user.click(newRelation.twoWaySwitch());
-    await newRelation.add();
-
-    const properties = lastProperties(onPropertiesChange);
-    const relation = properties.find(({ name }) => name === "Projects");
-    expect(relation?.config).toMatchObject({
-      databaseId: "projects",
-      reciprocalPropertyId: expect.any(String) as unknown,
-    });
-    // The host adds the reverse property to the other data source.
-    expect(properties.filter(({ type }) => type === "relation")).toHaveLength(
-      1,
-    );
+    // The host creates the reciprocal property when the target is external.
+    expect(
+      lastProperties(onPropertiesChange).filter(
+        ({ type }) => type === "relation",
+      ),
+    ).toHaveLength(1);
+    expect(edit.item("Related to")).toHaveAttribute("aria-disabled", "true");
+    expect(edit.item("Related to")).toHaveTextContent("Projects");
   });
 });
 

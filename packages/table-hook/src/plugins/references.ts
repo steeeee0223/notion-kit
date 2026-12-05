@@ -30,11 +30,16 @@ export function readReferences(value: unknown): PropertyReference[] {
 }
 
 export function referenceText(data: readonly PropertyReference[] = []) {
-  return data.map(({ name }) => name).join(", ");
+  return data.map(referenceLabel).join(", ");
+}
+
+export function referenceLabel({ id, name }: PropertyReference) {
+  return name || id;
 }
 
 export function firstReferenceText(data: readonly PropertyReference[]) {
-  return data[0]?.name ?? "";
+  const first = data[0];
+  return first ? referenceLabel(first) : "";
 }
 
 export function referenceMethods<Config>(editable = true) {

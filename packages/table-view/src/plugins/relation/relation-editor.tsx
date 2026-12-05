@@ -20,7 +20,6 @@ import {
   ComboboxItem,
   ComboboxLabel,
   ComboboxList,
-  ComboboxSeparator,
   getSortableItemsAfterDrag,
   MenuGroup,
   MenuItem,
@@ -40,40 +39,36 @@ import { openRelationSetup } from "./relation-menus";
 const CREATE_VALUE = "\u0000create-row";
 
 interface RowGroup {
-  label?: string;
+  label: string;
   items: PropertyReference[];
   sortable?: boolean;
+  creatable?: boolean;
 }
 
-interface RelationEditorProps extends CellRendererProps<
-  PropertyReference[],
-  RelationConfig
-> {
-  close: () => void;
-}
-
-/**
- * @summary Links rows of the related data source to a relation cell
- */
-export function RelationEditor({ close, ...props }: RelationEditorProps) {
+export function RelationEditor({
+  close,
+  config,
+  data,
+  onChange,
+  propId,
+}: Pick<
+  CellRendererProps<PropertyReference[], RelationConfig>,
+  "config" | "data" | "onChange" | "propId"
+> & { close: () => void }) {
   const { table, propertySources, local } = useRelatedDatabases();
-  const target = getRelatedDatabase(
-    props.config.databaseId,
-    local,
-    propertySources,
-  );
+  const target = getRelatedDatabase(config.databaseId, local, propertySources);
   const [search, setSearch] = useState("");
-  const single = props.config.limit === "one";
+  const single = config.limit === "one";
   const query = search.trim();
 
   const choices = useMemo(
     () =>
       new Map(
-        [...props.data, ...(target ? getRelatedRowOptions(target) : [])].map(
+        [...data, ...(target ? getRelatedRowOptions(target) : [])].map(
           (reference) => [reference.id, reference],
         ),
       ),
-    [props.data, target],
+    [data, target],
   );
   const icons = useMemo(
     () => new Map(target?.rows.map(({ id, icon }) => [id, icon])),
@@ -88,7 +83,7 @@ export function RelationEditor({ close, ...props }: RelationEditorProps) {
           label="Choose a related data source"
           onClick={() => {
             close();
-            openRelationSetup(table, props.propId);
+            openRelationSetup(table, propId);
           }}
         />
       </MenuGroup>
@@ -101,19 +96,17 @@ export function RelationEditor({ close, ...props }: RelationEditorProps) {
   // New rows take the search as their title.
   const localTitle = target.id === local.id ? titleProperty : undefined;
   const canCreate = Boolean(localTitle ?? target.createRow);
-  const selectedIds = props.data.map(({ id }) => id);
+  const selectedIds = data.map(({ id }) => id);
   const selected = new Set(selectedIds);
 
-  const link = (reference: PropertyReference) => {
-    props.onChange((selected) =>
-      single
-        ? [reference]
-        : [...selected.filter(({ id }) => id !== reference.id), reference],
-    );
-    if (single) close();
+  const setLinked = (reference: PropertyReference, linked: boolean) => {
+    onChange((current) => {
+      if (linked && single) return [reference];
+      const others = current.filter(({ id }) => id !== reference.id);
+      return linked ? [...others, reference] : others;
+    });
+    if (linked && single) close();
   };
-  const unlink = (id: string) =>
-    props.onChange((selected) => selected.filter((item) => item.id !== id));
 
   const createRow = () => {
     const reference = localTitle
@@ -122,27 +115,34 @@ export function RelationEditor({ close, ...props }: RelationEditorProps) {
           name: query,
         }
       : target.createRow?.(query);
-    if (reference) link(reference);
+    if (reference) {
+      setLinked(reference, true);
+      setSearch("");
+    }
   };
 
-  // Base UI filters each group by name and drops empty groups.
+  const showSelected = !query && data.length > 0;
   const groups: RowGroup[] = [];
-  if (query) {
-    groups.push({ label: "Select a row", items: [...choices.values()] });
-    // Its name is the search, so the filter always keeps it.
-    if (canCreate) groups.push({ items: [{ id: CREATE_VALUE, name: query }] });
-  } else if (selectedIds.length > 0) {
+  if (showSelected) {
     groups.push({
-      label: `${selectedIds.length} selected`,
-      items: props.data,
-      sortable: selectedIds.length > 1,
+      label: `${data.length} selected`,
+      items: data,
+      sortable: data.length > 1,
     });
+  }
+  groups.push({
+    label: showSelected ? "Select more" : "Select a row",
+    items: [...choices.values()].filter(
+      ({ id }) => !showSelected || !selected.has(id),
+    ),
+  });
+  const createLabel = `New ${query} in ${target.name}`;
+  if (query && canCreate) {
     groups.push({
-      label: "Select more",
-      items: [...choices.values()].filter(({ id }) => !selected.has(id)),
+      label: createLabel,
+      items: [{ id: CREATE_VALUE, name: query }],
+      creatable: true,
     });
-  } else {
-    groups.push({ label: "Select a row", items: [...choices.values()] });
   }
 
   return (
@@ -155,6 +155,7 @@ export function RelationEditor({ close, ...props }: RelationEditorProps) {
         getLabel: ({ name }) => name,
       })}
       value={selectedIds}
+      inputValue={search}
       onInputValueChange={setSearch}
       onValueChange={(ids) => {
         if (ids.includes(CREATE_VALUE)) {
@@ -162,13 +163,10 @@ export function RelationEditor({ close, ...props }: RelationEditorProps) {
           return;
         }
         const added = ids.find((id) => !selected.has(id));
-        const reference = added ? choices.get(added) : undefined;
-        if (reference) {
-          link(reference);
-          return;
-        }
-        const removed = selectedIds.find((id) => !ids.includes(id));
-        if (removed) unlink(removed);
+        const changed = added ?? selectedIds.find((id) => !ids.includes(id));
+        const reference =
+          changed === undefined ? undefined : choices.get(changed);
+        if (reference) setLinked(reference, added !== undefined);
       }}
     >
       <PropertySearch
@@ -185,60 +183,47 @@ export function RelationEditor({ close, ...props }: RelationEditorProps) {
           </span>
         }
       />
-      <ComboboxContent variant="inline" className="py-1">
+      <ComboboxContent variant="inline">
         <ComboboxEmpty>No matches.</ComboboxEmpty>
         <ComboboxList>
-          {(group: RowGroup, index: number) =>
-            group.items[0]?.id === CREATE_VALUE ? (
-              <ComboboxGroup key={CREATE_VALUE} items={group.items}>
-                {index > 0 && <ComboboxSeparator />}
-                <ComboboxCreatableItem
-                  value={CREATE_VALUE}
-                  aria-label={`New ${query} in ${target.name}`}
-                >
-                  <span className="flex min-w-0 items-center gap-1 text-secondary">
-                    <Icon.Plus className="mr-1 size-4 shrink-0" />
-                    New
-                    <span className="truncate text-primary">{query}</span>
-                    in
-                    <DataSourceIcon icon={target.icon} inline />
-                    <span className="truncate text-primary">{target.name}</span>
-                  </span>
+          {(group: RowGroup) => (
+            <ComboboxGroup key={group.label} items={group.items}>
+              {group.creatable ? (
+                <ComboboxCreatableItem value={CREATE_VALUE}>
+                  {createLabel}
                 </ComboboxCreatableItem>
-              </ComboboxGroup>
-            ) : (
-              <ComboboxGroup key={group.label} items={group.items}>
-                {group.label && <ComboboxLabel title={group.label} />}
-                <Sortable.Root
-                  disabled={!group.sortable}
-                  onDragEnd={(event) =>
-                    props.onChange((selected) =>
-                      getSortableItemsAfterDrag(selected, event),
-                    )
-                  }
-                >
-                  <Sortable.List>
-                    {group.items.map((reference, index) => {
-                      const linked = selected.has(reference.id);
-                      return (
-                        <RowItem
-                          key={reference.id}
-                          index={index}
-                          reference={reference}
-                          icon={icons.get(reference.id)}
-                          linked={linked}
-                          sortable={group.sortable}
-                          onToggle={() =>
-                            linked ? unlink(reference.id) : link(reference)
-                          }
-                        />
-                      );
-                    })}
-                  </Sortable.List>
-                </Sortable.Root>
-              </ComboboxGroup>
-            )
-          }
+              ) : (
+                <>
+                  <ComboboxLabel title={group.label} />
+                  <Sortable.Root
+                    disabled={!group.sortable}
+                    onDragEnd={(event) =>
+                      onChange((selected) =>
+                        getSortableItemsAfterDrag(selected, event),
+                      )
+                    }
+                  >
+                    <Sortable.List>
+                      {group.items.map((reference, index) => {
+                        const linked = selected.has(reference.id);
+                        return (
+                          <RowItem
+                            key={reference.id}
+                            index={index}
+                            reference={reference}
+                            icon={icons.get(reference.id)}
+                            linked={linked}
+                            sortable={group.sortable}
+                            onToggle={() => setLinked(reference, !linked)}
+                          />
+                        );
+                      })}
+                    </Sortable.List>
+                  </Sortable.Root>
+                </>
+              )}
+            </ComboboxGroup>
+          )}
         </ComboboxList>
       </ComboboxContent>
     </Combobox>

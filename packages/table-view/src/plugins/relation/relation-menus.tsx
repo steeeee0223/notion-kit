@@ -3,14 +3,13 @@ import { v4 } from "uuid";
 
 import { Icon } from "@notion-kit/icons";
 import {
-  applyRelationChanges,
   getRelatedDatabase,
-  getRelationChanges,
   TableViewMenuPage,
   type RelatedDatabase,
 } from "@notion-kit/table-hook";
 import {
   readReferences,
+  type PropertyReference,
   type RelationConfig,
   type RelationPlugin,
 } from "@notion-kit/table-hook/plugins";
@@ -35,14 +34,13 @@ import {
 
 import { DataSourceIcon, MenuHeader } from "@/common";
 import { useDatabaseCtx } from "@/database/database-context";
-import { useRelatedDatabases, type useTableViewCtx } from "@/table-contexts";
+import { useRelatedDatabases, useTableViewCtx } from "@/table-contexts";
 
 import { PropertySettingMenu } from "../property-setting-menu";
 
 type Table = ReturnType<typeof useTableViewCtx>["table"];
 type TableMenuState = ReturnType<Table["getTableMenuState"]>;
 
-/** Menu data that holds the chosen target until the relation is added. */
 const DRAFT_KEY = "relationDatabaseId";
 
 const TWO_WAY_HINT =
@@ -58,10 +56,6 @@ function getDraftDatabaseId(menu: TableMenuState) {
   return typeof draft === "string" ? draft : undefined;
 }
 
-/**
- * @summary Opens the edit-property menu of a relation
- * @param databaseId The chosen data source of a new relation; without it, the menu asks for one
- */
 export function openRelationSetup(
   table: Table,
   propId: string,
@@ -75,7 +69,6 @@ export function openRelationSetup(
   });
 }
 
-/** Whether the edit-property page shows the searchable related-to step. */
 export function isRelationTargetStep(table: Table, menu: TableMenuState) {
   if (menu.page !== TableViewMenuPage.EditProp || !menu.id) return false;
   const info = table.atoms.columnsInfo.get()[menu.id];
@@ -86,30 +79,40 @@ export function isRelationTargetStep(table: Table, menu: TableMenuState) {
   );
 }
 
-/** Adds the reverse property of a relation to this table and returns its ID. */
-function createReciprocalRelation(
+function createReciprocalRelationId(
   table: Table,
   propId: string,
-  databaseId: string,
-  name: string,
+  local: RelatedDatabase,
+  target: RelatedDatabase,
+  name = local.name,
 ) {
+  // Database or the host creates the reverse property in other data sources.
+  if (target.id !== local.id) return v4();
+
+  const references = new Map<string, PropertyReference[]>();
+  for (const row of table.options.data) {
+    for (const { id } of readReferences(row.properties[propId]?.value)) {
+      const reference = { id: row.id, name: "" };
+      const links = references.get(id);
+      if (links) links.push(reference);
+      else references.set(id, [reference]);
+    }
+  }
   const id = v4();
   table.addColumnInfo({
     id,
     name: table.generateUniqueColumnName(name),
     type: "relation",
     config: {
-      databaseId,
+      databaseId: local.id,
       limit: "unlimited",
       reciprocalPropertyId: propId,
     } satisfies RelationConfig,
+    getInitialValue: (row) => references.get(row.id) ?? [],
   });
   return id;
 }
 
-/**
- * @summary The first step of a new relation: choose the related data source
- */
 export function RelatedToMenu({ propId }: { propId: string }) {
   const { table, databases } = useRelatedDatabases();
   const database = useDatabaseCtx();
@@ -196,9 +199,6 @@ function TwoWayLabel() {
   );
 }
 
-/**
- * @summary The second step of a new relation: name it, set its limit, and add it
- */
 export function NewRelationMenu({ propId }: { propId: string }) {
   const { table, local, propertySources } = useRelatedDatabases();
   const menu = table.getTableMenuState();
@@ -218,10 +218,7 @@ export function NewRelationMenu({ propId }: { propId: string }) {
       });
     }
     const reciprocalPropertyId = twoWay
-      ? target.id === local.id
-        ? createReciprocalRelation(table, propId, local.id, local.name)
-        : // `Database` adds the reverse property to the related data source.
-          v4()
+      ? createReciprocalRelationId(table, propId, local, target)
       : undefined;
     table.getColumn(propId)?.updateConfig<RelationPlugin>(() => ({
       databaseId: target.id,
@@ -279,8 +276,9 @@ function TwoWaySubmenu({
   config,
   onChange,
   target,
-}: RelationConfigProps & { target: RelatedDatabase }) {
-  const { table, local } = useRelatedDatabases();
+  local,
+}: RelationConfigProps & { target: RelatedDatabase; local: RelatedDatabase }) {
+  const { table } = useTableViewCtx();
   const isLocal = target.id === local.id;
   const reciprocalId = config.reciprocalPropertyId;
   const reciprocalName = target.properties.find(
@@ -299,37 +297,15 @@ function TwoWaySubmenu({
       onChange({ ...config, reciprocalPropertyId: undefined });
       return;
     }
-    // `Database` adds the reverse property to other data sources.
-    if (!isLocal) {
-      onChange({ ...config, reciprocalPropertyId: v4() });
-      return;
-    }
-    const reciprocalPropertyId = createReciprocalRelation(
-      table,
-      propId,
-      local.id,
-      reverseName.trim() || local.name,
-    );
-    onChange({ ...config, reciprocalPropertyId });
-    // Link the reverse property to rows this relation already links.
-    const relation = {
-      ...table.getColumnInfo(propId),
-      config: { ...config, reciprocalPropertyId },
-    };
-    const changes = getRelationChanges(
-      [],
-      local.rows,
-      { [propId]: relation },
-      local.id,
-    );
-    if (changes.length === 0) return;
-    table.setTableData((rows) => applyRelationChanges(rows, changes), {
-      id: v4(),
-      type: "data.cell.update",
-      payload: {
-        propertyId: reciprocalPropertyId,
-        rowIds: [...new Set(changes.flatMap(({ nextRowIds }) => nextRowIds))],
-      },
+    onChange({
+      ...config,
+      reciprocalPropertyId: createReciprocalRelationId(
+        table,
+        propId,
+        local,
+        target,
+        reverseName.trim() || local.name,
+      ),
     });
   };
 
@@ -380,9 +356,6 @@ interface RelationConfigProps {
   onChange: (config: RelationConfig) => void;
 }
 
-/**
- * @summary Settings of a relation that already has a related data source
- */
 export function RelationConfigItems(props: RelationConfigProps) {
   const { propId, config, onChange } = props;
   const { propertySources, local } = useRelatedDatabases();
@@ -410,7 +383,7 @@ export function RelationConfigItems(props: RelationConfigProps) {
         }))}
         onChange={(limit) => onChange({ ...config, limit })}
       />
-      {target && <TwoWaySubmenu {...props} target={target} />}
+      {target && <TwoWaySubmenu {...props} local={local} target={target} />}
     </>
   );
 }

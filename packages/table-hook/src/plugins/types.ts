@@ -29,7 +29,6 @@ export type FilterOperandMetadata =
       getOptions?: (context: {
         config: unknown;
         sources?: TablePropertySources;
-        getRelatedRows?: (databaseId: string) => readonly PropertyReference[];
       }) => readonly PropertyReference[];
     }
   | { kind: "date" }

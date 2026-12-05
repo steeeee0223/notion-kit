@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Icon } from "@notion-kit/icons";
-import { readReferences } from "@notion-kit/table-hook/plugins";
+import { readReferences, referenceLabel } from "@notion-kit/table-hook/plugins";
 import type {
   CreatedByPlugin,
   LastEditedByPlugin,
@@ -20,9 +20,13 @@ import {
 import { BulkEditorPopover } from "@/common/bulk-edit/bulk-editor";
 import { useTableViewCtx } from "@/table-contexts";
 
-import { PropertyEditorCell, propertyMetadata } from "../property-cell";
+import {
+  PropertyCellValues,
+  PropertyEditorCell,
+  propertyMetadata,
+} from "../property-cell";
 import { PropertySettingMenu } from "../property-setting-menu";
-import { ReferencePicker, ReferenceTags } from "../reference-picker";
+import { ReferenceAvatar, ReferencePicker } from "../reference-picker";
 import type { ReadOnlyValueProps, TableUiPlugin } from "../registry";
 import {
   createBulkEditorRenderer,
@@ -33,13 +37,31 @@ import {
 } from "../renderers";
 import { DefaultGroupingValue } from "../utils";
 
+function People({
+  people,
+  wrapped,
+}: {
+  people: PropertyReference[];
+  wrapped?: boolean;
+}) {
+  return (
+    <PropertyCellValues wrapped={wrapped}>
+      {people.map((reference) => (
+        <span
+          className="inline-flex min-w-0 items-center gap-1"
+          key={reference.id}
+        >
+          <ReferenceAvatar reference={reference} />
+          <span className="truncate">{referenceLabel(reference)}</span>
+        </span>
+      ))}
+    </PropertyCellValues>
+  );
+}
+
 function renderPeopleValue({ value, textValue }: ReadOnlyValueProps) {
   const people = readReferences(value);
-  return people.length ? (
-    <ReferenceTags references={people} wrapped />
-  ) : (
-    textValue
-  );
+  return people.length ? <People people={people} wrapped /> : textValue;
 }
 
 const limitOptions = [
@@ -140,7 +162,7 @@ function PersonCell({
       cell={props}
       isEmpty={props.data.length === 0}
       renderEditor={renderEditor}
-      value={<ReferenceTags references={props.data} wrapped={props.wrapped} />}
+      value={<People people={props.data} wrapped={props.wrapped} />}
     />
   );
 }

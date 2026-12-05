@@ -9,7 +9,7 @@ export interface RelatedDatabase {
   id: string;
   name: string;
   icon?: IconData | null;
-  properties: ColumnDefs;
+  properties: readonly ColumnDefs[number][];
   rows: readonly Row[];
   /** Adds a row with the title to this database and returns its reference. */
   createRow?: (title: string) => PropertyReference | undefined;
@@ -31,4 +31,19 @@ export interface TablePropertySources {
     coordinates: NonNullable<LocationValue["coordinates"]>,
     signal: AbortSignal,
   ) => Promise<LocationValue | null>;
+}
+
+export function getRelatedRowOptions(
+  database: RelatedDatabase,
+): PropertyReference[] {
+  const title = database.properties.find(
+    ({ type, isDeleted }) => type === "title" && !isDeleted,
+  );
+  return database.rows.map(({ id, properties }) => {
+    const name: unknown = title && properties[title.id]?.value;
+    return {
+      id,
+      name: (typeof name === "string" && name.trim()) || "Untitled",
+    };
+  });
 }

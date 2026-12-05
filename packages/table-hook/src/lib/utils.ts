@@ -4,8 +4,9 @@ import { cn } from "@notion-kit/cn";
 import type { CellPlugin, InferData } from "@notion-kit/table-hook/plugins";
 
 import type { _TableInstance } from "@/features/types";
-import type { Cell } from "@/lib/types";
+import type { Cell, Row } from "@/lib/types";
 import { resolveCountingMethod } from "@/methods";
+import type { PersonConfig } from "@/plugins/person";
 
 export interface Entity<T extends { id: string }> {
   ids: string[];
@@ -34,6 +35,22 @@ export function getDefaultCell<TPlugin extends CellPlugin>(
     id: v4(),
     value: plugin.default.data as InferData<TPlugin>,
   };
+}
+
+export function getInitialCell(
+  plugin: CellPlugin,
+  config: unknown,
+  actor: Row["createdBy"],
+) {
+  const cell = getDefaultCell(plugin);
+  if (
+    plugin.id === "person" &&
+    actor &&
+    (config as PersonConfig | undefined)?.defaultValue === "created-by"
+  ) {
+    cell.value = [actor];
+  }
+  return cell;
 }
 
 export function getUniqueName(name: string, names: string[]) {

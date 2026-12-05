@@ -1,8 +1,10 @@
+import type { _TableInstance } from "@/features/types";
 import type { ColumnInfo, Row } from "@/lib/types";
 import type { IdConfig } from "@/plugins/id";
-import type {
-  RelatedDatabase,
-  TablePropertySources,
+import {
+  getRelatedRowOptions,
+  type RelatedDatabase,
+  type TablePropertySources,
 } from "@/plugins/property-sources";
 import { readReferences, type PropertyReference } from "@/plugins/references";
 import type { RelationConfig } from "@/plugins/relation";
@@ -19,7 +21,7 @@ export function getLocalDatabase(
   return {
     id: getLocalDatabaseId(sources),
     name: sources?.databaseName ?? "This table",
-    properties: [...properties],
+    properties,
     rows,
   };
 }
@@ -32,21 +34,6 @@ export function getRelatedDatabase(
   return databaseId === local.id
     ? local
     : sources?.databases?.find((database) => database.id === databaseId);
-}
-
-export function getRelatedRowOptions(
-  database: RelatedDatabase,
-): PropertyReference[] {
-  const title = database.properties.find(
-    ({ type, isDeleted }) => type === "title" && !isDeleted,
-  );
-  return database.rows.map(({ id, properties }) => {
-    const name: unknown = title && properties[title.id]?.value;
-    return {
-      id,
-      name: (typeof name === "string" && name.trim()) || "Untitled",
-    };
-  });
 }
 
 export function nextRowSequence(rows: readonly Row[], minimum = 1) {
@@ -136,7 +123,7 @@ export function hasLocalRelation(
     ({ type, isDeleted, config }) =>
       !isDeleted &&
       type === "relation" &&
-      (config as RelationConfig).databaseId === databaseId,
+      (config as RelationConfig | undefined)?.databaseId === databaseId,
   );
 }
 
@@ -209,4 +196,17 @@ export function createRowProjector<T extends Row = Row>(
     cache.set(row, projected);
     return projected;
   };
+}
+
+export function createTableRowProjector(
+  table: _TableInstance,
+  columns: readonly ColumnInfo[],
+  rows: readonly Row[],
+  schema: readonly ColumnInfo[] = Object.values(table.atoms.columnsInfo.get()),
+) {
+  return createRowProjector(columns, {
+    columns: schema,
+    sources: table.options.propertySources,
+    rows,
+  });
 }

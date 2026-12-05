@@ -1,3 +1,4 @@
+import { getRelatedRowOptions } from "../property-sources";
 import {
   firstReferenceText,
   referenceFiltering,
@@ -38,10 +39,10 @@ export function relation(): RelationPlugin {
         .map((exact) => ({ ...exact, id: "value", name: "Value" })),
     },
     counting: genericCounting(isEmpty),
-    filtering: referenceFiltering<RelationConfig>(
-      ({ config, getRelatedRows }) =>
-        getRelatedRows?.((config as RelationConfig).databaseId) ?? [],
-      true,
-    ),
+    filtering: referenceFiltering<RelationConfig>(({ config, sources }) => {
+      const databaseId = (config as RelationConfig).databaseId;
+      const target = sources?.databases?.find(({ id }) => id === databaseId);
+      return target ? getRelatedRowOptions(target) : [];
+    }, true),
   };
 }

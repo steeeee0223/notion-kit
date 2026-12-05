@@ -90,16 +90,12 @@ export type {
   LayoutType,
 } from "@/features/menu";
 
-export type {
-  RelatedDatabase,
-  TablePropertySources,
+export {
+  getRelatedRowOptions,
+  type RelatedDatabase,
+  type TablePropertySources,
 } from "@/plugins/property-sources";
 export {
   getLocalDatabase,
   getRelatedDatabase,
-  getRelatedRowOptions,
 } from "@/table-contexts/property-data";
-export {
-  applyRelationChanges,
-  getRelationChanges,
-} from "@/table-contexts/relation-sync";

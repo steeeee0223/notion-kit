@@ -8,10 +8,14 @@ import {
   DropdownMenuSubTrigger,
 } from "@notion-kit/ui/primitives";
 
+import { getReferenceTagColor, OptionTag } from "@/common";
 import { useTableViewCtx } from "@/table-contexts";
 
-import { PropertyEditorCell, propertyMetadata } from "../property-cell";
-import { ReferenceTags } from "../reference-picker";
+import {
+  PropertyCellValues,
+  PropertyEditorCell,
+  propertyMetadata,
+} from "../property-cell";
 import type { TableUiPlugin } from "../registry";
 import { createCellRenderer, createConfigMenuRenderer } from "../renderers";
 import { DefaultGroupingValue } from "../utils";
@@ -42,7 +46,15 @@ export function relation(): TableUiPlugin<RelationPlugin> {
         cell={props}
         isEmpty={props.data.length === 0}
         value={
-          <ReferenceTags references={props.data} wrapped={props.wrapped} />
+          <PropertyCellValues wrapped={props.wrapped}>
+            {props.data.map(({ id, name }) => (
+              <OptionTag
+                key={id}
+                name={name}
+                color={getReferenceTagColor(name)}
+              />
+            ))}
+          </PropertyCellValues>
         }
         renderEditor={(close) => <RelationEditor {...props} close={close} />}
       />

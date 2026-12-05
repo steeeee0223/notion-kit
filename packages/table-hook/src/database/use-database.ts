@@ -10,6 +10,7 @@ import {
 
 import { createTableViewState, type TableViewState } from "@/features/menu";
 import type { ColumnDefs, Row } from "@/lib/types";
+import { getInitialCell } from "@/lib/utils";
 import type {
   DataResourceAction,
   PropertiesResourceAction,
@@ -280,33 +281,51 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
     [canEdit, setActiveView, setDatabase],
   );
 
-  /** Adds a row with the title to a data source, such as the target of a relation, and returns its ID. */
   const createDataSourceRow = useCallback(
-    (dataSourceId: string, title: string, actor?: Row["createdBy"]) => {
-      if (!canEdit) return undefined;
+    (
+      dataSourceId: string,
+      title: string,
+      plugins: readonly CellPlugin[],
+      actor?: Row["createdBy"],
+    ) => {
+      if (!canEdit) return;
+      const source = database.dataSources.find(({ id }) => id === dataSourceId);
+      const titleProperty = source?.properties.find(
+        ({ type, isDeleted }) => type === "title" && !isDeleted,
+      );
+      if (!source || !titleProperty) return;
+
       const rowId = v4();
+      const now = Date.now();
+      const properties = Object.fromEntries(
+        source.properties.flatMap(({ id, type, config }) => {
+          const plugin = plugins.find((plugin) => plugin.id === type);
+          if (!plugin || type === "id") return [];
+          const cell = getInitialCell(
+            plugin,
+            config ?? plugin.default.config,
+            actor,
+          );
+          if (id === titleProperty.id) cell.value = title;
+          return [[id, cell]];
+        }),
+      );
+      const row: Row = {
+        id: rowId,
+        createdAt: now,
+        lastEditedAt: now,
+        createdBy: actor,
+        lastEditedBy: actor,
+        properties,
+      };
       setDatabase(
         (prev) => ({
           ...prev,
-          dataSources: prev.dataSources.map((dataSource) => {
-            const titleProperty = dataSource.properties.find(
-              ({ type, isDeleted }) => type === "title" && !isDeleted,
-            );
-            if (dataSource.id !== dataSourceId || !titleProperty)
-              return dataSource;
-            const now = Date.now();
-            const row = {
-              id: rowId,
-              createdAt: now,
-              lastEditedAt: now,
-              createdBy: actor,
-              lastEditedBy: actor,
-              properties: {
-                [titleProperty.id]: { id: v4(), value: title },
-              },
-            } as Row<TPlugins>;
-            return { ...dataSource, data: [...dataSource.data, row] };
-          }),
+          dataSources: prev.dataSources.map((source) =>
+            source.id === dataSourceId
+              ? { ...source, data: [...source.data, row as Row<TPlugins>] }
+              : source,
+          ),
         }),
         (id, _, next) => ({
           id,
@@ -318,9 +337,9 @@ export function useDatabase<TPlugins extends CellPlugin[] = CellPlugin[]>(
           },
         }),
       );
-      return rowId;
+      return { id: rowId, name: title };
     },
-    [canEdit, setDatabase],
+    [canEdit, database.dataSources, setDatabase],
   );
 
   const viewId = activeView.id;

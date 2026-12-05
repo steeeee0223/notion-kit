@@ -67,30 +67,64 @@ function renderFilterMenu(options: {
 }
 
 describe("FilterMenu", () => {
-  it("uses the account ID when selecting a person by name", async () => {
-    const onViewChange =
-      vi.fn<(change: ResourceChange<TableViewState, unknown>) => void>();
-    const tableView = renderTableView({
-      properties: [
-        { id: "title", name: "Name", type: "title" },
-        { id: "owner", name: "Owner", type: "person" },
-      ],
-      propertySources: { people: [{ id: "account-ada", name: "Ada" }] },
-      view: { filters: seeded([rule("person", "owner")]) },
-      onViewChange,
-      children: <FilterMenu />,
-    });
-    const filter = tableView.filterMenu();
-    await tableView.user.click(filter.selectOperand("person"));
-    await tableView.user.click(
-      await screen.findByRole("option", { name: "Ada" }),
-    );
+  it.each([
+    ["person", "account-1"],
+    ["relation", "row-1"],
+    ["created-by", "account-1"],
+  ] as const)(
+    "searches labels and stores IDs in the %s filter",
+    async (type, expectedId) => {
+      const onViewChange =
+        vi.fn<(change: ResourceChange<TableViewState, unknown>) => void>();
+      const tableView = renderTableView({
+        properties: [
+          { id: "title", name: "Name", type: "title" },
+          {
+            id: "owner",
+            name: "Owner",
+            type,
+            config:
+              type === "relation"
+                ? { databaseId: "self", limit: "unlimited" }
+                : undefined,
+          },
+        ],
+        propertySources: { people: [{ id: "account-1", name: "Ada" }] },
+        data: [
+          {
+            id: "row-1",
+            createdAt: 0,
+            lastEditedAt: 0,
+            properties: { title: { id: "ada-title", value: "Ada" } },
+          },
+        ],
+        view: { filters: seeded([rule("reference", "owner")]) },
+        onViewChange,
+        children: <FilterMenu />,
+      });
+      const trigger = tableView.filterMenu().selectOperand("reference");
+      await tableView.user.click(trigger);
+      await tableView.user.type(
+        await screen.findByRole("combobox", { name: "Search options" }),
+        "Ada",
+      );
+      await tableView.user.click(
+        await screen.findByRole("option", { name: "Ada" }),
+      );
 
-    expect(lastRule(onViewChange)).toMatchObject({
-      propertyId: "owner",
-      value: ["account-ada"],
-    });
-  });
+      expect(trigger).toHaveTextContent("Ada");
+      expect(lastRule(onViewChange)).toMatchObject({
+        propertyId: "owner",
+        value: type === "created-by" ? expectedId : [expectedId],
+      });
+
+      if (type === "created-by") await tableView.user.click(trigger);
+      await tableView.user.click(
+        await screen.findByRole("button", { name: "Clear selected options" }),
+      );
+      expect(lastRule(onViewChange)).not.toHaveProperty("value");
+    },
+  );
 
   it("selects a property, operator, and commits a text operand on blur", async () => {
     const onViewChange =

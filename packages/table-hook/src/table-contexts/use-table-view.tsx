@@ -60,8 +60,8 @@ import {
   reuseRowSequences,
 } from "@/table-contexts/property-data";
 import {
-  applyRelationChanges,
-  getRelationChanges,
+  getReciprocalRelations,
+  syncRelationRows,
 } from "@/table-contexts/relation-sync";
 import type {
   BaseTableProps,
@@ -381,15 +381,15 @@ export function useTableView<TPlugins extends CellPlugin[]>(
       setDataResource((previous) => {
         const proposed = functionalUpdate(updater, previous);
         if (proposed === previous) return proposed;
-        const selfRelations = getRelationChanges(
+        const linked = syncRelationRows(
           previous,
           proposed,
-          columnEntity.items,
-          getLocalDatabaseId(propertySources),
+          proposed,
+          getReciprocalRelations(
+            Object.values(columnEntity.items),
+            getLocalDatabaseId(propertySources),
+          ),
         );
-        const linked = selfRelations.length
-          ? applyRelationChanges(proposed, selfRelations)
-          : proposed;
         if (!hasIdPlugin) return linked;
         if (
           linked.length === previous.length &&
