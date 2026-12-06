@@ -6,8 +6,6 @@ import type {
   SortingMethodDescriptor,
 } from "@/methods";
 
-import type { TablePropertySources } from "./property-sources";
-
 export type CompareFn<T> = (a: T, b: T) => number;
 export type ComparableValue = string | number | boolean | null;
 
@@ -23,14 +21,13 @@ export type FilterOperandMetadata =
   | { kind: "none" }
   | { kind: "text" }
   | { kind: "number" }
+  | { kind: "option"; multiple?: boolean }
   | {
-      kind: "option";
-      multiple?: boolean;
-      getOptions?: (context: {
-        config: unknown;
-        sources?: TablePropertySources;
-      }) => readonly PropertyReference[];
+      kind: "person";
+      multiple: boolean;
+      accounts?: readonly PropertyReference[];
     }
+  | { kind: "relation" }
   | { kind: "date" }
   | { kind: "date-range" }
   | { kind: "relative-date" };

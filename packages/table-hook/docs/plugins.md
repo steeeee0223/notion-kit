@@ -66,6 +66,11 @@ It also provides resolver fallbacks:
 - grouping falls back from the registered default/first method to legacy `toGroupValue` or `toValue`;
 - counting resolves a method ID from the plugin's registered groups.
 
+`FilterOperandMetadata.kind` selects the filter editor. Select and Multi-select
+use `option` with choices from `SelectConfig.options`. Person, Created by, and
+Last edited by use `person`. Relation uses `relation`. Saved rules store the
+operator ID and operand value.
+
 `@notion-kit/table-view` owns React rendering and pairs it with these pure data
 plugins at its public boundary. A custom property therefore has one data
 plugin and one UI adapter with the same ID:
@@ -225,13 +230,11 @@ and `propertySources.people` to resolve the latest labels and avatars.
 
 ## Relation
 
-Relations store row references and resolve current titles through
-`propertySources.databases`. Supply `databaseId` and `databaseName` for the
-current table. Related databases can supply `createRow` to support creating and
-linking rows from the cell editor.
+`RelationConfig.databaseId` identifies the target. The current table uses
+`propertySources.databaseId`, which defaults to `"self"`. Other targets come
+from `propertySources.databases`. `RelatedDatabase.createRow` lets the editor
+create and link a row in that target.
 
-Two-way relations also link rows back through a reciprocal property. The table
-handles self-relations and `Database` handles relations between its data
-sources. For an external database, the host handles the reciprocal property
-and links. Relations group by the first linked row. With a one-row limit,
-initial values keep the first link.
+`TableView` maintains two-way links within one table. `Database` maintains them
+across its data sources. The application manages reciprocal properties and
+links for external targets.

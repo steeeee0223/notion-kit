@@ -121,7 +121,7 @@ export function PropertyCellValues({
     <div className="flex items-center justify-between">
       <div
         className={cn(
-          "flex min-w-0 flex-nowrap gap-x-2 gap-y-1.5",
+          "flex min-w-0 flex-nowrap gap-y-1.5",
           wrapped && "flex-wrap",
           className,
         )}

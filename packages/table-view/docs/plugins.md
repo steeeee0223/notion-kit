@@ -79,10 +79,6 @@ properties and still counts toward the one-column limit. See the
 [table-hook property contracts](../../table-hook/docs/plugins.md#id-people-and-places)
 for the sequence allocator and directory options.
 
-The relation editor can link rows in the current table and in
-`propertySources.databases`. For data sources, row creation, and two-way
-links, see the [Relation contract](../../table-hook/docs/plugins.md#relation).
-
 ## Related audits
 
 See the [table-view testing audit](./testing/README.md) for component and

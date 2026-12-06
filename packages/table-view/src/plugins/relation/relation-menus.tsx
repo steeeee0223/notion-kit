@@ -69,14 +69,13 @@ export function openRelationSetup(
   });
 }
 
-export function isRelationTargetStep(table: Table, menu: TableMenuState) {
-  if (menu.page !== TableViewMenuPage.EditProp || !menu.id) return false;
+export function getEditPropStep(table: Table, menu: TableMenuState) {
+  if (menu.page !== TableViewMenuPage.EditProp || !menu.id) return "settings";
   const info = table.atoms.columnsInfo.get()[menu.id];
-  return (
-    info?.type === "relation" &&
-    !(info.config as RelationConfig | undefined)?.databaseId &&
-    getDraftDatabaseId(menu) === undefined
-  );
+  if (info?.type !== "relation") return "settings";
+  const config = info.config as RelationConfig | undefined;
+  if (!config || config.databaseId) return "settings";
+  return getDraftDatabaseId(menu) === undefined ? "target" : "details";
 }
 
 function createReciprocalRelationId(

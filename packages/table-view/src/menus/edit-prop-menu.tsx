@@ -14,12 +14,7 @@ import {
 } from "@notion-kit/ui/primitives";
 
 import { DefaultIcon, MenuHeader, PropMeta } from "@/common";
-import {
-  isRelationTargetStep,
-  NewRelationMenu,
-  RelatedToMenu,
-  RelationConfigItems,
-} from "@/plugins/relation/relation-menus";
+import { RelationConfigItems } from "@/plugins/relation/relation-menus";
 import { useTableViewCtx } from "@/table-contexts";
 
 interface EditPropMenuProps {
@@ -45,15 +40,6 @@ export function EditPropMenu({ propId }: EditPropMenuProps) {
   const fixedType = info.type === "title";
   const relationConfig =
     info.type === "relation" ? (info.config as RelationConfig) : undefined;
-  // A new relation chooses its data source before the usual settings.
-  if (relationConfig && !relationConfig.databaseId) {
-    return isRelationTargetStep(table, table.getTableMenuState()) ? (
-      <RelatedToMenu propId={propId} />
-    ) : (
-      <NewRelationMenu propId={propId} />
-    );
-  }
-
   // 1. Type selection
   const openTypesMenu = () =>
     table.setTableMenuState({

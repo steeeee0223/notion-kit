@@ -340,7 +340,7 @@ function ComboboxChip({
       data-slot="combobox-chip"
       render={<Badge variant="tag" size="md" />}
       className={cn(
-        "my-0.5 h-5 max-w-full min-w-0 shrink-0 pr-0 text-sm/tight",
+        "my-0.5 h-5 max-w-full min-w-0 shrink-0 pr-0 text-sm/tight focus-visible:shadow-notion",
         className,
       )}
       {...props}

@@ -6,9 +6,11 @@ import type {
 } from "@notion-kit/table-hook/plugins";
 import { isoToTs } from "@notion-kit/utils";
 
-export type FilterOption = Pick<OptionConfig, "name" | "color"> & {
+export interface FilterOption {
+  name: string;
   value: string;
-};
+  color?: OptionConfig["color"];
+}
 
 export function getFilterOptions(config: SelectConfig): FilterOption[] {
   return config.options.names.flatMap((name) => {

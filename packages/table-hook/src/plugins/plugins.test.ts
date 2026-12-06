@@ -7,13 +7,16 @@ import { resolveCountingMethod } from "@/methods";
 import type { CellPlugin, FilterValue } from "@/plugins";
 import {
   checkbox,
+  createdBy,
   createdTime,
   date,
   email,
   extractDateValue,
+  lastEditedBy,
   lastEditedTime,
   multiSelect,
   number,
+  person,
   phone,
   relation,
   select,
@@ -58,8 +61,15 @@ function matches(
 
 describe("Built-in filtering capability matrix", () => {
   it("registers stable ordered operators and UI-neutral operand metadata", () => {
+    const plugins = [
+      ...DEFAULT_PLUGINS,
+      person(),
+      createdBy(),
+      lastEditedBy(),
+      relation(),
+    ];
     const matrix = Object.fromEntries(
-      DEFAULT_PLUGINS.map((plugin) => [
+      plugins.map((plugin) => [
         plugin.id,
         plugin.filtering?.operators.map(({ id, operand }) => [id, operand]),
       ]),
@@ -90,6 +100,19 @@ describe("Built-in filtering capability matrix", () => {
       ["is-empty", { kind: "none" }],
       ["is-not-empty", { kind: "none" }],
     ]);
+    for (const [id, operand] of [
+      ["person", { kind: "person", multiple: true }],
+      ["created-by", { kind: "person", multiple: false }],
+      ["last-edited-by", { kind: "person", multiple: false }],
+      ["relation", { kind: "relation" }],
+    ] as const) {
+      expect(matrix[id]).toEqual([
+        ["contains", operand],
+        ["does-not-contain", operand],
+        ["is-empty", { kind: "none" }],
+        ["is-not-empty", { kind: "none" }],
+      ]);
+    }
     expect(matrix.checkbox).toEqual([
       ["is-checked", { kind: "none" }],
       ["is-unchecked", { kind: "none" }],

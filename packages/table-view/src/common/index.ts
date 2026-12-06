@@ -11,7 +11,7 @@ export {
 } from "./default-icon";
 export { GroupActions } from "./group-actions";
 export * from "./menu";
-export { getReferenceTagColor, OptionTag } from "./option-tag";
+export { OptionTag } from "./option-tag";
 export { PropertySelect } from "./property-select";
 export { MetaFields, PropMeta } from "./prop-meta";
 export { RowActionGroup } from "./row-action-group";

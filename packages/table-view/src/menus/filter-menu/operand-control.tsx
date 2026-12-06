@@ -8,7 +8,11 @@ import {
 import { addDays, addMonths, addWeeks } from "date-fns";
 
 import { useInputField } from "@notion-kit/hooks";
-import { getRelatedDatabase, updateFilterNode } from "@notion-kit/table-hook";
+import {
+  getRelatedDatabase,
+  getRelatedRowOptions,
+  updateFilterNode,
+} from "@notion-kit/table-hook";
 import type {
   FilterGroup,
   FilterRule,
@@ -18,6 +22,7 @@ import {
   referenceLabel,
   type DateConfig,
   type FilterOperandMetadata,
+  type PropertyReference,
   type RelationConfig,
   type SelectConfig,
 } from "@notion-kit/table-hook/plugins";
@@ -49,7 +54,7 @@ import {
   SelectValue,
 } from "@notion-kit/ui/primitives";
 
-import { getReferenceTagColor, OptionTag } from "@/common";
+import { OptionTag } from "@/common";
 import {
   getReferenceRowIcons,
   ReferenceAvatar,
@@ -92,17 +97,6 @@ export function OperandControl({
     metadata,
     property.config as DateConfig,
   )}`;
-  if (metadata.kind === "option" && metadata.getOptions)
-    return (
-      <ReferenceOperand
-        key={key}
-        rule={rule}
-        root={root}
-        getOptions={metadata.getOptions}
-        multiple={metadata.multiple}
-      />
-    );
-
   return (
     <OperandControlContent
       key={key}
@@ -129,6 +123,10 @@ function OperandControlContent({
       return (
         <OptionOperand rule={rule} root={root} multiple={metadata.multiple} />
       );
+    case "person":
+      return <PersonOperand rule={rule} root={root} metadata={metadata} />;
+    case "relation":
+      return <RelationOperand rule={rule} root={root} />;
     case "date-range":
       return <DateRangeOperand rule={rule} root={root} />;
     case "date":
@@ -278,62 +276,61 @@ function getRelativeDateUnit(
     : "day";
 }
 
-function ReferenceOperand({
+function PersonOperand({
   rule,
   root,
-  getOptions,
-  multiple,
+  metadata,
 }: {
   rule: FilterRule;
   root: FilterGroup;
-  getOptions: NonNullable<
-    Extract<FilterOperandMetadata, { kind: "option" }>["getOptions"]
-  >;
-  multiple?: boolean;
+  metadata: Extract<FilterOperandMetadata, { kind: "person" }>;
 }) {
-  const { table, propertySources, local, databases } = useRelatedDatabases();
-  const { config, type } = table.getColumnInfo(rule.propertyId);
-  const target =
-    type === "relation"
-      ? getRelatedDatabase(
-          (config as RelationConfig).databaseId,
-          local,
-          propertySources,
-        )
-      : undefined;
-  const icons = getReferenceRowIcons(target?.rows);
-  const references = getOptions({
-    config,
-    sources:
-      type === "relation" ? { ...propertySources, databases } : propertySources,
-  });
-  const accounts =
-    type === "person"
-      ? new Map(references.map((reference) => [reference.id, reference]))
-      : undefined;
-  const getPersonIcon = (value: string) => {
-    const account = accounts?.get(value);
-    return account && <ReferenceAvatar reference={account} />;
-  };
-  const getOptionIcon =
-    type === "relation"
-      ? (value: string) => <ReferenceRowIcon icon={icons?.get(value)} />
-      : accounts
-        ? getPersonIcon
-        : undefined;
-  const options = references.map((reference) => {
-    const name = referenceLabel(reference);
-    return { name, value: reference.id, color: getReferenceTagColor(name) };
-  });
+  const { propertySources } = useTableViewCtx();
+  const people = metadata.accounts ?? propertySources?.people ?? [];
+  const byId = new Map(people.map((person) => [person.id, person]));
   return (
     <OptionPicker
       rule={rule}
       root={root}
-      options={options}
-      multiple={multiple}
-      getOptionIcon={getOptionIcon}
+      options={referenceOptions(people)}
+      multiple={metadata.multiple}
+      getOptionIcon={(id) => {
+        const person = byId.get(id);
+        return person && <ReferenceAvatar reference={person} />;
+      }}
     />
   );
+}
+
+function RelationOperand({
+  rule,
+  root,
+}: {
+  rule: FilterRule;
+  root: FilterGroup;
+}) {
+  const { table, propertySources, local } = useRelatedDatabases();
+  const config = table.getColumnInfo(rule.propertyId).config as RelationConfig;
+  const target = getRelatedDatabase(config.databaseId, local, propertySources);
+  const icons = getReferenceRowIcons(target?.rows);
+  return (
+    <OptionPicker
+      rule={rule}
+      root={root}
+      options={referenceOptions(target ? getRelatedRowOptions(target) : [])}
+      multiple
+      getOptionIcon={(id) => <ReferenceRowIcon icon={icons?.get(id)} />}
+    />
+  );
+}
+
+function referenceOptions(
+  references: readonly PropertyReference[],
+): FilterOption[] {
+  return references.map((reference) => ({
+    name: referenceLabel(reference),
+    value: reference.id,
+  }));
 }
 
 function OptionOperand({
@@ -346,13 +343,12 @@ function OptionOperand({
   multiple?: boolean;
 }) {
   const { table } = useTableViewCtx();
-  const property = table.getColumnInfo(rule.propertyId);
-  const options = getFilterOptions(property.config as SelectConfig);
+  const { config } = table.getColumnInfo(rule.propertyId);
   return (
     <OptionPicker
       rule={rule}
       root={root}
-      options={options}
+      options={getFilterOptions(config as SelectConfig)}
       multiple={multiple}
     />
   );
@@ -368,11 +364,7 @@ function resolveOptionChoices(
   const selected = [value].flat().flatMap((value) => {
     if (typeof value !== "string") return [];
     // Saved filters can still refer to options that the source no longer provides.
-    const option = optionsByValue.get(value) ?? {
-      value,
-      name: value,
-      color: "default",
-    };
+    const option = optionsByValue.get(value) ?? { value, name: value };
     optionsByValue.set(value, option);
     return [option];
   });
@@ -437,7 +429,7 @@ function OptionPicker({
               icon={getOptionIcon(first.value)}
             />
           ) : (
-            <OptionTag name={first.name} color={first.color} />
+            <OptionTag name={first.name} color={first.color ?? "default"} />
           )
         ) : (
           <span className="text-sm text-secondary">
@@ -448,7 +440,7 @@ function OptionPicker({
           <span className="ml-1 text-secondary">+{selected.length - 1}</span>
         )}
       </ComboboxTrigger>
-      <ComboboxContent anchor={triggerRef} className="w-72 p-2">
+      <ComboboxContent anchor={triggerRef}>
         <OptionSearch
           multiple={multiple}
           getName={getName}
@@ -466,7 +458,7 @@ function OptionPicker({
                     getOptionIcon ? (
                       name
                     ) : (
-                      <OptionTag name={name} color={color} />
+                      <OptionTag name={name} color={color ?? "default"} />
                     )
                   }
                 />
@@ -491,7 +483,7 @@ function OptionSearch({
   return (
     <div className="relative">
       {multiple ? (
-        <ComboboxChips hideClearButton className="pr-9">
+        <ComboboxChips hideClearButton className="m-2 pr-9">
           {getIcon ? (
             <ReferenceChips getName={getName} getIcon={getIcon} />
           ) : (

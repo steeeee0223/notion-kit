@@ -21,7 +21,7 @@ interface ReferenceLabelProps {
 
 export function ReferenceLabel({ name, icon }: ReferenceLabelProps) {
   return (
-    <span className="inline-flex h-5 max-w-full min-w-0 items-center gap-1.5 px-1.5 align-middle text-sm/5 font-medium">
+    <span className="inline-flex h-5 max-w-full min-w-0 items-center gap-1.5 align-middle text-sm/5 font-medium">
       {icon}
       <span className="truncate">{name}</span>
     </span>

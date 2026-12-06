@@ -4,12 +4,6 @@ import { cn } from "@notion-kit/cn";
 import { Badge } from "@notion-kit/ui/primitives";
 import { COLOR, type Color } from "@notion-kit/utils";
 
-const colors = Object.keys(COLOR) as Color[];
-
-export function getReferenceTagColor(name: string): Color {
-  return colors[(name.codePointAt(0) ?? 0) % colors.length] ?? "default";
-}
-
 interface OptionTagProps extends Omit<
   React.ComponentProps<typeof Badge>,
   "children" | "color"

@@ -52,10 +52,11 @@ function personPlugin<
     isEmpty,
     ...referenceMethods<Config>(id === "person"),
     counting: genericCounting(isEmpty),
-    filtering: referenceFiltering<Config>(
-      ({ sources }) => accounts ?? sources?.people ?? [],
-      id === "person",
-    ),
+    filtering: referenceFiltering<Config>({
+      kind: "person",
+      multiple: id === "person",
+      accounts,
+    }),
     readOnly: id !== "person",
   };
 }
