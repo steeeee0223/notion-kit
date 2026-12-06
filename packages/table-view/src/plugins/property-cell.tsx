@@ -137,30 +137,45 @@ export function PropertySearch({
   label,
   placeholder,
   addon,
+  variant = "inline",
   onClose,
 }: {
   children?: ReactNode;
   label: string;
   placeholder: string;
-  /** Content after the input, such as the search scope */
   addon?: ReactNode;
+  variant?: "inline" | "floating";
   onClose?: () => void;
 }) {
+  const input = (
+    <ComboboxChipsInput
+      aria-label={label}
+      placeholder={placeholder}
+      className={variant === "floating" ? "px-1.5" : undefined}
+      onKeyDownCapture={(event) => {
+        // The inline combobox stays open. Escape dismisses the cell editor.
+        if (event.key !== "Escape" || !onClose) return;
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+      }}
+    />
+  );
   return (
-    <ComboboxChips variant="inline" hideClearButton className="z-10 max-h-60">
+    <ComboboxChips
+      variant={variant}
+      hideClearButton
+      className={cn("z-10 max-h-60", variant === "floating" && "m-2")}
+    >
       {children}
-      <ComboboxChipsInput
-        aria-label={label}
-        placeholder={placeholder}
-        onKeyDownCapture={(event) => {
-          // The inline combobox stays open. Escape dismisses the cell editor.
-          if (event.key !== "Escape" || !onClose) return;
-          event.preventDefault();
-          event.stopPropagation();
-          onClose();
-        }}
-      />
-      {addon}
+      {addon ? (
+        <div className="flex min-w-0 basis-full items-center gap-1">
+          {input}
+          {addon}
+        </div>
+      ) : (
+        input
+      )}
     </ComboboxChips>
   );
 }

@@ -5,11 +5,12 @@ import {
   getRelatedDatabase,
   getRelatedRowOptions,
 } from "@notion-kit/table-hook";
-import type {
-  PropertyReference,
-  RelationConfig,
+import {
+  referenceLabel,
+  type PropertyReference,
+  type RelationConfig,
 } from "@notion-kit/table-hook/plugins";
-import { IconBlock, type IconData } from "@notion-kit/ui/icon-block";
+import type { IconData } from "@notion-kit/ui/icon-block";
 import {
   Button,
   Combobox,
@@ -32,6 +33,11 @@ import { DataSourceIcon } from "@/common";
 import { useRelatedDatabases } from "@/table-contexts";
 
 import { PropertySearch } from "../property-cell";
+import {
+  getReferenceRowIcons,
+  ReferenceChips,
+  ReferenceRowIcon,
+} from "../reference-label";
 import type { CellRendererProps } from "../renderers";
 import { openRelationSetup } from "./relation-menus";
 
@@ -45,6 +51,42 @@ interface RowGroup {
   creatable?: boolean;
 }
 
+function groupRelationRows({
+  data,
+  choices,
+  selected,
+  query,
+  createIn,
+}: {
+  data: PropertyReference[];
+  choices: Iterable<PropertyReference>;
+  selected: ReadonlySet<string>;
+  query: string;
+  createIn?: string;
+}): RowGroup[] {
+  const showSelected = !query && data.length > 0;
+  const groups: RowGroup[] = [];
+  if (showSelected) {
+    groups.push({
+      label: `${data.length} selected`,
+      items: data,
+      sortable: data.length > 1,
+    });
+  }
+  groups.push({
+    label: showSelected ? "Select more" : "Select a row",
+    items: [...choices].filter(({ id }) => !showSelected || !selected.has(id)),
+  });
+  if (query && createIn !== undefined) {
+    groups.push({
+      label: `New ${query} in ${createIn}`,
+      items: [{ id: CREATE_VALUE, name: query }],
+      creatable: true,
+    });
+  }
+  return groups;
+}
+
 export function RelationEditor({
   close,
   config,
@@ -54,7 +96,7 @@ export function RelationEditor({
 }: Pick<
   CellRendererProps<PropertyReference[], RelationConfig>,
   "config" | "data" | "onChange" | "propId"
-> & { close: () => void }) {
+> & { close?: () => void }) {
   const { table, propertySources, local } = useRelatedDatabases();
   const target = getRelatedDatabase(config.databaseId, local, propertySources);
   const [search, setSearch] = useState("");
@@ -70,10 +112,7 @@ export function RelationEditor({
       ),
     [data, target],
   );
-  const icons = useMemo(
-    () => new Map(target?.rows.map(({ id, icon }) => [id, icon])),
-    [target],
-  );
+  const icons = getReferenceRowIcons(target?.rows);
 
   if (!target) {
     return (
@@ -81,7 +120,10 @@ export function RelationEditor({
         <MenuItem
           icon={<Icon.ArrowUpRightSquare />}
           label="Choose a related data source"
+          aria-disabled={!close || undefined}
+          data-disabled={!close ? "" : undefined}
           onClick={() => {
+            if (!close) return;
             close();
             openRelationSetup(table, propId);
           }}
@@ -105,7 +147,7 @@ export function RelationEditor({
       const others = current.filter(({ id }) => id !== reference.id);
       return linked ? [...others, reference] : others;
     });
-    if (linked && single) close();
+    if (linked && single) close?.();
   };
 
   const createRow = () => {
@@ -121,28 +163,54 @@ export function RelationEditor({
     }
   };
 
-  const showSelected = !query && data.length > 0;
-  const groups: RowGroup[] = [];
-  if (showSelected) {
-    groups.push({
-      label: `${data.length} selected`,
-      items: data,
-      sortable: data.length > 1,
-    });
-  }
-  groups.push({
-    label: showSelected ? "Select more" : "Select a row",
-    items: [...choices.values()].filter(
-      ({ id }) => !showSelected || !selected.has(id),
-    ),
+  const groups = groupRelationRows({
+    data,
+    choices: choices.values(),
+    selected,
+    query,
+    createIn: canCreate ? target.name : undefined,
   });
-  const createLabel = `New ${query} in ${target.name}`;
-  if (query && canCreate) {
-    groups.push({
-      label: createLabel,
-      items: [{ id: CREATE_VALUE, name: query }],
-      creatable: true,
+  const searchLabel = canCreate ? "Link or create a row" : "Link a row";
+
+  function renderGroup(group: RowGroup) {
+    if (group.creatable) {
+      return (
+        <ComboboxCreatableItem value={CREATE_VALUE}>
+          {group.label}
+        </ComboboxCreatableItem>
+      );
+    }
+
+    const rows = group.items.map((reference, index) => {
+      const linked = selected.has(reference.id);
+      return (
+        <RowItem
+          key={reference.id}
+          index={index}
+          reference={reference}
+          icon={icons?.get(reference.id)}
+          linked={linked}
+          sortable={group.sortable}
+          onToggle={() => setLinked(reference, !linked)}
+        />
+      );
     });
+    return (
+      <>
+        <ComboboxLabel title={group.label} />
+        {group.sortable ? (
+          <Sortable.Root
+            onDragEnd={(event) =>
+              onChange((current) => getSortableItemsAfterDrag(current, event))
+            }
+          >
+            <Sortable.List>{rows}</Sortable.List>
+          </Sortable.Root>
+        ) : (
+          rows
+        )}
+      </>
+    );
   }
 
   return (
@@ -152,7 +220,7 @@ export function RelationEditor({
       open
       items={Combobox.createItems<PropertyReference, string>(groups, {
         getValue: ({ id }) => id,
-        getLabel: ({ name }) => name,
+        getLabel: referenceLabel,
       })}
       value={selectedIds}
       inputValue={search}
@@ -169,59 +237,35 @@ export function RelationEditor({
         if (reference) setLinked(reference, added !== undefined);
       }}
     >
-      <PropertySearch
-        label={canCreate ? "Link or create a row" : "Link a row"}
-        placeholder={canCreate ? "Link or create a row..." : "Link a row..."}
-        onClose={close}
-        addon={
-          <span className="ml-auto flex max-w-1/2 shrink-0 items-center gap-1 text-secondary">
-            In
-            <DataSourceIcon icon={target.icon} inline />
-            <span className="truncate font-medium text-primary">
-              {target.name}
-            </span>
-          </span>
-        }
-      />
       <ComboboxContent variant="inline">
+        <PropertySearch
+          label={searchLabel}
+          placeholder={`${searchLabel}...`}
+          variant="floating"
+          onClose={close}
+          addon={
+            <span className="flex max-w-1/2 shrink-0 items-center gap-1 pr-1.5 text-secondary">
+              In
+              <DataSourceIcon icon={target.icon} inline />
+              <span className="truncate font-medium text-primary">
+                {target.name}
+              </span>
+            </span>
+          }
+        >
+          <ReferenceChips
+            getName={(id) => {
+              const reference = choices.get(id);
+              return reference && referenceLabel(reference);
+            }}
+            getIcon={(id) => <ReferenceRowIcon icon={icons?.get(id)} />}
+          />
+        </PropertySearch>
         <ComboboxEmpty>No matches.</ComboboxEmpty>
         <ComboboxList>
           {(group: RowGroup) => (
             <ComboboxGroup key={group.label} items={group.items}>
-              {group.creatable ? (
-                <ComboboxCreatableItem value={CREATE_VALUE}>
-                  {createLabel}
-                </ComboboxCreatableItem>
-              ) : (
-                <>
-                  <ComboboxLabel title={group.label} />
-                  <Sortable.Root
-                    disabled={!group.sortable}
-                    onDragEnd={(event) =>
-                      onChange((selected) =>
-                        getSortableItemsAfterDrag(selected, event),
-                      )
-                    }
-                  >
-                    <Sortable.List>
-                      {group.items.map((reference, index) => {
-                        const linked = selected.has(reference.id);
-                        return (
-                          <RowItem
-                            key={reference.id}
-                            index={index}
-                            reference={reference}
-                            icon={icons.get(reference.id)}
-                            linked={linked}
-                            sortable={group.sortable}
-                            onToggle={() => setLinked(reference, !linked)}
-                          />
-                        );
-                      })}
-                    </Sortable.List>
-                  </Sortable.Root>
-                </>
-              )}
+              {renderGroup(group)}
             </ComboboxGroup>
           )}
         </ComboboxList>
@@ -247,35 +291,28 @@ function RowItem({
   sortable,
   onToggle,
 }: RowItemProps) {
-  const { name } = reference;
+  const name = referenceLabel(reference);
   const action = linked ? "Unlink row" : "Link row";
-  return (
-    <Sortable.Item
-      id={reference.id}
-      index={index}
-      disabled={!sortable}
-      className="group/row"
-    >
+  const rowIcon = <ReferenceRowIcon key="row" icon={icon} />;
+  const content = (
+    <>
       <ComboboxItem
         value={reference.id}
         showIndicator={false}
         className="pr-10"
         icon={
-          sortable ? (
-            <Sortable.Handle
-              aria-label={`Move ${name}`}
-              className="h-6 w-4.5"
-            />
-          ) : null
+          sortable
+            ? [
+                <Sortable.Handle
+                  key="move"
+                  aria-label={`Move ${name}`}
+                  className="h-6 w-4.5"
+                />,
+                rowIcon,
+              ]
+            : rowIcon
         }
-        label={
-          <span className="flex min-w-0 items-center gap-1.5">
-            {icon && <IconBlock icon={icon} className="size-4 shrink-0 p-0" />}
-            <span className="truncate underline decoration-muted underline-offset-2">
-              {name}
-            </span>
-          </span>
-        }
+        label={name}
       />
       <MenuItemAction className="absolute top-1/2 right-3 -translate-y-1/2 opacity-0 group-hover/row:opacity-100 group-has-data-highlighted/row:opacity-100">
         <TooltipPreset description={action} side="top">
@@ -293,6 +330,14 @@ function RowItem({
           </Button>
         </TooltipPreset>
       </MenuItemAction>
+    </>
+  );
+
+  return sortable ? (
+    <Sortable.Item id={reference.id} index={index} className="group/row">
+      {content}
     </Sortable.Item>
+  ) : (
+    <div className="group/row relative">{content}</div>
   );
 }

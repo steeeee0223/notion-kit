@@ -21,7 +21,6 @@ import {
   type RelationConfig,
   type SelectConfig,
 } from "@notion-kit/table-hook/plugins";
-import { IconBlock } from "@notion-kit/ui/icon-block";
 import {
   Button,
   Calendar,
@@ -51,6 +50,13 @@ import {
 } from "@notion-kit/ui/primitives";
 
 import { getReferenceTagColor, OptionTag } from "@/common";
+import {
+  getReferenceRowIcons,
+  ReferenceAvatar,
+  ReferenceChips,
+  ReferenceLabel,
+  ReferenceRowIcon,
+} from "@/plugins/reference-label";
 import { useRelatedDatabases, useTableViewCtx } from "@/table-contexts";
 
 import {
@@ -295,25 +301,27 @@ function ReferenceOperand({
           propertySources,
         )
       : undefined;
-  const icons = new Map(target?.rows.map(({ id, icon }) => [id, icon]));
-  const getOptionIcon =
-    type === "relation"
-      ? (value: string) => {
-          const icon = icons.get(value);
-          return (
-            icon && (
-              <span aria-hidden="true" className="shrink-0">
-                <IconBlock icon={icon} className="size-4 p-0" />
-              </span>
-            )
-          );
-        }
-      : undefined;
-  const options = getOptions({
+  const icons = getReferenceRowIcons(target?.rows);
+  const references = getOptions({
     config,
     sources:
       type === "relation" ? { ...propertySources, databases } : propertySources,
-  }).map((reference) => {
+  });
+  const accounts =
+    type === "person"
+      ? new Map(references.map((reference) => [reference.id, reference]))
+      : undefined;
+  const getPersonIcon = (value: string) => {
+    const account = accounts?.get(value);
+    return account && <ReferenceAvatar reference={account} />;
+  };
+  const getOptionIcon =
+    type === "relation"
+      ? (value: string) => <ReferenceRowIcon icon={icons?.get(value)} />
+      : accounts
+        ? getPersonIcon
+        : undefined;
+  const options = references.map((reference) => {
     const name = referenceLabel(reference);
     return { name, value: reference.id, color: getReferenceTagColor(name) };
   });
@@ -350,6 +358,28 @@ function OptionOperand({
   );
 }
 
+function resolveOptionChoices(
+  options: FilterOption[],
+  value: FilterValue | undefined,
+) {
+  const optionsByValue = new Map(
+    options.map((option) => [option.value, option]),
+  );
+  const selected = [value].flat().flatMap((value) => {
+    if (typeof value !== "string") return [];
+    // Saved filters can still refer to options that the source no longer provides.
+    const option = optionsByValue.get(value) ?? {
+      value,
+      name: value,
+      color: "default",
+    };
+    optionsByValue.set(value, option);
+    return [option];
+  });
+
+  return { selected, optionsByValue };
+}
+
 function OptionPicker({
   rule,
   root,
@@ -366,40 +396,26 @@ function OptionPicker({
   const updateRule = useFilterRuleUpdate(root, rule.id);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [inputValue, setInputValue] = useState("");
-  const optionsByValue = new Map(
-    options.map((option) => [option.value, option]),
+  const { selected, optionsByValue } = resolveOptionChoices(
+    options,
+    rule.value,
   );
-  const stored = Array.isArray(rule.value) ? rule.value : [rule.value];
-  const selected = stored.flatMap((value): FilterOption[] =>
-    typeof value === "string"
-      ? [optionsByValue.get(value) ?? { value, name: value, color: "default" }]
-      : [],
-  );
-  // Saved filters can still refer to options that the source no longer provides.
-  for (const option of selected) optionsByValue.set(option.value, option);
 
-  const first = selected[0];
+  const [first] = selected;
+  const selectedValues = selected.map(({ value }) => value);
+  const [firstValue = null] = selectedValues;
+  const getName = (value: string) => optionsByValue.get(value)?.name;
   const items = Combobox.createItems([...optionsByValue.values()], {
     getValue: ({ value }) => value,
     getLabel: ({ name }) => name,
   });
 
-  const renderReferenceLabel = (value: string, name: string) => (
-    <span className="inline-flex h-5 max-w-full min-w-0 items-center gap-1.5 px-1.5 align-middle text-sm/5 font-medium">
-      {getOptionIcon?.(value)}
-      <span className="truncate">{name}</span>
-    </span>
-  );
-
   return (
     <Combobox<string, boolean, FilterOption>
       multiple={multiple}
       items={items}
-      value={
-        multiple ? selected.map(({ value }) => value) : (first?.value ?? null)
-      }
-      inputValue={multiple ? inputValue : undefined}
-      onInputValueChange={multiple ? setInputValue : undefined}
+      value={multiple ? selectedValues : firstValue}
+      {...(multiple && { inputValue, onInputValueChange: setInputValue })}
       onValueChange={(value) => {
         if (Array.isArray(value)) {
           updateRule(value.length ? value : undefined);
@@ -416,7 +432,10 @@ function OptionPicker({
       >
         {first ? (
           getOptionIcon ? (
-            renderReferenceLabel(first.value, first.name)
+            <ReferenceLabel
+              name={first.name}
+              icon={getOptionIcon(first.value)}
+            />
           ) : (
             <OptionTag name={first.name} color={first.color} />
           )
@@ -430,45 +449,11 @@ function OptionPicker({
         )}
       </ComboboxTrigger>
       <ComboboxContent anchor={triggerRef} className="w-72 p-2">
-        <div className="relative">
-          {multiple ? (
-            <ComboboxChips hideClearButton className="pr-9">
-              <ComboboxValue>
-                {(values: string[]) =>
-                  values.map((value) => {
-                    const name = optionsByValue.get(value)?.name ?? value;
-                    return (
-                      <ComboboxChip
-                        key={value}
-                        {...(getOptionIcon && {
-                          render: <div className="inline-flex items-center" />,
-                        })}
-                      >
-                        {getOptionIcon
-                          ? renderReferenceLabel(value, name)
-                          : name}
-                      </ComboboxChip>
-                    );
-                  })
-                }
-              </ComboboxValue>
-              <ComboboxChipsInput
-                aria-label="Search options"
-                placeholder="Search options"
-              />
-            </ComboboxChips>
-          ) : (
-            <ComboboxInput
-              aria-label="Search options"
-              placeholder="Search options"
-              className="h-7 w-full rounded-md border border-border px-2 pr-9"
-            />
-          )}
-          <ComboboxClear
-            aria-label="Clear selected options"
-            className="absolute top-1/2 right-1 -translate-y-1/2"
-          />
-        </div>
+        <OptionSearch
+          multiple={multiple}
+          getName={getName}
+          getIcon={getOptionIcon}
+        />
         <ComboboxList>
           <ComboboxGroup>
             <ComboboxCollection>
@@ -491,6 +476,52 @@ function OptionPicker({
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
+  );
+}
+
+function OptionSearch({
+  multiple,
+  getName,
+  getIcon,
+}: {
+  multiple: boolean;
+  getName: (value: string) => string | undefined;
+  getIcon?: (value: string) => ReactNode;
+}) {
+  return (
+    <div className="relative">
+      {multiple ? (
+        <ComboboxChips hideClearButton className="pr-9">
+          {getIcon ? (
+            <ReferenceChips getName={getName} getIcon={getIcon} />
+          ) : (
+            <ComboboxValue>
+              {(values: string[]) =>
+                values.map((value) => (
+                  <ComboboxChip key={value}>
+                    {getName(value) ?? value}
+                  </ComboboxChip>
+                ))
+              }
+            </ComboboxValue>
+          )}
+          <ComboboxChipsInput
+            aria-label="Search options"
+            placeholder="Search options"
+          />
+        </ComboboxChips>
+      ) : (
+        <ComboboxInput
+          aria-label="Search options"
+          placeholder="Search options"
+          className="h-7 w-full rounded-md border border-border px-2 pr-9"
+        />
+      )}
+      <ComboboxClear
+        aria-label="Clear selected options"
+        className="absolute top-1/2 right-1 -translate-y-1/2"
+      />
+    </div>
   );
 }
 
