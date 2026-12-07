@@ -74,7 +74,7 @@ catalogs:
   build:
     "@rollup/plugin-babel": ^7.2.0
   supabase:
-    "@supabase/supabase-js": ^2.119.2
+    "@supabase/supabase-js": ^2.120.0
   stripe:
     stripe: ^23.2.0
     "@stripe/react-stripe-js": ^7.1.0
