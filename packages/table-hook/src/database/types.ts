@@ -87,6 +87,10 @@ export type DatabaseAction =
       { dataSourceId: string; viewId: string; nextPosition: number }
     >
   | TableAction<
+      "database.source.row.create",
+      { dataSourceId: string; rowId: string; nextPosition: number }
+    >
+  | TableAction<
       "database.table.change",
       { viewId: string; dataSourceId: string; action: DatabaseTableAction }
     >;

@@ -1,18 +1,30 @@
-import { useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
+import {
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { addDays, addMonths, addWeeks } from "date-fns";
 
 import { useInputField } from "@notion-kit/hooks";
-import { updateFilterNode } from "@notion-kit/table-hook";
+import {
+  getRelatedDatabase,
+  getRelatedRowOptions,
+  updateFilterNode,
+} from "@notion-kit/table-hook";
 import type {
   FilterGroup,
   FilterRule,
   FilterValue,
 } from "@notion-kit/table-hook";
-import type {
-  DateConfig,
-  FilterOperandMetadata,
-  PropertyReference,
-  SelectConfig,
+import {
+  referenceLabel,
+  type DateConfig,
+  type FilterOperandMetadata,
+  type PropertyReference,
+  type RelationConfig,
+  type SelectConfig,
 } from "@notion-kit/table-hook/plugins";
 import {
   Button,
@@ -43,8 +55,14 @@ import {
 } from "@notion-kit/ui/primitives";
 
 import { OptionTag } from "@/common";
-import { ReferencePicker } from "@/plugins/reference-picker";
-import { useTableViewCtx } from "@/table-contexts";
+import {
+  getReferenceRowIcons,
+  ReferenceAvatar,
+  ReferenceChips,
+  ReferenceLabel,
+  ReferenceRowIcon,
+} from "@/plugins/reference-label";
+import { useRelatedDatabases, useTableViewCtx } from "@/table-contexts";
 
 import {
   calendarDateKey,
@@ -65,7 +83,7 @@ export function OperandControl({
   rule: FilterRule;
   root: FilterGroup;
 }) {
-  const { table, propertySources } = useTableViewCtx();
+  const { table } = useTableViewCtx();
   const property = table.getColumnInfo(rule.propertyId);
   const operator = table
     .getColumnPlugin(rule.propertyId)
@@ -79,20 +97,6 @@ export function OperandControl({
     metadata,
     property.config as DateConfig,
   )}`;
-  if (metadata.kind === "option" && metadata.getOptions)
-    return (
-      <ReferenceOperand
-        key={key}
-        rule={rule}
-        root={root}
-        options={metadata.getOptions({
-          config: property.config,
-          sources: propertySources,
-        })}
-        multiple={metadata.multiple}
-      />
-    );
-
   return (
     <OperandControlContent
       key={key}
@@ -119,6 +123,10 @@ function OperandControlContent({
       return (
         <OptionOperand rule={rule} root={root} multiple={metadata.multiple} />
       );
+    case "person":
+      return <PersonOperand rule={rule} root={root} metadata={metadata} />;
+    case "relation":
+      return <RelationOperand rule={rule} root={root} />;
     case "date-range":
       return <DateRangeOperand rule={rule} root={root} />;
     case "date":
@@ -268,233 +276,245 @@ function getRelativeDateUnit(
     : "day";
 }
 
-function ReferenceOperand({
+function PersonOperand({
   rule,
   root,
-  options,
-  multiple,
+  metadata,
 }: {
   rule: FilterRule;
   root: FilterGroup;
-  options: readonly PropertyReference[];
-  multiple?: boolean;
+  metadata: Extract<FilterOperandMetadata, { kind: "person" }>;
 }) {
-  const updateRule = useFilterRuleUpdate(root, rule.id);
-  const byId = new Map(options.map((option) => [option.id, option]));
-  const selected = Array.isArray(rule.value) ? rule.value : [rule.value];
-  const references = selected.flatMap((id): PropertyReference[] =>
-    typeof id === "string" ? [byId.get(id) ?? { id, name: id }] : [],
-  );
+  const { propertySources } = useTableViewCtx();
+  const people = metadata.accounts ?? propertySources?.people ?? [];
+  const byId = new Map(people.map((person) => [person.id, person]));
   return (
-    <Popover>
-      <PopoverTrigger
-        render={<Button variant="hint" aria-label="Value select" />}
-      >
-        {references[0]?.name ?? "Choose option"}
-        {references.length > 1 ? ` +${references.length - 1}` : ""}
-      </PopoverTrigger>
-      <PopoverContent className="w-72 p-2">
-        <ReferencePicker
-          value={references}
-          options={options}
-          label="Search options"
-          single={!multiple}
-          onChange={(next) => {
-            const ids = next.map(({ id }) => id);
-            updateRule(multiple && ids.length ? ids : ids[0]);
-          }}
-        />
-      </PopoverContent>
-    </Popover>
+    <OptionPicker
+      rule={rule}
+      root={root}
+      options={referenceOptions(people)}
+      multiple={metadata.multiple}
+      getOptionIcon={(id) => {
+        const person = byId.get(id);
+        return person && <ReferenceAvatar reference={person} />;
+      }}
+    />
   );
+}
+
+function RelationOperand({
+  rule,
+  root,
+}: {
+  rule: FilterRule;
+  root: FilterGroup;
+}) {
+  const { table, propertySources, local } = useRelatedDatabases();
+  const config = table.getColumnInfo(rule.propertyId).config as RelationConfig;
+  const target = getRelatedDatabase(config.databaseId, local, propertySources);
+  const icons = getReferenceRowIcons(target?.rows);
+  return (
+    <OptionPicker
+      rule={rule}
+      root={root}
+      options={referenceOptions(target ? getRelatedRowOptions(target) : [])}
+      multiple
+      getOptionIcon={(id) => <ReferenceRowIcon icon={icons?.get(id)} />}
+    />
+  );
+}
+
+function referenceOptions(
+  references: readonly PropertyReference[],
+): FilterOption[] {
+  return references.map((reference) => ({
+    name: referenceLabel(reference),
+    value: reference.id,
+  }));
 }
 
 function OptionOperand({
   rule,
   root,
-  multiple = false,
+  multiple,
 }: {
   rule: FilterRule;
   root: FilterGroup;
   multiple?: boolean;
 }) {
   const { table } = useTableViewCtx();
-  const updateRule = useFilterRuleUpdate(root, rule.id);
-  const property = table.getColumnInfo(rule.propertyId);
-  const options = getFilterOptions(property.config as SelectConfig);
-  const optionsByName = new Map(options.map((option) => [option.name, option]));
-  const multipleValue =
-    Array.isArray(rule.value) &&
-    rule.value.every((value) => typeof value === "string")
-      ? rule.value
-      : [];
-  const singleValue = typeof rule.value === "string" ? rule.value : null;
-
-  if (multiple) {
-    return (
-      <MultipleOptionOperand
-        options={options}
-        optionsByName={optionsByName}
-        value={multipleValue}
-        onValueChange={(value) => updateRule(value.length ? value : undefined)}
-      />
-    );
-  }
-
+  const { config } = table.getColumnInfo(rule.propertyId);
   return (
-    <Combobox
-      items={optionGroups(options)}
-      value={singleValue}
-      onValueChange={(value) => {
-        if (value !== null) updateRule(value);
-      }}
-    >
-      <SingleOptionTrigger optionsByName={optionsByName} />
-    </Combobox>
+    <OptionPicker
+      rule={rule}
+      root={root}
+      options={getFilterOptions(config as SelectConfig)}
+      multiple={multiple}
+    />
   );
 }
 
-function SingleOptionTrigger({
-  optionsByName,
+function resolveOptionChoices(
+  options: FilterOption[],
+  value: FilterValue | undefined,
+) {
+  const optionsByValue = new Map(
+    options.map((option) => [option.value, option]),
+  );
+  const selected = [value].flat().flatMap((value) => {
+    if (typeof value !== "string") return [];
+    // Saved filters can still refer to options that the source no longer provides.
+    const option = optionsByValue.get(value) ?? { value, name: value };
+    optionsByValue.set(value, option);
+    return [option];
+  });
+
+  return { selected, optionsByValue };
+}
+
+function OptionPicker({
+  rule,
+  root,
+  options,
+  multiple = false,
+  getOptionIcon,
 }: {
-  optionsByName: Map<string, FilterOption>;
+  rule: FilterRule;
+  root: FilterGroup;
+  options: FilterOption[];
+  multiple?: boolean;
+  getOptionIcon?: (value: string) => ReactNode;
 }) {
+  const updateRule = useFilterRuleUpdate(root, rule.id);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const [inputValue, setInputValue] = useState("");
+  const { selected, optionsByValue } = resolveOptionChoices(
+    options,
+    rule.value,
+  );
+
+  const [first] = selected;
+  const selectedValues = selected.map(({ value }) => value);
+  const [firstValue = null] = selectedValues;
+  const getName = (value: string) => optionsByValue.get(value)?.name;
+  const items = Combobox.createItems([...optionsByValue.values()], {
+    getValue: ({ value }) => value,
+    getLabel: ({ name }) => name,
+  });
+
   return (
-    <>
+    <Combobox<string, boolean, FilterOption>
+      multiple={multiple}
+      items={items}
+      value={multiple ? selectedValues : firstValue}
+      {...(multiple && { inputValue, onInputValueChange: setInputValue })}
+      onValueChange={(value) => {
+        if (Array.isArray(value)) {
+          updateRule(value.length ? value : undefined);
+          setInputValue("");
+        } else {
+          updateRule(value ?? undefined);
+        }
+      }}
+    >
       <ComboboxTrigger
         ref={triggerRef}
         aria-label="Value select"
         className="h-7 min-w-24 flex-1 justify-start rounded-md border border-border bg-input px-2 text-primary"
       >
-        <ComboboxValue>
-          {(selected: string | null) =>
-            selected ? (
-              <OptionTag {...optionsByName.get(selected)!} />
-            ) : (
-              <span className="text-sm text-secondary">Choose option</span>
-            )
-          }
-        </ComboboxValue>
+        {first ? (
+          getOptionIcon ? (
+            <ReferenceLabel
+              name={first.name}
+              icon={getOptionIcon(first.value)}
+            />
+          ) : (
+            <OptionTag name={first.name} color={first.color ?? "default"} />
+          )
+        ) : (
+          <span className="text-sm text-secondary">
+            {multiple ? "Choose options" : "Choose option"}
+          </span>
+        )}
+        {multiple && selected.length > 1 && (
+          <span className="ml-1 text-secondary">+{selected.length - 1}</span>
+        )}
       </ComboboxTrigger>
-      <ComboboxContent anchor={triggerRef} className="w-72 p-2">
+      <ComboboxContent anchor={triggerRef}>
+        <OptionSearch
+          multiple={multiple}
+          getName={getName}
+          getIcon={getOptionIcon}
+        />
+        <ComboboxList>
+          <ComboboxGroup>
+            <ComboboxCollection>
+              {({ value, name, color }: FilterOption) => (
+                <ComboboxItem
+                  key={value}
+                  value={value}
+                  icon={getOptionIcon?.(value)}
+                  label={
+                    getOptionIcon ? (
+                      name
+                    ) : (
+                      <OptionTag name={name} color={color ?? "default"} />
+                    )
+                  }
+                />
+              )}
+            </ComboboxCollection>
+          </ComboboxGroup>
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+
+function OptionSearch({
+  multiple,
+  getName,
+  getIcon,
+}: {
+  multiple: boolean;
+  getName: (value: string) => string | undefined;
+  getIcon?: (value: string) => ReactNode;
+}) {
+  return (
+    <div className="relative">
+      {multiple ? (
+        <ComboboxChips hideClearButton className="m-2 pr-9">
+          {getIcon ? (
+            <ReferenceChips getName={getName} getIcon={getIcon} />
+          ) : (
+            <ComboboxValue>
+              {(values: string[]) =>
+                values.map((value) => (
+                  <ComboboxChip key={value}>
+                    {getName(value) ?? value}
+                  </ComboboxChip>
+                ))
+              }
+            </ComboboxValue>
+          )}
+          <ComboboxChipsInput
+            aria-label="Search options"
+            placeholder="Search options"
+          />
+        </ComboboxChips>
+      ) : (
         <ComboboxInput
           aria-label="Search options"
           placeholder="Search options"
-          className="h-7 w-full rounded-md border border-border px-2"
+          className="h-7 w-full rounded-md border border-border px-2 pr-9"
         />
-        <OptionComboboxList optionsByName={optionsByName} />
-      </ComboboxContent>
-    </>
-  );
-}
-
-function MultipleOptionOperand({
-  options,
-  optionsByName,
-  value,
-  onValueChange,
-}: {
-  options: FilterOption[];
-  optionsByName: Map<string, FilterOption>;
-  value: string[];
-  onValueChange: (value: string[]) => void;
-}) {
-  const [inputValue, setInputValue] = useState("");
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  return (
-    <Combobox<string, true>
-      multiple
-      items={optionGroups(options)}
-      value={value}
-      inputValue={inputValue}
-      onInputValueChange={setInputValue}
-      onValueChange={(nextValue) => {
-        onValueChange(nextValue);
-        setInputValue("");
-      }}
-    >
-      <ComboboxTrigger
-        ref={triggerRef}
-        aria-label="Value select"
-        className="h-7 min-w-24 flex-1 justify-start rounded-md border border-border bg-input px-2 text-primary"
-      >
-        <ComboboxValue>
-          {(selected: string[]) =>
-            selected.length ? (
-              <>
-                <OptionTag {...optionsByName.get(selected[0]!)!} />
-                {selected.length > 1 && (
-                  <span className="ml-1 text-secondary">
-                    +{selected.length - 1}
-                  </span>
-                )}
-              </>
-            ) : (
-              <span className="text-sm text-secondary">Choose options</span>
-            )
-          }
-        </ComboboxValue>
-      </ComboboxTrigger>
-      <ComboboxContent anchor={triggerRef} className="w-72 p-2">
-        <div className="relative">
-          <ComboboxChips hideClearButton className="pr-9">
-            <ComboboxValue>
-              {(selected: string[]) => (
-                <>
-                  {selected.map((name) => (
-                    <ComboboxChip key={name}>{name}</ComboboxChip>
-                  ))}
-                  <ComboboxChipsInput
-                    aria-label="Search options"
-                    placeholder="Search options"
-                  />
-                </>
-              )}
-            </ComboboxValue>
-          </ComboboxChips>
-          <ComboboxClear
-            aria-label="Clear selected options"
-            className="absolute top-1/2 right-1 -translate-y-1/2"
-          />
-        </div>
-        <OptionComboboxList optionsByName={optionsByName} />
-      </ComboboxContent>
-    </Combobox>
-  );
-}
-
-function OptionComboboxList({
-  optionsByName,
-}: {
-  optionsByName: Map<string, FilterOption>;
-}) {
-  return (
-    <ComboboxList>
-      {(group: OptionGroup) => (
-        <ComboboxGroup key={group.label} items={group.items}>
-          <ComboboxCollection>
-            {(name: string) => (
-              <ComboboxItem
-                key={name}
-                value={name}
-                label={<OptionTag {...optionsByName.get(name)!} />}
-              />
-            )}
-          </ComboboxCollection>
-        </ComboboxGroup>
       )}
-    </ComboboxList>
+      <ComboboxClear
+        aria-label="Clear selected options"
+        className="absolute top-1/2 right-1 -translate-y-1/2"
+      />
+    </div>
   );
-}
-
-interface OptionGroup {
-  label: string;
-  items: string[];
-}
-
-function optionGroups(options: FilterOption[]): OptionGroup[] {
-  return [{ label: "Options", items: options.map(({ name }) => name) }];
 }
 
 function TextOperand({ rule, root }: { rule: FilterRule; root: FilterGroup }) {

@@ -66,6 +66,11 @@ It also provides resolver fallbacks:
 - grouping falls back from the registered default/first method to legacy `toGroupValue` or `toValue`;
 - counting resolves a method ID from the plugin's registered groups.
 
+`FilterOperandMetadata.kind` selects the filter editor. Select and Multi-select
+use `option` with choices from `SelectConfig.options`. Person, Created by, and
+Last edited by use `person`. Relation uses `relation`. Saved rules store the
+operator ID and operand value.
+
 `@notion-kit/table-view` owns React rendering and pairs it with these pure data
 plugins at its public boundary. A custom property therefore has one data
 plugin and one UI adapter with the same ID:
@@ -222,3 +227,14 @@ The `person`, `createdBy`, and `lastEditedBy` data plugin factories accept
 `{ accounts }` to supply filter choices. If omitted, choices come from
 `propertySources.people`. Use `propertySources.currentActor` for row attribution
 and `propertySources.people` to resolve the latest labels and avatars.
+
+## Relation
+
+`RelationConfig.databaseId` identifies the target. The current table uses
+`propertySources.databaseId`, which defaults to `"self"`. Other targets come
+from `propertySources.databases`. `RelatedDatabase.createRow` lets the editor
+create and link a row in that target.
+
+`TableView` maintains two-way links within one table. `Database` maintains them
+across its data sources. The application manages reciprocal properties and
+links for external targets.

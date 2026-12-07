@@ -54,9 +54,15 @@ import { createRuntimePluginMethodContext } from "@/table-contexts/plugin-method
 import {
   assignRowSequences,
   createRowProjector,
+  getLocalDatabaseId,
+  hasLocalRelation,
   nextRowSequence,
   reuseRowSequences,
 } from "@/table-contexts/property-data";
+import {
+  getReciprocalRelations,
+  syncRelationRows,
+} from "@/table-contexts/relation-sync";
 import type {
   BaseTableProps,
   PartialTableViewState,
@@ -343,14 +349,20 @@ export function useTableView<TPlugins extends CellPlugin[]>(
     defaultValue: inputData,
     onChange: onDataChange,
   });
-  const people = propertySources?.people;
+  // Only relations to this table read its rows, so only they re-project on data changes.
+  const relatedRows = hasLocalRelation(
+    Object.values(columnEntity.items),
+    propertySources,
+  )
+    ? dataResource
+    : undefined;
   const projectRow = useMemo(
     () =>
-      createRowProjector<Row<TPlugins>>(
-        Object.values(columnEntity.items),
-        people,
-      ),
-    [columnEntity.items, people],
+      createRowProjector<Row<TPlugins>>(Object.values(columnEntity.items), {
+        sources: propertySources,
+        rows: relatedRows,
+      }),
+    [columnEntity.items, propertySources, relatedRows],
   );
   const dataEntity = useMemo(
     () => (projectRow ? dataResource.map(projectRow) : dataResource),
@@ -368,10 +380,20 @@ export function useTableView<TPlugins extends CellPlugin[]>(
     (updater, action) =>
       setDataResource((previous) => {
         const proposed = functionalUpdate(updater, previous);
-        if (proposed === previous || !hasIdPlugin) return proposed;
+        if (proposed === previous) return proposed;
+        const linked = syncRelationRows(
+          previous,
+          proposed,
+          proposed,
+          getReciprocalRelations(
+            Object.values(columnEntity.items),
+            getLocalDatabaseId(propertySources),
+          ),
+        );
+        if (!hasIdPlugin) return linked;
         if (
-          proposed.length === previous.length &&
-          proposed.every(({ id, sequence }, index) => {
+          linked.length === previous.length &&
+          linked.every(({ id, sequence }, index) => {
             const row = previous[index];
             return (
               row?.id === id &&
@@ -380,12 +402,12 @@ export function useTableView<TPlugins extends CellPlugin[]>(
             );
           })
         )
-          return proposed;
+          return linked;
         const prior = assignRowSequences(previous, 1, allocateRowNumber);
         const sequences = new Map(
           prior.map(({ id, sequence }) => [id, sequence]),
         );
-        const rows = proposed.map((row) => {
+        const rows = linked.map((row) => {
           const sequence = sequences.get(row.id);
           return row.sequence === sequence ? row : { ...row, sequence };
         });
@@ -394,7 +416,13 @@ export function useTableView<TPlugins extends CellPlugin[]>(
         nextSequenceRef.current = nextRowSequence(next, minimum);
         return next;
       }, action),
-    [allocateRowNumber, hasIdPlugin, setDataResource],
+    [
+      allocateRowNumber,
+      columnEntity.items,
+      hasIdPlugin,
+      propertySources,
+      setDataResource,
+    ],
   );
   const columns = useMemo(
     () =>

@@ -3,12 +3,17 @@ import type { UserEvent } from "@testing-library/user-event";
 
 import { MenuSurfaceObject } from "./menu-surface";
 
+const searchName = "Search views";
+
 export class ViewsMenuObject extends MenuSurfaceObject {
   static async open(user: UserEvent) {
     await user.click(
       screen.getByRole("button", { name: /^(More views|Add view)$/ }),
     );
-    return new ViewsMenuObject(user, await screen.findByRole("dialog"));
+    const search = await screen.findByRole("searchbox", { name: searchName });
+    const root = search.closest<HTMLElement>('[role="dialog"]');
+    if (!root) throw new Error("Expected the views menu to be open");
+    return new ViewsMenuObject(user, root);
   }
 
   /** Opens the menu of the active view tab. */
@@ -18,7 +23,7 @@ export class ViewsMenuObject extends MenuSurfaceObject {
   }
 
   searchInput() {
-    return within(this.root).getByRole("searchbox", { name: "Search views" });
+    return within(this.root).getByRole("searchbox", { name: searchName });
   }
 
   async search(query: string) {

@@ -21,6 +21,11 @@ import { useDatabaseCtx } from "@/database/database-context";
 import { ViewMeta } from "@/database/view-meta";
 import { useEditLog } from "@/edit-log/edit-log-provider";
 import {
+  getEditPropStep,
+  NewRelationMenu,
+  RelatedToMenu,
+} from "@/plugins/relation/relation-menus";
+import {
   FILTER_MENU_TOOLBAR_TRIGGER_ID,
   useMenuCoordinator,
   useTableViewCtx,
@@ -35,6 +40,12 @@ import { SelectGroupMenu } from "./select-group-menu";
 import { SortMenu } from "./sort-menu";
 import { SourceMenu } from "./source-menu";
 import { TypesMenu } from "./types-menu";
+
+const editPropMenus = {
+  settings: EditPropMenu,
+  target: RelatedToMenu,
+  details: NewRelationMenu,
+};
 
 interface TableViewMenuProps {
   getReturnFocus?: () => HTMLElement | null;
@@ -70,7 +81,8 @@ function TableViewMenuRootContent({
     observeQuery ||
     menu.page === TableViewMenuPage.ChangePropType ||
     menu.page === TableViewMenuPage.SelectGroupBy ||
-    menu.page === TableViewMenuPage.Source;
+    menu.page === TableViewMenuPage.Source ||
+    getEditPropStep(table, menu) === "target";
   const renderRoot = (query: string) => (
     <DropdownMenu
       {...props}
@@ -82,7 +94,7 @@ function TableViewMenuRootContent({
       {children(query)}
     </DropdownMenu>
   );
-  const key = `${menu.page}:${menu.id ?? ""}`;
+  const key = `${menu.page}:${menu.id ?? ""}:${searchable}`;
   if (observeQuery) {
     return <TableViewMenuSearch key={key}>{renderRoot}</TableViewMenuSearch>;
   }
@@ -145,9 +157,11 @@ function TableViewMenuContent({ query, ...props }: TableViewMenuProps) {
       );
     case TableViewMenuPage.Props:
       return <PropsMenu query={query} />;
-    case TableViewMenuPage.EditProp:
+    case TableViewMenuPage.EditProp: {
       if (!menu.id) return null as never;
-      return <EditPropMenu propId={menu.id} />;
+      const Menu = editPropMenus[getEditPropStep(table, menu)];
+      return <Menu propId={menu.id} />;
+    }
     case TableViewMenuPage.CreateProp:
     case TableViewMenuPage.ChangePropType:
       return (

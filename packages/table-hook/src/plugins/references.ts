@@ -88,10 +88,7 @@ export function referenceMethods<Config>(editable = true) {
 }
 
 export function referenceFiltering<Config>(
-  getOptions: NonNullable<
-    Extract<FilterOperandMetadata, { kind: "option" }>["getOptions"]
-  >,
-  multiple: boolean,
+  operand: Extract<FilterOperandMetadata, { kind: "person" | "relation" }>,
 ) {
   const membership = (
     id: string,
@@ -100,7 +97,7 @@ export function referenceFiltering<Config>(
   ): FilterOperatorDescriptor<PropertyReference[], Config> => ({
     id,
     name,
-    operand: { kind: "option", multiple, getOptions },
+    operand,
     matches: (data, _row: Row, _config, operand) => {
       const selected = Array.isArray(operand) ? operand : [operand];
       if (

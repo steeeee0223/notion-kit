@@ -45,6 +45,8 @@ const rule = (id: string, propertyId = "name", operator = "contains") =>
 type ViewChangeMock = ReturnType<
   typeof vi.fn<(change: ResourceChange<TableViewState, unknown>) => void>
 >;
+type TestOperandMetadata =
+  FilterOperandMetadata | Exclude<FilterOperandMetadata["kind"], "person">;
 
 function renderFilterMenu(options: {
   filters?: FilterGroup | null;
@@ -67,34 +69,71 @@ function renderFilterMenu(options: {
 }
 
 describe("FilterMenu", () => {
-  it("uses the account ID when selecting a person by name", async () => {
-    const onViewChange =
-      vi.fn<(change: ResourceChange<TableViewState, unknown>) => void>();
-    const tableView = renderTableView({
-      properties: [
-        { id: "title", name: "Name", type: "title" },
-        { id: "owner", name: "Owner", type: "person" },
-      ],
-      propertySources: { people: [{ id: "account-ada", name: "Ada" }] },
-      view: { filters: seeded([rule("person", "owner")]) },
-      onViewChange,
-      children: <FilterMenu />,
-    });
-    const filter = tableView.filterMenu();
-    await tableView.user.click(
-      within(filter.rule("person")).getByRole("button", {
-        name: "Value select",
-      }),
-    );
-    await tableView.user.click(
-      await screen.findByRole("option", { name: "Ada" }),
-    );
+  it.each([
+    ["person", ["account-1"]],
+    ["relation", ["row-1"]],
+    ["created-by", "account-1"],
+    ["last-edited-by", "account-1"],
+  ] as const)(
+    "searches labels and stores IDs in the %s filter",
+    async (type, expectedValue) => {
+      const onViewChange =
+        vi.fn<(change: ResourceChange<TableViewState, unknown>) => void>();
+      const tableView = renderTableView({
+        properties: [
+          { id: "title", name: "Name", type: "title" },
+          {
+            id: "owner",
+            name: "Owner",
+            type,
+            config:
+              type === "relation"
+                ? { databaseId: "self", limit: "unlimited" }
+                : undefined,
+          },
+        ],
+        propertySources: { people: [{ id: "account-1", name: "Ada" }] },
+        data: [
+          {
+            id: "row-1",
+            createdAt: 0,
+            lastEditedAt: 0,
+            properties: { title: { id: "ada-title", value: "Ada" } },
+          },
+        ],
+        view: { filters: seeded([rule("reference", "owner")]) },
+        onViewChange,
+        children: <FilterMenu />,
+      });
+      const trigger = tableView.filterMenu().selectOperand("reference");
+      await tableView.user.click(trigger);
+      await tableView.user.type(
+        await screen.findByRole("combobox", { name: "Search options" }),
+        "Ada",
+      );
+      const option = await screen.findByRole("option", { name: "Ada" });
+      if (type !== "relation") {
+        expect(within(option).getByText("A", { exact: true })).toBeVisible();
+      }
+      await tableView.user.click(option);
 
-    expect(lastRule(onViewChange)).toMatchObject({
-      propertyId: "owner",
-      value: ["account-ada"],
-    });
-  });
+      expect(trigger).toHaveTextContent("Ada");
+      if (type !== "relation") {
+        expect(within(trigger).getByText("A", { exact: true })).toBeVisible();
+      }
+      expect(lastRule(onViewChange)).toMatchObject({
+        propertyId: "owner",
+        value: expectedValue,
+      });
+
+      if (typeof expectedValue === "string")
+        await tableView.user.click(trigger);
+      await tableView.user.click(
+        await screen.findByRole("button", { name: "Clear selected options" }),
+      );
+      expect(lastRule(onViewChange)).not.toHaveProperty("value");
+    },
+  );
 
   it("selects a property, operator, and commits a text operand on blur", async () => {
     const onViewChange =
@@ -984,7 +1023,7 @@ describe("FilterMenu operand metadata", () => {
 });
 
 function renderMetadataMenu(
-  metadata: FilterOperandMetadata["kind"] | FilterOperandMetadata,
+  metadata: TestOperandMetadata,
   operator: string,
   existing?: { value: import("@notion-kit/table-hook").FilterValue },
   configOverrides?: { tz?: string },
@@ -1012,7 +1051,7 @@ interface MetadataConfig {
 type MetadataPlugin = CellPlugin<"metadata", string, MetadataConfig>;
 
 function metadataPlugin(
-  metadata: FilterOperandMetadata["kind"] | FilterOperandMetadata,
+  metadata: TestOperandMetadata,
   operator: string,
 ): MetadataPlugin {
   const operand = typeof metadata === "string" ? { kind: metadata } : metadata;
@@ -1072,7 +1111,7 @@ function metadataProperty(
 }
 
 function renderControlledMetadata(
-  kind: FilterOperandMetadata["kind"],
+  kind: TestOperandMetadata,
   operator: string,
   value: import("@notion-kit/table-hook").FilterValue,
   configOverrides?: { tz?: string },

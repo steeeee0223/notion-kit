@@ -1,5 +1,9 @@
 import { Icon } from "@notion-kit/icons";
 import { TableViewMenuPage } from "@notion-kit/table-hook";
+import type {
+  RelationConfig,
+  RelationPlugin,
+} from "@notion-kit/table-hook/plugins";
 import {
   DropdownMenuCheckboxItem,
   DropdownMenuGroup,
@@ -10,6 +14,7 @@ import {
 } from "@notion-kit/ui/primitives";
 
 import { DefaultIcon, MenuHeader, PropMeta } from "@/common";
+import { RelationConfigItems } from "@/plugins/relation/relation-menus";
 import { useTableViewCtx } from "@/table-contexts";
 
 interface EditPropMenuProps {
@@ -20,7 +25,7 @@ interface EditPropMenuProps {
  * @summary The property editing menu
  *
  * 1. ✅ Type selection
- * 2. 🚧 Type config
+ * 2. 🚧 Type config (relation only)
  * ---
  * 3. ✅ Wrap in view
  * 4. ✅ Hide in view
@@ -33,7 +38,8 @@ export function EditPropMenu({ propId }: EditPropMenuProps) {
   const info = table.getColumnInfo(propId);
   const uiPlugin = plugins.getUiPlugin(info.type);
   const fixedType = info.type === "title";
-
+  const relationConfig =
+    info.type === "relation" ? (info.config as RelationConfig) : undefined;
   // 1. Type selection
   const openTypesMenu = () =>
     table.setTableMenuState({
@@ -113,6 +119,17 @@ export function EditPropMenu({ propId }: EditPropMenuProps) {
               </MenuItemSelect>
             </DropdownMenuItem>
           </>
+        )}
+        {relationConfig && (
+          <RelationConfigItems
+            propId={propId}
+            config={relationConfig}
+            onChange={(config) =>
+              table
+                .getColumn(propId)
+                ?.updateConfig<RelationPlugin>(() => config)
+            }
+          />
         )}
       </DropdownMenuGroup>
       <DropdownMenuSeparator />

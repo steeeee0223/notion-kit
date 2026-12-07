@@ -13,21 +13,19 @@ import type {
 import {
   DropdownMenuContent,
   DropdownMenuGroup,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSub,
   DropdownMenuSubTrigger,
 } from "@notion-kit/ui/primitives";
 
 import { BulkEditorPopover } from "@/common/bulk-edit/bulk-editor";
-import { useTableViewCtx } from "@/table-contexts";
 
 import {
   PropertyCellValues,
   PropertyEditorCell,
   propertyMetadata,
 } from "../property-cell";
-import { ReferenceAvatar, ReferencePicker } from "../reference-picker";
+import { PropertySettingMenu } from "../property-setting-menu";
+import { ReferenceAvatar, ReferenceLabel } from "../reference-label";
 import type { ReadOnlyValueProps, TableUiPlugin } from "../registry";
 import {
   createBulkEditorRenderer,
@@ -37,6 +35,7 @@ import {
   type ConfigMenuRendererProps,
 } from "../renderers";
 import { DefaultGroupingValue } from "../utils";
+import { PeoplePicker } from "./people-picker";
 
 function People({
   people,
@@ -48,13 +47,11 @@ function People({
   return (
     <PropertyCellValues wrapped={wrapped}>
       {people.map((reference) => (
-        <span
-          className="inline-flex min-w-0 items-center gap-1"
+        <ReferenceLabel
           key={reference.id}
-        >
-          <ReferenceAvatar reference={reference} />
-          <span className="truncate">{referenceLabel(reference)}</span>
-        </span>
+          name={referenceLabel(reference)}
+          icon={<ReferenceAvatar reference={reference} />}
+        />
       ))}
     </PropertyCellValues>
   );
@@ -78,41 +75,6 @@ const notificationOptions = [
   { value: "individuals-and-groups", label: "Individuals & groups" },
   { value: "none", label: "None" },
 ] as const;
-
-function PropertySettingMenu<Value extends string>({
-  label,
-  icon,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  icon?: ReactNode;
-  value: Value;
-  options: readonly { label: string; value: Value }[];
-  onChange: (value: Value) => void;
-}) {
-  return (
-    <DropdownMenuSub>
-      <DropdownMenuSubTrigger label={label} icon={icon}>
-        <span className="truncate text-muted">
-          {options.find((option) => option.value === value)?.label}
-        </span>
-      </DropdownMenuSubTrigger>
-      <DropdownMenuContent sideOffset={-4} className="w-56">
-        <DropdownMenuRadioGroup value={value} onValueChange={onChange}>
-          {options.map((option) => (
-            <DropdownMenuRadioItem
-              key={option.value}
-              {...option}
-              closeOnClick={false}
-            />
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenuSub>
-  );
-}
 
 function PersonConfigMenu({
   config,
@@ -151,36 +113,6 @@ function PersonConfigMenu({
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenuSub>
-  );
-}
-
-function PeoplePicker({
-  accounts,
-  value,
-  onChange,
-  limit,
-  onClose,
-}: {
-  accounts?: readonly PropertyReference[];
-  value: PropertyReference[];
-  onChange: (people: PropertyReference[]) => void;
-  limit: PersonConfig["limit"];
-  onClose?: () => void;
-}) {
-  const { propertySources } = useTableViewCtx();
-  return (
-    <ReferencePicker
-      value={value}
-      options={accounts ?? propertySources?.people ?? []}
-      label="Search people"
-      onChange={onChange}
-      onClose={onClose}
-      avatars
-      single={limit === "one"}
-      heading={
-        limit === "one" ? "Select one person" : "Select as many as you like"
-      }
-    />
   );
 }
 

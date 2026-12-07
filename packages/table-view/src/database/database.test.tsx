@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent, {
   PointerEventsCheckLevel,
@@ -13,6 +13,10 @@ import {
 } from "@notion-kit/table-hook";
 
 import { MenuSurfaceObject } from "@/__tests__/component-objects/menu-surface";
+import {
+  RelatedToMenuObject,
+  RelationEditorObject,
+} from "@/__tests__/component-objects/relation-menus";
 import { renderTableView } from "@/__tests__/component-objects/render-table-view";
 import { TableViewObject } from "@/__tests__/component-objects/table-view";
 import { ViewsMenuObject } from "@/__tests__/component-objects/views-menu";
@@ -48,7 +52,10 @@ function createDatabase(): DatabaseState {
       {
         id: "notes",
         name: "Notes",
-        properties: [{ id: "title", name: "Name", type: "title" }],
+        properties: [
+          { id: "title", name: "Name", type: "title" },
+          { id: "summary", name: "Summary", type: "text" },
+        ],
         data: [
           {
             id: "note1",
@@ -74,6 +81,8 @@ function renderDatabase({
   });
   function ControlledDatabase() {
     const [database, setDatabase] = useState(createDatabase);
+    // One event can send several updates; each applies to the latest result.
+    const latest = useRef(database);
     return (
       <Database
         database={database}
@@ -81,8 +90,9 @@ function renderDatabase({
           readOnly
             ? undefined
             : (update) => {
-                const change = update(database);
+                const change = update(latest.current);
                 if (!change) return;
+                latest.current = change.next;
                 setDatabase(change.next);
                 onDatabaseChange?.(change);
               }
@@ -306,5 +316,72 @@ describe("standalone TableView", () => {
 
     expect(settings.item(/Source/)).toHaveAttribute("aria-disabled", "true");
     expect(settings.item(/Source/)).toHaveTextContent("Tasks");
+  });
+
+  it("creates and links a row on both sides of a relation between data sources", async () => {
+    const onDatabaseChange =
+      vi.fn<ResourceChangeHandler<DatabaseState, DatabaseAction>>();
+    const tableView = renderDatabase({ onDatabaseChange });
+    const settings = await tableView.openViewSettings();
+    const properties = await settings.openProperties();
+    const types = await properties.openNewProperty();
+    await tableView.user.click(types.type("Relation"));
+    const relatedTo = await RelatedToMenuObject.find(tableView.user);
+    expect(relatedTo.dataSources("Suggested")).toEqual(["Tasks", "Notes"]);
+
+    const newRelation = await relatedTo.choose("Notes");
+    await tableView.user.click(newRelation.twoWaySwitch());
+    await newRelation.add();
+    await tableView.clickOutside();
+    const latest = () => onDatabaseChange.mock.lastCall![0].next;
+    const relation = latest().dataSources[0]!.properties.find(
+      ({ type }) => type === "relation",
+    )!;
+    const reverse = latest().dataSources[1]!.properties.find(
+      ({ type }) => type === "relation",
+    )!;
+    expect(reverse).toMatchObject({
+      name: "Tasks",
+      config: { databaseId: "tasks", reciprocalPropertyId: relation.id },
+    });
+
+    const editor = await RelationEditorObject.open(
+      tableView,
+      "Task 1",
+      relation.id,
+    );
+    await editor.create("Note B");
+    expect(editor.rows("1 selected")).toEqual(["Note B"]);
+    const created = latest().dataSources[1]!.data.at(-1)!;
+    expect(created.properties.title?.value).toBe("Note B");
+    expect(created.properties.summary?.value).toBe("");
+    expect(created.properties[reverse.id]?.value).toEqual([
+      { id: mockData[0]!.id, name: "" },
+    ]);
+    expect(
+      onDatabaseChange.mock.calls.map(([{ action }]) => action),
+    ).toContainEqual(
+      expect.objectContaining({
+        type: "database.source.row.create",
+        payload: { dataSourceId: "notes", rowId: created.id, nextPosition: 1 },
+      }),
+    );
+
+    await editor.unlink("Note B");
+    expect(
+      latest().dataSources[1]!.data.at(-1)?.properties[reverse.id]?.value,
+    ).toEqual([]);
+    await tableView.clickOutside();
+    const views = await ViewsMenuObject.open(tableView.user);
+    await tableView.user.click(views.item("All notes"));
+    const summary = tableView.propertyCell("Note B", "summary");
+    await tableView.user.click(
+      within(summary).getByRole("button", { expanded: false }),
+    );
+    await tableView.user.type(
+      await screen.findByRole("textbox"),
+      "Created from Tasks{Enter}",
+    );
+    expect(summary).toHaveTextContent("Created from Tasks");
   });
 });

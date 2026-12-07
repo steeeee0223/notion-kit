@@ -7,14 +7,18 @@ import { resolveCountingMethod } from "@/methods";
 import type { CellPlugin, FilterValue } from "@/plugins";
 import {
   checkbox,
+  createdBy,
   createdTime,
   date,
   email,
   extractDateValue,
+  lastEditedBy,
   lastEditedTime,
   multiSelect,
   number,
+  person,
   phone,
+  relation,
   select,
   text,
   textMethodCapabilities,
@@ -57,8 +61,15 @@ function matches(
 
 describe("Built-in filtering capability matrix", () => {
   it("registers stable ordered operators and UI-neutral operand metadata", () => {
+    const plugins = [
+      ...DEFAULT_PLUGINS,
+      person(),
+      createdBy(),
+      lastEditedBy(),
+      relation(),
+    ];
     const matrix = Object.fromEntries(
-      DEFAULT_PLUGINS.map((plugin) => [
+      plugins.map((plugin) => [
         plugin.id,
         plugin.filtering?.operators.map(({ id, operand }) => [id, operand]),
       ]),
@@ -89,6 +100,19 @@ describe("Built-in filtering capability matrix", () => {
       ["is-empty", { kind: "none" }],
       ["is-not-empty", { kind: "none" }],
     ]);
+    for (const [id, operand] of [
+      ["person", { kind: "person", multiple: true }],
+      ["created-by", { kind: "person", multiple: false }],
+      ["last-edited-by", { kind: "person", multiple: false }],
+      ["relation", { kind: "relation" }],
+    ] as const) {
+      expect(matrix[id]).toEqual([
+        ["contains", operand],
+        ["does-not-contain", operand],
+        ["is-empty", { kind: "none" }],
+        ["is-not-empty", { kind: "none" }],
+      ]);
+    }
     expect(matrix.checkbox).toEqual([
       ["is-checked", { kind: "none" }],
       ["is-unchecked", { kind: "none" }],
@@ -1084,5 +1108,28 @@ describe("Date-derived plugin contracts", () => {
     expect(edited.toTextValue(null, baseRow)).not.toBe("");
     expect(edited.toGroupValue!(null, baseRow)).not.toBeNull();
     expect(edited.compare!(baseRow, later, "value")).toBeLessThan(0);
+  });
+});
+
+describe("relation grouping", () => {
+  it("groups rows by their first related row with one Value method, like select", () => {
+    const { grouping } = relation();
+    const [method] = grouping!.methods;
+
+    expect(grouping!.defaultMethod).toBe("value");
+    expect(grouping!.methods.map(({ id, name }) => [id, name])).toEqual([
+      ["value", "Value"],
+    ]);
+    expect(
+      method!.function(
+        [
+          { id: "train", name: "Train" },
+          { id: "hotel", name: "Hotel" },
+        ],
+        {} as Row,
+        "related",
+        {} as never,
+      ),
+    ).toBe("Train");
   });
 });

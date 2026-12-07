@@ -229,6 +229,43 @@ it("BulkEditBar_TextEditor_AppliesTheResolvedValueToEverySelectedRow", async () 
   });
 });
 
+it("links a relation to every selected row through the bulk editor", async () => {
+  const fixture = createFullPluginFixture();
+  fixture.properties.push({
+    id: "related",
+    name: "Related",
+    type: "relation",
+    config: { databaseId: "self", limit: "unlimited" },
+  });
+  const rowIds = ["row-alpha", "row-empty"];
+  const onDataChange = vi.fn<(change: DataChange) => void>();
+  const table = renderTableView({
+    ...fixture,
+    onDataChange,
+    children: <SelectRows rowIds={rowIds} />,
+  });
+
+  const bar = await screen.findByTestId("bulk-edit-bar");
+  await table.user.click(within(bar).getByRole("button", { name: "Related" }));
+  const option = await screen.findByRole("option", { name: "Omega" });
+  expect(option.closest('[aria-disabled="true"]')).toBeNull();
+  await table.user.click(option);
+
+  await waitFor(() => expect(onDataChange).toHaveBeenCalledOnce());
+  const change = onDataChange.mock.calls[0]![0];
+  expect(change.action).toMatchObject({
+    type: "data.cell.update",
+    payload: { rowIds, propertyId: "related" },
+  });
+  expect(
+    change.next.map((row): unknown => row.properties.related?.value),
+  ).toEqual([
+    [{ id: "row-omega", name: "Omega" }],
+    [{ id: "row-omega", name: "Omega" }],
+    undefined,
+  ]);
+});
+
 it("BulkEditBar_TextEditor_ClearingADraftCommitsAnEmptyValueToEverySelectedRow", async () => {
   const fixture = createFullPluginFixture();
   const onDataChange = vi.fn<(change: DataChange) => void>();
