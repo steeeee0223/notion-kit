@@ -40,7 +40,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@better-auth/infra": "^0.4.31",
+    "@better-auth/infra": "^0.4.36",
     "@better-auth/passkey": "1.7.28",
     "@better-auth/stripe": "1.7.28",
     "@better-fetch/fetch": "catalog:",
