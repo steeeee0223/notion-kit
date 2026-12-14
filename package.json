@@ -21,7 +21,7 @@
     "lint:fix": "turbo run lint --continue -- --fix --cache --cache-location .cache/.eslintcache",
     "lint:ws": "pnpm dlx sherif@latest",
     "postinstall": "pnpm lint:ws",
-    "publish-packages": "changeset publish --no-private",
+    "publish-packages": "changeset publish",
     "test": "vitest run",
     "test:ui": "vitest --ui",
     "typecheck": "turbo run typecheck",

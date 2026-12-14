@@ -20,7 +20,7 @@
     "@notion-kit/ui": "workspace:*",
     "jotai": "catalog:ui",
     "lucide-react": "catalog:ui",
-    "maplibre-gl": "^6.19.0",
+    "maplibre-gl": "catalog:",
     "next": "catalog:next16",
     "react": "catalog:react19",
     "react-dom": "catalog:react19"

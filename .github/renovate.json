@@ -11,7 +11,9 @@
   "rangeStrategy": "bump",
   "automerge": false,
   "baseBranchPatterns": ["feat/renovate"],
+  "minimumReleaseAgePackageManagerSync": true,
   "npm": {
+    "minimumReleaseAge": "1 day",
     "managerFilePatterns": ["/(^|/)package\\.json\\.hbs$/"]
   }
 }
