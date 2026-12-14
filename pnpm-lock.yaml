@@ -229,8 +229,8 @@ catalogs:
       specifier: ^11.3.7
       version: 11.3.7
     '@scalar/fastify-api-reference':
-      specifier: ^1.87.0
-      version: 1.87.0
+      specifier: ^1.88.0
+      version: 1.88.0
     fastify:
       specifier: ^5.12.8
       version: 5.12.8
@@ -867,7 +867,7 @@ importers:
         version: 11.3.7
       '@scalar/fastify-api-reference':
         specifier: catalog:fastify
-        version: 1.87.0
+        version: 1.88.0
       '@t3-oss/env-core':
         specifier: catalog:env
         version: 0.13.11(typescript@6.0.3)(valibot@1.5.0(typescript@6.0.3))(zod@4.6.7)
@@ -5232,28 +5232,28 @@ packages:
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
 
-  '@scalar/client-side-rendering@0.4.29':
-    resolution: {integrity: sha512-qAwGjjYXdUrZ+pxI+7evZoW43T+ZhtC5+7kz9dzVOTqstXvLNTWGWbW9q+9AvF3OSrEBboPdrPkW/d4I21M+DQ==}
+  '@scalar/client-side-rendering@0.4.30':
+    resolution: {integrity: sha512-w0KpU9eXarwGqf6ltC0jWE36O4bty2m4POyFnhNpMKl/OmL6pXjbjEichLMJWOT+7eGEWWF8p1hz71U8ptvSwQ==}
     engines: {node: '>=22'}
 
-  '@scalar/fastify-api-reference@1.87.0':
-    resolution: {integrity: sha512-VEbgRp/yeslFgIa221MP+C2ibwngI9utbVwLf/5Zap0B7/6LOY9mPlN9Ml6vwWLSqozJeRJ5TZ0b0hJhcovUAA==}
+  '@scalar/fastify-api-reference@1.88.0':
+    resolution: {integrity: sha512-uWPqUZDU9FbewWD7Vud7XXUBMek9nBa8sgJ/wgFxY9gfVLJ5Y8N5/hXUcnV0+LZugZVCAN7TnC9qyejo1zBlBw==}
     engines: {node: '>=22'}
 
   '@scalar/helpers@0.21.2':
     resolution: {integrity: sha512-chB1k4RMUNfZZozfn8tQpgX//s1yKd5rTqBAwdeiAvbqU71mhf6mAGG4o7EFMdy/Fs1/X2yoNF/7Zbc2014UHw==}
     engines: {node: '>=22'}
 
-  '@scalar/json-magic@0.24.2':
-    resolution: {integrity: sha512-sWCfXoO8CFoK6N1mSWys7rPb51f/tL92hiYdrG6zZlw2PoQU7ROPdj5Z2cNffl3BL0NCBhwZQyVJlnn9oNy7NA==}
+  '@scalar/json-magic@0.24.4':
+    resolution: {integrity: sha512-ecKhh4X6TvPPVlWnmbZ5lrtnEFeH6HIPLWMCyyXyAdYjQ9AChXJ84neQb0ZFhDHIHxlGT9iMqZG8oEqHOLTUAA==}
     engines: {node: '>=22.19.0'}
 
-  '@scalar/schemas@0.23.0':
-    resolution: {integrity: sha512-sFu77YCAi7CcRcQWix2q1V2xDWfR8GWBi/Rgxbstru3Gm3niw7u6g4g06lpGtZqN3GEn40exBht0iAbFBAVdBQ==}
+  '@scalar/schemas@0.24.0':
+    resolution: {integrity: sha512-Zbin+0VYAaiXOzhTN7HujMMVIH4chm3SHQ/dcAR9V6on7Ai+NvSisFZgMbUVR3ha/P4SjgCpMqOskLBK4esTqg==}
     engines: {node: '>=22'}
 
-  '@scalar/types@0.35.0':
-    resolution: {integrity: sha512-1GM06JR70vA+31veU5bClLE4zZJt5/amHg8WG4wsBWRN+rL6M4UKT+2ERlRGvglNBjUUIe6gojGsHhENq5xBDQ==}
+  '@scalar/types@0.36.0':
+    resolution: {integrity: sha512-ATCLb3GCpJY7q4ygh4rYUCnS5waz21rafsevAEH96NQlABhTQRnYuZnFRYw8xx7PbcguZyFmNbjUPSM+sat+JA==}
     engines: {node: '>=22'}
 
   '@scalar/validation@0.6.9':
@@ -13304,37 +13304,37 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
-  '@scalar/client-side-rendering@0.4.29':
+  '@scalar/client-side-rendering@0.4.30':
     dependencies:
       '@scalar/helpers': 0.21.2
-      '@scalar/schemas': 0.23.0
-      '@scalar/types': 0.35.0
+      '@scalar/schemas': 0.24.0
+      '@scalar/types': 0.36.0
       '@scalar/validation': 0.6.9
 
-  '@scalar/fastify-api-reference@1.87.0':
+  '@scalar/fastify-api-reference@1.88.0':
     dependencies:
-      '@scalar/client-side-rendering': 0.4.29
-      '@scalar/json-magic': 0.24.2
+      '@scalar/client-side-rendering': 0.4.30
+      '@scalar/json-magic': 0.24.4
       fastify-plugin: 6.0.1
       github-slugger: 2.0.0
       yaml: 2.9.1
 
   '@scalar/helpers@0.21.2': {}
 
-  '@scalar/json-magic@0.24.2':
+  '@scalar/json-magic@0.24.4':
     dependencies:
       '@scalar/helpers': 0.21.2
       pathe: 2.0.3
       undici: 8.14.0
       yaml: 2.9.1
 
-  '@scalar/schemas@0.23.0':
+  '@scalar/schemas@0.24.0':
     dependencies:
       '@scalar/helpers': 0.21.2
-      '@scalar/types': 0.35.0
+      '@scalar/types': 0.36.0
       '@scalar/validation': 0.6.9
 
-  '@scalar/types@0.35.0':
+  '@scalar/types@0.36.0':
     dependencies:
       '@scalar/helpers': 0.21.2
       nanoid: 6.0.2
