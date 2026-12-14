@@ -3,6 +3,63 @@ title: Changelog
 description: Latest updates and improvements to Notion UI.
 ---
 
+## v1.3.0 [#v1.3.0]
+
+### 🗂️ Database tabs and data sources
+
+Added a `Database` component to `@notion-kit/table-view` for managing multiple views in one place.
+
+**What's new:**
+
+- **View tabs:** Add, rename, duplicate, reorder, and switch between named views. Each view keeps its own layout, filters, and display order.
+- **Data sources:** Share rows and property definitions across views or connect a view to a different source. Pass `onDatabaseChange` to persist edits to views and data. See the [Database guide](/docs/blocks/table-view/database).
+
+### 🗺️ Map layout and new properties
+
+Table View adds an interactive Map layout and built-in property types for IDs, people, places, and relations.
+
+**What's new:**
+
+- **Map layout:** Set `layout: "map"` and select a Place property with `mapView.locationPropertyId`. Click a pin to open its row or add a pin to create a row. Standalone maps can use the new `MapAddPin` control from `@notion-kit/map`. See the [Map layout guide](/docs/blocks/table-view/layouts#map) and [map controls](/docs/map/controls#mapaddpin).
+- **ID:** Give rows stable, sequential IDs with an optional prefix.
+- **Person, Created by, and Last edited by:** Supply a people directory and the current actor through `propertySources` to assign people and track who created or last edited a row.
+- **Place:** Store a place name, address, and coordinates. Use `propertySources` to supply place search and reverse geocoding.
+- **Relation:** Link rows in the same table or across data sources. Two-way relations automatically update reciprocal links within a table or across sources managed by the same `Database`.
+
+### 🖱️ Kanban drag and drop
+
+Standalone Kanban and Table View boards preview card and column moves during dragging and commit them on a valid drop.
+
+**What's new:**
+
+- **Card placement:** Moving a card between supported groups updates its property value and position together. Canceling a drag leaves the board as it was.
+- **Keyboard dragging:** Use the new `Kanban.ItemHandle` to move cards by keyboard.
+
+**Upgrade note:** Pass `value`, `onMove`, and `renderOverlay` to `Kanban.Root`. Render the board from the value passed to the child function and apply completed moves with `applyKanbanMove`, which replaces `getKanbanItemsAfterDrag`. Table integrations use `moveRow` and `moveGroup` in place of `handleRowDragEnd` and `handleGroupedRowDragEnd`. Custom grouping methods can implement `getDropValue` to allow moves between groups. See the [Kanban guide](/docs/blocks/kanban#board).
+
+### 🔐 Authentication components and APIs
+
+Apps can connect to a shared auth service and host their own sign-in, password reset, and invitation pages.
+
+**What's new:**
+
+- **Password reset and two-factor sign-in:** Use the new `ResetPasswordForm` to complete password resets. `LoginForm` prompts users who have two-factor authentication enabled for an authenticator or backup code. See the [Login Form guide](/docs/auth-ui/login-form).
+- **Workspace switching:** `WorkspaceSwitcher` moved from `@notion-kit/ui/sidebar/presets` to `@notion-kit/auth-ui`. It reads the signed-in account and workspaces from `AuthProvider`. Use the new `WorkspaceSwitcherMenu` to supply workspace data and actions yourself. See the [Workspace Switcher guide](/docs/auth-ui/workspace-switcher).
+- **Return URLs and uploads:** `AuthProvider` accepts `resetPasswordURL` and `billingReturnURL`. The Settings Panel's `uploadFile` adapter now receives a second argument, `"avatar"` or `"workspace-icon"`. See the [Settings Panel API](/docs/blocks/settings-panel#settingsadapters).
+
+**Upgrade note:** Import `createAuthClient` from `@notion-kit/auth/client` and pass `{ baseURL, basePath }` in place of a URL string. The server factory now defaults to `/api/auth`. See the [authentication setup guide](/docs/auth/get-started).
+
+### 🧩 Menu and layout primitives
+
+Searchable menus keep their search input visible while results scroll, and the registry includes more interactive examples.
+
+**What's new:**
+
+- **Searchable dropdowns:** Compose `DropdownMenuFilter`, `DropdownMenuInput`, `DropdownMenuList`, and `DropdownMenuEmpty` to add search and an empty state to a menu. See the [Dropdown Menu guide](/docs/components/dropdown-menu#filtering).
+- **Registry examples:** Added installable Dialog and Radio Group examples. See the [Dialog](/docs/components/dialog) and [Radio Group](/docs/components/radio-group) docs.
+
+**Upgrade note:** `AutocompleteInput` now includes search and clear controls. Remove the `search`, `clear`, `onCancel`, and `classNames` props and any separate `AutocompleteClear`. On `ResizablePanelGroup`, replace `direction` with `orientation`. Pass percentages as strings, such as `defaultSize="50%"`, because numeric sizes now use pixels. See the [Autocomplete](/docs/components/autocomplete#autocompleteinput) and [Resizable](/docs/components/resizable) docs.
+
 ## v1.2.0 [#v1.2.0]
 
 ### 🔎 Table search and filters
