@@ -24,7 +24,7 @@ catalogs:
     babel-plugin-react-compiler: ^1.0.0
     react-compiler-runtime: ^1.0.0
   next16:
-    next: ^16.4.6
+    next: ^16.5.1
     "@next/eslint-plugin-next": ^16.4.6
   test:
     "@playwright/test": ^1.66.0
