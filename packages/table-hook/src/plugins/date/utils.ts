@@ -127,11 +127,12 @@ export function formatDateRangeDuration(data: DateData, config: DateConfig) {
     return plural(Math.max(0, Math.round((end - start) / 86_400_000)), "day");
   }
 
-  let minutes = Math.max(0, Math.floor((data.end - data.start) / 60_000));
+  const minutes = Math.max(0, Math.floor((data.end - data.start) / 60_000));
+  const minutesWithinDay = minutes % 1_440;
   const values = [
     [Math.floor(minutes / 1_440), "day"],
-    [Math.floor((minutes %= 1_440) / 60), "hour"],
-    [(minutes %= 60), "minute"],
+    [Math.floor(minutesWithinDay / 60), "hour"],
+    [minutesWithinDay % 60, "minute"],
   ] as const;
   const parts = values
     .filter(([value]) => value > 0)

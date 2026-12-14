@@ -1,7 +1,7 @@
 import { createAuth } from "./auth";
 
 // Generation uses all plugins and isolated placeholders; it never loads deployment secrets.
-export const auth = createAuth({
+export const auth: ReturnType<typeof createAuth> = createAuth({
   POSTGRES_URL: "postgresql://schema:schema@localhost:5432/schema",
   BETTER_AUTH_URL: "http://localhost:3001",
   BETTER_AUTH_SECRET: "schema-generation-only-not-a-runtime-secret",
