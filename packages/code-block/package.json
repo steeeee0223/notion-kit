@@ -44,7 +44,7 @@
     "@notion-kit/hooks": "workspace:*",
     "@notion-kit/icons": "workspace:*",
     "@notion-kit/utils": "workspace:*",
-    "mermaid": "^12.3.0",
+    "mermaid": "^12.4.0",
     "prettier": "catalog:",
     "shiki": "~4.6.0"
   },
