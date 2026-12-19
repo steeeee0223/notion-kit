@@ -43,7 +43,7 @@ export function CalendarTimeGrid({
         data-slot="calendar-all-day"
         className="relative border-b ps-14"
       >
-        <span className="absolute inset-s-0 top-3 w-14 text-center text-[10px] text-secondary">
+        <span className="absolute inset-s-0 top-3 w-14 text-center text-[10px] text-texSec">
           All day
         </span>
         <div
@@ -57,6 +57,7 @@ export function CalendarTimeGrid({
             <Button
               key={day}
               variant={null}
+              size={null}
               data-calendar-drop="all-day"
               data-day={day}
               aria-label={`Create event on ${format(zonedDate(day, timeZone), "MMMM d, yyyy")}`}
@@ -99,14 +100,14 @@ export function CalendarTimeGrid({
           height: 1440,
           gridTemplateColumns: `repeat(${days.length},minmax(0,1fr))`,
           backgroundImage:
-            "repeating-linear-gradient(to bottom, var(--color-border) 0px, var(--color-border) 1px, transparent 1px, transparent 60px), repeating-linear-gradient(to bottom, transparent 0px, transparent 29px, color-mix(in srgb, var(--color-border) 45%, transparent) 29px, color-mix(in srgb, var(--color-border) 45%, transparent) 30px, transparent 30px, transparent 60px)",
+            "repeating-linear-gradient(to bottom, var(--nk-borPriTra) 0px, var(--nk-borPriTra) 1px, transparent 1px, transparent 60px), repeating-linear-gradient(to bottom, transparent 0px, transparent 29px, color-mix(in srgb, var(--nk-borPriTra) 45%, transparent) 29px, color-mix(in srgb, var(--nk-borPriTra) 45%, transparent) 30px, transparent 30px, transparent 60px)",
           backgroundSize: "100% 60px",
         }}
       >
         {Array.from({ length: 24 }, (_, hour) => (
           <span
             key={hour}
-            className="pointer-events-none absolute -inset-s-14 w-14 pe-2 text-end text-[10px] text-secondary"
+            className="pointer-events-none absolute -inset-s-14 w-14 pe-2 text-end text-[10px] text-texSec"
             style={{ top: hour * 60 - 7 }}
           >
             {hour === 0 ? "" : `${String(hour).padStart(2, "0")}:00`}
@@ -116,6 +117,7 @@ export function CalendarTimeGrid({
           <Button
             key={day}
             variant={null}
+            size={null}
             data-calendar-drop="time"
             data-day={day}
             aria-label={`Create timed event on ${format(zonedDate(day, timeZone), "MMMM d, yyyy")}`}

@@ -34,21 +34,21 @@ export function BulkActionMenu({ rowIds }: BulkActionMenuProps) {
     <>
       <Button
         aria-label={`Delete ${rowLabel}`}
-        variant="hint"
-        className="h-full shrink-0 rounded-none border-r px-2"
+        variant="ghost"
+        className="h-full shrink-0 rounded-none border-r"
         onClick={() => setShowDeleteConfirm(true)}
       >
-        <Icon.Trash className="fill-red" />
+        <Icon.Trash className="fill-redIcoAccPri" />
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
             <Button
               aria-label="More bulk actions"
-              variant="hint"
-              className="h-full shrink-0 rounded-none px-2"
+              variant="ghost"
+              className="h-full shrink-0 rounded-none"
             >
-              <Icon.Dots className="size-4 fill-menu-icon" />
+              <Icon.Dots className="size-4 fill-icoPri" />
             </Button>
           }
         />

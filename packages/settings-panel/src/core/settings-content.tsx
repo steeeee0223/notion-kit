@@ -41,7 +41,7 @@ function SettingsPlan({ plan, onClick }: SettingsPlanProps) {
     >
       <Button
         tabIndex={0}
-        variant="hint"
+        variant="ghost"
         className="ml-2 flex size-auto"
         onClick={onClick}
       >
@@ -93,15 +93,16 @@ function SettingsRule({
           {!!plan && <SettingsPlan plan={plan} onClick={onPlanClick} />}
           {!!href && (
             <Button
-              variant="hint"
-              size="circle"
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Learn more"
               onClick={() => window.open(href)}
             >
               <Icon.QuestionMarkCircled className="fill-current" />
             </Button>
           )}
         </div>
-        <p className="w-4/5 text-xs text-secondary">{description}</p>
+        <p className="w-4/5 text-xs text-texSec">{description}</p>
       </div>
       <div>{children}</div>
     </div>

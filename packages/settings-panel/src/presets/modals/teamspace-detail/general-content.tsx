@@ -51,29 +51,25 @@ export function GeneralContent({
         <Title title={t("details-title")} />
         <Card className="flex flex-col">
           <div className="py-2">
-            <div className="truncate text-xs text-secondary">
-              {t("icon-name")}
-            </div>
+            <div className="truncate text-xs text-texSec">{t("icon-name")}</div>
             <div className="flex items-center gap-2">
               <IconBlock icon={teamspace.icon} />
-              <div className="truncate text-sm text-primary">
+              <div className="truncate text-sm text-texPri">
                 {teamspace.name}
               </div>
             </div>
           </div>
           <Separator />
           <div className="py-2">
-            <div className="truncate text-xs text-secondary">
+            <div className="truncate text-xs text-texSec">
               {t("description")}
             </div>
             {teamspace.description ? (
-              <div className="truncate text-sm text-primary">
+              <div className="truncate text-sm text-texPri">
                 {teamspace.description}
               </div>
             ) : (
-              <div className="text-sm text-secondary">
-                {t("no-description")}
-              </div>
+              <div className="text-sm text-texSec">{t("no-description")}</div>
             )}
           </div>
         </Card>
@@ -83,7 +79,7 @@ export function GeneralContent({
         <Card
           role="button"
           tabIndex={-1}
-          className="flex flex-col hover:bg-default/5"
+          className="flex flex-col hover:bg-butHovBac"
           onClick={() => onTabChange(Tab.Members)}
         >
           <TeamspacePermission
@@ -91,28 +87,29 @@ export function GeneralContent({
             {...permission}
           >
             <MenuItemAction>
-              <Icon.Chevron side="right" className="size-3 fill-default/30" />
+              <Icon.Chevron side="right" className="size-3 fill-icoPri/30" />
             </MenuItemAction>
           </TeamspacePermission>
         </Card>
       </section>
       <section>
         <Title title={t("danger-zone-title")} />
-        <Card className="mb-2.5 flex flex-col hover:bg-red/10">
+        <Card className="mb-2.5 flex flex-col hover:bg-redBacAccPri/10">
           <Dialog>
             <DialogTrigger
               render={
                 <Button
                   tabIndex={-1}
                   variant={null}
-                  className="h-11 w-full min-w-0 shrink-0 justify-normal gap-3.5 py-2 text-sm/tight text-red hover:bg-transparent"
+                  size={null}
+                  className="h-11 w-full min-w-0 shrink-0 justify-normal gap-3.5 py-2 text-sm/tight text-redTexAccPri hover:bg-transparent"
                 >
                   <Icon.ArrowLineRight className="size-5 fill-current" />
                   <div className="flex flex-col items-start">
-                    <div className="truncate text-sm/5 text-red">
+                    <div className="truncate text-sm/5 text-redTexAccPri">
                       {t("leave")}
                     </div>
-                    <div className="overflow-hidden text-xs text-ellipsis whitespace-normal text-secondary">
+                    <div className="overflow-hidden text-xs text-ellipsis whitespace-normal text-texSec">
                       {t("leave-description")}
                     </div>
                   </div>

@@ -55,20 +55,23 @@ export function OptionMeta({
                 className="z-999"
               >
                 <Button
+                  variant="ghost"
+                  size="icon-xs"
                   tabIndex={0}
-                  variant="close"
                   className="ml-1 grow-0"
                   onClick={toggleDesc}
                   aria-label="Add property description"
                 >
-                  <Icon.InfoFilled className="fill-default/45 hover:fill-icon" />
+                  <Icon.InfoFilled className="fill-icoTer hover:fill-icoSec" />
                 </Button>
               </TooltipPreset>
             }
           />
         </div>
         {nameField.error && (
-          <div className="pt-2 text-sm text-red">Option already exists.</div>
+          <div className="pt-2 text-sm text-redTexAccPri">
+            Option already exists.
+          </div>
         )}
       </div>
       {showDesc && (

@@ -32,7 +32,7 @@ export function CellSelectionOverlay({ edges }: { edges: SelectionEdges }) {
       data-cell-selection-outline={single ? "" : undefined}
       data-selection-edges={sides.join(" ")}
       className={cn(
-        "pointer-events-none absolute top-0 left-0 z-(--z-col) size-full bg-blue/5",
+        "pointer-events-none absolute top-0 left-0 z-(--z-col) size-full bg-bluBacAccPri/5",
         single ? "rounded-sm shadow-cell-focus" : corners,
       )}
     >

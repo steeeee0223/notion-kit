@@ -36,10 +36,10 @@ function DraggableItemPreview({
     <div
       ref={ref}
       className={cn(
-        "rounded-lg bg-default/10 p-4 text-sm font-medium",
-        "data-[selected=true]:bg-blue/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-blue/15",
+        "rounded-lg bg-bacTerTra p-4 text-sm font-medium",
+        "data-[selected=true]:bg-bluBacAccPri/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-bluBacAccPri/15",
         hidden && "opacity-0",
-        overlay && "pointer-events-none bg-red/30 shadow-lg",
+        overlay && "pointer-events-none bg-redBacAccPri/30 shadow-lg",
         className,
       )}
       {...props}
@@ -139,7 +139,7 @@ function SortableSelectableItems() {
                 <span>
                   {activeLabel}
                   {showMultiple && (
-                    <span className="ml-2 text-secondary">
+                    <span className="ml-2 text-texSec">
                       +{selectedIds.length - 1} more items
                     </span>
                   )}
@@ -167,9 +167,9 @@ export function SelectWithDraggableItems(props: SelectableProps) {
   return (
     <Selectable
       {...props}
-      className="min-h-125 min-w-120 rounded-lg bg-popover p-6 shadow-sm"
+      className="min-h-125 min-w-120 rounded-lg bg-popBac p-6 shadow-sm"
     >
-      <Selectable.Overlay className="rounded-sm border-2 border-blue bg-blue/10" />
+      <Selectable.Overlay className="rounded-sm border-2 border-bluBorAccPri bg-bluBacAccPri/10" />
       <SortableSelectableItems />
     </Selectable>
   );

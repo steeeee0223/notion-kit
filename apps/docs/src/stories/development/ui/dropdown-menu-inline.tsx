@@ -1,6 +1,7 @@
 import { Icon } from "@notion-kit/icons";
 import {
   Button,
+  CloseButton,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -24,20 +25,20 @@ function MenuHeader({ id, title, onBack }: MenuHeaderProps) {
     <div className="flex h-[42px] shrink-0 items-center px-4 pt-3.5 pb-1.5">
       {onBack !== undefined && (
         <Button
-          variant="hint"
+          variant="ghost"
           className="mr-2 -ml-0.5 h-[22px] w-6 shrink-0 rounded-md p-0"
           onClick={onBack}
           aria-label="Back"
         >
-          <Icon.ArrowLeftThick className="fill-default/45" />
+          <Icon.ArrowLeftThick className="fill-icoTer" />
         </Button>
       )}
       <h1 id={id} className="grow truncate text-sm font-semibold">
         {title}
       </h1>
-      <Button variant="close" size="circle" aria-label="Close">
-        <Icon.Close className="h-full w-3.5 fill-secondary dark:fill-default/45" />
-      </Button>
+      <CloseButton aria-label="Close">
+        <Icon.Close className="h-full w-3.5 fill-icoSec dark:fill-icoTer" />
+      </CloseButton>
     </div>
   );
 }
@@ -47,7 +48,7 @@ export default function DropdownMenuInline() {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="hint" size="sm">
+          <Button variant="ghost" size="sm">
             Open Menu
           </Button>
         }
@@ -61,9 +62,9 @@ export default function DropdownMenuInline() {
         <div className="mx-2 flex">
           <Input
             endIcon={
-              <Button tabIndex={0} variant="close" className="ml-1 grow-0">
-                <Icon.InfoFilled className="fill-default/45 hover:fill-icon" />
-              </Button>
+              <CloseButton tabIndex={0} className="ml-1 grow-0">
+                <Icon.InfoFilled className="fill-icoTer hover:fill-icoSec" />
+              </CloseButton>
             }
             onKeyDown={(e) => e.stopPropagation()}
           />

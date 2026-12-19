@@ -13,7 +13,7 @@ export default function UncontrolledTableViewPage() {
   const [editLogs] = useState(() => createMockEditLogApi(initial));
 
   return (
-    <main className="min-h-screen overflow-auto bg-main py-8">
+    <main className="min-h-screen overflow-auto bg-bacPri py-8">
       <header className="mb-6 px-24">
         <h1 className="text-2xl font-semibold">Uncontrolled table view</h1>
       </header>

@@ -45,7 +45,7 @@ export function BoardGroup({ index, row, cards }: BoardGroupProps) {
               })}
             </div>
             {row.getShouldShowGroupAggregates() && (
-              <Button variant="hint" size="xs" className="text-muted">
+              <Button variant="ghost" size="xs" color="tertiary">
                 {cards.length}
               </Button>
             )}
@@ -67,7 +67,8 @@ export function BoardGroup({ index, row, cards }: BoardGroupProps) {
           {!locked && (
             <Button
               size="sm"
-              className="w-full rounded-lg leading-tight text-secondary"
+              color="secondary"
+              className="w-full rounded-lg leading-tight"
               onClick={addRow}
             >
               <Icon.Plus className="fill-current" />
@@ -84,7 +85,7 @@ export function BoardGroupPreview({ row }: { row: RowInstance }) {
   const { table, plugins } = useTableViewCtx();
   const info = table.getGroupedColumnInfo();
   return (
-    <div className="flex w-65 flex-col gap-2 rounded-lg bg-main p-2">
+    <div className="flex w-65 flex-col gap-2 rounded-lg bg-bacPri p-2">
       <div className="text-sm font-medium">
         {info &&
           plugins.getUiPlugin(info.type).renderGroupingValue({

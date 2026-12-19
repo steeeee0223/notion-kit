@@ -7,6 +7,7 @@
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
@@ -31,16 +32,27 @@ describe("CSS Bundle Tests", () => {
 
   describe("Theme tokens", () => {
     it("should contain :root light theme variables", () => {
-      const css = loadStyleCSS();
-      expect(css).toContain("--bg-main");
-      expect(css).toContain("--bg-sidebar");
-      expect(css).toContain("--bg-popover");
-      expect(css).toContain("--primary");
-      expect(css).toContain("--secondary");
-      expect(css).toContain("--border");
-      expect(css).toContain("--blue");
-      expect(css).toContain("--ring");
-      expect(css).toContain("--sha-out-md");
+      const properties = new Set<string>();
+      postcss.parse(loadStyleCSS()).walkRules((rule) => {
+        if (!rule.selectors.includes(":root")) return;
+        for (const node of rule.nodes) {
+          if (node.type === "decl" && node.value.trim())
+            properties.add(node.prop);
+        }
+      });
+      for (const property of [
+        "--nk-bacPri",
+        "--nk-bacSec",
+        "--nk-popBac",
+        "--nk-texPri",
+        "--nk-texSec",
+        "--nk-borPri",
+        "--nk-bluBacAccPri",
+        "--nk-borPriTra",
+        "--sha-out-md",
+      ]) {
+        expect(properties.has(property), property).toBe(true);
+      }
     });
 
     it("should contain .dark theme overrides", () => {
@@ -62,11 +74,11 @@ describe("CSS Bundle Tests", () => {
     it("should contain notion-kit color utilities", () => {
       const css = loadStyleCSS();
       // Custom theme colors used across components
-      expect(css).toContain("bg-main");
-      expect(css).toContain("bg-popover");
-      expect(css).toContain("text-primary");
-      expect(css).toContain("text-secondary");
-      expect(css).toContain("border-border");
+      expect(css).toContain("bg-bacPri");
+      expect(css).toContain("bg-popBac");
+      expect(css).toContain("text-texPri");
+      expect(css).toContain("text-texSec");
+      expect(css).toContain("border-borPriTra");
     });
 
     it("should contain custom utilities", () => {
@@ -79,15 +91,15 @@ describe("CSS Bundle Tests", () => {
     it("should contain utilities used by @notion-kit/settings-panel", () => {
       const css = loadStyleCSS();
       // Settings panel uses modal backgrounds, form elements
-      expect(css).toContain("bg-modal");
-      expect(css).toContain("bg-input");
+      expect(css).toContain("bg-bacEle");
+      expect(css).toContain("bg-bacSecTra");
     });
 
     it("should contain utilities used by @notion-kit/table-view", () => {
       const css = loadStyleCSS();
-      // Table view uses border-cell and shadow tokens
-      expect(css).toContain("border-cell");
-      expect(css).toContain("shadow-notion");
+      expect(css).toContain(
+        ".aria-selected\\:shadow-notion[aria-selected=true]",
+      );
       expect(css).toContain("l-pinned");
     });
   });

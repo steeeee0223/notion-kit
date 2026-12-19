@@ -21,7 +21,7 @@ export function ViewIcon({ view, className }: ViewIconProps) {
   ) : (
     <LayoutIcon
       layout={view.view.layout}
-      className={cn("fill-current text-icon", className)}
+      className={cn("fill-current text-icoTer", className)}
     />
   );
 }
@@ -41,7 +41,7 @@ export function ViewMeta({ database, view }: ViewMetaProps) {
       defaultIcon={
         <LayoutIcon
           layout={view.view.layout}
-          className="fill-current text-icon"
+          className="fill-current text-icoTer"
         />
       }
       onUpdate={(meta) => database.updateView(view.id, meta)}

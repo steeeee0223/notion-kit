@@ -75,7 +75,7 @@ function DrawerContent({
         <DrawerPrimitive.Popup
           data-slot="drawer-content"
           className={cn(
-            "pointer-events-auto fixed inset-x-0 bottom-0 z-(--z-menu) mt-24 flex flex-col rounded-t-[10px] border-border bg-transparent text-primary outline-hidden",
+            "pointer-events-auto fixed inset-x-0 bottom-0 z-(--z-menu) mt-24 flex flex-col rounded-t-[10px] border-borPriTra bg-transparent text-texPri outline-hidden",
             side === "right" &&
               "inset-y-0 right-0 left-auto mt-0 h-screen rounded-none border-t-0 border-r-0",
             className,
@@ -133,7 +133,7 @@ function DrawerDescription({
 }: DrawerPrimitive.Description.Props) {
   return (
     <DrawerPrimitive.Description
-      className={cn("text-sm text-muted", className)}
+      className={cn("text-sm text-texTer", className)}
       {...props}
     />
   );

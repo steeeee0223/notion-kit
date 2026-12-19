@@ -242,7 +242,7 @@ Tree.EmptyIndicator = function TreeEmptyIndicator({
     defaultTagName: "div",
     render,
     props: mergeProps(
-      { className: cn("text-muted", className), children: "No items" },
+      { className: cn("text-texTer", className), children: "No items" },
       props,
     ),
   });

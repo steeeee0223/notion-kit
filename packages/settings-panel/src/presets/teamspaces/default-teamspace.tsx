@@ -127,7 +127,7 @@ export function DefaultTeamspace() {
         />
         <Button
           type="submit"
-          variant="blue"
+          variant="solid"
           size="sm"
           disabled={!formState.isValid || formState.isSubmitting}
         >

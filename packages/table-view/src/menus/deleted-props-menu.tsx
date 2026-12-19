@@ -56,12 +56,13 @@ function PropertyItem({ info, onRestore, onDelete }: PropertyItemProps) {
       }
       closeOnClick={false}
     >
-      <MenuItemAction className="flex items-center text-muted">
+      <MenuItemAction className="flex items-center text-texTer">
         <Button
           tabIndex={0}
           aria-label={`Restore ${info.name}`}
-          variant="hint"
-          className="size-6 p-0 disabled:opacity-40"
+          variant="ghost"
+          size="icon-xs"
+          className="p-0 disabled:opacity-40"
           onClick={(e) => {
             e.stopPropagation();
             onRestore();
@@ -72,8 +73,9 @@ function PropertyItem({ info, onRestore, onDelete }: PropertyItemProps) {
         <Button
           tabIndex={0}
           aria-label={`Delete ${info.name}`}
-          variant="hint"
-          className="size-6 disabled:opacity-40"
+          variant="ghost"
+          size="icon-xs"
+          className="disabled:opacity-40"
           onClick={(e) => {
             e.stopPropagation();
             onDelete();

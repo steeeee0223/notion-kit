@@ -30,7 +30,7 @@ export function CalendarRangeHeader({
     <div
       {...props}
       data-slot="calendar-range-header"
-      className={cn("sticky z-30 grid border-b bg-main", className)}
+      className={cn("sticky z-30 grid border-b bg-bacPri", className)}
       style={{
         top: "var(--calendar-toolbar-height, 0px)",
         gridTemplateColumns:
@@ -48,17 +48,17 @@ export function CalendarRangeHeader({
           <div
             key={day}
             className={cn(
-              "flex min-w-0 flex-col items-center gap-1 border-s py-2 text-xs text-secondary",
-              weekend && "bg-default/3",
+              "flex min-w-0 flex-col items-center gap-1 border-s py-2 text-xs text-texSec",
+              weekend && "bg-bacAccPri/3",
             )}
           >
             <span>{format(date, "EEE")}</span>
             {calendar.range !== "monthly" && (
               <span
                 className={cn(
-                  "flex size-7 items-center justify-center rounded-full text-base text-primary",
+                  "flex size-7 items-center justify-center rounded-full text-base text-texPri",
                   dayKey(day, calendar.timeZone) === today &&
-                    "bg-red text-white",
+                    "bg-redBacAccPri text-white",
                 )}
               >
                 {date.getDate()}

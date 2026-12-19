@@ -11,6 +11,7 @@ import {
   PopoverTrigger,
 } from "@notion-kit/ui/primitives";
 
+import { editorInputClassName, textEditorPopover } from "./editor-styles";
 import { useCellEditorSelection } from "./use-cell-editor-selection";
 
 interface TextInputPopoverProps extends TextInputPopoverContentProps {
@@ -39,7 +40,7 @@ export function TextInputPopover({
         side="bottom"
         sideOffset={-rect.height}
         align="start"
-        className="max-h-[773px] min-h-[38px] w-60 overflow-visible backdrop-filter-none"
+        className={textEditorPopover.className}
       >
         <TextInputPopoverContent
           {...props}
@@ -85,10 +86,7 @@ export function TextInputPopoverContent({
     <Input
       spellCheck
       variant="flat"
-      className={cn(
-        "max-h-[771px] min-h-9 border-none bg-transparent wrap-break-word whitespace-pre-wrap caret-primary",
-        className,
-      )}
+      className={cn(editorInputClassName, className)}
       {...props}
       onChange={(event) => {
         currentValue.current = event.target.value;

@@ -58,7 +58,7 @@ export function TimelineAddFeatureHelper({
         onClick={handleClick}
         type="button"
       >
-        <Icon.Plus className="pointer-events-none size-3 fill-icon select-none" />
+        <Icon.Plus className="pointer-events-none size-3 fill-icoTer select-none" />
       </button>
     </div>
   );

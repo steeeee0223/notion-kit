@@ -41,7 +41,7 @@ export function MyLocation() {
           {fields.map((field) => {
             return (
               <React.Fragment key={field.id}>
-                <span className="text-secondary">{field.label}</span>
+                <span className="text-texSec">{field.label}</span>
                 <span className="truncate">{field.value}</span>
               </React.Fragment>
             );

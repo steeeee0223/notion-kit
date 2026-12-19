@@ -98,15 +98,15 @@ export function UploadForm({ disabled, onSubmit, onCancel }: UploadFormProps) {
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       {/* Header */}
       <div className="space-y-0.5">
-        <h3 className="text-sm font-semibold text-primary">Add custom emoji</h3>
-        <p className="text-xs text-muted">
+        <h3 className="text-sm font-semibold text-texPri">Add custom emoji</h3>
+        <p className="text-xs text-texTer">
           Custom emoji can be used by anyone in your workspace
         </p>
       </div>
       {/* Preview — shown when confirmed URL or file is present */}
       {previewUrl ? (
-        <div className="flex flex-col items-center gap-2 rounded-lg bg-input p-4">
-          <span className="text-xs text-muted">Preview</span>
+        <div className="flex flex-col items-center gap-2 rounded-lg bg-bacSecTra p-4">
+          <span className="text-xs text-texTer">Preview</span>
           <div className="flex items-center gap-3">
             <div className="flex size-14 items-center justify-center rounded-lg bg-[#191919]">
               <img
@@ -125,7 +125,7 @@ export function UploadForm({ disabled, onSubmit, onCancel }: UploadFormProps) {
           </div>
           <Button
             type="button"
-            variant="soft-blue"
+            variant="soft"
             size="xs"
             onClick={handleReplace}
           >
@@ -145,7 +145,7 @@ export function UploadForm({ disabled, onSubmit, onCancel }: UploadFormProps) {
           {/* Divider */}
           <div className="flex items-center gap-2">
             <Separator className="flex-1" />
-            <span className="text-xs text-muted">or</span>
+            <span className="text-xs text-texTer">or</span>
             <Separator className="flex-1" />
           </div>
           {/* URL input */}
@@ -167,7 +167,7 @@ export function UploadForm({ disabled, onSubmit, onCancel }: UploadFormProps) {
       )}
       {/* Emoji name */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="emoji-name" className="text-xs text-muted">
+        <Label htmlFor="emoji-name" className="text-xs text-texTer">
           Emoji name
         </Label>
         <Input
@@ -180,12 +180,12 @@ export function UploadForm({ disabled, onSubmit, onCancel }: UploadFormProps) {
       </div>
       {/* Actions */}
       <div className="flex items-center justify-between pt-1">
-        <Button type="button" variant="hint" size="xs" onClick={onCancel}>
+        <Button type="button" variant="ghost" size="xs" onClick={onCancel}>
           Cancel
         </Button>
         <Button
           type="submit"
-          variant="blue"
+          variant="solid"
           size="xs"
           disabled={disabled ?? !hasSource}
         >

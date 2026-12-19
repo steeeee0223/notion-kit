@@ -20,6 +20,7 @@ import {
   TooltipPreset,
 } from "@notion-kit/ui/primitives";
 
+import { editorInputClassName } from "@/common/editor-styles";
 import { RowActionMenu } from "@/menus";
 import { useTableViewCtx } from "@/table-contexts";
 
@@ -82,7 +83,7 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
         >
           {/* Card actions */}
           <div className="relative z-10">
-            <div className="pointer-events-auto absolute inset-e-0 z-20 flex h-6 rounded-sm border border-border text-xs whitespace-nowrap text-secondary opacity-0 shadow-sm transition-opacity group-hover/card:opacity-100 has-aria-expanded:opacity-100">
+            <div className="pointer-events-auto absolute inset-e-0 z-20 flex h-6 rounded-sm border border-borPriTra text-xs whitespace-nowrap text-texSec opacity-0 shadow-sm transition-opacity group-hover/card:opacity-100 has-aria-expanded:opacity-100">
               {/* Title Edit Popover */}
               <Popover>
                 <TooltipPreset description="Edit" side="top">
@@ -90,7 +91,8 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
                     render={
                       <Button
                         variant={null}
-                        className="flex rounded-none px-1.5 py-1 text-secondary"
+                        size={null}
+                        className="flex rounded-none px-1.5 py-1 text-texSec"
                         aria-label="Edit"
                         onClick={(e) => e.stopPropagation()}
                       >
@@ -106,7 +108,7 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
                 >
                   <Input
                     spellCheck
-                    className="max-h-[771px] min-h-9 border-none bg-transparent wrap-break-word whitespace-pre-wrap caret-primary"
+                    className={editorInputClassName}
                     variant="flat"
                     {...props}
                   />
@@ -124,7 +126,8 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
                       render={
                         <Button
                           variant={null}
-                          className="flex rounded-none px-1.5 py-1 text-secondary"
+                          size={null}
+                          className="flex rounded-none px-1.5 py-1 text-texSec"
                           aria-label="Actions"
                           ref={actionTriggerRef}
                           onClick={(e) => e.stopPropagation()}
@@ -173,7 +176,7 @@ function BoardCardTitle({ row }: { row: RowInstance }) {
         <IconBlock icon={row.original.icon} className="contents" />
       )}
       <div className="min-h-6 w-auto max-w-full grow text-sm/normal font-medium wrap-break-word whitespace-pre-wrap">
-        {title.trim() ? title : <span className="text-muted">New page</span>}
+        {title.trim() ? title : <span className="text-texTer">New page</span>}
       </div>
     </div>
   );
@@ -183,13 +186,13 @@ function BoardCardTitle({ row }: { row: RowInstance }) {
 export function BoardCardPreview({ row }: { row: RowInstance }) {
   const { table } = useTableViewCtx();
   return (
-    <div className="rounded-lg border border-border-button bg-popover px-2.5 py-2 text-sm">
+    <div className="rounded-lg border border-borStrTra bg-popBac px-2.5 py-2 text-sm">
       <BoardCardTitle row={row} />
       {row.getVisibleCells().map((cell) => {
         const plugin = table.getColumnPlugin(cell.column.id);
         const property = row.original.properties[cell.column.id];
         return (
-          <div key={cell.id} className="text-secondary">
+          <div key={cell.id} className="text-texSec">
             {plugin.toTextValue(
               property ? property.value : plugin.default.data,
               row.original,

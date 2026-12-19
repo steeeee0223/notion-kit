@@ -103,20 +103,20 @@ function MapDefaultLoader() {
   return (
     <div
       data-slot="map-loader"
-      className="absolute inset-0 z-10 flex items-center justify-center bg-main/50 backdrop-blur-xs"
+      className="absolute inset-0 z-10 flex items-center justify-center bg-bacPri/50 backdrop-blur-xs"
     >
       <div data-slot="map-loader-dots" className="flex gap-1">
         <span
           data-slot="map-loader-dot"
-          className="size-1.5 animate-pulse rounded-full bg-muted/60"
+          className="size-1.5 animate-pulse rounded-full bg-bacAccSec/60"
         />
         <span
           data-slot="map-loader-dot"
-          className="size-1.5 animate-pulse rounded-full bg-muted/60 [animation-delay:150ms]"
+          className="size-1.5 animate-pulse rounded-full bg-bacAccSec/60 [animation-delay:150ms]"
         />
         <span
           data-slot="map-loader-dot"
-          className="size-1.5 animate-pulse rounded-full bg-muted/60 [animation-delay:300ms]"
+          className="size-1.5 animate-pulse rounded-full bg-bacAccSec/60 [animation-delay:300ms]"
         />
       </div>
     </div>

@@ -85,7 +85,7 @@ const ControlledViewportContent = () => {
     <div className="flex h-[500px] w-full flex-col">
       <div className="flex gap-2 p-2">
         <Button
-          variant="blue"
+          variant="solid"
           size="sm"
           onClick={() =>
             setViewport((v) => ({ ...v, center: [-73.9857, 40.7484] }))
@@ -94,7 +94,7 @@ const ControlledViewportContent = () => {
           NYC
         </Button>
         <Button
-          variant="blue"
+          variant="solid"
           size="sm"
           onClick={() =>
             setViewport((v) => ({ ...v, center: [139.6917, 35.6895] }))
@@ -103,7 +103,7 @@ const ControlledViewportContent = () => {
           Tokyo
         </Button>
         <Button
-          variant="blue"
+          variant="solid"
           size="sm"
           onClick={() =>
             setViewport((v) => ({ ...v, center: [121.5654, 25.033] }))
@@ -111,7 +111,7 @@ const ControlledViewportContent = () => {
         >
           Taipei
         </Button>
-        <span className="ml-auto self-center text-xs text-muted">
+        <span className="ml-auto self-center text-xs text-texTer">
           {viewport.center?.[0].toFixed(4)}, {viewport.center?.[1].toFixed(4)} |
           zoom: {viewport.zoom?.toFixed(1)}
         </span>

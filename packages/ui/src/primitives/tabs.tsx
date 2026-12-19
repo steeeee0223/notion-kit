@@ -18,7 +18,7 @@ function TabsList({ className, ...props }: TabsPrimitive.List.Props) {
       data-slot="tabs-list"
       className={cn(
         "flex h-10 w-full items-center justify-start rounded-none px-2",
-        "bg-transparent text-muted dark:text-default/45",
+        "bg-transparent text-texTer",
         "data-[orientation=horizontal]:border-b",
         className,
       )}
@@ -37,17 +37,17 @@ function TabsTrigger({
       data-slot="tabs-trigger"
       className={cn(
         "relative inline-flex h-9 items-center justify-center bg-transparent py-1 text-sm font-medium whitespace-nowrap shadow-none transition-none",
-        "text-muted dark:text-default/45",
+        "text-texTer",
         "focus-visible:outline-none",
         "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
-        "data-active:text-primary dark:data-active:text-primary",
-        "data-[orientation=horizontal]:data-active:border-b-2 data-[orientation=horizontal]:data-active:border-b-primary",
+        "data-active:text-texPri dark:data-active:text-texPri",
+        "data-[orientation=horizontal]:data-active:border-b-2 data-[orientation=horizontal]:data-active:border-b-texPri",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
     >
-      <p className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 hover:bg-default/5">
+      <p className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 hover:bg-butHovBac">
         {children}
       </p>
     </TabsPrimitive.Tab>

@@ -67,8 +67,8 @@ const CoverPicker: React.FC<CoverPickerProps> = ({
               <Button
                 onClick={onRemove}
                 size="sm"
-                className="px-2 py-1"
-                variant="hint"
+                className="py-1"
+                variant="ghost"
               >
                 Remove
               </Button>
@@ -81,13 +81,13 @@ const CoverPicker: React.FC<CoverPickerProps> = ({
               value={file}
               onChange={handleUpload}
             />
-            <p className="p-4 text-center text-xs text-muted">
+            <p className="p-4 text-center text-xs text-texTer">
               Images wider than 1500 pixels work best.
             </p>
           </TabsContent>
           <TabsContent value="link" className="p-4 pb-2">
             <UrlForm disabled={isSubmitting} onUrlSubmit={onUrlSubmit} />
-            <p className="p-4 text-center text-xs text-muted">
+            <p className="p-4 text-center text-xs text-texTer">
               Works with any image form the web.
             </p>
           </TabsContent>

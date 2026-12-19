@@ -54,8 +54,8 @@ export function DocItemActions({
           <DropdownMenuTrigger
             render={
               <Button
-                variant="hint"
-                className="size-5"
+                variant="ghost"
+                size="icon-2xs"
                 aria-label="More actions"
                 onClick={(e) => e.stopPropagation()}
               >
@@ -125,8 +125,8 @@ export function DocItemActions({
       </DropdownMenu>
       <TooltipPreset description="Add a page inside">
         <Button
-          variant="hint"
-          className="size-5"
+          variant="ghost"
+          size="icon-2xs"
           aria-label="Add a page inside"
           onClick={(e) => {
             e.stopPropagation();

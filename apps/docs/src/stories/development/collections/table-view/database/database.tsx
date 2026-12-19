@@ -45,7 +45,7 @@ export const Database = () => {
     <div className="relative mt-1 w-full">
       <div className="mx-1 flex items-center gap-1 pb-2">
         <DatabaseIcon className="relative size-6 shrink-0" />
-        <div className="w-full max-w-full text-[22px] font-bold wrap-break-word whitespace-pre-wrap caret-primary">
+        <div className="w-full max-w-full text-[22px] font-bold wrap-break-word whitespace-pre-wrap caret-texPri">
           Title
         </div>
       </div>
@@ -58,7 +58,7 @@ export const Database = () => {
           }
           propertySources={photonPlaceSources}
         />
-        <p className="text-xs text-secondary">
+        <p className="text-xs text-texSec">
           Place search uses Photon and{" "}
           <a
             className="underline"

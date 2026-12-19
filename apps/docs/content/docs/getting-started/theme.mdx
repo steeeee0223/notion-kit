@@ -1,0 +1,61 @@
+---
+title: Theme & Colors
+description: Choose semantic colors that follow the active theme.
+---
+
+## Naming convention
+
+Import the stylesheet once as shown in [Installation](/docs/getting-started/installation).
+Notion Kit prefixes its color variables with `--nk-`. Tailwind utilities use the short role name.
+For example, `text-texSec` reads `--nk-texSec`. A host app can use its own `--secondary` independently.
+
+## Token glossary
+
+Read a name from left to right. In `bluTexAccPri`, `blu` selects blue, `Tex` selects text, and `AccPri` selects the main accent.
+
+| Part                    | Meaning                                        |
+| ----------------------- | ---------------------------------------------- |
+| tex, ico, bac, bor      | Text, icon, background, border                 |
+| Pri, Sec, Ter           | Primary, secondary, tertiary                   |
+| Dis, Inv, Acc           | Disabled, inverse, accent                      |
+| Ele, Str, Tra           | Elevated surface, strong contrast, translucent |
+| Hov, Pre, Foc           | Hover, pressed, focus on controls              |
+| gra, bro, ora, yel, gre | Gray, brown, orange, yellow, green             |
+| tea, blu, pur, pin, red | Teal, blue, purple, pink, red                  |
+
+## Usage
+
+Use the role of the element to choose a color. An icon and a label may have different contrast even when both are secondary.
+
+```tsx
+import { Icon } from "@notion-kit/icons";
+
+<div className="flex items-center gap-2 border-b border-borPri bg-bacPri">
+  <Icon.QuestionMarkCircled className="size-4 fill-icoSec" />
+  <span className="text-texSec">Help</span>
+</div>;
+```
+
+## Palette
+
+{/* Reserved for the semantic color preview. */}
+
+## Dark mode
+
+Apply `.dark` to the document root so portals inherit the same theme.
+Choose `bg-bacPri` for pages, `bg-bacEle` for dialogs and `bg-popBac` for popovers.
+All three are white in light mode. In dark mode they resolve to #191919, #202020 and #252525 respectively.
+
+## Customization
+
+Override a variable after the stylesheet import. Define both values when you need different contrast in each theme.
+
+```css
+:root {
+  --nk-texSec: var(--nk-texAccPri);
+}
+
+.dark {
+  --nk-texSec: var(--nk-texPri);
+}
+```

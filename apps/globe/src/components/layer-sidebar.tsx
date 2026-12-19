@@ -32,17 +32,17 @@ const SOURCES: {
   {
     value: "bkk",
     label: "BKK Futar (TODO)",
-    icon: <Icon.Map className="size-4 fill-icon" />,
+    icon: <Icon.Map className="size-4 fill-icoTer" />,
   },
   {
     value: "transit",
     label: "Transitland Global",
-    icon: <Icon.Globe className="size-4 fill-icon" />,
+    icon: <Icon.Globe className="size-4 fill-icoTer" />,
   },
   {
     value: "simulator",
     label: "Simulator",
-    icon: <Icon.Map className="size-4 fill-icon" />,
+    icon: <Icon.Map className="size-4 fill-icoTer" />,
   },
 ];
 
@@ -54,9 +54,9 @@ export function LayerSidebar() {
   if (pluginList.length === 0) return null;
 
   return (
-    <div className="flex w-72 flex-col gap-0 rounded-lg border bg-modal shadow-sm">
+    <div className="flex w-72 flex-col gap-0 rounded-lg border bg-bacEle shadow-sm">
       <div className="flex items-center gap-2 border-b p-4 pb-3">
-        <Icon.Gear className="size-5 fill-icon" />
+        <Icon.Gear className="size-5 fill-icoTer" />
         <h2 className="font-semibold">Map Settings</h2>
       </div>
 
@@ -78,7 +78,7 @@ export function LayerSidebar() {
           <QuickLocations />
 
           <MenuGroup>
-            <MenuLabel className="text-xs font-semibold text-secondary">
+            <MenuLabel className="text-xs font-semibold text-texSec">
               Data Source
             </MenuLabel>
             <Select
@@ -102,7 +102,7 @@ export function LayerSidebar() {
           </MenuGroup>
 
           <MenuGroup className="gap-4">
-            <MenuLabel className="text-xs font-semibold text-secondary">
+            <MenuLabel className="text-xs font-semibold text-texSec">
               Active Layers
             </MenuLabel>
             {pluginList.map((plugin) => (
@@ -144,7 +144,7 @@ export function LayerSidebar() {
                 key={id}
                 className={cn(
                   "flex flex-col gap-3 rounded-lg border p-3 shadow-xs transition-colors",
-                  activeAdapter === id && "bg-default/10",
+                  activeAdapter === id && "bg-bacTerTra",
                 )}
               >
                 <div className="flex items-center justify-between">

@@ -67,16 +67,16 @@ export function AddTeamMembers({
       </DialogHeader>
       <Form {...form}>
         <form onSubmit={submit} className="flex flex-col justify-between gap-3">
-          <div className="flex min-h-8 w-full cursor-text flex-nowrap items-start rounded-sm bg-input p-[4px_9px] text-sm focus-within:shadow-notion">
+          <div className="flex min-h-8 w-full cursor-text flex-nowrap items-start rounded-sm bg-bacSecTra p-[4px_9px] text-sm focus-within:shadow-notion">
             <UsersField workspaceMembers={workspaceMembers} />
             <RoleField />
           </div>
           <DialogFooter className="flex-row justify-between">
-            <Button type="button" variant="soft-blue" size="sm" disabled>
+            <Button type="button" variant="soft" size="sm" disabled>
               <Icon.Link className="size-3.5 fill-current" />
               {t("copy-link")}
             </Button>
-            <Button type="submit" variant="blue" size="sm" disabled={disabled}>
+            <Button type="submit" variant="solid" size="sm" disabled={disabled}>
               {form.formState.isSubmitting && <Spinner />}
               {t("invite")}
             </Button>

@@ -114,7 +114,7 @@ function TooltipDescription({
         <span
           data-slot="tooltip-desc-2"
           data-tooltip-desc={id}
-          className={cn("text-tooltip-secondary", className)}
+          className={cn("text-texInvSec", className)}
         >
           {text}
         </span>

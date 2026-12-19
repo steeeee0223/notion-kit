@@ -45,14 +45,15 @@ export function DataTable<TData extends RowData>({
             key={headerGroup.id}
             className={cn(
               "flex",
-              type === "highlight" && "bg-main! py-5 shadow-sm dark:bg-main!",
+              type === "highlight" &&
+                "bg-bacPri! py-5 shadow-sm dark:bg-bacPri!",
             )}
           >
             {headerGroup.headers.map((header) => (
               <TableHead
                 key={header.id}
                 className={cn(
-                  "h-[unset] w-full max-w-[150px] text-primary",
+                  "h-[unset] w-full max-w-[150px] text-texPri",
                   header.id === "title" && "max-w-[118px]",
                 )}
               >

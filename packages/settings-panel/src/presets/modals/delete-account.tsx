@@ -53,7 +53,7 @@ export function DeleteAccount({ email, onSubmit }: DeleteAccountProps) {
     <DialogContent className="w-105">
       <DialogHeader>
         <DialogIcon>
-          <Icon.ExclamationMarkCircled className="size-9 fill-red" />
+          <Icon.ExclamationMarkCircled className="size-9 fill-redIcoAccPri" />
         </DialogIcon>
         <DialogTitle typography="h2">{t("title")}</DialogTitle>
         <DialogDescription>{t("description")}</DialogDescription>
@@ -85,7 +85,8 @@ export function DeleteAccount({ email, onSubmit }: DeleteAccountProps) {
           <DialogFooter>
             <Button
               type="submit"
-              variant="red-fill"
+              variant="solid"
+              color="red"
               size="sm"
               className="w-full"
               disabled={form.formState.isSubmitting}
@@ -96,9 +97,9 @@ export function DeleteAccount({ email, onSubmit }: DeleteAccountProps) {
               render={
                 <Button
                   type="button"
-                  variant="hint"
+                  variant="ghost"
                   size="sm"
-                  className="h-7 w-fit"
+                  className="w-fit"
                   disabled={form.formState.isSubmitting}
                 >
                   {t("cancel")}

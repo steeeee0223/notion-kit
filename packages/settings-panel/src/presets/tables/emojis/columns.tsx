@@ -117,7 +117,7 @@ function ActionCell({ emoji, onEdit, onDelete }: ActionCellProps) {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="hint" className="size-5" aria-label="More options">
+          <Button variant="ghost" size="icon-2xs" aria-label="More options">
             <Icon.Dots className="size-4 fill-current" />
           </Button>
         }

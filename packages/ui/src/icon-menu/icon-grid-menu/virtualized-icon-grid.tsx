@@ -205,7 +205,7 @@ export function VirtualizedIconGrid({
                 {item.type === "label" ? (
                   <AutocompleteLabel
                     title={item.label}
-                    className="my-0 h-8 bg-popover"
+                    className="my-0 h-8 bg-popBac"
                   />
                 ) : (
                   <AutocompleteRow>
@@ -225,8 +225,9 @@ export function VirtualizedIconGrid({
                             nativeButton
                             render={
                               <Button
-                                variant="hint"
-                                className="size-8 text-2xl/none data-highlighted:bg-default/10"
+                                variant="ghost"
+                                size="icon-md"
+                                className="text-2xl/none data-highlighted:bg-bacTerTra"
                               >
                                 {factory.renderIcon(iconItem)}
                               </Button>

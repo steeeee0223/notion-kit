@@ -317,16 +317,18 @@ function SortableHandle({
     <Button
       ref={composeRefs(item.handleRef, ref)}
       type="button"
-      variant="hint"
+      variant="ghost"
+      color="tertiary"
+      size="icon-sm"
       data-slot="sortable-handle"
       aria-label="Drag item"
       className={cn(
-        "shrink-0 cursor-grab touch-none fill-icon! active:cursor-grabbing",
+        "shrink-0 cursor-grab touch-none active:cursor-grabbing",
         className,
       )}
       {...props}
     >
-      {children ?? <Icon.DragHandle className="size-3 fill-icon" />}
+      {children ?? <Icon.DragHandle className="size-3 fill-current" />}
     </Button>
   );
 }

@@ -52,13 +52,11 @@ function Calendar({
           defaultClassNames.nav,
         ),
         button_previous: cn(
-          buttonVariants({ variant: "hint" }),
-          "size-6 aria-disabled:opacity-40",
+          buttonVariants({ variant: "ghost", size: "icon-xs" }),
           defaultClassNames.button_previous,
         ),
         button_next: cn(
-          buttonVariants({ variant: "hint" }),
-          "size-6 aria-disabled:opacity-40",
+          buttonVariants({ variant: "ghost", size: "icon-xs" }),
           defaultClassNames.button_next,
         ),
         month_caption: cn(
@@ -70,24 +68,24 @@ function Calendar({
           defaultClassNames.dropdowns,
         ),
         dropdown_root: cn(
-          "relative rounded-md border border-input shadow-xs has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50",
+          "relative rounded-md border border-bacSecTra shadow-xs has-focus:border-borPriTra has-focus:ring-[3px] has-focus:ring-borPriTra/50",
           defaultClassNames.dropdown_root,
         ),
         dropdown: cn(
-          "absolute inset-0 bg-popover opacity-0",
+          "absolute inset-0 bg-popBac opacity-0",
           defaultClassNames.dropdown,
         ),
         caption_label: cn(
           "pl-2 text-sm font-medium select-none",
           captionLayout === "label"
             ? "leading-6"
-            : "flex h-(--caption-height) items-center gap-1 rounded-md pr-1 [&>svg]:size-3.5 [&>svg]:text-muted",
+            : "flex h-(--caption-height) items-center gap-1 rounded-md pr-1 [&>svg]:size-3.5 [&>svg]:text-texTer",
           defaultClassNames.caption_label,
         ),
         table: "w-full border-collapse",
         weekdays: cn("flex", defaultClassNames.weekdays),
         weekday: cn(
-          "flex-1 rounded-md text-[0.8rem] font-normal text-muted select-none",
+          "flex-1 rounded-md text-[0.8rem] font-normal text-texTer select-none",
           defaultClassNames.weekday,
         ),
         week: cn("mt-1 flex w-full", defaultClassNames.week),
@@ -96,7 +94,7 @@ function Calendar({
           defaultClassNames.week_number_header,
         ),
         week_number: cn(
-          "text-[0.8rem] text-muted select-none",
+          "text-[0.8rem] text-texTer select-none",
           defaultClassNames.week_number,
         ),
         day: cn(
@@ -107,14 +105,14 @@ function Calendar({
           defaultClassNames.day,
         ),
         today: cn(
-          "rounded-full bg-red text-white data-[selected=true]:rounded-md data-[selected=true]:bg-inherit",
+          "rounded-full bg-redBacAccPri text-white data-[selected=true]:rounded-md data-[selected=true]:bg-inherit",
           defaultClassNames.today,
         ),
         outside: cn(
-          "text-muted aria-selected:text-muted",
+          "text-texTer aria-selected:text-texTer",
           defaultClassNames.outside,
         ),
-        disabled: cn("text-muted", defaultClassNames.disabled),
+        disabled: cn("text-texTer", defaultClassNames.disabled),
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,
       }}
@@ -145,6 +143,7 @@ function Calendar({
 function CalendarDayButton({
   className,
   day,
+  color: _color,
   modifiers,
   ...props
 }: React.ComponentProps<typeof DayButton>) {
@@ -159,6 +158,7 @@ function CalendarDayButton({
     <Button
       ref={ref}
       variant={null}
+      size={null}
       data-day={day.date.toLocaleDateString()}
       data-selected-single={
         modifiers.selected &&
@@ -172,15 +172,15 @@ function CalendarDayButton({
       className={cn(
         "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col [&>span]:text-xs [&>span]:opacity-70",
         // hover
-        "hover:border-2 hover:border-blue hover:bg-blue/15",
+        "hover:border-2 hover:border-bluBorAccPri hover:bg-bluBacAccPri/15",
         // range start styles
-        "data-[range-start=true]:rounded-md data-[range-start=true]:bg-blue/45",
+        "data-[range-start=true]:rounded-md data-[range-start=true]:bg-bluBacAccPri/45",
         // range middle styles
-        "data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-blue/15 data-[range-middle=true]:hover:rounded-md",
+        "data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-bluBacAccPri/15 data-[range-middle=true]:hover:rounded-md",
         // range end styles
-        "data-[range-end=true]:rounded-md data-[range-end=true]:bg-blue data-[range-end=true]:text-white data-[range-end=true]:hover:rounded-md",
+        "data-[range-end=true]:rounded-md data-[range-end=true]:bg-bluBacAccPri data-[range-end=true]:text-white data-[range-end=true]:hover:rounded-md",
         // selected single day styles
-        "data-[selected-single=true]:bg-blue data-[selected-single=true]:text-white",
+        "data-[selected-single=true]:bg-bluBacAccPri data-[selected-single=true]:text-white",
         // group focus styles
         "group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:shadow-notion",
         defaultClassNames.day,

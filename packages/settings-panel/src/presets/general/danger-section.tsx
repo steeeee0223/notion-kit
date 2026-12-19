@@ -33,7 +33,7 @@ export function DangerSection() {
             <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
               <DialogTrigger
                 render={
-                  <Button variant="red" size="sm">
+                  <Button variant="soft" color="red" size="sm">
                     {trans.delete}
                   </Button>
                 }
@@ -53,7 +53,7 @@ export function DangerSection() {
           <Content>
             <DialogTrigger
               render={
-                <Button variant="red" size="sm">
+                <Button variant="soft" color="red" size="sm">
                   {trans.leave}
                 </Button>
               }

@@ -1,7 +1,7 @@
 import type { DragEndEvent } from "@dnd-kit/react";
 
 import { cn } from "@notion-kit/cn";
-import { Button, buttonVariants, Sortable } from "@notion-kit/ui/primitives";
+import { Button, Sortable } from "@notion-kit/ui/primitives";
 import {
   TimelineSidebarBody,
   TimelineSidebarClose,
@@ -10,9 +10,15 @@ import {
 } from "@notion-kit/ui/timeline";
 
 import { Cell, Row, RowActionGroup } from "@/common";
+import { cellTriggerClassName } from "@/common/cell-trigger";
 import { TableGroupedRow } from "@/table-body";
 import { useTableViewCtx } from "@/table-contexts";
 import { TableHeaderCellResizer, TableHeaderCellTrigger } from "@/table-header";
+
+const timelineRowClassName = cn(
+  cellTriggerClassName,
+  "h-full min-w-0 flex-1 justify-start overflow-hidden px-2 text-sm",
+);
 
 interface TimelineSidebarProps {
   onClose: () => void;
@@ -60,15 +66,16 @@ function TimelineSidebarContent({
 
   return (
     <TimelineSidebarPrimitive role="complementary" aria-label="Timeline table">
-      <TimelineSidebarHeader className="relative flex h-17 text-secondary shadow-[inset_0_-1px_0_var(--color-border),inset_0_1px_0_var(--color-border)]">
+      <TimelineSidebarHeader className="relative flex h-17 text-texSec shadow-[inset_0_-1px_0_var(--nk-borPriTra),inset_0_1px_0_var(--nk-borPriTra)]">
         <Row.ActionPortal className="h-full" />
         <TableHeaderCellTrigger
           header={titleHeader}
           table={table}
           render={
             <Button
-              variant="cell"
-              className="flex min-w-0 flex-1 items-end gap-1 overflow-hidden px-2 pb-2 text-sm"
+              variant={null}
+              size={null}
+              className="flex min-w-0 flex-1 items-end justify-normal gap-1 overflow-hidden rounded-none px-2 pb-2 text-sm"
             />
           }
         />
@@ -134,10 +141,7 @@ function TimelineSidebarRows({ sortable }: { sortable?: boolean }) {
     nextIndexByGroup.set(row.parentId, index + 1);
     const content = (
       <Row.Content
-        className={cn(
-          buttonVariants({ variant: "cell" }),
-          "h-full min-w-0 flex-1 justify-start overflow-hidden px-2 text-sm",
-        )}
+        className={timelineRowClassName}
         aria-label={title}
         onClick={() => table.openRow(row.id)}
       >
@@ -158,7 +162,7 @@ function TimelineSidebarRows({ sortable }: { sortable?: boolean }) {
           key={row.id}
           data-slot="timeline-sidebar-row"
           data-row-id={row.id}
-          className="flex h-(--timeline-row-height) items-center border-b border-border"
+          className="flex h-(--timeline-row-height) items-center border-b border-borPriTra"
         >
           {content}
         </div>
@@ -177,7 +181,7 @@ function TimelineSidebarRows({ sortable }: { sortable?: boolean }) {
             data-slot="timeline-sidebar-row"
             data-row-id={row.id}
             selected={row.getIsSelected()}
-            className="h-(--timeline-row-height) items-center border-b border-border"
+            className="h-(--timeline-row-height) items-center border-b border-borPriTra"
           />
         }
       >

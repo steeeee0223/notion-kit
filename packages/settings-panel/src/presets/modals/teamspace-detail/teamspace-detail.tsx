@@ -91,7 +91,8 @@ export function TeamspaceDetail({
                     <Button
                       tabIndex={-1}
                       variant={null}
-                      className="h-7 rounded-full bg-default/5 px-2.5 hover:bg-default/15"
+                      size={null}
+                      className="h-7 rounded-full bg-bacSecTra px-2.5 hover:bg-butPreBac"
                     >
                       <Icon.Check className="block h-full w-3 fill-current" />
                       {t("joined")}
@@ -105,7 +106,8 @@ export function TeamspaceDetail({
             <Button
               tabIndex={-1}
               variant={null}
-              className="h-7 rounded-full bg-default/5 px-2.5 hover:bg-default/15"
+              size={null}
+              className="h-7 rounded-full bg-bacSecTra px-2.5 hover:bg-butPreBac"
               onClick={onJoin}
             >
               {t("join")}
@@ -117,7 +119,7 @@ export function TeamspaceDetail({
             <TabsTrigger value={Tab.General}>{t("tabs.general")}</TabsTrigger>
             <TabsTrigger value={Tab.Members}>
               {t("tabs.members")}
-              <span className="text-muted">{teamMembers.length}</span>
+              <span className="text-texTer">{teamMembers.length}</span>
             </TabsTrigger>
             <TabsTrigger value={Tab.Security}>{t("tabs.security")}</TabsTrigger>
           </TabsList>

@@ -27,7 +27,7 @@ export function SkinPicker({ palette, value, onSelect }: SkinPickerProps) {
       <TooltipPreset description="Select skin tone">
         <PopoverTrigger
           render={
-            <Button variant="hint" className="size-7 text-xl/6 text-primary">
+            <Button variant="ghost" size="icon-sm" className="text-xl/6">
               {palette[value].emoji}
             </Button>
           }
@@ -42,8 +42,9 @@ export function SkinPicker({ palette, value, onSelect }: SkinPickerProps) {
             className="z-1001"
           >
             <Button
-              variant="hint"
-              className="size-8 p-0 text-2xl text-primary"
+              variant="ghost"
+              size="icon-md"
+              className="p-0 text-2xl"
               onClick={() => selectSkin(id as Skin)}
             >
               {emoji}

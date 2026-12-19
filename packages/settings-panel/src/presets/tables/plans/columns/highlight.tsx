@@ -49,7 +49,7 @@ export const getHighlightColumns = (
           >
             <Button
               size="sm"
-              className="h-7"
+
               disabled={!canUpgrade}
               onClick={() => onUpgrade?.(Plan.PLUS)}
             >
@@ -75,9 +75,9 @@ export const getHighlightColumns = (
             className={canUpgrade ? "hidden" : "w-[174px]"}
           >
             <Button
-              variant="blue"
+              variant="solid"
               size="sm"
-              className="h-7"
+
               disabled={!canUpgrade}
               onClick={() => onUpgrade?.(Plan.BUSINESS)}
             >
@@ -101,7 +101,7 @@ export const getHighlightColumns = (
             description="Only workspace owners can perform this action."
             className={canUpgrade ? "hidden" : "w-[174px]"}
           >
-            <Button size="sm" className="h-7" disabled={!canUpgrade}>
+            <Button size="sm" disabled={!canUpgrade}>
               Contact sales
             </Button>
           </TooltipPreset>

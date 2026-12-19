@@ -78,7 +78,7 @@ export function TimelineJumpToItem({ item }: TimelineJumpToItemProps) {
             <TooltipPreset description={timeStr} side={el.tooltipSide}>
               <Button
                 className={cn(
-                  "pointer-events-auto mx-2 my-1 size-3.5 shrink-0 bg-icon-secondary opacity-0 transition-opacity duration-200 hover:bg-icon-primary",
+                  "pointer-events-auto mx-2 my-1 size-3.5 shrink-0 bg-icoSec opacity-0 transition-opacity duration-200 hover:bg-icoPri",
                   el.side === "left" && isLeftOutOfBounds && "opacity-100",
                   el.side === "right" && isRightOutOfBounds && "opacity-100",
                 )}
@@ -89,7 +89,7 @@ export function TimelineJumpToItem({ item }: TimelineJumpToItemProps) {
               >
                 <Icon.ArrowStraightFillSmall
                   side={el.side}
-                  className="size-3 fill-main"
+                  className="size-3 fill-bacPri"
                 />
               </Button>
             </TooltipPreset>

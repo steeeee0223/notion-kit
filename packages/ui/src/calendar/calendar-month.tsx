@@ -48,14 +48,15 @@ export function CalendarMonth({
               <Button
                 key={day}
                 variant={null}
+                size={null}
                 data-calendar-drop="month"
                 data-day={day}
                 aria-label={`Create event on ${format(date, "MMMM d, yyyy")}`}
                 aria-disabled={!calendar.canCreate}
                 className={cn(
                   "flex h-full min-w-0 items-start justify-end rounded-none border-s px-2 py-1 text-xs",
-                  [0, 6].includes(date.getDay()) && "bg-default/3",
-                  date.getMonth() !== month && "text-muted",
+                  [0, 6].includes(date.getDay()) && "bg-bacAccPri/3",
+                  date.getMonth() !== month && "text-texTer",
                 )}
                 onClick={() => {
                   if (calendar.canCreate && !calendar.suppressClick.current)
@@ -69,7 +70,8 @@ export function CalendarMonth({
                 <span
                   className={cn(
                     "flex size-6 items-center justify-center rounded-full",
-                    dayKey(day, timeZone) === today && "bg-red text-white",
+                    dayKey(day, timeZone) === today &&
+                      "bg-redBacAccPri text-white",
                   )}
                 >
                   {date.getDate()}

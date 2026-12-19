@@ -28,9 +28,7 @@ export function PlanHeader({
         <div className={cn(styles.title, "flex w-full gap-1.5")}>{title}</div>
         <div className={cn(styles.layout, "gap-3")}>
           <div className={cn(styles.layout, "gap-1")}>
-            <div className={cn(styles.desc, "text-secondary")}>
-              {description}
-            </div>
+            <div className={cn(styles.desc, "text-texSec")}>{description}</div>
             <div className={cn(styles.desc, "text-[#acaba9]")}>{subtext}</div>
           </div>
           <div className="inline">{children}</div>
@@ -66,13 +64,13 @@ export function ContentCell(props: ContentCellProps) {
   return (
     <div className={cn(styles.item, "py-3")}>
       {props.type === "value" && (
-        <>{props.value ?? <div className="text-muted">&ndash;</div>}</>
+        <>{props.value ?? <div className="text-texTer">&ndash;</div>}</>
       )}
       {props.type === "check" &&
         (props.checked ? (
-          <Icon.Check className="size-3.5 shrink-0 fill-primary" />
+          <Icon.Check className="size-3.5 shrink-0 fill-icoPri" />
         ) : (
-          <div className="text-muted">&ndash;</div>
+          <div className="text-texTer">&ndash;</div>
         ))}
     </div>
   );

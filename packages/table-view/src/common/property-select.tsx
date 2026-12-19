@@ -62,7 +62,7 @@ export function PropertySelect({
             <SelectTrigger
               aria-label="Property select"
               className={cn(
-                "my-0 w-full max-w-45 border border-border",
+                "my-0 w-full max-w-45 border border-borPriTra",
                 className,
               )}
             >

@@ -64,7 +64,7 @@ export function createMemberColumns({
         <TextCell value={<Trans i18nKey="tables.people.columns.groups" />} />
       ),
       cell: () => (
-        <div className="cursor-default text-sm text-muted">
+        <div className="cursor-default text-sm text-texTer">
           <Trans i18nKey="tables.people.cells.none" />
         </div>
       ),

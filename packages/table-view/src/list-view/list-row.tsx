@@ -3,11 +3,17 @@ import { flexRender } from "@tanstack/react-table";
 
 import { cn } from "@notion-kit/cn";
 import type { RowInstance } from "@notion-kit/table-hook";
-import { buttonVariants, Sortable } from "@notion-kit/ui/primitives";
+import { Sortable } from "@notion-kit/ui/primitives";
 
 import { Row, RowActionGroup } from "@/common";
+import { cellTriggerClassName } from "@/common/cell-trigger";
 import { getRowDragIndex } from "@/common/row-dnd";
 import { useTableViewCtx } from "@/table-contexts";
+
+const listRowClassName = cn(
+  cellTriggerClassName,
+  "relative h-7.5 w-full overflow-hidden rounded-md px-1 text-inherit opacity-100",
+);
 
 interface ListRowProps {
   rowId: string;
@@ -40,10 +46,7 @@ export function ListRow({ rowId }: ListRowProps) {
           <Row.Content
             role="button"
             tabIndex={0}
-            className={cn(
-              buttonVariants({ variant: "cell" }),
-              "relative h-7.5 w-full overflow-hidden rounded-md px-1 text-inherit opacity-100",
-            )}
+            className={listRowClassName}
             onClick={() => table.openRow(row.id)}
             onKeyDown={() => {
               // noop

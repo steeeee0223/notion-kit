@@ -76,9 +76,9 @@ export function AccountSection() {
                   ref={avatarCancelRef}
                   onClick={removeAvatar}
                   variant={null}
-                  size="circle"
+                  size="icon-xs"
                   className={cn(
-                    "absolute -top-0.5 -right-0.5 z-10 hidden size-auto border border-border-button bg-main p-1 text-secondary",
+                    "absolute -top-0.5 -right-0.5 z-10 hidden size-auto rounded-full border border-borStrTra bg-bacPri p-1 text-texSec",
                     (avatarIsHover || avatarCancelIsHover) && "block",
                   )}
                   aria-disabled={isPending}
@@ -98,7 +98,7 @@ export function AccountSection() {
           </div>
           <div className="ml-5 w-[250px]">
             <Label
-              className="mb-1 block text-xs text-secondary"
+              className="mb-1 block text-xs text-texSec"
               htmlFor="preferred-name"
             >
               {trans["preferred-name"]}

@@ -93,7 +93,7 @@ export function SelectConfigMenuContent({
             label="Sort"
             aria-label="Sort options"
           >
-            <MenuItemAction className="flex items-center text-muted">
+            <MenuItemAction className="flex items-center text-texTer">
               {sortOptions.find((o) => o.value === config.sort)?.label}
             </MenuItemAction>
           </DropdownMenuSubTrigger>
@@ -122,8 +122,9 @@ export function SelectConfigMenuContent({
       <DropdownMenuGroup>
         <DropdownMenuLabel title="Options" className="relative">
           <Button
-            variant="hint"
-            className="absolute top-0 right-2 size-5"
+            variant="ghost"
+            size="icon-2xs"
+            className="absolute top-0 right-2"
             onClick={toggleInput}
             aria-label={showInput ? "Close" : "Add"}
           >
@@ -140,7 +141,9 @@ export function SelectConfigMenuContent({
               <Input {...nameField.props} />
             </div>
             {nameField.error && (
-              <div className="text-sm text-red">Option already exists.</div>
+              <div className="text-sm text-redTexAccPri">
+                Option already exists.
+              </div>
             )}
           </div>
         )}

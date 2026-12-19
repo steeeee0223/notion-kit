@@ -92,21 +92,21 @@ function TableFrame({ children }: React.PropsWithChildren) {
           data-row-index={`${row.depth}:${row.index}`}
           data-col-index={column.getIndex()}
           data-property-id={column.id}
-          className="relative flex h-full border-r border-r-border-cell outline-none"
+          className="relative flex h-full border-r border-r-borPri outline-none"
           style={{ width }}
         >
           {row.subRows.length > 0 && (
             <div className="mt-1.5 flex">
               <Button
                 tabIndex={0}
-                variant="hint"
-                className="size-6"
+                variant="ghost"
+                size="icon-xs"
                 aria-expanded={row.getIsExpanded()}
                 aria-label={row.getIsExpanded() ? "Close" : "Open"}
                 onPointerDown={row.getToggleExpandedHandler()}
               >
                 <Icon.ArrowCaretFillSmall
-                  className="size-[0.8em] fill-menu-icon transition-[rotate]"
+                  className="size-[0.8em] fill-icoPri transition-[rotate]"
                   side={row.getIsExpanded() ? "down" : "right"}
                 />
               </Button>

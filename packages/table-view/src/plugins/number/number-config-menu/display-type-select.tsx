@@ -3,6 +3,11 @@ import type { NumberDisplayType } from "@notion-kit/table-hook/plugins";
 import { Button, MeterBar, MeterRing } from "@notion-kit/ui/primitives";
 import { COLOR } from "@notion-kit/utils";
 
+const optionClassName = cn(
+  "flex h-13 flex-[1_1_0] flex-col px-3",
+  "aria-selected:border-2 aria-selected:border-bluBorAccPri aria-selected:text-bluTexAccPri",
+);
+
 interface DisplayTypeSelectProps {
   type: NumberDisplayType;
   onUpdate: (type: NumberDisplayType) => void;
@@ -13,10 +18,8 @@ export function DisplayTypeSelect({ type, onUpdate }: DisplayTypeSelectProps) {
     <div className="mx-2.5 mt-1.5 flex items-center justify-between gap-1.5">
       <Button
         tabIndex={0}
-        className={cn(
-          "flex h-13 flex-[1_1_0] flex-col px-3 text-secondary",
-          "aria-selected:border-2 aria-selected:border-blue aria-selected:text-blue",
-        )}
+        color="secondary"
+        className={optionClassName}
         aria-selected={type === "number"}
         onClick={() => onUpdate("number")}
       >
@@ -27,10 +30,8 @@ export function DisplayTypeSelect({ type, onUpdate }: DisplayTypeSelectProps) {
       </Button>
       <Button
         tabIndex={0}
-        className={cn(
-          "flex h-13 flex-[1_1_0] flex-col px-3 text-secondary",
-          "aria-selected:border-2 aria-selected:border-blue aria-selected:text-blue",
-        )}
+        color="secondary"
+        className={optionClassName}
         aria-selected={type === "bar"}
         onClick={() => onUpdate("bar")}
       >
@@ -41,10 +42,8 @@ export function DisplayTypeSelect({ type, onUpdate }: DisplayTypeSelectProps) {
       </Button>
       <Button
         tabIndex={0}
-        className={cn(
-          "flex h-13 flex-[1_1_0] flex-col px-3 text-secondary",
-          "aria-selected:border-2 aria-selected:border-blue aria-selected:text-blue",
-        )}
+        color="secondary"
+        className={optionClassName}
         aria-selected={type === "ring"}
         onClick={() => onUpdate("ring")}
       >

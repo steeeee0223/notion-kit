@@ -85,7 +85,7 @@ export function PasswordForm({ hasPassword, onSubmit }: PasswordFormProps) {
         <form onSubmit={submit} className="space-y-2">
           <DialogHeader>
             <DialogIcon>
-              <Icon.Password className="size-[27px] fill-icon" />
+              <Icon.Password className="size-[27px] fill-icoTer" />
             </DialogIcon>
             <DialogTitle>
               {hasPassword ? t("title-change") : t("title-set")}
@@ -154,7 +154,7 @@ export function PasswordForm({ hasPassword, onSubmit }: PasswordFormProps) {
           <DialogFooter className="mt-4">
             <Button
               type="submit"
-              variant="blue"
+              variant="solid"
               size="sm"
               className="w-full"
               disabled={formState.isSubmitting}

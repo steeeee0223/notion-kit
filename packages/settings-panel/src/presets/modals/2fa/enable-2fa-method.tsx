@@ -19,26 +19,26 @@ export function Enable2FAMethod() {
     <DialogContent className="w-[330px] p-5">
       <DialogHeader>
         <DialogIcon>
-          <Icon.LockShield className="size-8 fill-icon" />
+          <Icon.LockShield className="size-8 fill-icoTer" />
         </DialogIcon>
         <DialogTitle>{t("title")}</DialogTitle>
         <DialogDescription>{t("description")}</DialogDescription>
       </DialogHeader>
       <DialogFooter>
         <Button className="group h-auto w-full items-start justify-start px-4 py-2.5 text-left">
-          <Icon.AuthenticatorCode className="mr-2.5 size-5 fill-icon group-hover:fill-blue" />
+          <Icon.AuthenticatorCode className="mr-2.5 size-5 fill-icoTer group-hover:fill-bluIcoAccPri" />
           <div className="min-w-0">
             <div className="truncate text-sm/5">{t("authenticator.title")}</div>
-            <span className="text-xs/[1.35] whitespace-normal text-muted">
+            <span className="text-xs/[1.35] whitespace-normal text-texTer">
               {t("authenticator.description")}
             </span>
           </div>
         </Button>
         <Button className="group h-auto w-full items-start justify-start px-4 py-2.5 text-left">
-          <Icon.TextMessage className="mr-2.5 size-5 fill-icon group-hover:fill-blue" />
+          <Icon.TextMessage className="mr-2.5 size-5 fill-icoTer group-hover:fill-bluIcoAccPri" />
           <div className="min-w-0">
             <div className="truncate text-sm/5">{t("text.title")}</div>
-            <span className="text-xs/[1.35] whitespace-normal text-muted">
+            <span className="text-xs/[1.35] whitespace-normal text-texTer">
               {t("text.description")}
             </span>
           </div>

@@ -161,9 +161,7 @@ export function TypesMenu({
                   <DropdownMenuLabel title="Select to add" />
                   <DropdownMenuItem
                     closeOnClick={closeOnClick}
-                    icon={
-                      <DefaultIcon type="text" className="fill-menu-icon" />
-                    }
+                    icon={<DefaultIcon type="text" className="fill-icoPri" />}
                     label={search}
                     onClick={() => select("text", search)}
                   />

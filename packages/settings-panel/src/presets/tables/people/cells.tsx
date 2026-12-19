@@ -41,18 +41,18 @@ export const TeamspacesCell = ({
   return (
     <div className="flex items-center">
       {teamspaces.length < 1 ? (
-        <div className="w-auto cursor-default p-2 text-sm text-muted">
+        <div className="w-auto cursor-default p-2 text-sm text-texTer">
           {t("no-access")}
         </div>
       ) : (
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="hint" size="xs">
-                <span className="text-primary">
+              <Button variant="ghost" size="xs">
+                <span className="text-texPri">
                   {t("teamspaces", { count: teamspaces.length })}
                 </span>
-                <Icon.Chevron side="down" className="size-2.5 fill-icon" />
+                <Icon.Chevron side="down" className="size-2.5 fill-icoTer" />
               </Button>
             }
           />
@@ -86,9 +86,7 @@ export function RoleCell({ className, role }: RoleCellProps) {
   });
 
   return (
-    <div
-      className={cn("w-auto cursor-default text-sm text-secondary", className)}
-    >
+    <div className={cn("w-auto cursor-default text-sm text-texSec", className)}>
       {t(role)}
     </div>
   );
@@ -130,7 +128,7 @@ export function RoleSelectCell({
           <SelectTrigger className="w-auto">
             <SelectValue>
               {(value: PartialRole) => (
-                <div className="min-w-0 truncate text-secondary">
+                <div className="min-w-0 truncate text-texSec">
                   {roleOptions[value].label}
                 </div>
               )}
@@ -166,7 +164,7 @@ export function MemberActionCell({ isSelf, onDelete }: MemberActionCellProps) {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="hint" className="size-5" aria-label="More options">
+          <Button variant="ghost" size="icon-2xs" aria-label="More options">
             <Icon.Dots className="size-4 fill-current" />
           </Button>
         }
@@ -200,7 +198,7 @@ export function AccessCell({ access }: AccessCellProps) {
   return (
     <div className="flex items-center">
       {access.length < 1 ? (
-        <div className="min-w-30 cursor-default pl-2 text-sm text-muted">
+        <div className="min-w-30 cursor-default pl-2 text-sm text-texTer">
           {t("no-access")}
         </div>
       ) : (
@@ -234,7 +232,7 @@ const AccessCellDisplay = ({ pages }: { pages: number }) => {
     keyPrefix: "tables.people.cells",
   });
   return (
-    <div className="min-w-0 truncate text-secondary">
+    <div className="min-w-0 truncate text-texSec">
       {t("pages", { count: pages })}
     </div>
   );
@@ -264,8 +262,9 @@ export function GuestActionCell({
       <DropdownMenuTrigger
         render={
           <Button
-            variant="hint"
-            className="size-5"
+            variant="ghost"
+            size="icon-2xs"
+
             disabled={isUpgrading}
             aria-label="More options"
           >
@@ -315,8 +314,9 @@ export function InvitationActionCell({ onCancel }: InvitationActionCellProps) {
       <DropdownMenuTrigger
         render={
           <Button
-            variant="hint"
-            className="size-5"
+            variant="ghost"
+            size="icon-2xs"
+
             disabled={isCancelling}
             aria-label="More options"
           >

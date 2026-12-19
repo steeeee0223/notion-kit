@@ -22,7 +22,7 @@ export function PanelMessage({
   muted?: boolean;
 }) {
   return (
-    <div className="mx-1 mb-1 flex gap-1.5 rounded-md border border-default/15 bg-default/5 p-2 text-xs text-secondary">
+    <div className="mx-1 mb-1 flex gap-1.5 rounded-md border border-texPri/15 bg-bacSecTra p-2 text-xs text-texSec">
       {!muted && (
         <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-yellow-600" />
       )}

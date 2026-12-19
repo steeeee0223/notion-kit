@@ -18,14 +18,14 @@ export function DefaultExample() {
         aria-label="Expand measurement area"
         aria-expanded={expanded}
         className={cn(
-          "flex h-30 w-full items-center justify-center rounded-md border-2 border-blue bg-blue/15 transition-[height]",
+          "flex h-30 w-full items-center justify-center rounded-md border-2 border-bluBorAccPri bg-bluBacAccPri/15 transition-[height]",
           expanded && "h-60",
         )}
         onClick={() => setExpanded((v) => !v)}
       >
         <Icon.Chevron
           side={expanded ? "down" : "right"}
-          className="size-8 fill-primary transition-[rotate]"
+          className="size-8 fill-icoPri transition-[rotate]"
         />
       </Button>
       <Code codeObject={rect} />

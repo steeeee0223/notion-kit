@@ -48,7 +48,7 @@ function CalendarFixture() {
 
   return (
     <TooltipProvider>
-      <main className="min-h-screen bg-main p-4 text-primary">
+      <main className="min-h-screen bg-bacPri p-4 text-texPri">
         <header className="mb-4 flex flex-wrap items-center gap-2">
           <h1 className="me-auto text-xl font-semibold">
             Calendar browser fixture

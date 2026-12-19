@@ -47,7 +47,8 @@ export function AlertModal({
         <Button
           ref={buttonRef}
           onClick={trigger}
-          variant="red"
+          variant="soft"
+          color="red"
           size="sm"
           className="w-full"
         >

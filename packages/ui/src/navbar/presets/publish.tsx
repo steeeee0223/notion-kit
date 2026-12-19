@@ -55,7 +55,7 @@ export function Publish({ page, onUpdate }: PublishProps) {
         render={
           <NavbarItem hint="Share or publish to the web" className="ml-1">
             Share
-            {isPublished && <Icon.Globe className="fill-blue" />}
+            {isPublished && <Icon.Globe className="fill-bluIcoAccPri" />}
           </NavbarItem>
         }
       />
@@ -67,7 +67,7 @@ export function Publish({ page, onUpdate }: PublishProps) {
           <TabsContent value="publish" className="p-5 pt-3">
             {isPublished ? (
               <div className="space-y-4">
-                <div className="flex items-center gap-1 text-sm text-blue">
+                <div className="flex items-center gap-1 text-sm text-bluTexAccPri">
                   <Icon.Globe className="size-4 animate-pulse fill-current" />
                   <p className="font-medium">This note is live on web.</p>
                 </div>
@@ -79,17 +79,19 @@ export function Publish({ page, onUpdate }: PublishProps) {
                     disabled
                   />
                   <Button
-                    variant="icon"
+                    size="icon-sm"
+                    aria-label="Copy link"
                     onClick={() => copy(url)}
                     disabled={isCopied}
-                    className="size-7 rounded-l-none"
+                    className="rounded-l-none"
                   >
                     {isCopied ? <Icon.Check /> : <Icon.Duplicate />}
                   </Button>
                 </div>
                 <Button
                   size="sm"
-                  variant="red"
+                  variant="soft"
+                  color="red"
                   className="w-full"
                   disabled={isPending}
                   onClick={handlePublish}
@@ -99,13 +101,13 @@ export function Publish({ page, onUpdate }: PublishProps) {
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center gap-2">
-                <Icon.Globe className="size-8 text-secondary" />
+                <Icon.Globe className="size-8 text-texSec" />
                 <p className="text-sm font-medium">Publish to web</p>
-                <span className="text-xs text-muted">
+                <span className="text-xs text-texTer">
                   Create a website with Notion
                 </span>
                 <Button
-                  variant="blue"
+                  variant="solid"
                   disabled={isPending || page.isArchived}
                   onClick={handlePublish}
                   className="mt-2 w-full"

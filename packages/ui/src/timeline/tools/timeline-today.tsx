@@ -28,15 +28,16 @@ export function TimelineToday() {
     >
       <TooltipPreset side="top" description={description}>
         <Button
-          variant="red-fill"
-          size="circle"
-          className="pointer-events-auto sticky top-10 size-[22px] text-xs"
+          variant="solid"
+          color="red"
+          size="icon-xs"
+          className="pointer-events-auto sticky top-10 size-[22px] rounded-full text-xs"
         >
           {label}
         </Button>
       </TooltipPreset>
-      <div className="sticky top-16 size-1.5 rounded-full bg-red" />
-      <div className="h-full w-px bg-red" />
+      <div className="sticky top-16 size-1.5 rounded-full bg-redBacAccPri" />
+      <div className="h-full w-px bg-redBacAccPri" />
     </div>
   );
 }

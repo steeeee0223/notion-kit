@@ -21,7 +21,7 @@ export function Title({ page, readOnly, onUpdate }: TitleProps) {
       onChange={(value) => onUpdate?.(value)}
     >
       <Button
-        variant="hint"
+        variant="ghost"
         size="xs"
         disabled={readOnly}
         className="leading-tight text-inherit"

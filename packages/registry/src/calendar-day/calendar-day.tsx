@@ -59,7 +59,7 @@ export default function CalendarDay() {
         <CalendarHeaderToolbar />
         <CalendarContent />
       </CalendarProvider>
-      <p className="mt-2 text-sm text-secondary" aria-live="polite">
+      <p className="mt-2 text-sm text-texSec" aria-live="polite">
         Viewing{" "}
         {new Intl.DateTimeFormat("en", {
           timeZone: "UTC",

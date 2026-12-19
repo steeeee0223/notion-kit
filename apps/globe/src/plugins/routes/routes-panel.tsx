@@ -169,7 +169,7 @@ export function RoutesPanel() {
               >
                 {item.badge && (
                   <MenuItemAction>
-                    <span className="text-xs text-secondary">{item.badge}</span>
+                    <span className="text-xs text-texSec">{item.badge}</span>
                   </MenuItemAction>
                 )}
               </MenuItem>

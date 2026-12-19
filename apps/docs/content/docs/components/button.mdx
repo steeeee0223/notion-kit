@@ -9,37 +9,52 @@ links:
 <RegistryStory name="button-default" />
 
 ```tsx
-<Button>button</Button>
+<Button>Button</Button>
 ```
 
 ## Installation
 
 <Installation packages="@notion-kit/ui" registryName="button-default" />
 
-## Options
-
----
-
-### Variant
-
-Use the `variant` prop to control the visual style of the button.<br/>
-The default variant is `"primary"`.
+## Variants and colors
 
 <RegistryStory name="button-variants" />
 
+The default button uses `outline`, `primary`, and `sm`. Choose the variant by how much attention the action needs. Each row lists its default color first.
+
+| Variant | Colors                       | When to use it                                                                                        |
+| ------- | ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| outline | primary, secondary           | Use primary for standalone actions such as Cancel. Use secondary for supporting actions such as Copy. |
+| ghost   | secondary, primary, tertiary | Use secondary for toolbar actions, primary for labels such as Today, and tertiary for drag handles.   |
+| solid   | blue, red                    | Use blue to save or create. Use red to confirm a destructive action.                                  |
+| soft    | blue, red                    | Use blue for local actions such as Invite. Use red to start a destructive action before confirmation. |
+
+A press lasts until the user releases the button. For a persistent toggle such as 3D map mode, set `aria-pressed` on a ghost button.
+
+Ghost buttons increase contrast on hover and press. Secondary changes to primary, and tertiary changes to secondary. Disabled solid and soft buttons keep a muted tint of their action color. A color outside the listed combinations falls back to the variant's default.
+
 ```tsx
-<Button variant="primary" size="md">Button</Button>
-  <Button variant="hint" size="md">Button</Button>
-  <Button variant="blue" size="md">Button</Button>
-  <Button variant="soft-blue" size="md">Button</Button>
-  <Button variant="red" size="md">Button</Button>
-  <Button variant="red-fill" size="md">Button</Button>
-  <Button variant="link" size="md">Button</Button>
+<Button>Cancel</Button>
+<Button variant="solid">Save</Button>
+<Button variant="soft" color="red">Delete workspace</Button>
+<Button variant="solid" color="red">Confirm deletion</Button>
 ```
 
-### Size
+## Sizes
 
-Use the `size` prop to control the size of the button.
+Text and icon buttons share the same foreground tokens. For example, primary ghost buttons pair `text-texPri` with `fill-icoPri`. Let filled icons inherit the button fill.
+
+Text stays at 14px. Square icon buttons need an accessible name. Use `CloseButton` for the 18px circular close control with a 14px icon.
+
+| Size | Icon size | Height | Horizontal padding per side | Use                                  |
+| ---- | --------- | ------ | --------------------------- | ------------------------------------ |
+|      | icon-2xs  | 20px   | 0px                         | Tree and table row actions           |
+| xs   | icon-xs   | 24px   | 6px                         | Filters, sorting, compact toolbars   |
+| sm   | icon-sm   | 28px   | 8px                         | Settings, navigation, dialog actions |
+| md   | icon-md   | 32px   | 12px                        | Sign-in and workspace forms          |
+| lg   | icon-lg   | 36px   | 16px                        | Onboarding and empty states          |
+
+Horizontal padding applies to text buttons. Icon buttons center their content without padding.
 
 <RegistryStory name="button-sizes" />
 
@@ -54,12 +69,12 @@ Use the `size` prop to control the size of the button.
 
 ---
 
-### Hint
+### Supporting action
 
 <RegistryStory name="button-hint" />
 
 ```tsx
-<Button variant="hint" size="xs">
+<Button variant="ghost" size="xs">
   <CircleHelp className="mr-1.5 size-3.5" />
   Learn more about this feature
 </Button>
@@ -70,7 +85,7 @@ Use the `size` prop to control the size of the button.
 <RegistryStory name="button-warning" />
 
 ```tsx
-<Button variant="red" size="md">
+<Button variant="soft" color="red" size="md">
   Delete this project
 </Button>
 ```
@@ -80,7 +95,7 @@ Use the `size` prop to control the size of the button.
 <RegistryStory name="button-nav-icon" />
 
 ```tsx
-<Button variant="nav-icon">
+<Button variant="ghost" size="icon-sm" aria-label="Comments">
   <MessageSquareIcon />
 </Button>
 ```
@@ -90,7 +105,7 @@ Use the `size` prop to control the size of the button.
 <RegistryStory name="button-icon-button" />
 
 ```tsx
-<Button variant="icon">
+<Button size="icon-lg" aria-label="Bold">
   <BoldIcon />
 </Button>
 ```
@@ -105,6 +120,30 @@ Use the `size` prop to control the size of the button.
 </Button>
 ```
 
+### Text link
+
+<RegistryStory name="button-text-link" />
+
+`TextLink` inherits the surrounding typography and wraps with the sentence. The default variant underlines the text. Use blue for an inline action. Both turn red on hover. Keyboard focus adds a thicker underline.
+
+```tsx
+<TextLink render={<a href="/help">Learn more</a>} />
+<TextLink variant="blue" onClick={resetPassword}>Forgot your password?</TextLink>
+```
+
+### Button group
+
+<RegistryStory name="button-group" />
+
+`ButtonGroup` joins adjacent buttons horizontally. Name the group with `aria-label` or `aria-labelledby`. Each button keeps its own Tab stop. Ghost buttons share the popover background without visible dividers. Use `ButtonGroupSeparator` between solid buttons for a full-height divider tinted to match the preceding button.
+
+```tsx
+<ButtonGroup aria-label="Page actions">
+  <Button variant="ghost">Edit</Button>
+  <Button variant="ghost">Duplicate</Button>
+</ButtonGroup>
+```
+
 ## API Reference
 
 ### Button
@@ -114,14 +153,40 @@ Use the `size` prop to control the size of the button.
 <TypeTable
   type={{
     variant: {
-      type: '"primary" | "icon" | "link" | "blue" | "soft-blue" | "hint" | "red" | "red-fill" | "white" | "close" | null',
-      default: '"primary"',
-      description: "The visual style of the button.",
+      type: '"solid" | "soft" | "outline" | "ghost" | null',
+      default: '"outline"',
+      description: "Visual style.",
+    },
+    color: {
+      type: '"primary" | "secondary" | "tertiary" | "blue" | "red"',
+      description: "Defaults to the color listed for each variant.",
     },
     size: {
-      type: '"xs" | "sm" | "md" | "lg" | "circle" | null',
-      default: "null",
+      type: '"xs" | "sm" | "md" | "lg" | "icon-2xs" | "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | null',
+      default: '"sm"',
       description: "The size of the button.",
     },
   }}
 />
+
+### TextLink
+
+`TextLink` renders a button with `type="button"` by default.
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"default" | "blue"',
+      default: '"default"',
+      description: "Inline link appearance.",
+    },
+    render: {
+      type: "ReactElement | RenderFunction",
+      description: "Supply an anchor or router link for navigation.",
+    },
+  }}
+/>
+
+### ButtonGroup
+
+`ButtonGroup` accepts div props and renders a group. `ButtonGroupSeparator` renders a vertical separator.

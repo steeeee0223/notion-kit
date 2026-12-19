@@ -118,7 +118,7 @@ function MissingValueRowsMenu({
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button variant="hint" size="sm" className="h-7 px-2">
+            <Button variant="ghost">
               {label} ({rows.length > 99 ? "99+" : rows.length})
             </Button>
           }

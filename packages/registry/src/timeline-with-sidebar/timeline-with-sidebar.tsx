@@ -153,7 +153,7 @@ export default function WithSidebar() {
       {/* TODO add animation for sidebar open/close */}
       {sidebarOpen && (
         <TimelineSidebar>
-          <TimelineSidebarHeader className="flex h-17 text-secondary shadow-[inset_0_-1px_0_var(--color-border),inset_0_1px_0_var(--color-border)]">
+          <TimelineSidebarHeader className="flex h-17 text-texSec shadow-[inset_0_-1px_0_var(--nk-borPriTra),inset_0_1px_0_var(--nk-borPriTra)]">
             <div className="flex w-full items-center px-2 pt-9 text-sm">
               <span className="truncate">Name</span>
             </div>
@@ -165,7 +165,7 @@ export default function WithSidebar() {
                 {features.map((feature) => (
                   <div
                     key={feature.id}
-                    className="flex h-(--timeline-row-height) items-center border-b border-border px-2 text-sm"
+                    className="flex h-(--timeline-row-height) items-center border-b border-borPriTra px-2 text-sm"
                   >
                     <Avatar className="me-1.5 size-5">
                       <AvatarImage src={feature.owner.image} />

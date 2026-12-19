@@ -68,7 +68,7 @@ function RowActionPortal({
     >
       <div
         className={cn(
-          "flex h-full w-(--table-view-row-action-gutter) bg-main opacity-0 transition-opacity delay-0 duration-200 empty:pointer-events-none",
+          "flex h-full w-(--table-view-row-action-gutter) bg-bacPri opacity-0 transition-opacity delay-0 duration-200 empty:pointer-events-none",
           "max-md:opacity-100",
           "group-hover/row:opacity-100",
           "group-data-[display=portal]/row-action:opacity-100",
@@ -90,7 +90,7 @@ function RowActionContent({
     <div
       data-slot="table-row-action-content"
       className={cn(
-        "flex h-full w-(--table-view-row-action-gutter) items-center justify-end bg-main pr-1.5 opacity-0 transition-opacity delay-0 duration-200",
+        "flex h-full w-(--table-view-row-action-gutter) items-center justify-end bg-bacPri pr-1.5 opacity-0 transition-opacity delay-0 duration-200",
         "max-md:opacity-100",
         "group-hover/row:opacity-100",
         "group-data-[display=content]/row-action:opacity-100",
@@ -115,7 +115,7 @@ function RowContent({
       {children}
       <div
         data-notion-slot="notion-selectable-halo"
-        className="pointer-events-none absolute inset-s-0 z-(--z-row) size-full bg-blue/15 opacity-0 transition-opacity duration-200 ease-in-out group-data-[selected=true]/row:opacity-100"
+        className="pointer-events-none absolute inset-s-0 z-(--z-row) size-full bg-bluBacAccPri/15 opacity-0 transition-opacity duration-200 ease-in-out group-data-[selected=true]/row:opacity-100"
       />
     </div>
   );
@@ -129,7 +129,7 @@ function RowStickyContent({
     <div
       data-slot="table-row-sticky-content"
       className={cn(
-        "sticky inset-s-(--table-view-row-action-gutter) z-(--z-row) flex items-center bg-main",
+        "sticky inset-s-(--table-view-row-action-gutter) z-(--z-row) flex items-center bg-bacPri",
         className,
       )}
       {...props}

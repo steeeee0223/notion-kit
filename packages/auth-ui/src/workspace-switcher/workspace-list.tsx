@@ -47,7 +47,7 @@ export function WorkspaceList({
 
   return (
     <TooltipProvider>
-      <div className="mx-3 mt-2 flex h-5 items-center justify-between text-secondary transition-opacity">
+      <div className="mx-3 mt-2 flex h-5 items-center justify-between text-texSec transition-opacity">
         <div className="mr-1.5 truncate text-xs font-medium">{user.email}</div>
         <HeaderDropdown
           onCreateWorkspace={onCreateWorkspace}
@@ -116,7 +116,8 @@ function WorkspaceItem({
               <div>
                 <Sortable.Handle
                   aria-label={`Move workspace ${name}`}
-                  className="relative hidden size-5 group-hover:flex"
+                  size="icon-2xs"
+                  className="relative hidden group-hover:flex"
                 />
                 <IconBlock
                   className="group-hover:hidden"
@@ -149,7 +150,7 @@ function WorkspaceTitle({ role, name }: WorkspaceTitleProps) {
         size="sm"
         className="ml-2 self-center whitespace-nowrap uppercase select-none"
       >
-        <Icon.Globe className="mr-0.5 size-2.5 fill-orange" />
+        <Icon.Globe className="mr-0.5 size-2.5 fill-oraIcoAccPri" />
         Guest
       </Badge>
     </>

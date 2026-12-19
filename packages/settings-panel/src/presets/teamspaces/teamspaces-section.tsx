@@ -57,7 +57,7 @@ export function TeamspacesSection() {
           <DialogTrigger
             render={
               <Button
-                variant="blue"
+                variant="solid"
                 size="sm"
                 disabled={!scopes.has(Scope.TeamspaceCreate)}
               >

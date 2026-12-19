@@ -20,11 +20,12 @@ export function TableHeaderActionCell({
     <Button
       tabIndex={0}
       id="notion-table-view-add-column"
-      variant="cell"
-      className={cn("w-8", className)}
+      variant={null}
+      size={null}
+      className={cn("flex w-8 justify-normal rounded-none", className)}
       {...props}
     >
-      <div className="flex h-full w-8 items-center justify-center [&_svg]:fill-default/45">
+      <div className="flex h-full w-8 items-center justify-center [&_svg]:fill-icoTer">
         {icon}
       </div>
     </Button>

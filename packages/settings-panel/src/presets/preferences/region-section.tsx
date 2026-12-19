@@ -94,12 +94,13 @@ export function RegionSection() {
           onChange={(timezone) => update({ timezone })}
           renderTrigger={({ tz, gmt }) => (
             <Button
-              variant="hint"
-              className="h-7 p-2 font-normal text-primary"
+              variant="ghost"
+              color="primary"
+              className="p-2"
               disabled={!tz}
             >
               {`(${gmt}) ${tz}`}
-              <Icon.Chevron side="down" className="fill-icon" />
+              <Icon.Chevron side="down" className="fill-icoTer" />
             </Button>
           )}
         />

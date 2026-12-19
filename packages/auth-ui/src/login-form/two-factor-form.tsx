@@ -81,7 +81,7 @@ export function TwoFactorForm({
         {methods.includes("totp") && (
           <Button
             type="button"
-            variant="hint"
+            variant="ghost"
             disabled={form.formState.isSubmitting}
             onClick={() => {
               setBackup((value) => !value);

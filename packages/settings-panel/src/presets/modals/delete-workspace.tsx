@@ -53,7 +53,7 @@ export function DeleteWorkspace({ name, onSubmit }: DeleteWorkspaceProps) {
     <DialogContent className="w-105 p-5">
       <DialogHeader>
         <DialogIcon>
-          <Icon.ExclamationMarkCircled className="size-9 fill-red" />
+          <Icon.ExclamationMarkCircled className="size-9 fill-redIcoAccPri" />
         </DialogIcon>
         <DialogTitle typography="h2">{t("title")}</DialogTitle>
         <DialogDescription>{t("description")}</DialogDescription>
@@ -79,7 +79,8 @@ export function DeleteWorkspace({ name, onSubmit }: DeleteWorkspaceProps) {
           <DialogFooter>
             <Button
               type="submit"
-              variant="red-fill"
+              variant="solid"
+              color="red"
               size="sm"
               className="w-full"
               disabled={form.formState.isSubmitting}
@@ -89,9 +90,9 @@ export function DeleteWorkspace({ name, onSubmit }: DeleteWorkspaceProps) {
             <DialogClose
               render={
                 <Button
-                  variant="hint"
+                  variant="ghost"
                   size="sm"
-                  className="h-7 w-fit"
+                  className="w-fit"
                   disabled={form.formState.isSubmitting}
                 >
                   {t("cancel")}

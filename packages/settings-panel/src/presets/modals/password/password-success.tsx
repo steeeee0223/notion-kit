@@ -17,7 +17,7 @@ export function PasswordSuccess() {
     <DialogContent className="w-70" hideClose>
       <DialogHeader>
         <DialogIcon>
-          <Icon.Check className="size-[27px] fill-icon" />
+          <Icon.Check className="size-[27px] fill-icoTer" />
         </DialogIcon>
         <DialogTitle>{t("success-title")}</DialogTitle>
         <DialogDescription>{t("success-description")}</DialogDescription>

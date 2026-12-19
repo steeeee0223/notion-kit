@@ -41,7 +41,7 @@ export function ReadOnlySelectValue({
         ? [parsedValue.data]
         : []
       : (parsedValue.data ?? []);
-  if (data.length === 0) return <span className="text-muted">Empty</span>;
+  if (data.length === 0) return <span className="text-texTer">Empty</span>;
   if (
     data.some((name) => !Object.hasOwn(parsedConfig.data.options.items, name))
   )

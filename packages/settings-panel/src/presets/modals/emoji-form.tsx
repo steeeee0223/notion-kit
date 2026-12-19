@@ -82,25 +82,23 @@ export function EmojiForm({ emoji, onSave }: EmojiFormProps) {
             render={({ field }) => (
               <FormItem>
                 {preview ? (
-                  <div className="flex flex-col items-center gap-1 rounded-md bg-default/5 p-3 pb-1">
-                    <p className="mb-1 text-xs text-secondary">
-                      {t("preview")}
-                    </p>
+                  <div className="flex flex-col items-center gap-1 rounded-md bg-bacSecTra p-3 pb-1">
+                    <p className="mb-1 text-xs text-texSec">{t("preview")}</p>
                     <div className="flex items-center gap-1.5">
                       <img
                         src={preview}
                         alt="Light Mode"
-                        className="size-12 rounded-lg border border-border bg-white object-contain p-2"
+                        className="size-12 rounded-lg border border-borPriTra bg-white object-contain p-2"
                       />
                       <img
                         src={preview}
                         alt="Dark Mode"
-                        className="size-12 rounded-lg border border-border bg-[#191919] object-contain p-2"
+                        className="size-12 rounded-lg border border-borPriTra bg-[#191919] object-contain p-2"
                       />
                     </div>
                     <Button
                       type="button"
-                      variant="hint"
+                      variant="ghost"
                       size="xs"
                       onClick={() => fileRef.current?.click()}
                     >
@@ -111,10 +109,11 @@ export function EmojiForm({ emoji, onSave }: EmojiFormProps) {
                   <Button
                     type="button"
                     variant={null}
-                    className="justify-normal bg-default/5 p-3.5 text-secondary"
+                    size={null}
+                    className="justify-normal bg-bacSecTra p-3.5 text-texSec"
                     onClick={() => fileRef.current?.click()}
                   >
-                    <Icon.Photo className="size-5 shrink-0 fill-icon" />
+                    <Icon.Photo className="size-5 shrink-0 fill-icoTer" />
                     {t("upload")}
                   </Button>
                 )}
@@ -165,19 +164,14 @@ export function EmojiForm({ emoji, onSave }: EmojiFormProps) {
           <div className="flex items-center justify-between gap-2">
             <DialogClose
               render={
-                <Button
-                  type="button"
-                  variant="hint"
-                  size="sm"
-                  className="font-normal"
-                >
+                <Button type="button" variant="ghost" size="sm">
                   {t("cancel")}
                 </Button>
               }
             />
             <Button
               type="submit"
-              variant="blue"
+              variant="solid"
               size="sm"
               disabled={!canSave || isSubmitting}
             >

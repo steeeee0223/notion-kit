@@ -43,8 +43,8 @@ export const exampleFeatures = Array.from({ length: 20 })
   .map(() => ({
     id: faker.string.uuid(),
     name: capitalize(faker.company.buzzPhrase()),
-    startAt: faker.date.past({ years: 0.5, refDate: new Date() }).getTime(),
-    endAt: faker.date.future({ years: 0.5, refDate: new Date() }).getTime(),
+    startAt: faker.date.recent({ days: 183 }).getTime(),
+    endAt: faker.date.soon({ days: 183 }).getTime(),
     owner: faker.helpers.arrayElement(users),
     group: faker.helpers.arrayElement(exampleGroups),
     product: faker.helpers.arrayElement(exampleProducts),

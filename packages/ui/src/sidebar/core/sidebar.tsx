@@ -29,7 +29,7 @@ function Sidebar({
       <div
         data-slot="sidebar"
         className={cn(
-          "flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-primary",
+          "flex h-full w-(--sidebar-width) flex-col bg-bacSec text-texAccPri",
           className,
         )}
         ref={ref}
@@ -46,7 +46,7 @@ function Sidebar({
         <SheetContent
           data-slot="sidebar"
           data-mobile="true"
-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-primary [&>button]:hidden"
+          className="w-(--sidebar-width) bg-bacSec p-0 text-texAccPri [&>button]:hidden"
           style={
             {
               "--sidebar-width": config.defaultMobileWidth,
@@ -63,7 +63,7 @@ function Sidebar({
   return (
     <div
       ref={ref}
-      className="group peer hidden text-sidebar-primary md:block"
+      className="group peer hidden text-texAccPri md:block"
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
@@ -98,7 +98,7 @@ function Sidebar({
         )}
         {...props}
       >
-        <div className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-primary group-data-[variant=floating]:shadow-sm">
+        <div className="flex size-full flex-col bg-bacSec group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-texAccPri group-data-[variant=floating]:shadow-sm">
           {children}
         </div>
       </div>

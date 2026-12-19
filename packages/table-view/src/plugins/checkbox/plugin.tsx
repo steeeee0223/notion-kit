@@ -40,7 +40,7 @@ export function checkbox(): TableUiPlugin<CheckboxPlugin> {
     meta: {
       name: "Checkbox",
       desc: "Use a checkbox to indicate whether a condition is true or false. Useful for lightweight task tracking.",
-      icon: <DefaultIcon type="checkbox" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="checkbox" className="fill-icoPri" />,
     },
     default: { name: "Checkbox", icon: <DefaultIcon type="checkbox" /> },
     renderCell: createCellRenderer(renderCell),

@@ -67,7 +67,7 @@ export function MetaFields({
         <div className="flex min-h-7 w-full items-center select-none">
           <div className="mr-auto ml-3 min-w-0 shrink-0">
             <IconMenu
-              className="box-border size-7 animate-bg-in rounded-md border border-border"
+              className="box-border size-7 animate-bg-in rounded-md border border-borPriTra"
               onSelect={(icon) => onUpdate({ icon })}
               onRemove={() => onUpdate({ icon: null })}
               onUpload={uploadIcon}
@@ -91,13 +91,14 @@ export function MetaFields({
                     className="z-999"
                   >
                     <Button
+                      variant="ghost"
+                      size="icon-xs"
                       tabIndex={0}
-                      variant="close"
                       className="ml-1 grow-0"
                       aria-label={`Add ${kind} description`}
                       onClick={toggleDesc}
                     >
-                      <Icon.InfoFilled className="fill-default/45 hover:fill-icon" />
+                      <Icon.InfoFilled className="fill-icoTer hover:fill-icoSec" />
                     </Button>
                   </TooltipPreset>
                 }
@@ -106,7 +107,7 @@ export function MetaFields({
           </div>
         </div>
         {nameField.error && (
-          <div className="mx-4 pt-2 text-sm text-red">
+          <div className="mx-4 pt-2 text-sm text-redTexAccPri">
             A {kind} named {nameField.props.value} already exists in this
             database.
           </div>

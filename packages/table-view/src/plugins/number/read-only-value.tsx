@@ -30,7 +30,7 @@ export function ReadOnlyNumberValue({
   const parsed = snapshotSchema.safeParse({ value, config });
   if (!parsed.success) return textValue;
   if (parsed.data.value === null)
-    return <span className="text-muted">Empty</span>;
+    return <span className="text-texTer">Empty</span>;
   return (
     <NumberCellValue
       data={parsed.data.value}

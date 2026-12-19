@@ -20,7 +20,7 @@ export function DetachExample() {
       ))}
       <Popover handle={popoverHandle}>
         {({ payload }) => (
-          <PopoverContent className="w-64 p-3 text-secondary">
+          <PopoverContent className="w-64 p-3 text-texSec">
             This has been opened by {payload?.text}
           </PopoverContent>
         )}

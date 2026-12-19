@@ -41,7 +41,7 @@ export default function Custom() {
     >
       <SelectTrigger className="w-fit">
         <SelectValue aria-label={selectedOption?.label}>
-          <div className="truncate text-secondary">{selectedOption?.label}</div>
+          <div className="truncate text-texSec">{selectedOption?.label}</div>
         </SelectValue>
       </SelectTrigger>
       <SelectContent>

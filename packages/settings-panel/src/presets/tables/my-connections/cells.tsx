@@ -26,8 +26,8 @@ export function ConnectionCell({ type, account }: ConnectionCellProps) {
     <div className="flex items-center">
       <Avatar src={connection.imageUrl} fallback={type} className="size-7" />
       <div className="ml-[15px]">
-        <div className="truncate text-sm text-primary">{connection.title}</div>
-        <div className="truncate text-xs text-secondary">{account}</div>
+        <div className="truncate text-sm text-texPri">{connection.title}</div>
+        <div className="truncate text-xs text-texSec">{account}</div>
       </div>
     </div>
   );
@@ -49,7 +49,7 @@ export function ActionCell({
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="hint" className="size-5" aria-label="More options">
+          <Button variant="ghost" size="icon-2xs" aria-label="More options">
             <Icon.Dots className="size-4 fill-current" />
           </Button>
         }

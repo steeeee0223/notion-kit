@@ -33,13 +33,14 @@ export function LeaveTeamspace({ name, onLeave }: LeaveTeamspaceProps) {
       <DialogHeader>
         <DialogTitle typography="h2">{t("title", { name })}</DialogTitle>
       </DialogHeader>
-      <DialogDescription className="text-muted">
+      <DialogDescription className="text-texTer">
         {t("description")}
       </DialogDescription>
       <DialogFooter>
         <Button
           onClick={leave}
-          variant="red-fill"
+          variant="solid"
+          color="red"
           size="sm"
           className="w-full font-semibold"
           disabled={isLeaving}
@@ -49,7 +50,7 @@ export function LeaveTeamspace({ name, onLeave }: LeaveTeamspaceProps) {
         </Button>
         <DialogClose
           render={
-            <Button variant="hint" size="sm" className="h-7 w-fit">
+            <Button variant="ghost" className="w-fit">
               {t("cancel")}
             </Button>
           }

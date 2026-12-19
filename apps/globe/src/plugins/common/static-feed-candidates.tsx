@@ -43,7 +43,7 @@ export function StaticFeedCandidates({
             }
           >
             <MenuItemAction>
-              <Icon.Chevron side="down" className="size-3 fill-icon" />
+              <Icon.Chevron side="down" className="size-3 fill-icoTer" />
             </MenuItemAction>
           </MenuItem>
         }

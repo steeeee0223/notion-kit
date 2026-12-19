@@ -54,9 +54,10 @@ export function TableHeaderCell({ header, table }: TableHeaderCellProps) {
         table={table}
         render={
           <Sortable.Handle
-            variant="cell"
+            variant={null}
+            size={null}
             id="notion-table-view-header-cell"
-            className="flex h-full min-w-0 flex-1 items-center gap-1 overflow-hidden px-2 text-sm"
+            className="flex h-full min-w-0 flex-1 items-center justify-normal gap-1 overflow-hidden rounded-none px-2 text-sm"
           />
         }
       />
@@ -117,10 +118,12 @@ export function TableHeaderCellTrigger({
               className="size-4 p-0 opacity-60 dark:opacity-45"
             />
           ) : (
-            <DefaultIcon type={info.type} className="fill-default/45" />
+            <DefaultIcon type={info.type} className="fill-icoTer" />
           )}
           <div className="truncate">{info.name}</div>
-          {info.description ? <Icon.Info className="size-3 fill-icon" /> : null}
+          {info.description ? (
+            <Icon.Info className="size-3 fill-icoTer" />
+          ) : null}
         </DropdownMenuTrigger>
       </TooltipPreset>
       <DropdownMenuContent align="start" sideOffset={0} className="w-55">
@@ -140,15 +143,15 @@ export function TableHeaderCellResizer({ header }: TableHeaderCellProps) {
     <div className="absolute right-0 z-10 w-0 grow-0">
       <Button
         render={<div />}
-        variant="hint"
+        variant="ghost"
         role="separator"
         aria-label={`Resize ${info.name}`}
         aria-orientation="vertical"
         data-table-header-slot="table-header-cell-resizer"
         tabIndex={-1}
         className={cn(
-          "-mt-px ml-[-3px] h-[34px] w-[5px] animate-bg-out cursor-col-resize bg-transparent hover:bg-blue/80",
-          isResizing && "bg-blue/80",
+          "-mt-px ml-[-3px] h-[34px] w-[5px] animate-bg-out cursor-col-resize bg-transparent hover:bg-bluBacAccPri/80",
+          isResizing && "bg-bluBacAccPri/80",
         )}
         onMouseDown={onResizeStart}
         onMouseUp={onResizeEnd}

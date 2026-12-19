@@ -29,9 +29,9 @@ export function BulkEditBar({ disabled }: { disabled?: boolean }) {
         return (
           <div
             data-testid="bulk-edit-bar"
-            className="sticky inset-s-0 top-0 z-(--z-row) flex h-8 w-fit max-w-full items-center overflow-x-auto rounded-md border border-border bg-main whitespace-nowrap shadow-sm"
+            className="sticky inset-s-0 top-0 z-(--z-row) flex h-8 w-fit max-w-full items-center overflow-x-auto rounded-md border border-borPriTra bg-bacPri whitespace-nowrap shadow-sm"
           >
-            <span className="inline-flex h-full items-center border-r px-2.5 text-sm text-blue">
+            <span className="inline-flex h-full items-center border-r px-2.5 text-sm text-bluTexAccPri">
               {rowIds.length} row{rowIds.length === 1 ? "" : "s"} selected
             </span>
             {columns.map((column) => (

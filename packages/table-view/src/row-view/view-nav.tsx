@@ -64,12 +64,12 @@ export function ViewNav({ rowId }: ViewNavProps) {
             }
           >
             <Button
-              variant="hint"
-              className="size-6"
+              variant="ghost"
+              size="icon-xs"
               aria-label="Close row"
               onClick={() => table.openRow(null)}
             >
-              <Icon.ArrowChevronDoubleBackward className="size-5 rotate-180 fill-icon" />
+              <Icon.ArrowChevronDoubleBackward className="size-5 rotate-180 fill-icoTer" />
             </Button>
           </TooltipPreset>
         )}
@@ -87,12 +87,12 @@ export function ViewNav({ rowId }: ViewNavProps) {
             }
           >
             <Button
-              variant="hint"
-              className="size-6"
+              variant="ghost"
+              size="icon-xs"
               aria-label="Open in full page"
               onClick={() => table.openRowInFullPage(rowId)}
             >
-              <Icon.ArrowExpandDiagonalSmall className="size-5 fill-icon" />
+              <Icon.ArrowExpandDiagonalSmall className="size-5 fill-icoTer" />
             </Button>
           </TooltipPreset>
         )}
@@ -104,8 +104,8 @@ export function ViewNav({ rowId }: ViewNavProps) {
           <TooltipPreset className="z-999" description="Switch peek mode">
             <DropdownMenuTrigger
               render={
-                <Button variant="hint" className="size-6">
-                  <RowViewIcon rowView={rowView} className="fill-icon" />
+                <Button variant="ghost" size="icon-xs">
+                  <RowViewIcon rowView={rowView} className="fill-icoTer" />
                 </Button>
               }
             />
@@ -149,25 +149,25 @@ export function ViewNav({ rowId }: ViewNavProps) {
       </div>
       <div className="z-10 flex shrink-0 grow-0 items-center justify-end gap-0.5 pl-3">
         <Button
-          variant="hint"
-          className="size-6"
+          variant="ghost"
+          size="icon-xs"
           aria-label="Previous row"
           disabled={!previousRowId}
           onClick={() => previousRowId && table.openRow(previousRowId)}
         >
-          <Icon.Chevron side="left" className="fill-icon" />
+          <Icon.Chevron side="left" className="fill-icoTer" />
         </Button>
         <Button
-          variant="hint"
-          className="size-6"
+          variant="ghost"
+          size="icon-xs"
           aria-label="Next row"
           disabled={!nextRowId}
           onClick={() => nextRowId && table.openRow(nextRowId)}
         >
-          <Icon.Chevron className="fill-icon" />
+          <Icon.Chevron className="fill-icoTer" />
         </Button>
-        <Button variant="hint" className="size-6">
-          <Icon.Dots className="fill-icon" />
+        <Button variant="ghost" size="icon-xs">
+          <Icon.Dots className="fill-icoTer" />
         </Button>
       </div>
     </div>

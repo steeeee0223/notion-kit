@@ -20,31 +20,31 @@ export function DateNavigation({
   return (
     <div data-slot={slot} className="flex items-center">
       <Button
-        variant="hint"
+        variant="ghost"
         size="xs"
         aria-label="Previous"
         disabled={disabled}
         onClick={onPrevious}
       >
-        <Icon.Chevron side="left" className="fill-icon" />
+        <Icon.Chevron side="left" className="fill-icoTer" />
       </Button>
       <Button
-        variant="hint"
+        variant="ghost"
         size="xs"
-        className="text-primary"
+        color="primary"
         disabled={disabled}
         onClick={onToday}
       >
         Today
       </Button>
       <Button
-        variant="hint"
+        variant="ghost"
         size="xs"
         aria-label="Next"
         disabled={disabled}
         onClick={onNext}
       >
-        <Icon.Chevron side="right" className="fill-icon" />
+        <Icon.Chevron side="right" className="fill-icoTer" />
       </Button>
     </div>
   );

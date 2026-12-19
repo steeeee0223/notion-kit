@@ -24,8 +24,8 @@ export function TimelineColumn({
       data-slot="timeline-column"
       className={cn(
         "absolute top-0 h-full",
-        index > 0 && "border-l border-border",
-        isColumnSecondary?.(index) && "bg-default/5",
+        index > 0 && "border-l border-borPriTra",
+        isColumnSecondary?.(index) && "bg-bacSecTra",
       )}
       style={{ width, left: index * width }}
     />

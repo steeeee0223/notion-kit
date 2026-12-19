@@ -36,7 +36,7 @@ export function LogoutConfirm({
     <DialogContent className="w-81" hideClose>
       <DialogHeader>
         <DialogIcon>
-          <Icon.PersonBadgeExclamationMark className="size-8 fill-muted" />
+          <Icon.PersonBadgeExclamationMark className="size-8 fill-icoTer" />
         </DialogIcon>
         <DialogTitle typography="h2">{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
@@ -44,7 +44,8 @@ export function LogoutConfirm({
       <DialogFooter>
         <Button
           type="submit"
-          variant="red-fill"
+          variant="solid"
+          color="red"
           size="sm"
           className="w-full"
           onClick={logout}

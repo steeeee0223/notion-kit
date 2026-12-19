@@ -26,7 +26,7 @@ export function SortableList({ itemHandle }: { itemHandle?: boolean }) {
       }
     >
       <Sortable.List
-        className="w-64 rounded-lg bg-popover shadow-sm"
+        className="w-64 rounded-lg bg-popBac shadow-sm"
         render={<MenuGroup />}
       >
         {items.map((item, index) => (
@@ -44,7 +44,10 @@ export function SortableList({ itemHandle }: { itemHandle?: boolean }) {
                       <div className="size-5 group-hover/item:hidden">
                         {item.icon}
                       </div>
-                      <Sortable.Handle className="hidden size-5 group-hover/item:flex" />
+                      <Sortable.Handle
+                        size="icon-2xs"
+                        className="hidden group-hover/item:flex"
+                      />
                     </div>
                   )
                 }

@@ -8,7 +8,7 @@ import {
 const sampleSteps: LearningStep[] = [
   {
     icon: (
-      <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-orange/20 text-2xl">
+      <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-oraBacAccPri/20 text-2xl">
         💬
       </div>
     ),
@@ -19,7 +19,7 @@ const sampleSteps: LearningStep[] = [
   },
   {
     icon: (
-      <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-blue/20 text-2xl">
+      <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-bluBacAccPri/20 text-2xl">
         📊
       </div>
     ),
@@ -30,7 +30,7 @@ const sampleSteps: LearningStep[] = [
   },
   {
     icon: (
-      <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-red/20 text-2xl">
+      <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-redBacAccPri/20 text-2xl">
         ✍️
       </div>
     ),

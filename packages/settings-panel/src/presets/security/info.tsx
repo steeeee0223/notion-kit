@@ -14,9 +14,9 @@ function CardItem({ title, description, action, more }: CardItemProps) {
   return (
     <section className="max-w-[340px] text-sm">
       <header className="font-semibold">{title}</header>
-      <p className="mt-1 mb-4 text-secondary">{description}</p>
+      <p className="mt-1 mb-4 text-texSec">{description}</p>
       <footer className="flex flex-wrap gap-x-3 gap-y-2">
-        <Button tabIndex={0} variant="blue" size="sm">
+        <Button tabIndex={0} variant="solid" size="sm">
           {action}
         </Button>
         <Button tabIndex={0} size="sm">
@@ -33,7 +33,7 @@ export function Info() {
   const trans = t("security.cards", { returnObjects: true });
 
   return (
-    <div className="space-y-[18px] rounded-sm border border-solid border-border p-4">
+    <div className="space-y-[18px] rounded-sm border border-solid border-borPriTra p-4">
       <CardItem {...trans.sso} />
       <CardItem {...trans.scim} />
     </div>

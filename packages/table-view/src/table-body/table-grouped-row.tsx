@@ -36,7 +36,7 @@ export function TableGroupedRow({ row }: TableGroupedRowProps) {
               checked={groupSelectionState === "checked"}
               indeterminate={groupSelectionState === "indeterminate"}
               aria-label={`Select group ${row.id}`}
-              className="cursor-pointer rounded-xs accent-blue"
+              className="cursor-pointer rounded-xs accent-bluBacAccPri"
               onCheckedChange={() => row.toggleGroupSelection()}
             />
           </Row.ActionContent>
@@ -46,14 +46,14 @@ export function TableGroupedRow({ row }: TableGroupedRowProps) {
         {/* Expand button */}
         <Button
           tabIndex={0}
-          variant="hint"
-          className="size-6"
+          variant="ghost"
+          size="icon-xs"
           aria-expanded={row.getIsExpanded()}
           aria-label={row.getIsExpanded() ? "Close" : "Open"}
           onPointerDown={row.getToggleExpandedHandler()}
         >
           <Icon.ArrowCaretFillSmall
-            className="size-[0.8em] fill-menu-icon transition-[rotate]"
+            className="size-[0.8em] fill-icoPri transition-[rotate]"
             side={row.getIsExpanded() ? "down" : "right"}
           />
         </Button>
@@ -66,7 +66,7 @@ export function TableGroupedRow({ row }: TableGroupedRowProps) {
         </div>
         {/* Count */}
         {row.getShouldShowGroupAggregates() && (
-          <Button variant="hint" size="xs" className="text-muted">
+          <Button variant="ghost" size="xs" color="tertiary">
             {row.subRows.length}
           </Button>
         )}

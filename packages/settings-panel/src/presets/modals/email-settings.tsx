@@ -25,7 +25,7 @@ export function EmailSettings({
       </p>
       <Button
         tabIndex={0}
-        variant="blue"
+        variant="solid"
         size="sm"
         className="max-w-fit shrink-0"
         onClick={onSendVerification}

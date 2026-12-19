@@ -48,10 +48,10 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        buttonVariants({ variant: null }),
-        "relative flex h-7 w-full min-w-0 shrink-0 items-center justify-normal p-2 text-primary",
+        buttonVariants({ variant: null, size: null }),
+        "relative flex h-7 w-full min-w-0 shrink-0 items-center justify-normal p-2 text-texPri",
         "focus-within:shadow-notion disabled:opacity-30",
-        "placeholder:text-secondary data-placeholder:text-secondary",
+        "placeholder:text-texSec data-placeholder:text-texSec",
         "[&>span]:line-clamp-1",
         className,
       )}
@@ -59,7 +59,7 @@ function SelectTrigger({
     >
       {children}
       <SelectIcon className="ml-auto shrink-0">
-        <Icon.Chevron side="down" className="fill-icon" />
+        <Icon.Chevron side="down" className="fill-icoTer" />
       </SelectIcon>
     </SelectPrimitive.Trigger>
   );

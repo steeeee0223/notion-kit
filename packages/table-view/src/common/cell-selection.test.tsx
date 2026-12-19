@@ -125,8 +125,12 @@ it("shows only the outside selection edges and keeps the fill behind the content
   fireEvent.mouseUp(second);
   const left = first.querySelector("[data-cell-selection-overlay]");
   const right = second.querySelector("[data-cell-selection-overlay]");
-  expect(first).not.toHaveClass("bg-blue-hover");
-  expect(left).toHaveClass("bg-blue/5", "pointer-events-none", "z-(--z-col)");
+  expect(first).not.toHaveClass("bg-bluBacAccSec");
+  expect(left).toHaveClass(
+    "bg-bluBacAccPri/5",
+    "pointer-events-none",
+    "z-(--z-col)",
+  );
   expect(left).toHaveAttribute("data-selection-edges", "top bottom left");
   expect(right).toHaveAttribute("data-selection-edges", "top right bottom");
   expect(left?.querySelector("[data-cell-selection-outline]")).toHaveClass(

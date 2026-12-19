@@ -12,7 +12,7 @@ const TableContext = React.createContext<{
 const tableVariants = cva("w-full text-[13px]", {
   variants: {
     variant: {
-      default: "border-y border-y-default/10",
+      default: "border-y border-y-texPri/10",
       striped: "",
     },
   },
@@ -44,7 +44,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       className={cn(
-        variant === "striped" && "border-b border-border",
+        variant === "striped" && "border-b border-borPriTra",
         className,
       )}
       {...props}
@@ -60,7 +60,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       className={cn(
-        "border-t bg-muted/50 font-medium last:[&>tr]:border-b-0",
+        "border-t bg-bacTerTra font-medium last:[&>tr]:border-b-0",
         className,
       )}
       {...props}
@@ -71,8 +71,8 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
 const tableRowVariants = cva("", {
   variants: {
     variant: {
-      default: "border-t border-t-default/10",
-      striped: "odd:bg-[#f7f7f5] dark:odd:bg-modal",
+      default: "border-t border-t-texPri/10",
+      striped: "odd:bg-[#f7f7f5] dark:odd:bg-bacEle",
     },
   },
   defaultVariants: {
@@ -91,8 +91,8 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       className={cn(
-        "sticky top-0 h-8 bg-transparent text-start text-xs font-normal text-secondary",
-        "data-[pinned=start]:inset-s-0 data-[pinned=start]:z-40 data-[pinned=start]:bg-modal data-[pinned=start]:shadow-l-pinned",
+        "sticky top-0 h-8 bg-transparent text-start text-xs font-normal text-texSec",
+        "data-[pinned=start]:inset-s-0 data-[pinned=start]:z-40 data-[pinned=start]:bg-bacEle data-[pinned=start]:shadow-l-pinned",
         className,
       )}
       {...props}
@@ -105,7 +105,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       className={cn(
         "h-[42px] bg-transparent pr-3",
-        "data-[pinned=start]:sticky data-[pinned=start]:inset-s-0 data-[pinned=start]:z-20 data-[pinned=start]:bg-modal data-[pinned=start]:shadow-l-pinned",
+        "data-[pinned=start]:sticky data-[pinned=start]:inset-s-0 data-[pinned=start]:z-20 data-[pinned=start]:bg-bacEle data-[pinned=start]:shadow-l-pinned",
         className,
       )}
       {...props}
@@ -122,7 +122,7 @@ function TableEmptyCell({
   return (
     <TableCell
       colSpan={colSpan}
-      className={cn("h-8 text-start text-secondary", className)}
+      className={cn("h-8 text-start text-texSec", className)}
       {...props}
     >
       {children}
@@ -135,7 +135,7 @@ function TableCaption({
   ...props
 }: React.ComponentProps<"caption">) {
   return (
-    <caption className={cn("mt-4 text-sm text-muted", className)} {...props} />
+    <caption className={cn("mt-4 text-sm text-texTer", className)} {...props} />
   );
 }
 

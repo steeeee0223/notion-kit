@@ -46,7 +46,7 @@ function LoaderCircle(props: React.SVGProps<SVGSVGElement>) {
         r="6.25"
         fill="none"
         strokeWidth="1.5"
-        className="stroke-border"
+        className="stroke-borPriTra"
       />
       <circle
         cx="7"

@@ -36,7 +36,7 @@ export function DateRangeSelect<T extends string>({
     >
       <SelectTrigger
         aria-label={label}
-        className="h-6 w-auto min-w-12 border-none px-1.5 text-secondary"
+        className="h-6 w-auto min-w-12 border-none px-1.5 text-texSec"
       >
         <SelectValue />
       </SelectTrigger>

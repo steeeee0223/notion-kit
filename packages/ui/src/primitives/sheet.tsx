@@ -75,7 +75,7 @@ function SheetContent({
       >
         {children}
         {!hideClose && (
-          <SheetClose className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-main transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-open:bg-secondary" />
+          <SheetClose className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-bacPri transition-opacity hover:opacity-100 focus:ring-2 focus:ring-borPriTra focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-open:bg-bacTer" />
         )}
       </SheetPrimitive.Popup>
     </SheetPortal>
@@ -114,11 +114,7 @@ function SheetTitle({
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn(
-        typography(type),
-        "wrap-break-word text-primary",
-        className,
-      )}
+      className={cn(typography(type), "wrap-break-word text-texPri", className)}
       style={{ marginTop: 0 }}
       {...props}
     />
@@ -132,7 +128,7 @@ function SheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn("text-sm text-muted", className)}
+      className={cn("text-sm text-texTer", className)}
       {...props}
     />
   );

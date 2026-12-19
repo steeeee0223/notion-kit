@@ -53,8 +53,8 @@ import { LoginForm } from "@notion-kit/auth-ui"; // [!code highlight]
 
 export default function Page() {
   return (
-    <div className="flex h-screen w-screen flex-col items-center justify-center gap-10 bg-main">
-      <h1 className="text-lg font-bold text-primary">Login Page</h1>
+    <div className="flex h-screen w-screen flex-col items-center justify-center gap-10 bg-bacPri">
+      <h1 className="text-lg font-bold text-texPri">Login Page</h1>
       <LoginForm // [!code highlight]
         mode="sign_in" // [!code highlight]
         callbackURL="/protected" // [!code highlight]

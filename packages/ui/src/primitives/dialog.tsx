@@ -134,7 +134,7 @@ function DialogTitle({
       data-slot="dialog-title"
       className={cn(
         typography(type),
-        "text-center wrap-break-word text-primary",
+        "text-center wrap-break-word text-texPri",
         className,
       )}
       style={{ marginTop: 0 }}
@@ -157,7 +157,7 @@ function DialogDescription({
       data-slot="dialog-description"
       className={cn(
         typography(type),
-        "text-center font-normal text-secondary",
+        "text-center font-normal text-texSec",
         className,
       )}
       {...props}

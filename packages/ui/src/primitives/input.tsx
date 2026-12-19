@@ -4,8 +4,9 @@ import * as React from "react";
 
 import { cn } from "@notion-kit/cn";
 
-import { Button } from "./button";
+import { CloseButton } from "./button";
 import * as Icon from "./icons";
+import { inputFieldClassName } from "./input-styles";
 import type { InputVariants } from "./variants";
 import { inputVariants } from "./variants";
 
@@ -41,21 +42,21 @@ function Input({
         </div>
       )}
       <input
-        className="block h-full resize-none border-none outline-hidden file:bg-inherit file:font-medium placeholder:text-default/45 disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-search-cancel-button]:appearance-none"
+        className={cn(
+          inputFieldClassName,
+          "[&::-webkit-search-cancel-button]:appearance-none",
+        )}
         {...props}
         type={search ? "search" : props.type}
       />
       {showClear && (
-        <Button
-          type="button"
-          variant="close"
-          size="circle"
+        <CloseButton
           className="ml-1 focus-visible:shadow-notion"
           aria-label="Clear input"
           onClick={onCancel}
         >
           <Icon.Clear />
-        </Button>
+        </CloseButton>
       )}
       {endIcon && (
         <div className="ml-1" aria-hidden="true">

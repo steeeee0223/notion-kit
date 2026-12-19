@@ -114,7 +114,7 @@ export function CalendarHeaderToolbar({
       ref={composeRefs(ref, toolbarRef)}
       data-slot="calendar-header-toolbar"
       className={cn(
-        "sticky top-0 z-40 h-11 justify-between border-b bg-main px-3",
+        "sticky top-0 z-40 h-11 justify-between border-b bg-bacPri px-3",
         className,
       )}
     >

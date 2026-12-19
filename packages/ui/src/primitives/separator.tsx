@@ -12,9 +12,9 @@ function Separator({
       data-slot="separator-root"
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-border",
-        "data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",
-        "data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
+        "shrink-0 border-borPri",
+        "data-[orientation=horizontal]:w-full data-[orientation=horizontal]:border-t",
+        "data-[orientation=vertical]:self-stretch data-[orientation=vertical]:border-l",
         className,
       )}
       {...props}

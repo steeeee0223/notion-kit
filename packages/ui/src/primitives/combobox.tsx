@@ -5,11 +5,14 @@ import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
 import { Badge } from "./badge";
-import { Button } from "./button";
+import { Button, CloseButton } from "./button";
 import { popup, positioner } from "./design";
 import * as _Icon from "./icons";
 import { MenuGroup, MenuItem, MenuItemCheck, MenuLabel } from "./menu";
 import { Separator } from "./separator";
+
+const comboboxInputClassName =
+  "flex-1 bg-transparent outline-hidden placeholder:text-texTer disabled:cursor-not-allowed";
 
 interface ComboboxAnchorContextValue {
   anchor: React.RefObject<HTMLElement | null>;
@@ -55,12 +58,14 @@ function ComboboxTrigger({
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
       className={cn(
-        "inline-flex items-center justify-center text-muted outline-none",
+        "inline-flex items-center justify-center text-texTer outline-none",
         className,
       )}
       {...props}
     >
-      {children ?? <Icon.Chevron side="down" className="size-3.5 fill-icon" />}
+      {children ?? (
+        <Icon.Chevron side="down" className="size-3.5 fill-icoTer" />
+      )}
     </ComboboxPrimitive.Trigger>
   );
 }
@@ -69,10 +74,11 @@ function ComboboxClear({ ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
+      aria-label="Clear input"
       render={
-        <Button type="button" variant="close" size="circle">
+        <CloseButton>
           <_Icon.Clear />
-        </Button>
+        </CloseButton>
       }
       {...props}
     />
@@ -89,10 +95,7 @@ function ComboboxInput({
     <ComboboxPrimitive.Input
       data-slot="combobox-input"
       ref={comboboxAnchor?.ref}
-      className={cn(
-        "flex-1 bg-transparent outline-hidden placeholder:text-default/45 disabled:cursor-not-allowed",
-        className,
-      )}
+      className={cn(comboboxInputClassName, className)}
       {...props}
     />
   );
@@ -275,7 +278,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
       className={cn(
-        "hidden min-h-7 items-center p-2 text-sm/tight text-secondary select-none",
+        "hidden min-h-7 items-center p-2 text-sm/tight text-texSec select-none",
         "group-data-empty/combobox-content:flex",
         className,
       )}
@@ -317,7 +320,7 @@ function ComboboxChips({
       data-variant={variant}
       ref={comboboxAnchor?.ref}
       className={cn(
-        "relative min-h-[34px] cursor-text border-border bg-input text-sm transition-[color,box-shadow] outline-none",
+        "relative min-h-[34px] cursor-text border-borPriTra bg-bacSecTra text-sm transition-[color,box-shadow] outline-none",
         "flex flex-wrap gap-1",
         isInline
           ? "rounded-none border-b p-2"
@@ -348,11 +351,11 @@ function ComboboxChip({
       <span className="truncate">{children}</span>
       <ComboboxPrimitive.ChipRemove
         data-slot="combobox-chip-remove"
-        render={<Button variant="hint" />}
+        render={<Button variant="ghost" />}
         className="size-5 shrink-0"
         aria-label="Remove"
       >
-        <Icon.Close className="size-3.5 fill-primary" />
+        <Icon.Close className="size-3.5 fill-icoPri" />
       </ComboboxPrimitive.ChipRemove>
     </ComboboxPrimitive.Chip>
   );
@@ -366,7 +369,8 @@ function ComboboxChipsInput({
     <ComboboxPrimitive.Input
       data-slot="combobox-chips-input"
       className={cn(
-        "min-w-20 flex-1 bg-transparent outline-hidden placeholder:text-default/45 disabled:cursor-not-allowed",
+        "min-w-20",
+        comboboxInputClassName,
         "data-[has-chips=true]:ml-1",
         className,
       )}

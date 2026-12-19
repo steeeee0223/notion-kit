@@ -74,7 +74,7 @@ export function date(): TableUiPlugin<DatePlugin> {
     meta: {
       name: "Date",
       desc: "Accepts a date or a date range (time optional). Useful for deadlines, especially with calendar and timeline views.",
-      icon: <DefaultIcon type="date" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="date" className="fill-icoPri" />,
     },
     default: { name: "Date", icon: <DefaultIcon type="date" /> },
     renderCell: createCellRenderer(renderCell),
@@ -120,7 +120,7 @@ export function createdTime(): TableUiPlugin<CreatedTimePlugin> {
     meta: {
       name: "Created time",
       desc: "Records the timestamp of an item's creation. Auto-generated and not editable.",
-      icon: <DefaultIcon type="created-time" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="created-time" className="fill-icoPri" />,
     },
     default: {
       name: "Created time",
@@ -150,7 +150,7 @@ export function lastEditedTime(): TableUiPlugin<LastEditedTimePlugin> {
     meta: {
       name: "Last edited time",
       desc: "Records the timestamp of an item's last edit. Auto-updated and not editable.",
-      icon: <DefaultIcon type="last-edited-time" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="last-edited-time" className="fill-icoPri" />,
     },
     default: {
       name: "Last edited time",
@@ -187,7 +187,7 @@ function renderDateCell(
       disabled={props.disabled}
       emptyContent={
         props.surface === "row-view" && isEmpty ? (
-          <div className="leading-normal text-muted">Empty</div>
+          <div className="leading-normal text-texTer">Empty</div>
         ) : undefined
       }
       hideWhenEmpty={props.surface === "list" || props.surface === "board"}

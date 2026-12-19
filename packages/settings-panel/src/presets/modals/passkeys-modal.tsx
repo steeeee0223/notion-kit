@@ -35,11 +35,11 @@ export function PasskeysModal() {
     <DialogContent className="w-100">
       <DialogHeader>
         <DialogIcon>
-          <Icon.LockShield className="size-8 fill-primary/45" />
+          <Icon.LockShield className="size-8 fill-icoTer" />
         </DialogIcon>
         <DialogTitle>{t("title")}</DialogTitle>
         <DialogDescription>{t("description")}</DialogDescription>
-        {error && <div className="text-xs text-red">{t("error")}</div>}
+        {error && <div className="text-xs text-redTexAccPri">{t("error")}</div>}
       </DialogHeader>
       {passkeys.length > 0 && (
         <div className="space-y-2">
@@ -58,7 +58,7 @@ export function PasskeysModal() {
       <DialogFooter>
         <Button
           type="submit"
-          variant="blue"
+          variant="solid"
           size="sm"
           className="w-full"
           onClick={() => create()}
@@ -119,8 +119,8 @@ function PasskeyCard({
   };
 
   return (
-    <div className="flex h-14 items-center gap-2.5 rounded-sm border border-border px-4 py-2.5">
-      <Icon.Key className="size-8 fill-blue" />
+    <div className="flex h-14 items-center gap-2.5 rounded-sm border border-borPriTra px-4 py-2.5">
+      <Icon.Key className="size-8 fill-bluIcoAccPri" />
       <div className="flex min-w-0 flex-col">
         {isEditing ? (
           <Input
@@ -135,9 +135,9 @@ function PasskeyCard({
             }}
           />
         ) : (
-          <div className="text-sm text-primary">{name}</div>
+          <div className="text-sm text-texPri">{name}</div>
         )}
-        <div className="text-xs text-secondary">
+        <div className="text-xs text-texSec">
           {t("created-at", {
             date: toDateString(passkey.createdAt),
           })}
@@ -147,11 +147,12 @@ function PasskeyCard({
         <DropdownMenuTrigger
           render={
             <Button
-              variant="hint"
-              className="ml-auto size-6"
+              variant="ghost"
+              size="icon-xs"
+              className="ml-auto"
               aria-label="More options"
             >
-              <Icon.Dots className="fill-muted" />
+              <Icon.Dots className="fill-icoTer" />
             </Button>
           }
         />

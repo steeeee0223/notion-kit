@@ -1,0 +1,64 @@
+---
+title: Migration guide
+description: Update your theme, Button props and installed registry examples together.
+---
+
+## Upgrade the theme
+
+Update the Notion Kit packages together. If you import `@notion-kit/ui/style.css`, keep that import.
+If you copied registry examples, review your local edits and refresh the theme and affected examples.
+
+```bash
+pnpm dlx shadcn@latest add https://notion-ui.vercel.app/registry/notion-theme.json
+```
+
+Compare your global CSS against the generated theme. Remove obsolete declarations contributed by the old Notion Kit registry. Keep variables owned by other libraries, especially shadcn's `--secondary`. Move custom overrides to the new names in both light and dark mode. There are no compatibility aliases.
+
+## Replace colors by role
+
+| Previous variable        | New variable     | Example utility change                 |
+| ------------------------ | ---------------- | -------------------------------------- |
+| `--primary`, `--default` | `--nk-texPri`    | `text-primary` → `text-texPri`         |
+| `--secondary`            | `--nk-texSec`    | `text-secondary` → `text-texSec`       |
+| `--muted`                | `--nk-texTer`    | `text-muted` → `text-texTer`           |
+| `--icon-secondary`       | `--nk-icoSec`    | `fill-icon-secondary` → `fill-icoSec`  |
+| `--bg-main`              | `--nk-bacPri`    | `bg-main` → `bg-bacPri`                |
+| `--bg-sidebar`           | `--nk-bacSec`    | `bg-sidebar` → `bg-bacSec`             |
+| `--bg-modal`             | `--nk-bacEle`    | `bg-modal` → `bg-bacEle`               |
+| `--bg-popover`           | `--nk-popBac`    | `bg-popover` → `bg-popBac`             |
+| `--border`               | `--nk-borPriTra` | `border-border` → `border-borPriTra`   |
+| `--border-cell`          | `--nk-borPri`    | `border-border-cell` → `border-borPri` |
+
+Use the Button color and size props for both text and icon buttons. Remove manual fill and size overrides when the preset matches. Review both themes against [Theme & Colors](/docs/getting-started/theme).
+
+## Update Button calls
+
+| Old variant     | New props or component                                         |
+| --------------- | -------------------------------------------------------------- |
+| primary         | Default outline button                                         |
+| blue, soft-blue | `variant="solid"` or `variant="soft"`                          |
+| red, red-fill   | `color="red"` with soft or solid                               |
+| hint            | `variant="ghost"`                                              |
+| link            | `TextLink`                                                     |
+| icon            | `size="icon-lg"`                                               |
+| nav-icon        | `variant="ghost" size="icon-sm"`                               |
+| close           | `CloseButton`                                                  |
+| cell            | Keep cell layout in your table component                       |
+| white           | Use an outline button with inverse foreground on dark surfaces |
+
+Replace `outline` red with `soft` red. Keep `solid` red for the final confirmation. Use secondary for a muted outline. Reserve tertiary for ghost controls.
+
+Replace `className="size-5"` on compact icon buttons with `size="icon-2xs"`. Use `ButtonGroup` for joined buttons. Keep `variant={null}` for controls that define their own appearance.
+
+For inline navigation, use `<TextLink render={<a href="/help">Help</a>} />`. For an inline action, use `<TextLink variant="blue" onClick={handleClick}>Try again</TextLink>`.
+
+Replace `size="circle"` with an icon size and apply roundness only where needed.
+The default height is now 28px. For the old 32px and 36px heights choose md and lg respectively. Review any controls that relied on 40px or an unset height.
+
+```tsx
+<Button variant="solid" color="red" size="md">
+  Delete project
+</Button>
+```
+
+See [Button](/docs/components/button) for recommended combinations and accessible names.

@@ -35,8 +35,9 @@ export function TableFooterCell({ column }: TableFooterCellProps) {
             <Button
               aria-label={`${info.name} calculation`}
               tabIndex={0}
-              variant="cell"
-              className="h-8 w-full justify-end overflow-hidden pr-2 select-auto"
+              variant={null}
+              size={null}
+              className="flex h-8 w-full justify-end overflow-hidden rounded-none pr-2 select-auto"
             >
               <CountDisplay {...props} />
             </Button>
@@ -71,19 +72,19 @@ function CountDisplay({ id, type }: CountDisplayProps) {
         return method === (CountMethod.NONE as string) || !countingMethod ? (
           <div className="flex items-center opacity-100 transition-opacity duration-200">
             <div className="flex items-center">
-              <span className="text-muted">
+              <span className="text-texTer">
                 {type === "checkbox" ? "∑" : "Calculate"}
               </span>
               <Icon.Chevron
                 side="down"
-                className="mt-px ml-1 block size-2.5 shrink-0 fill-muted"
+                className="mt-px ml-1 block size-2.5 shrink-0 fill-icoTer"
               />
             </div>
           </div>
         ) : (
           <div className="flex items-center justify-center gap-1">
             {label && (
-              <span className="mt-0.5 text-[10px] tracking-[1px] text-muted uppercase select-none">
+              <span className="mt-0.5 text-[10px] tracking-[1px] text-texTer uppercase select-none">
                 {label}
               </span>
             )}

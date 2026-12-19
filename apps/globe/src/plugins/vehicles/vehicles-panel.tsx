@@ -122,7 +122,7 @@ export function VehiclesPanel() {
       <MenuGroup>
         <MenuLabel title="Active Vehicles" />
         {(message ?? autoSyncMessage) && (
-          <div className="mx-1 mb-1 flex flex-col gap-2 rounded-md border border-default/15 bg-default/5 p-2 text-xs text-secondary">
+          <div className="mx-1 mb-1 flex flex-col gap-2 rounded-md border border-texPri/15 bg-bacSecTra p-2 text-xs text-texSec">
             {message && (
               <div className="flex gap-1.5">
                 <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-yellow-600" />
@@ -130,7 +130,7 @@ export function VehiclesPanel() {
               </div>
             )}
             {autoSyncMessage && (
-              <div className="text-muted">{autoSyncMessage}</div>
+              <div className="text-texTer">{autoSyncMessage}</div>
             )}
           </div>
         )}
@@ -148,7 +148,7 @@ export function VehiclesPanel() {
           <MenuItem
             key={type}
             label={
-              <div className={cn(hiddenTypes.has(type) && "text-muted")}>
+              <div className={cn(hiddenTypes.has(type) && "text-texTer")}>
                 {type}
               </div>
             }
@@ -156,7 +156,7 @@ export function VehiclesPanel() {
             onClick={() => toggleType(type)}
           >
             <MenuItemAction className="flex items-center gap-1.5">
-              <span className="text-xs text-secondary">{counts[type]}</span>
+              <span className="text-xs text-texSec">{counts[type]}</span>
             </MenuItemAction>
           </MenuItem>
         ))}

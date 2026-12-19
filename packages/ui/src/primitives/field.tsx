@@ -50,7 +50,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const fieldVariants = cva(
-  "group/field flex w-full gap-2 data-[invalid=true]:text-red",
+  "group/field flex w-full gap-2 data-[invalid=true]:text-redTexAccPri",
   {
     variants: {
       orientation: {
@@ -106,7 +106,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="field-description"
-      className={cn("text-muted", typography("desc"), className)}
+      className={cn("text-texTer", typography("desc"), className)}
       {...props}
     />
   );
@@ -139,7 +139,10 @@ function FieldError({
         {uniqueErrors.map(
           (error, index) =>
             error?.message && (
-              <li key={index} className={cn("text-red", typography("desc"))}>
+              <li
+                key={index}
+                className={cn("text-redTexAccPri", typography("desc"))}
+              >
                 {error.message}
               </li>
             ),
@@ -153,7 +156,7 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-red", typography("desc"), className)}
+      className={cn("text-redTexAccPri", typography("desc"), className)}
       {...props}
     >
       {content}

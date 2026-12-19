@@ -20,7 +20,7 @@ export default function Demo() {
 
   return (
     <div className="w-full min-w-0">
-      <p className="mb-3 text-sm text-secondary">
+      <p className="mb-3 text-sm text-texSec">
         Edit logs show static sample history. New edits do not add log entries.
       </p>
       <TableView
@@ -31,7 +31,7 @@ export default function Demo() {
         onPropertiesChange={({ next }) => setProperties(next)}
         propertySources={photonPlaceSources}
       />
-      <p className="mt-2 text-xs text-secondary">
+      <p className="mt-2 text-xs text-texSec">
         Place search uses Photon and{" "}
         <a className="underline" href="https://www.openstreetmap.org/copyright">
           OpenStreetMap data

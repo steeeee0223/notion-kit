@@ -59,7 +59,7 @@ export function ChangePlan({ currentPlan, onConfirm }: ChangePlanProps) {
   return (
     <DialogContent className="max-h-[744px] w-fit max-w-[966px] min-w-[425px] gap-6">
       <DialogHeader>
-        <Icon.ArrowLeftRight className="size-9 fill-secondary" />
+        <Icon.ArrowLeftRight className="size-9 fill-icoSec" />
         <DialogTitle typography="h2">{t("title")}</DialogTitle>
         <DialogDescription>{t("description")}</DialogDescription>
       </DialogHeader>
@@ -83,13 +83,13 @@ export function ChangePlan({ currentPlan, onConfirm }: ChangePlanProps) {
               className={cn(
                 "flex h-[54px] cursor-pointer items-center gap-3 rounded-lg border px-3 pr-4 transition-colors",
                 isSelected
-                  ? "border-blue bg-blue/5"
-                  : "border-border hover:bg-primary/5",
+                  ? "border-bluBorAccPri bg-bluBacAccPri/5"
+                  : "border-borPriTra hover:bg-bacAccPri/5",
               )}
             >
               <div className="flex flex-1 flex-col gap-0.5">
                 <span className="text-[13px]/[18px] font-medium">{label}</span>
-                <span className="text-xs/4 text-secondary">{price}</span>
+                <span className="text-xs/4 text-texSec">{price}</span>
               </div>
               <RadioGroupItem
                 id={`plan-${option.value}`}
@@ -101,7 +101,7 @@ export function ChangePlan({ currentPlan, onConfirm }: ChangePlanProps) {
       </RadioGroup>
       <div className="flex flex-col gap-2">
         <Button
-          variant="blue"
+          variant="solid"
           size="sm"
           disabled={!selected || selected === currentPlan || isPending}
           onClick={submit}
@@ -111,7 +111,7 @@ export function ChangePlan({ currentPlan, onConfirm }: ChangePlanProps) {
         </Button>
         <DialogClose
           render={
-            <Button variant="hint" size="sm" className="text-secondary">
+            <Button variant="ghost" size="sm">
               {t("cancel")}
             </Button>
           }

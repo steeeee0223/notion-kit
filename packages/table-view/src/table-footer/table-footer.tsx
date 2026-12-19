@@ -31,7 +31,7 @@ export function TableFooter() {
         );
 
         return (
-          <Row.Root className="z-(--z-row) box-border h-8 border-t border-t-border-cell text-sm select-none">
+          <Row.Root className="z-(--z-row) box-border h-8 border-t border-t-borPri text-sm select-none">
             <Row.ActionPortal display={isStartPinned ? "portal" : "none"} />
             <Row.Content
               className={cn(

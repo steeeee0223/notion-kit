@@ -34,8 +34,8 @@ export function TableRow({ row }: TableRowProps) {
           dir="ltr"
           selected={row.getIsSelected()}
           className={cn(
-            "h-[calc(100%+2px)] border-b border-b-border-cell",
-            row.getIsFirstChild() && "border-t border-t-border-cell",
+            "h-[calc(100%+2px)] border-b border-b-borPri",
+            row.getIsFirstChild() && "border-t border-t-borPri",
           )}
         />
       }

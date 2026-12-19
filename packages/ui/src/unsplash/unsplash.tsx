@@ -11,6 +11,7 @@ import {
   AutocompleteRow,
   AutocompleteStatus,
   Spinner,
+  TextLink,
 } from "@/primitives";
 
 import { useUnsplash, type UnsplashImage } from "./use-unsplash";
@@ -55,7 +56,7 @@ function UnsplashImageGrid({ onSelect }: Pick<UnsplashProps, "onSelect">) {
                   aria-label={getImageLabel(image)}
                   onClick={() => onSelect?.(image)}
                   render={
-                    <div className="block aspect-video h-auto cursor-pointer rounded-sm p-[3px] select-none data-highlighted:bg-default/10" />
+                    <div className="block aspect-video h-auto cursor-pointer rounded-sm p-[3px] select-none data-highlighted:bg-bacTerTra" />
                   }
                 >
                   <img
@@ -64,17 +65,20 @@ function UnsplashImageGrid({ onSelect }: Pick<UnsplashProps, "onSelect">) {
                     className="h-16 w-full rounded-sm object-cover object-center"
                     referrerPolicy="same-origin"
                   />
-                  <div className="mt-0.5 mb-1 w-full truncate text-xs text-muted">
+                  <div className="mt-0.5 mb-1 w-full truncate text-xs text-texTer">
                     by{" "}
-                    <a
-                      href={image.user.links.html}
-                      className="text-muted underline hover:text-red"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      onClick={(event) => event.stopPropagation()}
-                    >
-                      {image.user.name}
-                    </a>
+                    <TextLink
+                      render={
+                        <a
+                          href={image.user.links.html}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          {image.user.name}
+                        </a>
+                      }
+                    />
                   </div>
                 </AutocompleteItem>
               ))}
@@ -120,7 +124,7 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
         <AutocompleteStatus className="flex items-center gap-2">
           {isLoading ? (
             <>
-              <Spinner className="fill-icon" />
+              <Spinner className="fill-icoTer" />
               Searching...
             </>
           ) : (

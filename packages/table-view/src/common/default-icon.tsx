@@ -117,7 +117,7 @@ interface DataSourceIconProps {
 }
 
 export function DataSourceIcon({ icon, inline }: DataSourceIconProps) {
-  const className = inline ? "size-4 shrink-0 fill-icon p-0" : undefined;
+  const className = inline ? "size-4 shrink-0 fill-icoTer p-0" : undefined;
   return icon ? (
     <IconBlock icon={icon} className={className} />
   ) : (

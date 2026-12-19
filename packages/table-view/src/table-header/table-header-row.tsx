@@ -132,7 +132,7 @@ function TableHeaderRowContent() {
     <Row.Root
       data-notion-slot="notion-table-view-header-row"
       dir="ltr"
-      className="inset-x-0 box-border h-[34px] bg-main shadow-header-row"
+      className="inset-x-0 box-border h-[34px] bg-bacPri shadow-header-row"
     >
       <Row.ActionPortal
         className="h-8"
@@ -154,7 +154,7 @@ function TableHeaderRowContent() {
                   checked={isAllRowsSelected}
                   indeterminate={isSomeRowsSelected && !isAllRowsSelected}
                   aria-label="Select all rows"
-                  className="cursor-pointer rounded-xs accent-blue"
+                  className="cursor-pointer rounded-xs accent-bluBacAccPri"
                   onCheckedChange={(checked) =>
                     table.toggleAllRowsSelected(checked)
                   }

@@ -77,7 +77,7 @@ export default function CalendarCustomEvents() {
         <CalendarHeaderToolbar />
         <CalendarContent renderEvent={EventCard} />
       </CalendarProvider>
-      <p className="mt-2 text-sm text-secondary" aria-live="polite">
+      <p className="mt-2 text-sm text-texSec" aria-live="polite">
         {opened
           ? `Opened: ${opened}`
           : "Times are in UTC. Custom cards keep event opening, dragging, and resizing."}

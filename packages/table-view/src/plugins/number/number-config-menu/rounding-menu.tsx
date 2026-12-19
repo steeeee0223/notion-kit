@@ -26,7 +26,7 @@ export function RoundingMenu({ round, onUpdate }: RoundingMenuProps) {
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger label="Decimal places">
-        <div className="text-muted">
+        <div className="text-texTer">
           {options.find((option) => option.value === round)?.label}
         </div>
       </DropdownMenuSubTrigger>

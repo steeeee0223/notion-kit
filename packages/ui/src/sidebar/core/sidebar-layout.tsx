@@ -45,7 +45,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
       className={cn(
-        "relative flex min-h-svh flex-1 flex-col bg-main",
+        "relative flex min-h-svh flex-1 flex-col bg-bacPri",
         className,
       )}
       {...props}

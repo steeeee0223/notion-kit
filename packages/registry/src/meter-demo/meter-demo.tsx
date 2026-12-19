@@ -15,10 +15,10 @@ export default function Demo() {
           className="flex flex-col gap-2 text-sm"
         >
           <div className="flex items-center justify-between gap-2 text-sm">
-            <MeterLabel className="font-medium text-primary">
+            <MeterLabel className="font-medium text-texPri">
               Storage used
             </MeterLabel>
-            <MeterValue className="text-secondary" />
+            <MeterValue className="text-texSec" />
           </div>
         </MeterBar>
       </div>
@@ -28,10 +28,10 @@ export default function Demo() {
           trackColor="#2e7d32"
           className="flex items-center gap-2 text-sm"
         >
-          <MeterLabel className="font-medium text-primary">
+          <MeterLabel className="font-medium text-texPri">
             Syncing workspace
           </MeterLabel>
-          <MeterValue className="text-secondary" />
+          <MeterValue className="text-texSec" />
         </MeterRing>
       </div>
     </div>

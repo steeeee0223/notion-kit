@@ -1335,7 +1335,7 @@ function SlingShotGoal({
         className={cn(
           "relative inline-block transition-[filter]",
           goalState.isHit &&
-            "pointer-events-none animate-[sling-shot-goal-hit_420ms_ease-out] ring-2 ring-red/60 ring-offset-1",
+            "pointer-events-none animate-[sling-shot-goal-hit_420ms_ease-out] ring-2 ring-redBorAccPri/60 ring-offset-1",
           className,
         )}
         {...props}
@@ -1388,7 +1388,7 @@ function SlingShotArrow({
       data-slot="sling-shot-arrow"
       aria-hidden
       className={cn(
-        "pointer-events-none absolute z-30 h-1 rounded-full bg-blue",
+        "pointer-events-none absolute z-30 h-1 rounded-full bg-bluBacAccPri",
         className,
       )}
       style={{
@@ -1401,7 +1401,7 @@ function SlingShotArrow({
       }}
       {...props}
     >
-      <div className="absolute top-1/2 right-0 size-3 -translate-y-1/2 rotate-45 border-t-2 border-r-2 border-blue" />
+      <div className="absolute top-1/2 right-0 size-3 -translate-y-1/2 rotate-45 border-t-2 border-r-2 border-bluBorAccPri" />
     </SlingShotSlot>
   );
 }
@@ -1432,7 +1432,7 @@ function SlingShotPreview({
         <div
           key={index}
           className={cn(
-            "absolute size-1.5 rounded-full bg-blue shadow-sm",
+            "absolute size-1.5 rounded-full bg-bluBacAccPri shadow-sm",
             dotClassName,
           )}
           style={{

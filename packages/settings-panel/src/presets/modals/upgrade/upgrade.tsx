@@ -100,7 +100,7 @@ function UpgradeForm({
       <Form {...form}>
         <form onSubmit={submit} className="flex flex-col gap-9">
           <DialogHeader className="items-start text-left">
-            <Icon.ArrowInCircleUpFill className="-ml-1 size-8 fill-blue" />
+            <Icon.ArrowInCircleUpFill className="-ml-1 size-8 fill-bluIcoAccPri" />
             <DialogTitle className="text-left text-[22px]/[26px]">
               {t("title", { plan: plan.name })}
             </DialogTitle>

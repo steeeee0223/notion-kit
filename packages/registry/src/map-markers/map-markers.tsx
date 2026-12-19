@@ -51,11 +51,11 @@ export default function MapMarkersDemo() {
           >
             <MapMarkerContent>
               <MapMarkerLabel>{location.name}</MapMarkerLabel>
-              <div className="size-4 rounded-full border-2 border-white bg-blue shadow-lg" />
+              <div className="size-4 rounded-full border-2 border-white bg-bluBacAccPri shadow-lg" />
             </MapMarkerContent>
             <MapMarkerPopup closeButton className="min-w-36">
               <p className="font-semibold">{location.name}</p>
-              <p className="text-xs text-muted">{location.desc}</p>
+              <p className="text-xs text-texTer">{location.desc}</p>
             </MapMarkerPopup>
           </MapMarker>
         ))}

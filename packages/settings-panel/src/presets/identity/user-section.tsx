@@ -14,7 +14,7 @@ export function UserSection() {
 
   return (
     <SettingsSection title={trans.title}>
-      <div className="text-sm/4 font-normal text-secondary">
+      <div className="text-sm/4 font-normal text-texSec">
         {trans.description}
       </div>
       <HintButton

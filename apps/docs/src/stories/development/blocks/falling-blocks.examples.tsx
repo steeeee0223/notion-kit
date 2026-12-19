@@ -97,7 +97,7 @@ export function BasicExample() {
     <TooltipProvider>
       <FallingBlocks.Root
         count={DEFAULT_LOGOS.length}
-        className="relative h-105 w-100 overflow-hidden rounded-lg border border-border bg-popover shadow-lg"
+        className="relative h-105 w-100 overflow-hidden rounded-lg border border-borPriTra bg-popBac shadow-lg"
       >
         {DEFAULT_LOGOS.map((block) => (
           <FallingBlocks.Item
@@ -129,7 +129,7 @@ export function DraggableExample() {
     <TooltipProvider>
       <FallingBlocks.Root
         count={DEFAULT_LOGOS.length}
-        className="relative h-105 w-100 overflow-hidden rounded-lg border border-border bg-popover shadow-lg"
+        className="relative h-105 w-100 overflow-hidden rounded-lg border border-borPriTra bg-popBac shadow-lg"
       >
         <DraggableStage />
 

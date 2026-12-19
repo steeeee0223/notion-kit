@@ -32,9 +32,10 @@ function TreeList<T extends TreeItemData>({
                   onToggle={() => tree.expand(node.id)}
                   render={
                     <Button
-                      variant="hint"
+                      variant="ghost"
+                      size="icon-2xs"
                       className={cn(
-                        "relative size-5",
+                        "relative",
                         node.icon && "hidden group-hover/icon:flex",
                       )}
                       aria-label={state.expanded ? "collapse" : "expand"}

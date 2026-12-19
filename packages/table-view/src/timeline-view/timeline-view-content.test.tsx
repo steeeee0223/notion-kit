@@ -140,7 +140,7 @@ it("TimelineSidebar_TitleResize_UpdatesLiveWidthAndActiveStyle", async () => {
     expect(
       timelineRoot.style.getPropertyValue("--timeline-sidebar-width"),
     ).toBe("260px");
-    expect(resizeHandle).toHaveClass("bg-blue/80");
+    expect(resizeHandle).toHaveClass("bg-bluBacAccPri/80");
   });
   fireEvent.mouseUp(document, { clientX: 260 });
 });

@@ -94,7 +94,7 @@ export default function TableViewCalendar() {
 
   return (
     <div className="w-full min-w-0">
-      <p className="mb-3 text-sm text-secondary">
+      <p className="mb-3 text-sm text-texSec">
         Times are in UTC. Choose Week or Day to see timed events. Use Layout in
         the view settings to switch to Timeline or Table, where the unscheduled
         task is also visible. Edit logs show static sample history; new edits do

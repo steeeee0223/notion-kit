@@ -60,13 +60,7 @@ export const UrlForm: React.FC<UrlFormProps> = ({ onUrlSubmit, disabled }) => {
             </FormItem>
           )}
         />
-        <Button
-          type="submit"
-          variant="blue"
-          size="sm"
-          className="h-7"
-          disabled={disabled}
-        >
+        <Button type="submit" variant="solid" size="sm" disabled={disabled}>
           Submit
         </Button>
       </form>

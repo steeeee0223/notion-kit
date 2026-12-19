@@ -5,12 +5,12 @@ import { Icon } from "@notion-kit/icons";
 
 const checkboxVariants = cva(
   [
-    "peer relative flex shrink-0 items-center justify-center border border-border-button shadow-xs transition-colors outline-none hover:bg-default/5",
+    "peer relative flex shrink-0 items-center justify-center border border-borStrTra shadow-xs transition-colors outline-none hover:bg-butHovBac",
     "after:absolute after:-inset-x-3 after:-inset-y-2",
     "focus-visible:shadow-notion",
     "disabled:cursor-not-allowed disabled:opacity-50",
-    "data-checked:border-none data-checked:bg-blue",
-    "data-indeterminate:border-none data-indeterminate:bg-blue",
+    "data-checked:border-none data-checked:bg-bluBacAccPri",
+    "data-indeterminate:border-none data-indeterminate:bg-bluBacAccPri",
   ],
   {
     variants: {

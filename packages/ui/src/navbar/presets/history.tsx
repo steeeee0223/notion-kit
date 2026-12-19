@@ -57,28 +57,29 @@ export function History({ pageId, fetchLogs }: HistoryProps) {
         <div className="absolute top-0 left-0 ml-2.5 flex h-12 items-center">
           <TooltipPreset description="Close panel">
             <Button
-              variant="hint"
+              variant="ghost"
+              aria-label="Close panel"
               onClick={() => setOpen(false)}
-              className="size-6"
+              size="icon-xs"
             >
               <Icon.ArrowChevronDoubleBackward className="size-5 rotate-180 fill-current" />
             </Button>
           </TooltipPreset>
         </div>
-        <div className="relative top-12 flex-1 bg-main">
+        <div className="relative top-12 flex-1 bg-bacPri">
           <Tabs defaultValue="updates" className="relative my-0.5 w-full">
             <TabsList>
               <TabsTrigger value="updates">Updates</TabsTrigger>
             </TabsList>
-            <TabsContent value="updates" className="bg-main pt-3">
+            <TabsContent value="updates" className="bg-bacPri pt-3">
               {isLoading ? (
                 <div className="inset-0 flex items-center justify-center py-4">
-                  <Spinner className="fill-icon" />
+                  <Spinner className="fill-icoTer" />
                 </div>
               ) : (
                 <div className="flex flex-col gap-y-0 overflow-x-auto">
                   {logs.map((log) => (
-                    <div key={log.id} className="p-4 hover:bg-default/5">
+                    <div key={log.id} className="p-4 hover:bg-butHovBac">
                       {log.msg}
                     </div>
                   ))}

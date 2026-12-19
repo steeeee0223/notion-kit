@@ -5,6 +5,7 @@ import type {
 
 import { CellRenderer, DefaultIcon } from "@/common";
 import { BulkEditorPopover } from "@/common/bulk-edit/bulk-editor";
+import { textEditorPopover } from "@/common/editor-styles";
 
 import type { TableUiPlugin } from "../registry";
 import {
@@ -42,8 +43,8 @@ export function number(): TableUiPlugin<NumberPlugin> {
             <div
               className={
                 props.wrapped
-                  ? "flex flex-wrap justify-end gap-x-2 gap-y-1.5 text-muted"
-                  : "flex flex-nowrap justify-end gap-x-2 gap-y-1.5 text-muted"
+                  ? "flex flex-wrap justify-end gap-x-2 gap-y-1.5 text-texTer"
+                  : "flex flex-nowrap justify-end gap-x-2 gap-y-1.5 text-texTer"
               }
             >
               Empty
@@ -52,13 +53,7 @@ export function number(): TableUiPlugin<NumberPlugin> {
         }
         hideWhenEmpty={props.surface === "list" || props.surface === "board"}
         isEmpty={props.data === null}
-        popover={{
-          align: "start",
-          side: "bottom",
-          sideOffset: (rect) => -rect.height,
-          className:
-            "max-h-[773px] min-h-[38px] w-60 overflow-visible backdrop-filter-none",
-        }}
+        popover={textEditorPopover}
         renderEditor={(close) => (
           <NumberCellEditor
             data={props.data}
@@ -84,7 +79,7 @@ export function number(): TableUiPlugin<NumberPlugin> {
     meta: {
       name: "Number",
       desc: "Accepts numbers. These can also be formatted as currency or progress bars. Useful for tracking counts, prices and completion.",
-      icon: <DefaultIcon type="number" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="number" className="fill-icoPri" />,
     },
     default: { name: "Number", icon: <DefaultIcon type="number" /> },
     renderCell: createCellRenderer(renderCell),

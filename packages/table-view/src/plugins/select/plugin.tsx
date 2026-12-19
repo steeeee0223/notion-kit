@@ -8,6 +8,7 @@ import {
 
 import { CellRenderer, DefaultIcon } from "@/common";
 import { BulkEditorPopover } from "@/common/bulk-edit/bulk-editor";
+import { selectEditorPopover } from "@/common/editor-styles";
 
 import type { TableUiPlugin } from "../registry";
 import {
@@ -39,8 +40,8 @@ export function select(): TableUiPlugin<SelectPlugin> {
             <div
               className={
                 props.wrapped
-                  ? "flex flex-wrap gap-x-2 gap-y-1.5 text-muted"
-                  : "flex flex-nowrap gap-x-2 gap-y-1.5 text-muted"
+                  ? "flex flex-wrap gap-x-2 gap-y-1.5 text-texTer"
+                  : "flex flex-nowrap gap-x-2 gap-y-1.5 text-texTer"
               }
             >
               Empty
@@ -50,13 +51,7 @@ export function select(): TableUiPlugin<SelectPlugin> {
       }
       hideWhenEmpty={props.surface === "list" || props.surface === "board"}
       isEmpty={!data}
-      popover={{
-        align: "start",
-        side: "bottom",
-        sideOffset: (rect) => -rect.height,
-        className:
-          "max-h-[773px] min-h-[34px] w-75 overflow-visible backdrop-filter-none",
-      }}
+      popover={selectEditorPopover}
       renderEditor={(close) => (
         <SelectCellEditor
           {...props}
@@ -86,7 +81,7 @@ export function select(): TableUiPlugin<SelectPlugin> {
     meta: {
       name: "Select",
       desc: "Use a select property to choose one option from a predefined list. Great for categorization.",
-      icon: <DefaultIcon type="select" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="select" className="fill-icoPri" />,
     },
     default: { name: "Select", icon: <DefaultIcon type="select" /> },
     renderCell: createCellRenderer(renderCell),
@@ -136,8 +131,8 @@ export function multiSelect(): TableUiPlugin<MultiSelectPlugin> {
             <div
               className={
                 props.wrapped
-                  ? "flex flex-wrap gap-x-2 gap-y-1.5 text-muted"
-                  : "flex flex-nowrap gap-x-2 gap-y-1.5 text-muted"
+                  ? "flex flex-wrap gap-x-2 gap-y-1.5 text-texTer"
+                  : "flex flex-nowrap gap-x-2 gap-y-1.5 text-texTer"
               }
             >
               Empty
@@ -147,13 +142,7 @@ export function multiSelect(): TableUiPlugin<MultiSelectPlugin> {
       }
       hideWhenEmpty={props.surface === "list" || props.surface === "board"}
       isEmpty={props.data.length === 0}
-      popover={{
-        align: "start",
-        side: "bottom",
-        sideOffset: (rect) => -rect.height,
-        className:
-          "max-h-[773px] min-h-[34px] w-75 overflow-visible backdrop-filter-none",
-      }}
+      popover={selectEditorPopover}
       renderEditor={(close) => (
         <SelectCellEditor
           multi
@@ -176,7 +165,7 @@ export function multiSelect(): TableUiPlugin<MultiSelectPlugin> {
     meta: {
       name: "Multi-Select",
       desc: "Use a multi-select property to choose multiple options from a predefined list. Useful for tagging or categorization.",
-      icon: <DefaultIcon type="multi-select" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="multi-select" className="fill-icoPri" />,
     },
     default: {
       name: "Multi-Select",

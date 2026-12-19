@@ -106,8 +106,8 @@ export function TrashBox({
                           <MenuItemAction className="flex items-center gap-1">
                             <TooltipPreset description="Restore">
                               <Button
-                                variant="hint"
-                                className="size-5"
+                                variant="ghost"
+                                size="icon-2xs"
                                 aria-label="Restore"
                                 onClick={(e) => handleRestore(e, page.id)}
                               >
@@ -119,8 +119,8 @@ export function TrashBox({
                                 <DialogTrigger
                                   render={
                                     <Button
-                                      variant="hint"
-                                      className="size-5"
+                                      variant="ghost"
+                                      size="icon-2xs"
                                       aria-label="Delete from Trash"
                                       onClick={(e) => e.stopPropagation()}
                                     >
@@ -145,21 +145,26 @@ export function TrashBox({
               </AutocompleteList>
             </AutocompleteContent>
           </Autocomplete>
-          <footer className="sticky bottom-0 z-10 mt-0.5 shrink-0 border-t bg-blue/5 px-2 py-1.5 shadow-sm">
-            <div className="flex items-center justify-between text-xs text-secondary">
+          <footer className="sticky bottom-0 z-10 mt-0.5 shrink-0 border-t bg-bluBacAccPri/5 px-2 py-1.5 shadow-sm">
+            <div className="flex items-center justify-between text-xs text-texSec">
               <span>
                 Pages in Trash for over 30 days will be automatically deleted
               </span>
-              <a
-                href="https://www.notion.so/help/duplicate-delete-and-restore-content"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-0.5 no-underline select-none"
-              >
-                <Button variant="hint" className="size-5" aria-label="Help">
-                  <Icon.QuestionMarkCircled className="size-3.5 shrink-0 fill-secondary" />
-                </Button>
-              </a>
+              <Button
+                render={
+                  <a
+                    href="https://www.notion.so/help/duplicate-delete-and-restore-content"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon.QuestionMarkCircled className="size-3.5 shrink-0 fill-icoSec" />
+                  </a>
+                }
+                variant="ghost"
+                size="icon-2xs"
+                className="ml-0.5"
+                aria-label="Help"
+              />
             </div>
           </footer>
         </PopoverContent>

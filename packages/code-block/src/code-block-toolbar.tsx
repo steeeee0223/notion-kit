@@ -3,6 +3,7 @@ import { useCopyToClipboard } from "@notion-kit/hooks";
 import { Icon } from "@notion-kit/icons";
 import {
   Button,
+  ButtonGroup,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -25,20 +26,20 @@ export function CodeBlockToolbar() {
       <div
         data-slot="code-block-toolbar"
         className={cn(
-          "absolute inset-e-1.5 top-1.5 z-10 flex h-6 items-center justify-end rounded-sm bg-popover",
+          "absolute inset-e-1.5 top-1.5 z-10 flex h-6 items-center justify-end rounded-sm bg-popBac",
           "opacity-0 transition-opacity group-hover/code-block:opacity-100 focus-within:opacity-100",
         )}
       >
-        <div className="flex items-center justify-center text-primary">
+        <ButtonGroup aria-label="Code actions">
           <TooltipPreset side="top" description="Copy">
             <Button
               tabIndex={0}
               variant={null}
+              size="icon-xs"
               aria-label="Copy"
-              className="size-6 shrink-0 rounded-r-none"
               onClick={() => copy(state.code)}
             >
-              <Icon.Duplicate className="size-4 fill-secondary" />
+              <Icon.Duplicate className="size-4 fill-icoSec" />
             </Button>
           </TooltipPreset>
           {!readonly && (
@@ -46,11 +47,11 @@ export function CodeBlockToolbar() {
               <Button
                 tabIndex={0}
                 variant={null}
+                size="icon-xs"
                 aria-label="Caption"
-                className="size-6 shrink-0 rounded-none"
                 onClick={() => store.enableCaption()}
               >
-                <Icon.Caption className="size-4 fill-secondary" />
+                <Icon.Caption className="size-4 fill-icoSec" />
               </Button>
             </TooltipPreset>
           )}
@@ -61,10 +62,10 @@ export function CodeBlockToolbar() {
                   <Button
                     tabIndex={0}
                     variant={null}
+                    size="icon-xs"
                     aria-label="More"
-                    className="size-6 shrink-0 rounded-s-none"
                   >
-                    <Icon.EllipsisSmall className="size-4 fill-secondary" />
+                    <Icon.EllipsisSmall className="size-4 fill-icoSec" />
                   </Button>
                 }
               />
@@ -73,7 +74,7 @@ export function CodeBlockToolbar() {
               <CodeBlockActions />
             </PopoverContent>
           </Popover>
-        </div>
+        </ButtonGroup>
       </div>
     </TooltipProvider>
   );

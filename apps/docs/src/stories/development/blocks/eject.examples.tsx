@@ -62,7 +62,7 @@ const EjectFormTemplate = () => {
     <Eject
       id="form"
       ref={dialogRef}
-      className="relative flex w-full flex-col gap-6 rounded-lg border bg-modal p-8 shadow-xl"
+      className="relative flex w-full flex-col gap-6 rounded-lg border bg-bacEle p-8 shadow-xl"
     >
       <div className="text-2xl font-semibold">Subscribe to Newsletter</div>
 
@@ -100,7 +100,7 @@ const EjectFormTemplate = () => {
           <Eject ref={buttonRef} id="button" mode="disappear">
             <Button
               type="submit"
-              variant="blue"
+              variant="solid"
               size="sm"
               disabled={formState !== "initial"}
             >
@@ -128,7 +128,12 @@ export function DisappearModeExample() {
   const ref = React.useRef<EjectRef>(null);
   return (
     <Eject ref={ref} mode="disappear">
-      <Button size="md" variant="red" onClick={() => ref.current?.eject()}>
+      <Button
+        size="md"
+        variant="soft"
+        color="red"
+        onClick={() => ref.current?.eject()}
+      >
         Click to Eject (Disappear)
       </Button>
     </Eject>
@@ -155,7 +160,7 @@ export function KeyboardShortcutExample(overrides: KeyboardShortcutProps) {
     mode: "respawn",
     shortcut: "mod+e",
     children: (
-      <div className="flex h-32 w-64 cursor-pointer items-center justify-center rounded-lg bg-input">
+      <div className="flex h-32 w-64 cursor-pointer items-center justify-center rounded-lg bg-bacSecTra">
         Press ⌘/Ctrl + E to Eject
       </div>
     ),
@@ -170,7 +175,7 @@ export function ContextMenuTriggerExample() {
     <Eject ref={ref} mode="respawn">
       <Button
         size="md"
-        variant="hint"
+        variant="ghost"
         onContextMenu={(e) => {
           e.preventDefault();
           void ref.current?.eject();
@@ -195,12 +200,12 @@ export function PlaygroundExample() {
 
   return (
     <div className="flex flex-col items-center gap-12 p-8">
-      <div className="flex w-80 flex-col gap-6 rounded-lg bg-input p-6 shadow-lg">
-        <h3 className="font-semibold text-primary">Physics Controls</h3>
+      <div className="flex w-80 flex-col gap-6 rounded-lg bg-bacSecTra p-6 shadow-lg">
+        <h3 className="font-semibold text-texPri">Physics Controls</h3>
 
         {controls.map(({ key, label, min, max, step }) => (
           <div key={key} className="flex flex-col gap-2">
-            <label className="flex justify-between text-sm text-secondary">
+            <label className="flex justify-between text-sm text-texSec">
               <span>{label}</span>
               <span className="font-mono">{config[key]}</span>
             </label>
@@ -220,7 +225,8 @@ export function PlaygroundExample() {
 
       <Eject ref={ejectRef} mode="respawn" config={config}>
         <Button
-          variant="red"
+          variant="soft"
+          color="red"
           size="md"
           onClick={() => ejectRef.current?.eject()}
         >

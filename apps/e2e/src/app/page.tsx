@@ -4,11 +4,11 @@ import { Button } from "@notion-kit/ui/primitives";
 
 export default function TestPage() {
   return (
-    <div className="min-h-screen bg-main p-8">
+    <div className="min-h-screen bg-bacPri p-8">
       <div className="mx-auto max-w-4xl space-y-8">
         <section>
           <h1 className="mb-4 text-3xl font-bold">Package Render Tests</h1>
-          <p className="mb-6 text-muted">
+          <p className="mb-6 text-texTer">
             Testing all @notion-kit packages to ensure no render errors with
             built packages
           </p>
@@ -20,13 +20,13 @@ export default function TestPage() {
           </h2>
           <div className="flex gap-2">
             <Button size="sm">Default</Button>
-            <Button size="sm" variant="blue">
+            <Button size="sm" variant="solid">
               Blue
             </Button>
-            <Button size="sm" variant="red-fill">
+            <Button size="sm" variant="solid" color="red">
               Red Filled
             </Button>
-            <Button size="sm" variant="red">
+            <Button size="sm" variant="soft" color="red">
               Red
             </Button>
           </div>

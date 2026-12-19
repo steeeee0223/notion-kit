@@ -76,7 +76,7 @@ export function TimelineTrackRow({ row, propertyId }: TimelineTrackRowProps) {
           <div
             data-slot="timeline-track-row"
             data-row-id={row.id}
-            className={cn(rowSelection[row.id] && "bg-blue/10")}
+            className={cn(rowSelection[row.id] && "bg-bluBacAccPri/10")}
           >
             {feature ? (
               <TimelineRow.Root

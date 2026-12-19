@@ -49,7 +49,7 @@ export function FilterGroupEditor({
       data-testid={testId}
       className={cn(
         "grid grid-cols-[4rem_minmax(0,1fr)_auto] items-start gap-2 p-2",
-        depth > 1 && "ml-2 rounded-md bg-default/5",
+        depth > 1 && "ml-2 rounded-md bg-bacSecTra",
         className,
       )}
     >
@@ -104,11 +104,11 @@ function FilterLogicLabel({
   const { table } = useTableViewCtx();
   const { logic } = group;
   if (index === 0) {
-    return <span className="text-secondary">Where</span>;
+    return <span className="text-texSec">Where</span>;
   }
   if (index > 1) {
     return (
-      <span className="text-primary">
+      <span className="text-texPri">
         {LOGIC_ITEMS.find((item) => item.value === logic)?.label}
       </span>
     );
@@ -128,7 +128,7 @@ function FilterLogicLabel({
     >
       <SelectTrigger
         aria-label="Filter logic select"
-        className="border border-border"
+        className="border border-borPriTra"
       >
         <SelectValue />
       </SelectTrigger>
@@ -211,7 +211,7 @@ function FilterRuleEditor({
       >
         <SelectTrigger
           aria-label="Operator select"
-          className="w-fit border border-border"
+          className="w-fit border border-borPriTra"
         >
           <SelectValue />
         </SelectTrigger>
@@ -263,11 +263,12 @@ function NodeActions({
       <DropdownMenuTrigger
         render={
           <Button
-            variant="hint"
+            variant="ghost"
+            size="icon-sm"
             aria-label="Actions"
-            className={cn("size-7", className)}
+            className={className}
           >
-            <Icon.Dots className="size-4 fill-icon" />
+            <Icon.Dots className="size-4 fill-icoTer" />
           </Button>
         }
       />

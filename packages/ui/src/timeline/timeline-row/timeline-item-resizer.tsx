@@ -51,7 +51,7 @@ export function TimelineRowResize({
     >
       <div
         className={cn(
-          "absolute inset-y-1.5 w-1 rounded-sm bg-primary",
+          "absolute inset-y-1.5 w-1 rounded-sm bg-bacAccPri",
           direction === "start" ? "inset-s-1" : "inset-s-0",
         )}
       />

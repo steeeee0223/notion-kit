@@ -4,9 +4,10 @@ import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomple
 import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
-import { Button } from "./button";
+import { CloseButton } from "./button";
 import { popup, positioner } from "./design";
 import * as _Icon from "./icons";
+import { inputFieldClassName } from "./input-styles";
 import { MenuGroup, MenuItem, MenuLabel } from "./menu";
 import { Separator } from "./separator";
 import { inputVariants } from "./variants";
@@ -76,16 +77,16 @@ function AutocompleteInput({
         </div>
         <AutocompletePrimitive.Input
           data-slot="autocomplete-input"
-          className="block h-full resize-none border-none outline-hidden file:bg-inherit file:font-medium placeholder:text-default/45 disabled:cursor-not-allowed disabled:opacity-50"
+          className={inputFieldClassName}
           {...props}
         />
         <AutocompletePrimitive.Clear
           data-slot="autocomplete-clear"
           aria-label="Clear input"
           render={
-            <Button type="button" variant="close" size="circle">
+            <CloseButton>
               <_Icon.Clear />
-            </Button>
+            </CloseButton>
           }
         />
       </div>
@@ -102,12 +103,14 @@ function AutocompleteTrigger({
     <AutocompletePrimitive.Trigger
       data-slot="autocomplete-trigger"
       className={cn(
-        "inline-flex items-center justify-center text-muted outline-none",
+        "inline-flex items-center justify-center text-texTer outline-none",
         className,
       )}
       {...props}
     >
-      {children ?? <Icon.Chevron side="down" className="size-3.5 fill-icon" />}
+      {children ?? (
+        <Icon.Chevron side="down" className="size-3.5 fill-icoTer" />
+      )}
     </AutocompletePrimitive.Trigger>
   );
 }
@@ -300,7 +303,7 @@ function AutocompleteEmpty({
     <AutocompletePrimitive.Empty
       data-slot="autocomplete-empty"
       className={cn(
-        "flex min-h-7 items-center p-2 text-sm/tight text-secondary select-none empty:hidden",
+        "flex min-h-7 items-center p-2 text-sm/tight text-texSec select-none empty:hidden",
         className,
       )}
       {...props}
@@ -315,7 +318,7 @@ function AutocompleteStatus({
   return (
     <AutocompletePrimitive.Status
       data-slot="autocomplete-status"
-      className={cn("px-3 py-1 text-xs text-muted", className)}
+      className={cn("px-3 py-1 text-xs text-texTer", className)}
       {...props}
     />
   );

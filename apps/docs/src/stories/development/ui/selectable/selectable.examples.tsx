@@ -11,15 +11,15 @@ export function BasicExample() {
   return (
     <Selectable
       {...args}
-      className="min-h-125 min-w-200 rounded-lg bg-popover p-6 shadow-sm"
+      className="min-h-125 min-w-200 rounded-lg bg-popBac p-6 shadow-sm"
     >
-      <Selectable.Overlay className="rounded-sm border-2 border-blue bg-blue/10" />
+      <Selectable.Overlay className="rounded-sm border-2 border-bluBorAccPri bg-bluBacAccPri/10" />
       <Selectable.Group className="grid grid-cols-5 gap-4">
         {items.map((item) => (
           <Selectable.Item
             key={item.id}
             id={item.id}
-            className="rounded-lg bg-default/10 p-4 text-sm font-medium transition-[background] data-[selected=true]:bg-blue/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-blue/15"
+            className="rounded-lg bg-bacTerTra p-4 text-sm font-medium transition-[background] data-[selected=true]:bg-bluBacAccPri/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-bluBacAccPri/15"
           >
             {item.label}
           </Selectable.Item>
@@ -40,15 +40,15 @@ export function SelectContainExample(overrides: SelectContainProps) {
   return (
     <Selectable
       {...args}
-      className="min-h-125 min-w-200 rounded-lg bg-popover p-6 shadow-sm"
+      className="min-h-125 min-w-200 rounded-lg bg-popBac p-6 shadow-sm"
     >
-      <Selectable.Overlay className="rounded-sm border-2 border-blue bg-blue/10" />
+      <Selectable.Overlay className="rounded-sm border-2 border-bluBorAccPri bg-bluBacAccPri/10" />
       <Selectable.Group className="grid grid-cols-5 gap-4">
         {items.map((item) => (
           <Selectable.Item
             key={item.id}
             id={item.id}
-            className="rounded-lg bg-default/10 p-4 text-sm font-medium transition-[background] data-[selected=true]:bg-blue/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-blue/15"
+            className="rounded-lg bg-bacTerTra p-4 text-sm font-medium transition-[background] data-[selected=true]:bg-bluBacAccPri/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-bluBacAccPri/15"
           >
             {item.label}
           </Selectable.Item>
@@ -69,15 +69,15 @@ export function MultiSelectExample(overrides: MultiSelectProps) {
   return (
     <Selectable
       {...args}
-      className="min-h-125 min-w-200 rounded-lg bg-popover p-6 shadow-sm"
+      className="min-h-125 min-w-200 rounded-lg bg-popBac p-6 shadow-sm"
     >
-      <Selectable.Overlay className="rounded-sm border-2 border-blue bg-blue/10" />
+      <Selectable.Overlay className="rounded-sm border-2 border-bluBorAccPri bg-bluBacAccPri/10" />
       <Selectable.Group className="grid grid-cols-5 gap-4">
         {items.map((item) => (
           <Selectable.Item
             key={item.id}
             id={item.id}
-            className="rounded-lg bg-default/10 p-4 text-sm font-medium transition-[background] data-[selected=true]:bg-blue/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-blue/15"
+            className="rounded-lg bg-bacTerTra p-4 text-sm font-medium transition-[background] data-[selected=true]:bg-bluBacAccPri/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-bluBacAccPri/15"
           >
             {item.label}
           </Selectable.Item>
@@ -93,14 +93,14 @@ export function NoOverlayExample() {
   return (
     <Selectable
       {...args}
-      className="min-h-125 min-w-200 rounded-lg bg-popover p-6 shadow-sm"
+      className="min-h-125 min-w-200 rounded-lg bg-popBac p-6 shadow-sm"
     >
       <Selectable.Group className="grid grid-cols-5 gap-4">
         {items.map((item) => (
           <Selectable.Item
             key={item.id}
             id={item.id}
-            className="rounded-lg bg-default/10 p-4 text-sm font-medium transition-[background] data-[selected=true]:bg-blue/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-blue/15"
+            className="rounded-lg bg-bacTerTra p-4 text-sm font-medium transition-[background] data-[selected=true]:bg-bluBacAccPri/30 data-[selected=true]:shadow-notion data-[selecting=true]:bg-bluBacAccPri/15"
           >
             {item.label}
           </Selectable.Item>

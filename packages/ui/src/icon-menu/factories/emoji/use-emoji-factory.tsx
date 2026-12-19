@@ -118,7 +118,7 @@ export function useEmojiFactory(
       if (!emoji) return null;
       return (
         <span
-          className="relative text-primary"
+          className="relative text-texPri"
           style={{
             fontFamily:
               '"Apple Color Emoji", "Segoe UI Emoji", NotoColorEmoji, "Noto Color Emoji", "Segoe UI Symbol", "Android Emoji", EmojiSymbols',

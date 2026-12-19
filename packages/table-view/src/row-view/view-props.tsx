@@ -39,7 +39,7 @@ export function ViewProps({ rowId }: ViewPropsProps) {
               <div
                 role="cell"
                 id={colId}
-                className="flex h-[34px] w-40 max-w-40 min-w-0 shrink-0 items-center text-secondary"
+                className="flex h-[34px] w-40 max-w-40 min-w-0 shrink-0 items-center text-texSec"
               >
                 <DropdownMenu>
                   <TooltipPreset
@@ -62,8 +62,9 @@ export function ViewProps({ rowId }: ViewPropsProps) {
                       disabled={locked}
                       render={
                         <Button
-                          variant="cell"
-                          className="size-full max-w-full rounded-sm px-1.5"
+                          variant={null}
+                          size={null}
+                          className="flex size-full max-w-full justify-normal rounded-sm px-1.5"
                         >
                           {info.icon ? (
                             <IconBlock
@@ -73,7 +74,7 @@ export function ViewProps({ rowId }: ViewPropsProps) {
                           ) : (
                             <DefaultIcon
                               type={info.type}
-                              className="fill-default/45"
+                              className="fill-icoTer"
                             />
                           )}
                           <div className="truncate">{info.name}</div>

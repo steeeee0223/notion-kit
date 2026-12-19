@@ -9,7 +9,7 @@ function Navbar({ className, ...props }: React.ComponentProps<"nav">) {
     <TooltipProvider>
       <nav
         className={cn(
-          "flex h-12 w-full items-center gap-x-4 bg-main px-3 py-2",
+          "flex h-12 w-full items-center gap-x-4 bg-bacPri px-3 py-2",
           className,
         )}
         {...props}
@@ -27,8 +27,9 @@ function NavbarItem({ hint, className, ...props }: NavbarItemProps) {
     <TooltipPreset description={hint}>
       <Button
         variant={null}
+        size={null}
         aria-label={hint}
-        className={cn("h-7 px-2 text-primary", className)}
+        className={cn("h-7 px-2 text-texPri", className)}
         {...props}
       />
     </TooltipPreset>

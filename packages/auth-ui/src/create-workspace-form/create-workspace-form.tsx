@@ -30,7 +30,7 @@ export function CreateWorkspaceForm({ ...props }: CreateWorkspaceFormProps) {
   return (
     <div className="flex flex-col items-center gap-20">
       <div className="relative flex max-w-130 flex-col text-center">
-        <div className="text-[22px] font-semibold text-primary">
+        <div className="text-[22px] font-semibold text-texPri">
           Give your workspace a name
         </div>
       </div>
@@ -81,7 +81,7 @@ export function CreateWorkspaceForm({ ...props }: CreateWorkspaceFormProps) {
           />
           <Button
             type="submit"
-            variant="blue"
+            variant="solid"
             size="md"
             className="w-full"
             disabled={form.formState.isSubmitting || !form.formState.isValid}

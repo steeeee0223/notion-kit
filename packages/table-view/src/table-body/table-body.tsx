@@ -95,7 +95,7 @@ function DndTableBodyContent({
             {/* <div className="left-8">
             <div className="absolute left-[210px]">
               <div className="pointer-events-auto absolute left-0 top-[26px] h-[15px] w-[10px] cursor-ns-resize" />
-              <div className="absolute left-0 top-7 size-[9px] transform cursor-ns-resize rounded-full border-2 border-blue/60 bg-main duration-200" />
+              <div className="absolute left-0 top-7 size-[9px] transform cursor-ns-resize rounded-full border-2 border-bluBorAccPri/60 bg-bacPri duration-200" />
             </div>
           </div> */}
           </div>
@@ -122,12 +122,13 @@ function DndTableBodyContent({
         <Button
           id="notion-table-view-add-row"
           tabIndex={0}
-          variant="cell"
-          className="h-[33px] w-full bg-main pl-2 leading-5"
+          variant={null}
+          size={null}
+          className="flex h-[33px] w-full justify-normal rounded-none bg-bacPri pl-2 leading-5"
           onClick={() => table.addRow()}
         >
-          <span className="sticky inset-s-(--table-view-row-action-gutter) inline-flex items-center text-sm text-muted opacity-100 transition-opacity duration-200">
-            <Icon.Plus className="mr-[7px] ml-px size-3.5 fill-default/35" />
+          <span className="sticky inset-s-(--table-view-row-action-gutter) inline-flex items-center text-sm text-texTer opacity-100 transition-opacity duration-200">
+            <Icon.Plus className="mr-[7px] ml-px size-3.5 fill-icoPri/35" />
             New page
           </span>
         </Button>
