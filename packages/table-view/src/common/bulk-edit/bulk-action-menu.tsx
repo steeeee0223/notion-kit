@@ -34,8 +34,7 @@ export function BulkActionMenu({ rowIds }: BulkActionMenuProps) {
     <>
       <Button
         aria-label={`Delete ${rowLabel}`}
-        variant="ghost"
-        className="h-full shrink-0 rounded-none border-r"
+        size="icon-md"
         onClick={() => setShowDeleteConfirm(true)}
       >
         <Icon.Trash className="fill-redIcoAccPri" />
@@ -43,11 +42,7 @@ export function BulkActionMenu({ rowIds }: BulkActionMenuProps) {
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button
-              aria-label="More bulk actions"
-              variant="ghost:primary"
-              className="h-full shrink-0 rounded-none"
-            >
+            <Button aria-label="More bulk actions" size="icon-md">
               <Icon.Dots />
             </Button>
           }

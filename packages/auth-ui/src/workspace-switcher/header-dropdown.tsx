@@ -22,9 +22,8 @@ export function HeaderDropdown({
       <DropdownMenuTrigger
         render={
           <Button
-            variant={null}
-            size="icon-2xs"
-            className="relative flex text-texSec"
+            variant="ghost:tertiary"
+            size="icon-xs"
             aria-label="More actions"
           >
             <Icon.Dots className="size-3" />

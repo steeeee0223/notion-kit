@@ -26,7 +26,7 @@ export function CodeBlockLang({ className }: CodeBlockLangProps) {
     <div
       data-slot="code-block-lang"
       className={cn(
-        "absolute inset-s-2 top-2 z-10 flex items-center justify-end text-texSec",
+        "absolute inset-s-2 top-2 z-10",
         !readonly &&
           "opacity-0 transition-opacity group-hover/code-block:opacity-100 has-data-[state=open]:opacity-100",
         className,
@@ -40,11 +40,7 @@ export function CodeBlockLang({ className }: CodeBlockLangProps) {
         <Popover>
           <PopoverTrigger
             render={
-              <Button
-                variant={null}
-                size={null}
-                className="h-5 min-w-0 shrink-0 px-1.5 text-xs/tight text-texSec"
-              >
+              <Button variant="ghost" size="xs" className="h-5 text-xs/tight">
                 {langLabel}
                 <Icon.Chevron side="down" className="size-2.5 fill-icoTer" />
               </Button>

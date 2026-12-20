@@ -8,6 +8,7 @@ import { IconBlock } from "@notion-kit/ui/icon-block";
 import { Kanban } from "@notion-kit/ui/kanban";
 import {
   Button,
+  ButtonGroup,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuFilter,
@@ -16,7 +17,6 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-  Separator,
   TooltipPreset,
 } from "@notion-kit/ui/primitives";
 
@@ -83,16 +83,17 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
         >
           {/* Card actions */}
           <div className="relative z-10">
-            <div className="pointer-events-auto absolute inset-e-0 z-20 flex h-6 rounded-sm border border-borPriTra text-xs whitespace-nowrap text-texSec opacity-0 shadow-sm transition-opacity group-hover/card:opacity-100 has-aria-expanded:opacity-100">
+            <ButtonGroup
+              aria-label="Card actions"
+              className="pointer-events-auto absolute inset-e-0 z-20 bg-bacPri opacity-0 shadow-sm transition-opacity group-hover/card:opacity-100 has-aria-expanded:opacity-100"
+            >
               {/* Title Edit Popover */}
               <Popover>
                 <TooltipPreset description="Edit" side="top">
                   <PopoverTrigger
                     render={
                       <Button
-                        variant={null}
-                        size={null}
-                        className="flex rounded-none px-1.5 py-1 text-texSec"
+                        size="icon-md"
                         aria-label="Edit"
                         onClick={(e) => e.stopPropagation()}
                       >
@@ -114,7 +115,6 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
                   />
                 </PopoverContent>
               </Popover>
-              <Separator orientation="vertical" />
               {/* Row action menu */}
               <DropdownMenuFilter>
                 <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
@@ -125,9 +125,7 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
                     <DropdownMenuTrigger
                       render={
                         <Button
-                          variant={null}
-                          size={null}
-                          className="flex rounded-none px-1.5 py-1 text-texSec"
+                          size="icon-md"
                           aria-label="Actions"
                           ref={actionTriggerRef}
                           onClick={(e) => e.stopPropagation()}
@@ -150,7 +148,7 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
                   </DropdownMenuContent>
                 </DropdownMenu>
               </DropdownMenuFilter>
-            </div>
+            </ButtonGroup>
           </div>
           <Kanban.ItemHandle className="float-start h-6 w-4 opacity-0 group-hover/card:opacity-100 focus:opacity-100" />
           <BoardCardTitle row={row} />

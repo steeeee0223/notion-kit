@@ -9,8 +9,8 @@ function ButtonGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="button-group"
       className={cn(
         "inline-flex w-fit items-stretch rounded-sm has-[>[data-variant=ghost]]:bg-popBac",
-        "*:data-[slot=button]:shrink-0 [&>[data-slot=button]:focus-visible]:relative [&>[data-slot=button]:focus-visible]:z-10",
-        "[&>[data-slot=button]:not(:first-child)]:rounded-s-none [&>[data-slot=button]:not(:last-child)]:rounded-e-none",
+        "[&>button]:shrink-0 [&>button:focus-visible]:relative [&>button:focus-visible]:z-10",
+        "[&>button:not(:first-child)]:rounded-s-none [&>button:not(:last-child)]:rounded-e-none",
         "[&>.border+.border]:-ms-px",
         className,
       )}

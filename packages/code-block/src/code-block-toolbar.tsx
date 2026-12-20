@@ -23,59 +23,51 @@ export function CodeBlockToolbar() {
 
   return (
     <TooltipProvider>
-      <div
+      <ButtonGroup
+        aria-label="Code actions"
         data-slot="code-block-toolbar"
         className={cn(
-          "absolute inset-e-1.5 top-1.5 z-10 flex h-6 items-center justify-end rounded-sm bg-popBac",
+          "absolute inset-e-1.5 top-1.5 z-10",
           "opacity-0 transition-opacity group-hover/code-block:opacity-100 focus-within:opacity-100",
         )}
       >
-        <ButtonGroup aria-label="Code actions">
-          <TooltipPreset side="top" description="Copy">
+        <TooltipPreset side="top" description="Copy">
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Copy"
+            onClick={() => copy(state.code)}
+          >
+            <Icon.Duplicate />
+          </Button>
+        </TooltipPreset>
+        {!readonly && (
+          <TooltipPreset side="top" description="Caption">
             <Button
-              tabIndex={0}
-              variant={null}
+              variant="ghost"
               size="icon-xs"
-              aria-label="Copy"
-              onClick={() => copy(state.code)}
+              aria-label="Caption"
+              onClick={() => store.enableCaption()}
             >
-              <Icon.Duplicate className="fill-icoSec" />
+              <Icon.Caption />
             </Button>
           </TooltipPreset>
-          {!readonly && (
-            <TooltipPreset side="top" description="Caption">
-              <Button
-                tabIndex={0}
-                variant={null}
-                size="icon-xs"
-                aria-label="Caption"
-                onClick={() => store.enableCaption()}
-              >
-                <Icon.Caption className="fill-icoSec" />
-              </Button>
-            </TooltipPreset>
-          )}
-          <Popover>
-            <TooltipPreset side="top" description="More">
-              <PopoverTrigger
-                render={
-                  <Button
-                    tabIndex={0}
-                    variant={null}
-                    size="icon-xs"
-                    aria-label="More"
-                  >
-                    <Icon.EllipsisSmall className="fill-icoSec" />
-                  </Button>
-                }
-              />
-            </TooltipPreset>
-            <PopoverContent className="w-65">
-              <CodeBlockActions />
-            </PopoverContent>
-          </Popover>
-        </ButtonGroup>
-      </div>
+        )}
+        <Popover>
+          <TooltipPreset side="top" description="More">
+            <PopoverTrigger
+              render={
+                <Button variant="ghost" size="icon-xs" aria-label="More">
+                  <Icon.EllipsisSmall />
+                </Button>
+              }
+            />
+          </TooltipPreset>
+          <PopoverContent className="w-65">
+            <CodeBlockActions />
+          </PopoverContent>
+        </Popover>
+      </ButtonGroup>
     </TooltipProvider>
   );
 }
