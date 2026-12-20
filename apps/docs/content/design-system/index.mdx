@@ -1,0 +1,25 @@
+---
+title: Typography
+description: Compare the six text styles used for page titles, headings, labels and supporting text.
+---
+
+import { TypeScale } from "@/components/design-system/typography";
+
+## Type scale
+
+<TypeScale />
+
+## Usage
+
+Use `typography()` to apply a text style. Choose the HTML element independently so headings follow the structure of the page.
+
+```tsx
+import { typography } from "@notion-kit/ui/primitives";
+
+<section>
+  <h2 className={typography("h2")}>Workspace settings</h2>
+  <p className={typography("body")}>Manage members and permissions.</p>
+</section>;
+```
+
+Pair text styles with [color tokens](/design-system/color-palette) to distinguish primary and supporting content.

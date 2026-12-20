@@ -7,6 +7,10 @@ const schema = pageSchema.extend({
   links: z.array(z.object({ label: z.string(), href: z.string() })).optional(),
 });
 const docs = defineDocs({ dir: "content/docs", docs: { async: true, schema } });
+const designSystem = defineDocs({
+  dir: "content/design-system",
+  docs: { async: true, schema },
+});
 const registry = defineDocs({
   dir: "content/registry",
   docs: { async: true, schema },
@@ -18,6 +22,10 @@ const development = defineDocs({
 
 export const sources = {
   docs: loader({ baseUrl: "/docs", source: docs.toFumadocsSource() }),
+  "design-system": loader({
+    baseUrl: "/design-system",
+    source: designSystem.toFumadocsSource(),
+  }),
   registry: loader({
     baseUrl: "/registry",
     source: registry.toFumadocsSource(),
@@ -34,6 +42,12 @@ export const sections = [
     title: "Docs",
     description: "Component documentation",
     url: "/docs",
+  },
+  {
+    key: "design-system",
+    title: "Design system",
+    description: "Typography, colors and buttons",
+    url: "/design-system",
   },
   {
     key: "registry",
@@ -60,9 +74,9 @@ export const pageTree = {
 };
 
 export function resolvePage(pathname: string) {
-  const [section, ...slugs] = pathname.split("/").filter(Boolean);
-  if (section !== "docs" && section !== "registry" && section !== "development")
-    return;
+  const [slug, ...slugs] = pathname.split("/").filter(Boolean);
+  const section = sections.find(({ key }) => key === slug)?.key;
+  if (!section) return;
   const page = sources[section].getPage(slugs);
   if (page) return { section, page };
 }
