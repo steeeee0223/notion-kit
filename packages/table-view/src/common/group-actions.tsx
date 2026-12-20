@@ -58,8 +58,7 @@ function GroupActionsContent({ className, row }: GroupActionsProps) {
           render={
             <Button
               aria-label="Group options"
-              variant="ghost"
-              color="tertiary"
+              variant="ghost:tertiary"
               size="icon-xs"
               onPointerDown={(e) => e.stopPropagation()}
             >
@@ -107,8 +106,7 @@ function GroupActionsContent({ className, row }: GroupActionsProps) {
       <TooltipPreset description="Create new" side="top">
         <Button
           aria-label="Add row"
-          variant="ghost"
-          color="tertiary"
+          variant="ghost:tertiary"
           size="icon-xs"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={addRow}

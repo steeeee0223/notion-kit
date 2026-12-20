@@ -44,8 +44,7 @@ export function LogoutConfirm({
       <DialogFooter>
         <Button
           type="submit"
-          variant="solid"
-          color="red"
+          variant="solid:red"
           size="sm"
           className="w-full"
           onClick={logout}

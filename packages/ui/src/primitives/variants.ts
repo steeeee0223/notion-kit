@@ -1,4 +1,4 @@
-import { cn, cva, type VariantProps } from "@notion-kit/cn";
+import { cva, type VariantProps } from "@notion-kit/cn";
 
 const typographyVariants = cva("", {
   variants: {
@@ -27,7 +27,37 @@ const typographyVariants = cva("", {
 export type Typography = VariantProps<typeof typographyVariants>["type"];
 export const typography = (type: Typography) => typographyVariants({ type });
 
-const buttonStyles = cva(
+const buttonColor = cva("", {
+  variants: {
+    variant: {
+      outline:
+        "border border-borPriTra enabled:hover:bg-outButHovBac enabled:active:bg-outButPreBac disabled:border-borSec",
+      ghost:
+        "enabled:hover:bg-butHovBac enabled:active:bg-butPreBac aria-pressed:bg-butPreBac",
+      solid: "font-medium shadow-button disabled:shadow-none",
+    },
+    color: {
+      primary: "fill-icoPri text-texPri",
+      secondary: "fill-icoSec text-texSec",
+      tertiary: "fill-icoTer text-texTer",
+      "solid:blue":
+        "bg-bluBacAccPri fill-bluIcoInvPri text-bluTexInvPri enabled:hover:bg-bluBacAccSec enabled:active:bg-bluBacAccPri disabled:bg-bluBacSec",
+      "solid:red":
+        "bg-redBacAccPri fill-redIcoInvPri text-redTexInvPri enabled:hover:bg-redBacAccSec enabled:active:bg-redBacAccPri disabled:bg-redBacSec",
+      "soft:blue":
+        "bg-bluBacSecTra fill-bluIcoAccPri text-bluTexAccPri enabled:hover:bg-bluBacTerTra enabled:active:bg-bluBacTer disabled:bg-bluBacPriTra",
+      "soft:red":
+        "bg-redBacSecTra fill-redIcoAccPri text-redTexAccPri enabled:hover:bg-redBacTerTra enabled:active:bg-redBacTer disabled:bg-redBacPriTra",
+    },
+    state: {
+      neutral: "disabled:fill-icoDis disabled:text-texDis",
+      blue: "focus-visible:shadow-button-focus disabled:fill-bluIcoTer disabled:text-bluTexTer",
+      red: "disabled:fill-redIcoTer disabled:text-redTexTer",
+    },
+  },
+});
+
+export const buttonVariants = cva(
   [
     "inline-flex animate-bg-in cursor-pointer items-center justify-center gap-1.5 rounded-sm text-sm/tight font-normal whitespace-nowrap select-none",
     "fill-current focus-visible:shadow-focus-ring focus-visible:outline-hidden disabled:cursor-not-allowed",
@@ -36,12 +66,53 @@ const buttonStyles = cva(
   {
     variants: {
       variant: {
-        solid: "font-medium shadow-button disabled:shadow-none",
-        soft: "",
-        outline:
-          "border border-borPriTra enabled:hover:bg-outButHovBac enabled:active:bg-outButPreBac disabled:border-borSec",
-        ghost:
-          "enabled:hover:bg-butHovBac enabled:active:bg-butPreBac aria-pressed:bg-butPreBac",
+        outline: buttonColor({
+          variant: "outline",
+          color: "primary",
+          state: "neutral",
+        }),
+        "outline:primary": buttonColor({
+          variant: "outline",
+          color: "primary",
+          state: "neutral",
+        }),
+        "outline:secondary": buttonColor({
+          variant: "outline",
+          color: "secondary",
+          state: "neutral",
+        }),
+        ghost: buttonColor({
+          variant: "ghost",
+          color: "secondary",
+          state: "neutral",
+        }),
+        "ghost:primary": buttonColor({
+          variant: "ghost",
+          color: "primary",
+          state: "neutral",
+        }),
+        "ghost:secondary": buttonColor({
+          variant: "ghost",
+          color: "secondary",
+          state: "neutral",
+        }),
+        "ghost:tertiary": buttonColor({
+          variant: "ghost",
+          color: "tertiary",
+          state: "neutral",
+        }),
+        "solid:blue": buttonColor({
+          variant: "solid",
+          color: "solid:blue",
+          state: "blue",
+        }),
+        "solid:red": buttonColor({
+          variant: "solid",
+          color: "solid:red",
+          state: "red",
+        }),
+        "soft:blue": buttonColor({ color: "soft:blue", state: "blue" }),
+        "soft:red": buttonColor({ color: "soft:red", state: "red" }),
       },
       size: {
         xs: "h-6 px-1.5",
@@ -55,63 +126,10 @@ const buttonStyles = cva(
         "icon-lg": "size-9",
       },
     },
-    defaultVariants: { size: "sm" },
+    defaultVariants: { variant: "outline", size: "sm" },
   },
 );
-
-const neutralColors = {
-  primary: "text-texPri fill-icoPri",
-  secondary: "text-texSec fill-icoSec",
-  tertiary: "text-texTer fill-icoTer",
-};
-
-const actionColors = {
-  blue: {
-    solid:
-      "bg-bluBacAccPri text-bluTexInvPri fill-bluIcoInvPri enabled:hover:bg-bluBacAccSec enabled:active:bg-bluBacAccPri disabled:bg-bluBacSec",
-    soft: "bg-bluBacSecTra text-bluTexAccPri fill-bluIcoAccPri enabled:hover:bg-bluBacTerTra enabled:active:bg-bluBacTer disabled:bg-bluBacPriTra",
-    states:
-      "focus-visible:shadow-button-focus disabled:fill-bluIcoTer disabled:text-bluTexTer",
-  },
-  red: {
-    solid:
-      "bg-redBacAccPri text-redTexInvPri fill-redIcoInvPri enabled:hover:bg-redBacAccSec enabled:active:bg-redBacAccPri disabled:bg-redBacSec",
-    soft: "bg-redBacSecTra text-redTexAccPri fill-redIcoAccPri enabled:hover:bg-redBacTerTra enabled:active:bg-redBacTer disabled:bg-redBacPriTra",
-    states: "disabled:fill-redIcoTer disabled:text-redTexTer",
-  },
-};
-
-export type ButtonVariants = VariantProps<typeof buttonStyles> & {
-  color?: keyof typeof neutralColors | keyof typeof actionColors;
-};
-
-export function buttonVariants({
-  variant = "outline",
-  size,
-  color,
-  className,
-}: ButtonVariants & { className?: string } = {}) {
-  const base = buttonStyles({ variant, size });
-  if (!variant) return cn(base, className);
-  if (variant === "solid" || variant === "soft") {
-    const action = color === "red" ? actionColors.red : actionColors.blue;
-    return cn(base, action[variant], action.states, className);
-  }
-
-  const disabled = "disabled:fill-icoDis disabled:text-texDis";
-  if (variant === "outline") {
-    return cn(
-      base,
-      color === "secondary" ? neutralColors.secondary : neutralColors.primary,
-      disabled,
-      className,
-    );
-  }
-
-  const tone =
-    color === "primary" || color === "tertiary" ? color : "secondary";
-  return cn(base, neutralColors[tone], disabled, className);
-}
+export type ButtonVariants = VariantProps<typeof buttonVariants>;
 
 export const menuItemVariants = cva(
   [

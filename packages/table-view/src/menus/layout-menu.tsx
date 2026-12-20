@@ -98,7 +98,7 @@ function LayoutMenuContent({
           {LAYOUT_OPTIONS.map((layout) => (
             <Button
               key={layout.value}
-              color="secondary"
+              variant="outline:secondary"
               aria-selected={currentLayout === layout.value}
               onClick={() => table.setTableLayout(layout.value)}
               className={cn(

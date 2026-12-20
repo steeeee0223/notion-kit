@@ -41,8 +41,7 @@ export function DeleteGuest({ name, onDelete }: DeleteGuestProps) {
       <DialogFooter>
         <Button
           onClick={onRemove}
-          variant="solid"
-          color="red"
+          variant="solid:red"
           size="sm"
           className="w-full font-semibold"
         >

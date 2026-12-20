@@ -33,7 +33,7 @@ export function CopyButton({ className, value }: CopyButtonProps) {
             tabIndex={0}
             aria-label="Copy to Clipboard"
             size="xs"
-            color="secondary"
+            variant="outline:secondary"
             className="rounded-md bg-bacPri shadow-sm"
             onClick={(e) => {
               e.stopPropagation();

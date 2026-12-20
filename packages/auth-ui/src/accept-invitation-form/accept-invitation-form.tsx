@@ -31,7 +31,7 @@ export function AcceptInvitationForm({
         <form onSubmit={submit} className="w-60">
           <Button
             type="submit"
-            variant="solid"
+            variant="solid:blue"
             size="md"
             className="w-full"
             disabled={form.formState.isSubmitting || isFetching}

@@ -7,25 +7,17 @@ import { Icon } from "@notion-kit/icons";
 import { buttonVariants, type ButtonVariants } from "./variants";
 
 export interface ButtonProps
-  extends Omit<useRender.ComponentProps<"button">, "color">, ButtonVariants {}
+  extends useRender.ComponentProps<"button">, ButtonVariants {}
 
-function Button({
-  className,
-  variant,
-  color,
-  size,
-  render,
-  ...props
-}: ButtonProps) {
+function Button({ className, variant, size, render, ...props }: ButtonProps) {
   return useRender({
     defaultTagName: "button",
     render,
     props: mergeProps(
       {
         "data-slot": "button",
-        "data-variant": variant ?? undefined,
-        "data-color": color,
-        className: buttonVariants({ variant, color, size, className }),
+        "data-variant": variant,
+        className: cn(buttonVariants({ variant, size }), className),
       },
       props,
     ),

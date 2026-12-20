@@ -319,7 +319,7 @@ function RowItem({
           <Button
             tabIndex={-1}
             size="icon-xs"
-            color="secondary"
+            variant="outline:secondary"
             className="bg-popBac"
             aria-label={`${action} ${name}`}
             onClick={onToggle}

@@ -68,7 +68,7 @@ export const ConnectionCard = ({
       </CardContent>
       <CardFooter className="p-0">
         <Button
-          variant="soft"
+          variant="soft:blue"
           size="sm"
           className="w-full"
           disabled={isConnecting}

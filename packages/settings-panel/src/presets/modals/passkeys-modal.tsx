@@ -58,7 +58,7 @@ export function PasskeysModal() {
       <DialogFooter>
         <Button
           type="submit"
-          variant="solid"
+          variant="solid:blue"
           size="sm"
           className="w-full"
           onClick={() => create()}
@@ -147,8 +147,7 @@ function PasskeyCard({
         <DropdownMenuTrigger
           render={
             <Button
-              variant="ghost"
-              color="tertiary"
+              variant="ghost:tertiary"
               size="icon-xs"
               className="ml-auto"
               aria-label="More options"

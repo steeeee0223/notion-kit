@@ -171,7 +171,7 @@ export function EmojiForm({ emoji, onSave }: EmojiFormProps) {
             />
             <Button
               type="submit"
-              variant="solid"
+              variant="solid:blue"
               size="sm"
               disabled={!canSave || isSubmitting}
             >

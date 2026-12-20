@@ -152,7 +152,7 @@ function TodoInput() {
 
       <Button
         type="submit"
-        variant="solid"
+        variant="solid:blue"
         size="sm"
 
         disabled={!value.trim()}
@@ -202,8 +202,7 @@ function TodoItemCard({
         <DropdownMenuTrigger
           render={
             <Button
-              variant="ghost"
-              color="tertiary"
+              variant="ghost:tertiary"
               size="icon-xs"
               className={cn(
                 "opacity-0 transition-opacity duration-200",
@@ -255,8 +254,7 @@ function TrashBox() {
         <PopoverTrigger
           render={
             <Button
-              variant="ghost"
-              color="tertiary"
+              variant="ghost:tertiary"
               size="md"
               className="rounded-full shadow-out-md"
             >
@@ -295,8 +293,7 @@ function TrashBox() {
                   <DropdownMenuTrigger
                     render={
                       <Button
-                        variant="ghost"
-                        color="tertiary"
+                        variant="ghost:tertiary"
                         size="icon-xs"
                         className="absolute right-0.5 bottom-0.5 flex size-4 items-center justify-center p-0 opacity-0 transition-opacity duration-150 group-hover/block:opacity-100"
                       >

@@ -56,8 +56,7 @@ export function RowActionGroup({ className, row }: RowActionGroupProps) {
         className="text-center"
       >
         <Button
-          variant="ghost"
-          color="tertiary"
+          variant="ghost:tertiary"
           size="icon-xs"
           aria-label="Add row"
           onClick={addNextRow}

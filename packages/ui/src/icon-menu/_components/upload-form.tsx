@@ -125,7 +125,7 @@ export function UploadForm({ disabled, onSubmit, onCancel }: UploadFormProps) {
           </div>
           <Button
             type="button"
-            variant="soft"
+            variant="soft:blue"
             size="xs"
             onClick={handleReplace}
           >
@@ -185,7 +185,7 @@ export function UploadForm({ disabled, onSubmit, onCancel }: UploadFormProps) {
         </Button>
         <Button
           type="submit"
-          variant="solid"
+          variant="solid:blue"
           size="xs"
           disabled={disabled ?? !hasSource}
         >

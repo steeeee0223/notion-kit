@@ -100,7 +100,7 @@ const EjectFormTemplate = () => {
           <Eject ref={buttonRef} id="button" mode="disappear">
             <Button
               type="submit"
-              variant="solid"
+              variant="solid:blue"
               size="sm"
               disabled={formState !== "initial"}
             >
@@ -128,12 +128,7 @@ export function DisappearModeExample() {
   const ref = React.useRef<EjectRef>(null);
   return (
     <Eject ref={ref} mode="disappear">
-      <Button
-        size="md"
-        variant="soft"
-        color="red"
-        onClick={() => ref.current?.eject()}
-      >
+      <Button size="md" variant="soft:red" onClick={() => ref.current?.eject()}>
         Click to Eject (Disappear)
       </Button>
     </Eject>
@@ -225,8 +220,7 @@ export function PlaygroundExample() {
 
       <Eject ref={ejectRef} mode="respawn" config={config}>
         <Button
-          variant="soft"
-          color="red"
+          variant="soft:red"
           size="md"
           onClick={() => ejectRef.current?.eject()}
         >

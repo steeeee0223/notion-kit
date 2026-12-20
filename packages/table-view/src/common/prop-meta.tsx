@@ -91,8 +91,7 @@ export function MetaFields({
                     className="z-999"
                   >
                     <Button
-                      variant="ghost"
-                      color="tertiary"
+                      variant="ghost:tertiary"
                       size="icon-xs"
                       tabIndex={0}
                       className="ml-1 grow-0"

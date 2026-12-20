@@ -37,9 +37,8 @@ export function PlansTable({ canUpgrade, onUpgrade }: PlansTableProps) {
         </div>
       )}
       <Button
-        variant="ghost"
+        variant="ghost:primary"
         size="sm"
-        color="primary"
         className="font-semibold"
         onClick={() => setToggle((prev) => !prev)}
       >

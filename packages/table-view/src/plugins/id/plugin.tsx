@@ -55,7 +55,7 @@ function IdConfigMenu({
       <p className="text-sm text-texTer">{examples}, …</p>
       <Button
         type="submit"
-        variant="solid"
+        variant="solid:blue"
         size="sm"
         disabled={prefix === config.prefix}
       >

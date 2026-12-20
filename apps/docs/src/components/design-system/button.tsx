@@ -8,15 +8,15 @@ import {
 } from "@notion-kit/ui/primitives";
 
 const choices = [
-  ["outline", "primary", "Cancel", Icon.Plus],
-  ["outline", "secondary", "Copy", Icon.Duplicate],
-  ["ghost", "primary", "Today", Icon.Plus],
-  ["ghost", "secondary", "Settings", Icon.Settings],
-  ["ghost", "tertiary", "New page", Icon.Plus],
-  ["solid", "blue", "Create", Icon.Plus],
-  ["solid", "red", "Confirm deletion", Icon.Trash],
-  ["soft", "blue", "Invite", Icon.Plus],
-  ["soft", "red", "Delete workspace", Icon.Trash],
+  ["outline:primary", "Cancel", Icon.Plus],
+  ["outline:secondary", "Copy", Icon.Duplicate],
+  ["ghost:primary", "Today", Icon.Plus],
+  ["ghost:secondary", "Settings", Icon.Settings],
+  ["ghost:tertiary", "New page", Icon.Plus],
+  ["solid:blue", "Create", Icon.Plus],
+  ["solid:red", "Confirm deletion", Icon.Trash],
+  ["soft:blue", "Invite", Icon.Plus],
+  ["soft:red", "Delete workspace", Icon.Trash],
 ] as const;
 
 const layout =
@@ -28,12 +28,12 @@ const table =
 export function ButtonAppearance() {
   return (
     <div className={layout}>
-      <h3>Variant and color</h3>
+      <h3>Variants</h3>
       <div className="overflow-x-auto">
         <table className={table}>
           <thead>
             <tr>
-              {["Variant", "Color", "Text + icon", "Icon only", "Disabled"].map(
+              {["Variant", "Text + icon", "Icon only", "Disabled"].map(
                 (title) => (
                   <th key={title}>{title}</th>
                 ),
@@ -41,25 +41,24 @@ export function ButtonAppearance() {
             </tr>
           </thead>
           <tbody>
-            {choices.map(([variant, color, label, Glyph]) => {
-              const props = { variant, color };
+            {choices.map(([variant, label, Glyph]) => {
               return (
                 <tr key={label}>
                   <th scope="row">{variant}</th>
-                  <th>{color}</th>
+
                   <td>
-                    <Button {...props}>
+                    <Button variant={variant}>
                       <Glyph />
                       {label}
                     </Button>
                   </td>
                   <td>
-                    <Button {...props} size="icon-sm" aria-label={label}>
+                    <Button variant={variant} size="icon-sm" aria-label={label}>
                       <Glyph />
                     </Button>
                   </td>
                   <td>
-                    <Button {...props} disabled>
+                    <Button variant={variant} disabled>
                       <Glyph />
                       {label}
                     </Button>
@@ -137,8 +136,7 @@ export function ButtonStates() {
                 {ghostStates.map((state) => (
                   <td key={state}>
                     <Button
-                      variant="ghost"
-                      color={color}
+                      variant={`ghost:${color}`}
                       disabled={state === "Disabled"}
                       aria-pressed={state === "Toggled on" || undefined}
                       className={
@@ -227,12 +225,11 @@ export function ButtonStates() {
               aria-label={action}
               className="shadow-button"
             >
-              <Button variant="solid" color={color} className="shadow-none">
+              <Button variant={`solid:${color}`} className="shadow-none">
                 {action}
               </Button>
               <Button
-                variant="solid"
-                color={color}
+                variant={`solid:${color}`}
                 size="icon-sm"
                 className="shadow-none inset-shadow-[1px_0_0_var(--nk-borPriTra)] rtl:inset-shadow-[-1px_0_0_var(--nk-borPriTra)]"
                 aria-label={`More ${action} options`}

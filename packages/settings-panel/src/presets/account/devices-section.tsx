@@ -22,7 +22,7 @@ export function DevicesSection() {
         <Dialog>
           <DialogTrigger
             render={
-              <Button size="xs" color="secondary">
+              <Button size="xs" variant="outline:secondary">
                 {trans.logout.button}
               </Button>
             }

@@ -124,7 +124,7 @@ export function Add2FAForm({
           <DialogFooter>
             <Button
               type="submit"
-              variant="solid"
+              variant="solid:blue"
               size="sm"
               className="w-full"
               disabled={formState.isSubmitting || isSendingEmail}

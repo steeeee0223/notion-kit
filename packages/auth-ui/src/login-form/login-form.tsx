@@ -213,7 +213,7 @@ export function LoginForm({
                 />
               )}
               <Button
-                variant="solid"
+                variant="solid:blue"
                 size="md"
                 type="submit"
                 className="w-full"

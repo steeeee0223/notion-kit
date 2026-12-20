@@ -94,7 +94,7 @@ export function ConfirmSection({ plan }: ConfirmSectionProps) {
         />
         <Button
           type="submit"
-          variant="solid"
+          variant="solid:blue"
           size="sm"
           className="w-full"
           disabled={formState.isSubmitting}

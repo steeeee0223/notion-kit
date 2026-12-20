@@ -135,9 +135,8 @@ export function People() {
           >
             <div className="flex items-center gap-4">
               <Button
-                variant="soft"
+                variant="soft:blue"
                 size="sm"
-
                 disabled={isResetting}
                 onClick={copyLink}
               >
@@ -201,7 +200,7 @@ export function People() {
               </Button>
             </TooltipPreset>
             <Button
-              variant="solid"
+              variant="solid:blue"
               size="sm"
               // TODO Member can send a request to invite member
               disabled={!scopes.has(Scope.MemberAdd)}
@@ -260,7 +259,7 @@ export function People() {
                   </p>
                   <footer className="mb-4 flex flex-wrap gap-x-3 gap-y-2">
                     <Button
-                      variant="solid"
+                      variant="solid:blue"
                       size="sm"
                       onClick={() => setUpgradeOpen(true)}
                     >

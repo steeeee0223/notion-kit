@@ -81,7 +81,7 @@ export function CreateWorkspaceForm({ ...props }: CreateWorkspaceFormProps) {
           />
           <Button
             type="submit"
-            variant="solid"
+            variant="solid:blue"
             size="md"
             className="w-full"
             disabled={form.formState.isSubmitting || !form.formState.isValid}

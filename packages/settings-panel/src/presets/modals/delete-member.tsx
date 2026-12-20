@@ -51,7 +51,7 @@ export function DeleteMember({ onDelete }: DeleteMemberProps) {
       <DialogFooter>
         <Button
           onClick={onRemove}
-          variant="solid"
+          variant="solid:blue"
           size="sm"
           className="w-full font-semibold"
         >

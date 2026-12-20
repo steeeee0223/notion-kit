@@ -204,10 +204,8 @@ function PropertyItem({
           tabIndex={0}
           aria-label={`Toggle ${name} visibility`}
           disabled={type === "title"}
-          variant="ghost"
-          color="tertiary"
+          variant="ghost:tertiary"
           size="icon-xs"
-          className="p-0 disabled:opacity-40"
           onClick={(e) => {
             e.stopPropagation();
             onVisibilityChange();

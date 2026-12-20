@@ -109,7 +109,7 @@ export function AddMembers({
             <DialogFooter>
               <Button
                 type="submit"
-                variant="solid"
+                variant="solid:blue"
                 size="sm"
                 className="w-full"
                 disabled={

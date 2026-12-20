@@ -20,25 +20,17 @@ links:
 
 <RegistryStory name="button-variants" />
 
-The default button uses `outline`, `primary`, and `sm`. Choose the variant by how much attention the action needs. Each row lists its default color first.
-
-| Variant | Colors                       | When to use it                                                                                        |
-| ------- | ---------------------------- | ----------------------------------------------------------------------------------------------------- |
-| outline | primary, secondary           | Use primary for standalone actions such as Cancel. Use secondary for supporting actions such as Copy. |
-| ghost   | secondary, primary, tertiary | Use secondary for toolbar actions, primary for labels such as Today, and tertiary for drag handles.   |
-| solid   | blue, red                    | Use blue to save or create. Use red to confirm a destructive action.                                  |
-| soft    | blue, red                    | Use blue for local actions such as Invite. Use red to start a destructive action before confirmation. |
-
-A press lasts until the user releases the button. For a persistent toggle such as 3D map mode, set `aria-pressed` on a ghost button.
-
-Ghost buttons increase contrast on hover and press. Secondary changes to primary, and tertiary changes to secondary. Disabled solid and soft buttons keep a muted tint of their action color. A color outside the listed combinations falls back to the variant's default.
-
-```tsx
-<Button>Cancel</Button>
-<Button variant="solid">Save</Button>
-<Button variant="soft" color="red">Delete workspace</Button>
-<Button variant="solid" color="red">Confirm deletion</Button>
-```
+| Variant                             | When to use it                                                                                                    |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `outline:primary` (short `outline`) | Use a border and a high-contrast label for an alternative to the main action, such as **Cancel** beside **Save**. |
+| `outline:secondary`                 | Use a quieter label for supporting actions such as **Copy** beside a share link.                                  |
+| `ghost:primary`                     | Use a prominent label without a border for a frequent navigation action, such as **Today** in a calendar.         |
+| `ghost:secondary` (short `ghost`)   | Use a muted label or icon for routine toolbar actions, such as **Filter** and **Sort**.                           |
+| `ghost:tertiary`                    | Use the lightest emphasis for controls repeated across many rows, such as a drag handle.                          |
+| `solid:blue`                        | Highlight the main action that completes a task, such as **Save** in a form.                                      |
+| `solid:red`                         | Mark the final step that carries out a destructive action, such as **Confirm deletion** in a dialog.              |
+| `soft:blue`                         | Use a light blue background to draw attention to a secondary action, such as **Invite** in a members list.        |
+| `soft:red`                          | Flag an action that opens a confirmation dialog, such as **Delete workspace** in settings.                        |
 
 ## Sizes
 
@@ -48,7 +40,7 @@ Text stays at 14px. Square icon buttons need an accessible name. Use `CloseButto
 
 | Size | Icon size | Height | Horizontal padding per side | Use                                  |
 | ---- | --------- | ------ | --------------------------- | ------------------------------------ |
-|      | icon-2xs  | 20px   | 0px                         | Tree and table row actions           |
+| 2xs  | icon-2xs  | 20px   | 0px                         | Tree and table row actions           |
 | xs   | icon-xs   | 24px   | 6px                         | Filters, sorting, compact toolbars   |
 | sm   | icon-sm   | 28px   | 8px                         | Settings, navigation, dialog actions |
 | md   | icon-md   | 32px   | 12px                        | Sign-in and workspace forms          |
@@ -57,13 +49,6 @@ Text stays at 14px. Square icon buttons need an accessible name. Use `CloseButto
 Horizontal padding applies to text buttons. Icon buttons center their content without padding.
 
 <RegistryStory name="button-sizes" />
-
-```tsx
-<Button size="xs">Button</Button>
-<Button size="sm">Button</Button>
-<Button size="md">Button</Button>
-<Button size="lg">Button</Button>
-```
 
 ## Examples
 
@@ -85,7 +70,7 @@ Horizontal padding applies to text buttons. Icon buttons center their content wi
 <RegistryStory name="button-warning" />
 
 ```tsx
-<Button variant="soft" color="red" size="md">
+<Button variant="soft:red" size="md">
   Delete this project
 </Button>
 ```
@@ -153,13 +138,9 @@ Horizontal padding applies to text buttons. Icon buttons center their content wi
 <TypeTable
   type={{
     variant: {
-      type: '"solid" | "soft" | "outline" | "ghost" | null',
+      type: '"outline" | "ghost" | "outline:primary" | "outline:secondary" | "ghost:primary" | "ghost:secondary" | "ghost:tertiary" | "solid:blue" | "solid:red" | "soft:blue" | "soft:red" | null',
       default: '"outline"',
-      description: "Visual style.",
-    },
-    color: {
-      type: '"primary" | "secondary" | "tertiary" | "blue" | "red"',
-      description: "Defaults to the color listed for each variant.",
+      description: "Button style and color.",
     },
     size: {
       type: '"xs" | "sm" | "md" | "lg" | "icon-2xs" | "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | null',

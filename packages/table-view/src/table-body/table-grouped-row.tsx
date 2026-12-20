@@ -46,8 +46,7 @@ export function TableGroupedRow({ row }: TableGroupedRowProps) {
         {/* Expand button */}
         <Button
           tabIndex={0}
-          variant="ghost"
-          color="primary"
+          variant="ghost:primary"
           size="icon-xs"
           aria-expanded={row.getIsExpanded()}
           aria-label={row.getIsExpanded() ? "Close" : "Open"}
@@ -67,7 +66,7 @@ export function TableGroupedRow({ row }: TableGroupedRowProps) {
         </div>
         {/* Count */}
         {row.getShouldShowGroupAggregates() && (
-          <Button variant="ghost" size="xs" color="tertiary">
+          <Button variant="ghost:tertiary" size="xs">
             {row.subRows.length}
           </Button>
         )}

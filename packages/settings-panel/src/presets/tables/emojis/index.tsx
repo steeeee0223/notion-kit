@@ -77,7 +77,7 @@ export function EmojisTable({
             />
           </div>
           <AddEmojiDialog onCreate={onCreate}>
-            <Button variant="solid">{trans["add-emoji"]}</Button>
+            <Button variant="solid:blue">{trans["add-emoji"]}</Button>
           </AddEmojiDialog>
         </div>
       </div>

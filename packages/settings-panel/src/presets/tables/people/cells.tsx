@@ -48,7 +48,7 @@ export const TeamspacesCell = ({
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="ghost" color="tertiary" size="xs">
+              <Button variant="ghost:tertiary" size="xs">
                 <span className="text-texPri">
                   {t("teamspaces", { count: teamspaces.length })}
                 </span>

@@ -52,8 +52,7 @@ function IconGridItem({
             onClick={() => onSelect(item)}
             render={
               <Button
-                variant="ghost"
-                color="primary"
+                variant="ghost:primary"
                 className="size-12 rounded-lg bg-bacSecTra fill-current data-highlighted:bg-bacTerTra data-highlighted:ring-2 data-highlighted:ring-bluBorAccPri [&_svg]:size-6!"
               >
                 <item.Component />

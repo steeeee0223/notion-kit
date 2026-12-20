@@ -263,8 +263,7 @@ function NodeActions({
       <DropdownMenuTrigger
         render={
           <Button
-            variant="ghost"
-            color="tertiary"
+            variant="ghost:tertiary"
             size="icon-sm"
             aria-label="Actions"
             className={className}

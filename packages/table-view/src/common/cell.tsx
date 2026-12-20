@@ -99,8 +99,7 @@ function TableFrame({ children }: React.PropsWithChildren) {
             <div className="mt-1.5 flex">
               <Button
                 tabIndex={0}
-                variant="ghost"
-                color="primary"
+                variant="ghost:primary"
                 size="icon-xs"
                 aria-expanded={row.getIsExpanded()}
                 aria-label={row.getIsExpanded() ? "Close" : "Open"}

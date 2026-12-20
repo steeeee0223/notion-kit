@@ -20,13 +20,13 @@ export default function TestPage() {
           </h2>
           <div className="flex gap-2">
             <Button size="sm">Default</Button>
-            <Button size="sm" variant="solid">
+            <Button size="sm" variant="solid:blue">
               Blue
             </Button>
-            <Button size="sm" variant="solid" color="red">
+            <Button size="sm" variant="solid:red">
               Red Filled
             </Button>
-            <Button size="sm" variant="soft" color="red">
+            <Button size="sm" variant="soft:red">
               Red
             </Button>
           </div>

@@ -262,7 +262,7 @@ export function NewRelationMenu({ propId }: { propId: string }) {
         />
       </DropdownMenuGroup>
       <div className="flex flex-col px-3 pt-1 pb-3">
-        <Button variant="solid" size="sm" onClick={addRelation}>
+        <Button variant="solid:blue" size="sm" onClick={addRelation}>
           Add relation
         </Button>
       </div>

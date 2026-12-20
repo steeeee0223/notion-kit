@@ -451,10 +451,8 @@ function ViewItem({
           <Button
             tabIndex={0}
             aria-label={`Edit ${name}`}
-            variant="ghost"
-            color="tertiary"
+            variant="ghost:tertiary"
             size="icon-xs"
-            className="p-0"
             onClick={(e) => {
               e.stopPropagation();
               onEdit();

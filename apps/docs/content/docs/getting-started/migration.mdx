@@ -53,8 +53,8 @@ Choose a token for each use of a shared color. For example, use `text-bluTexAccP
 | Old variant     | New props or component                                         |
 | --------------- | -------------------------------------------------------------- |
 | primary         | Default outline button                                         |
-| blue, soft-blue | `variant="solid"` or `variant="soft"`                          |
-| red, red-fill   | `color="red"` with soft or solid                               |
+| blue, soft-blue | `variant="solid:blue"` or `variant="soft:blue"`                |
+| red, red-fill   | `variant="soft:red"` or `variant="solid:red"`                  |
 | hint            | `variant="ghost"`                                              |
 | link            | `TextLink`                                                     |
 | icon            | `size="icon-lg"`                                               |
@@ -63,19 +63,14 @@ Choose a token for each use of a shared color. For example, use `text-bluTexAccP
 | cell            | Keep cell layout in your table component                       |
 | white           | Use an outline button with inverse foreground on dark surfaces |
 
-Replace `outline` red with `soft` red. Keep `solid` red for the final confirmation. Use secondary for a muted outline. Reserve tertiary for ghost controls.
+Use `soft:red` for the initial action and `solid:red` for the final confirmation. Use `outline:secondary` for a muted outline.
 
 Replace `className="size-5"` on compact icon buttons with `size="icon-2xs"`. Use `ButtonGroup` for joined buttons. Keep `variant={null}` for controls that define their own appearance.
 
-Set `variant`, `color` and `size` on the Button. Remove `fill-current`, fixed fills and ancestor selectors such as `[&_svg]:fill-current` so monochrome icons inherit the button’s icon color on hover, press and disable. Icons default to 16px. Keep custom sizes, rotations, animations and independent colors such as brand colors.
+Combine style and color in `variant` and set `size` separately on the Button. Remove `fill-current`, fixed fills and ancestor selectors such as `[&_svg]:fill-current` so monochrome icons inherit the button’s icon color on hover, press and disable. Icons default to 16px. Keep custom sizes, rotations, animations and independent colors such as brand colors.
 
 ```tsx
-<Button
-  variant="ghost"
-  color="tertiary"
-  size="icon-xs"
-  aria-label="More actions"
->
+<Button variant="ghost:tertiary" size="icon-xs" aria-label="More actions">
   <Icon.Dots />
 </Button>
 ```
@@ -86,7 +81,7 @@ Replace `size="circle"` with an icon size and apply roundness only where needed.
 The default height is now 28px. For the old 32px and 36px heights choose md and lg respectively. Review any controls that relied on 40px or an unset height.
 
 ```tsx
-<Button variant="solid" color="red" size="md">
+<Button variant="solid:red" size="md">
   Delete project
 </Button>
 ```

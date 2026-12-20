@@ -16,7 +16,7 @@ function CardItem({ title, description, action, more }: CardItemProps) {
       <header className="font-semibold">{title}</header>
       <p className="mt-1 mb-4 text-texSec">{description}</p>
       <footer className="flex flex-wrap gap-x-3 gap-y-2">
-        <Button tabIndex={0} variant="solid" size="sm">
+        <Button tabIndex={0} variant="solid:blue" size="sm">
           {action}
         </Button>
         <Button tabIndex={0} size="sm">

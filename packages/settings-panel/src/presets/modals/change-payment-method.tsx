@@ -82,7 +82,7 @@ function PaymentMethodForm({ onConfirm }: PaymentMethodFormProps) {
         />
         <Button
           type="button"
-          variant="solid"
+          variant="solid:blue"
           size="sm"
           disabled={!isReady || !isComplete || isPending}
           onClick={handleSubmit}

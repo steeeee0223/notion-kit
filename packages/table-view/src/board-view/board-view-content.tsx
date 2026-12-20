@@ -89,7 +89,7 @@ function BoardColumns({
         <div className="flex justify-center">
           <Button
             size="sm"
-            color="secondary"
+            variant="outline:secondary"
             onClick={() =>
               table.setTableMenuState({
                 open: true,

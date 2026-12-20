@@ -50,8 +50,7 @@ export function WorkspaceSwitcherMenu({
       <DropdownMenuTrigger
         render={
           <Button
-            variant="ghost"
-            color="tertiary"
+            variant="ghost:tertiary"
             disabled={disabled}
             className="h-8 w-full justify-normal rounded-sm px-3 py-1.5"
           >
@@ -85,7 +84,7 @@ export function WorkspaceSwitcherMenu({
             <div className="inline-flex gap-2">
               <Button
                 tabIndex={0}
-                color="secondary"
+                variant="outline:secondary"
                 className="text-xs/tight font-medium focus-within:shadow-notion"
                 onClick={onOpenSettings}
               >
@@ -94,7 +93,7 @@ export function WorkspaceSwitcherMenu({
               </Button>
               <Button
                 tabIndex={0}
-                color="secondary"
+                variant="outline:secondary"
                 className="text-xs/tight font-medium focus-within:shadow-notion"
                 onClick={onInviteMembers}
               >

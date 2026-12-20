@@ -317,8 +317,7 @@ function SortableHandle({
     <Button
       ref={composeRefs(item.handleRef, ref)}
       type="button"
-      variant="ghost"
-      color="tertiary"
+      variant="ghost:tertiary"
       size="icon-sm"
       data-slot="sortable-handle"
       aria-label="Drag item"

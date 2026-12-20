@@ -154,7 +154,7 @@ export function PasswordForm({ hasPassword, onSubmit }: PasswordFormProps) {
           <DialogFooter className="mt-4">
             <Button
               type="submit"
-              variant="solid"
+              variant="solid:blue"
               size="sm"
               className="w-full"
               disabled={formState.isSubmitting}

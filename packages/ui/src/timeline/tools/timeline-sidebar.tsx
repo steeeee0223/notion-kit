@@ -76,8 +76,7 @@ export function TimelineSidebarTrigger({
   return (
     <TooltipPreset side="top" description={description}>
       <Button
-        variant="ghost"
-        color="tertiary"
+        variant="ghost:tertiary"
         size="xs"
         aria-label={description}
         onClick={onClick}
@@ -100,8 +99,7 @@ export function TimelineSidebarClose({
   return (
     <TooltipPreset side="top" description={description}>
       <Button
-        variant="ghost"
-        color="tertiary"
+        variant="ghost:tertiary"
         size="xs"
         aria-label={description}
         className="absolute inset-e-2 top-2 z-840"

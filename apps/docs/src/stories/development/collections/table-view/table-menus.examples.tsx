@@ -387,8 +387,7 @@ const RowActionMenuContent = () => {
               ref={triggerRef}
               render={
                 <Button
-                  variant="ghost"
-                  color="tertiary"
+                  variant="ghost:tertiary"
                   aria-label="Row actions"
                   className="h-6 w-4.5"
                 >

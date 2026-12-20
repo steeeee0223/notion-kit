@@ -113,7 +113,7 @@ export function MembersContent({
             >
               <DialogTrigger
                 render={
-                  <Button variant="solid" size="sm">
+                  <Button variant="solid:blue" size="sm">
                     {t("add-members")}
                   </Button>
                 }
@@ -127,7 +127,7 @@ export function MembersContent({
                 }}
               />
             </Dialog>
-            <Button variant="soft" size="sm" disabled>
+            <Button variant="soft:blue" size="sm" disabled>
               <Icon.Link className="size-3" />
               {t("copy-link")}
             </Button>

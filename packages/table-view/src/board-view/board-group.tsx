@@ -45,7 +45,7 @@ export function BoardGroup({ index, row, cards }: BoardGroupProps) {
               })}
             </div>
             {row.getShouldShowGroupAggregates() && (
-              <Button variant="ghost" size="xs" color="tertiary">
+              <Button variant="ghost:tertiary" size="xs">
                 {cards.length}
               </Button>
             )}
@@ -67,7 +67,7 @@ export function BoardGroup({ index, row, cards }: BoardGroupProps) {
           {!locked && (
             <Button
               size="sm"
-              color="secondary"
+              variant="outline:secondary"
               className="w-full rounded-lg leading-tight"
               onClick={addRow}
             >

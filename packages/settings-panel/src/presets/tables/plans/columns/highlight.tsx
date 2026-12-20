@@ -75,9 +75,8 @@ export const getHighlightColumns = (
             className={canUpgrade ? "hidden" : "w-[174px]"}
           >
             <Button
-              variant="solid"
+              variant="solid:blue"
               size="sm"
-
               disabled={!canUpgrade}
               onClick={() => onUpgrade?.(Plan.BUSINESS)}
             >

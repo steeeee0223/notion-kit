@@ -165,7 +165,7 @@ function AddressFormStripe({
         />
         <Button
           type="button"
-          variant="solid"
+          variant="solid:blue"
           size="sm"
           disabled={!addressComplete || isPending}
           onClick={handleSubmit}
@@ -296,7 +296,7 @@ function ChangeBillingAddressNative({
             />
             <Button
               type="submit"
-              variant="solid"
+              variant="solid:blue"
               size="sm"
               disabled={form.formState.isSubmitting}
             >

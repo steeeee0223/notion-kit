@@ -70,7 +70,7 @@ export function ChangeBillingEmail({
             />
             <Button
               type="submit"
-              variant="solid"
+              variant="solid:blue"
               size="sm"
               disabled={form.formState.isSubmitting}
             >

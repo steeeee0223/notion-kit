@@ -84,7 +84,7 @@ export function VehiclesLayer() {
 
             <Button
               size="sm"
-              variant="solid"
+              variant="solid:blue"
               className="mt-2 w-full"
               onClick={() => {
                 useRouteStore.getState().setSelectedRouteContext({

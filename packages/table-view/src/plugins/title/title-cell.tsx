@@ -62,7 +62,7 @@ export function TitleTableSlot({
                   tabIndex={0}
                   aria-label={ROW_VIEW_OPTIONS[rowView].tooltip}
                   size="xs"
-                  color="secondary"
+                  variant="outline:secondary"
                   className="rounded-md bg-bacPri fill-icoSec leading-tight font-medium tracking-[0.5px] uppercase shadow-sm"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -127,7 +127,7 @@ export function TitleCompactSlot({
                     tabIndex={0}
                     aria-label="Edit"
                     size="xs"
-                    color="secondary"
+                    variant="outline:secondary"
                     className="rounded-md bg-bacPri shadow-sm"
                     onClick={(e) => e.stopPropagation()}
                   >

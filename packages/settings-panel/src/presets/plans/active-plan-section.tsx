@@ -69,7 +69,7 @@ export function ActivePlanSection() {
                 className={canUpgrade ? "hidden" : "w-[174px]"}
               >
                 <Button
-                  variant="solid"
+                  variant="solid:blue"
                   size="sm"
                   className="px-2.5"
                   disabled={!canUpgrade}

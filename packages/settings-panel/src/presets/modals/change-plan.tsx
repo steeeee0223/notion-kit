@@ -101,7 +101,7 @@ export function ChangePlan({ currentPlan, onConfirm }: ChangePlanProps) {
       </RadioGroup>
       <div className="flex flex-col gap-2">
         <Button
-          variant="solid"
+          variant="solid:blue"
           size="sm"
           disabled={!selected || selected === currentPlan || isPending}
           onClick={submit}

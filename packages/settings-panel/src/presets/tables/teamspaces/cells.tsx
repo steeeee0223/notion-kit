@@ -245,12 +245,7 @@ export function TeamMemberActionCell({
       <TooltipPreset description="Teamspace settings and members...">
         <DropdownMenuTrigger
           render={
-            <Button
-              variant="ghost"
-              color="tertiary"
-              size="xs"
-              disabled={isPending}
-            >
+            <Button variant="ghost:tertiary" size="xs" disabled={isPending}>
               <span className="text-texPri">
                 {t(`roles.${role}.label`, {
                   defaultValue: teamspaceRoles[role].label,

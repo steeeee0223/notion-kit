@@ -18,7 +18,7 @@ export function FilterSelector() {
             handle={filterMenu.handle}
             render={
               <Button
-                variant="soft"
+                variant="soft:blue"
                 size="xs"
                 className="gap-1 rounded-full px-2 text-sm"
               >

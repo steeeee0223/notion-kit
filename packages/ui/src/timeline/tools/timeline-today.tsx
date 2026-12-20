@@ -28,8 +28,7 @@ export function TimelineToday() {
     >
       <TooltipPreset side="top" description={description}>
         <Button
-          variant="solid"
-          color="red"
+          variant="solid:red"
           size="icon-xs"
           className="pointer-events-auto sticky top-10 size-[22px] rounded-full text-xs"
         >

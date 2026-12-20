@@ -195,8 +195,7 @@ function TripRow({
     <div className="border-b border-texPri/10 py-2 last:border-0">
       <Button
         type="button"
-        variant="ghost"
-        color="tertiary"
+        variant="ghost:tertiary"
         className="h-auto w-full justify-start gap-2 p-2 text-left"
         onClick={onToggle}
       >

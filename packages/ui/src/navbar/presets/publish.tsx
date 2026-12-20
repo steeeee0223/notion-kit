@@ -90,8 +90,7 @@ export function Publish({ page, onUpdate }: PublishProps) {
                 </div>
                 <Button
                   size="sm"
-                  variant="soft"
-                  color="red"
+                  variant="soft:red"
                   className="w-full"
                   disabled={isPending}
                   onClick={handlePublish}
@@ -107,7 +106,7 @@ export function Publish({ page, onUpdate }: PublishProps) {
                   Create a website with Notion
                 </span>
                 <Button
-                  variant="solid"
+                  variant="solid:blue"
                   disabled={isPending || page.isArchived}
                   onClick={handlePublish}
                   className="mt-2 w-full"

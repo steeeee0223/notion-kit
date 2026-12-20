@@ -18,7 +18,7 @@ export function DisplayTypeSelect({ type, onUpdate }: DisplayTypeSelectProps) {
     <div className="mx-2.5 mt-1.5 flex items-center justify-between gap-1.5">
       <Button
         tabIndex={0}
-        color="secondary"
+        variant="outline:secondary"
         className={optionClassName}
         aria-selected={type === "number"}
         onClick={() => onUpdate("number")}
@@ -30,7 +30,7 @@ export function DisplayTypeSelect({ type, onUpdate }: DisplayTypeSelectProps) {
       </Button>
       <Button
         tabIndex={0}
-        color="secondary"
+        variant="outline:secondary"
         className={optionClassName}
         aria-selected={type === "bar"}
         onClick={() => onUpdate("bar")}
@@ -42,7 +42,7 @@ export function DisplayTypeSelect({ type, onUpdate }: DisplayTypeSelectProps) {
       </Button>
       <Button
         tabIndex={0}
-        color="secondary"
+        variant="outline:secondary"
         className={optionClassName}
         aria-selected={type === "ring"}
         onClick={() => onUpdate("ring")}

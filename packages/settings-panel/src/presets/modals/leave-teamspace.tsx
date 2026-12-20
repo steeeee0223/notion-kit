@@ -39,8 +39,7 @@ export function LeaveTeamspace({ name, onLeave }: LeaveTeamspaceProps) {
       <DialogFooter>
         <Button
           onClick={leave}
-          variant="solid"
-          color="red"
+          variant="solid:red"
           size="sm"
           className="w-full font-semibold"
           disabled={isLeaving}

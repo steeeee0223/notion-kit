@@ -75,7 +75,7 @@ export function EditGroupMenu() {
           <div className="ml-auto">
             <Button
               tabIndex={0}
-              variant="soft"
+              variant="soft:blue"
               className="h-[initial] min-w-0 shrink bg-transparent px-1.5 py-0.5 text-xs/tight shadow-none"
               onClick={table.toggleAllGroupsVisible}
             >
@@ -306,8 +306,7 @@ function GroupItem({
         <Button
           tabIndex={0}
           aria-label={`Toggle ${id} group visibility`}
-          variant="ghost"
-          color="tertiary"
+          variant="ghost:tertiary"
           size="icon-xs"
           onClick={(e) => {
             e.stopPropagation();

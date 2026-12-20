@@ -60,10 +60,8 @@ function PropertyItem({ info, onRestore, onDelete }: PropertyItemProps) {
         <Button
           tabIndex={0}
           aria-label={`Restore ${info.name}`}
-          variant="ghost"
-          color="tertiary"
+          variant="ghost:tertiary"
           size="icon-xs"
-          className="p-0 disabled:opacity-40"
           onClick={(e) => {
             e.stopPropagation();
             onRestore();
@@ -74,10 +72,8 @@ function PropertyItem({ info, onRestore, onDelete }: PropertyItemProps) {
         <Button
           tabIndex={0}
           aria-label={`Delete ${info.name}`}
-          variant="ghost"
-          color="tertiary"
+          variant="ghost:tertiary"
           size="icon-xs"
-          className="disabled:opacity-40"
           onClick={(e) => {
             e.stopPropagation();
             onDelete();

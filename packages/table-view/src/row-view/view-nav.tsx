@@ -64,8 +64,7 @@ export function ViewNav({ rowId }: ViewNavProps) {
             }
           >
             <Button
-              variant="ghost"
-              color="tertiary"
+              variant="ghost:tertiary"
               size="icon-xs"
               aria-label="Close row"
               onClick={() => table.openRow(null)}
@@ -88,8 +87,7 @@ export function ViewNav({ rowId }: ViewNavProps) {
             }
           >
             <Button
-              variant="ghost"
-              color="tertiary"
+              variant="ghost:tertiary"
               size="icon-xs"
               aria-label="Open in full page"
               onClick={() => table.openRowInFullPage(rowId)}
@@ -151,8 +149,7 @@ export function ViewNav({ rowId }: ViewNavProps) {
       </div>
       <div className="z-10 flex shrink-0 grow-0 items-center justify-end gap-0.5 pl-3">
         <Button
-          variant="ghost"
-          color="tertiary"
+          variant="ghost:tertiary"
           size="icon-xs"
           aria-label="Previous row"
           disabled={!previousRowId}
@@ -161,8 +158,7 @@ export function ViewNav({ rowId }: ViewNavProps) {
           <Icon.Chevron side="left" />
         </Button>
         <Button
-          variant="ghost"
-          color="tertiary"
+          variant="ghost:tertiary"
           size="icon-xs"
           aria-label="Next row"
           disabled={!nextRowId}
@@ -170,7 +166,7 @@ export function ViewNav({ rowId }: ViewNavProps) {
         >
           <Icon.Chevron />
         </Button>
-        <Button variant="ghost" color="tertiary" size="icon-xs">
+        <Button variant="ghost:tertiary" size="icon-xs">
           <Icon.Dots />
         </Button>
       </div>

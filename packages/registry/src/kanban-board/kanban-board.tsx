@@ -177,7 +177,11 @@ function KanbanColumn({
         })}
       </Kanban.ColumnContent>
 
-      <Button size="sm" color="secondary" className="w-full rounded-lg">
+      <Button
+        size="sm"
+        variant="outline:secondary"
+        className="w-full rounded-lg"
+      >
         <Icon.Plus />
         New page
       </Button>

@@ -73,7 +73,7 @@ export default function HomePage() {
               </p>
               <div className="flex items-center gap-3">
                 <Button
-                  variant="solid"
+                  variant="solid:blue"
                   size="lg"
                   className="rounded-md px-5"
                   render={<Link to="/docs/components/button" />}
@@ -81,7 +81,7 @@ export default function HomePage() {
                   Browse Components
                 </Button>
                 <Button
-                  variant="soft"
+                  variant="soft:blue"
                   size="lg"
                   className="rounded-md px-5"
                   render={<Link to="/docs" />}

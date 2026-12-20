@@ -72,11 +72,16 @@ export function AddTeamMembers({
             <RoleField />
           </div>
           <DialogFooter className="flex-row justify-between">
-            <Button type="button" variant="soft" size="sm" disabled>
+            <Button type="button" variant="soft:blue" size="sm" disabled>
               <Icon.Link className="size-3.5" />
               {t("copy-link")}
             </Button>
-            <Button type="submit" variant="solid" size="sm" disabled={disabled}>
+            <Button
+              type="submit"
+              variant="solid:blue"
+              size="sm"
+              disabled={disabled}
+            >
               {form.formState.isSubmitting && <Spinner />}
               {t("invite")}
             </Button>
