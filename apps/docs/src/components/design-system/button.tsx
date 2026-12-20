@@ -4,6 +4,12 @@ import {
   ButtonGroup,
   ButtonGroupSeparator,
   CloseButton,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   TextLink,
 } from "@notion-kit/ui/primitives";
 
@@ -258,6 +264,66 @@ export function ButtonStates() {
             <figcaption className={caption}>{state}</figcaption>
           </figure>
         ))}
+      </div>
+    </div>
+  );
+}
+
+const ranges = [
+  { value: "week", label: "Week" },
+  { value: "month", label: "Month" },
+  { value: "year", label: "Year" },
+];
+
+export function SelectTriggerAppearance() {
+  return (
+    <div className={layout}>
+      <div className="overflow-x-auto">
+        <table className={table}>
+          <thead>
+            <tr>
+              <th>Variant</th>
+              <th>xs · 24px</th>
+              <th>sm · 28px</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(
+              [
+                "outline:primary",
+                "outline:secondary",
+                "ghost:primary",
+                "ghost:secondary",
+                "ghost:tertiary",
+              ] as const
+            ).map((variant) => (
+              <tr key={variant}>
+                <th scope="row">{variant}</th>
+                {(["xs", "sm"] as const).map((size) => (
+                  <td key={size} className="px-4">
+                    <Select items={ranges} defaultValue="month">
+                      <SelectTrigger
+                        className="mx-auto w-24"
+                        variant={variant}
+                        size={size}
+                        aria-label={`Calendar range (${variant}, ${size})`}
+                      >
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {ranges.map((item) => (
+                            <SelectItem key={item.value} {...item} />
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

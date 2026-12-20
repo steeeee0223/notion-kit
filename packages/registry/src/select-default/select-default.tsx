@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type ComponentProps, useState } from "react";
 
 import {
   Select,
@@ -16,7 +16,12 @@ const options = [
   { value: "dark", label: "Dark" },
 ];
 
-export default function Default() {
+type Props = Pick<ComponentProps<typeof SelectTrigger>, "variant" | "size">;
+
+export default function Default({
+  variant = "outline",
+  size = "sm",
+}: Props) {
   const [value, setValue] = useState("light");
 
   return (
@@ -27,7 +32,12 @@ export default function Default() {
         if (nextValue !== null) setValue(nextValue);
       }}
     >
-      <SelectTrigger className="w-fit">
+      <SelectTrigger
+        aria-label="Theme"
+        variant={variant}
+        size={size}
+        className="w-fit"
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

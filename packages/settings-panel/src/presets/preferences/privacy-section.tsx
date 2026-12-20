@@ -41,7 +41,7 @@ export function PrivacySection() {
         }
       >
         <Select items={viewHistoryOptions} defaultValue="yes">
-          <SelectTrigger>
+          <SelectTrigger variant="ghost:primary">
             <SelectValue />
           </SelectTrigger>
           <SelectContent side="left">

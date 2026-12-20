@@ -56,7 +56,7 @@ export function RolesField() {
                 onValueChange={field.onChange}
                 disabled={field.disabled}
               >
-                <SelectTrigger className="h-auto rounded-md border border-borPriTra p-3 text-left">
+                <SelectTrigger className="h-auto py-2">
                   <SelectValue>
                     {(value: Role) => (
                       <RoleOption

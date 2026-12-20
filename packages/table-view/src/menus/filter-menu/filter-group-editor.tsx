@@ -126,10 +126,7 @@ function FilterLogicLabel({
         );
       }}
     >
-      <SelectTrigger
-        aria-label="Filter logic select"
-        className="border border-borPriTra"
-      >
+      <SelectTrigger aria-label="Filter logic select">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -209,10 +206,7 @@ function FilterRuleEditor({
           }));
         }}
       >
-        <SelectTrigger
-          aria-label="Operator select"
-          className="w-fit border border-borPriTra"
-        >
+        <SelectTrigger aria-label="Operator select" className="w-fit">
           <SelectValue />
         </SelectTrigger>
         <SelectContent

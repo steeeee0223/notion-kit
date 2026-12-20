@@ -125,14 +125,8 @@ export function RoleSelectCell({
           }}
           disabled={isUpdating}
         >
-          <SelectTrigger className="w-auto">
-            <SelectValue>
-              {(value: PartialRole) => (
-                <div className="min-w-0 truncate text-texSec">
-                  {roleOptions[value].label}
-                </div>
-              )}
-            </SelectValue>
+          <SelectTrigger variant="ghost:secondary" className="w-auto">
+            <SelectValue />
           </SelectTrigger>
           <SelectContent align="center">
             <SelectGroup>
@@ -203,10 +197,8 @@ export function AccessCell({ access }: AccessCellProps) {
         </div>
       ) : (
         <Select items={[{ items: access }]}>
-          <SelectTrigger>
-            <SelectValue>
-              <AccessCellDisplay pages={access.length} />
-            </SelectValue>
+          <SelectTrigger variant="ghost:secondary">
+            <SelectValue>{t("pages", { count: access.length })}</SelectValue>
           </SelectTrigger>
           <SelectContent align="center">
             <SelectGroup>
@@ -226,17 +218,6 @@ export function AccessCell({ access }: AccessCellProps) {
     </div>
   );
 }
-
-const AccessCellDisplay = ({ pages }: { pages: number }) => {
-  const { t } = useTranslation("settings", {
-    keyPrefix: "tables.people.cells",
-  });
-  return (
-    <div className="min-w-0 truncate text-texSec">
-      {t("pages", { count: pages })}
-    </div>
-  );
-};
 
 interface GuestActionCellProps {
   name: string;

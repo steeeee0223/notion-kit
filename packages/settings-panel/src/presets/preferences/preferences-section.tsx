@@ -32,7 +32,7 @@ export function PreferencesSection() {
             if (nextValue !== null) setTheme(nextValue);
           }}
         >
-          <SelectTrigger>
+          <SelectTrigger variant="ghost:primary">
             <SelectValue />
           </SelectTrigger>
           <SelectContent side="left">

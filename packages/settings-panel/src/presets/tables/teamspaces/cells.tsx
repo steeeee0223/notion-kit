@@ -89,15 +89,8 @@ export function AccessSelectCell({
           value={permission}
           disabled={isUpdating}
         >
-          <SelectTrigger className="w-auto">
-            <SelectValue>
-              {(permission: (typeof permissionOptions)[number]) => (
-                <TextCell
-                  className="min-w-0 text-sm"
-                  value={permission.label}
-                />
-              )}
-            </SelectValue>
+          <SelectTrigger variant="ghost:primary" className="w-auto">
+            <SelectValue />
           </SelectTrigger>
           <SelectContent align="center">
             <SelectGroup>

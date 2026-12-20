@@ -154,7 +154,7 @@ function SortRule({ id: currentId, desc, index }: SortRuleProps) {
                     >
                       <SelectTrigger
                         aria-label="Sort direction select"
-                        className="my-0 w-full max-w-45 border border-borPriTra"
+                        className="max-w-45"
                       >
                         <SelectValue />
                       </SelectTrigger>

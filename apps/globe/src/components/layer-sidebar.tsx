@@ -88,7 +88,7 @@ export function LayerSidebar() {
                 if (nextValue !== null) setActiveAdapter(nextValue);
               }}
             >
-              <SelectTrigger className="w-full rounded-md border bg-transparent px-3 py-1.5 text-sm">
+              <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

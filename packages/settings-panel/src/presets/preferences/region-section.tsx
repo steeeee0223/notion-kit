@@ -66,7 +66,7 @@ export function RegionSection() {
             setDialogOpen(true);
           }}
         >
-          <SelectTrigger>
+          <SelectTrigger variant="ghost:primary">
             <SelectValue />
           </SelectTrigger>
           <SelectContent side="bottom" align="end">

@@ -241,7 +241,7 @@ function RelativeDateOperand({
       >
         <SelectTrigger
           aria-label="Relative date unit"
-          className="w-24 border border-borPriTra"
+          className="w-24"
         >
           <SelectValue />
         </SelectTrigger>
@@ -567,7 +567,7 @@ function DateOperand({ rule, root }: { rule: FilterRule; root: FilterGroup }) {
       >
         <SelectTrigger
           aria-label="Date preset select"
-          className="w-32 border border-borPriTra"
+          className="w-32"
         >
           <SelectValue placeholder="Select date" />
         </SelectTrigger>

@@ -24,7 +24,7 @@ export function DesktopSection() {
     <SettingsSection title={trans.title}>
       <SettingsRule {...trans["open-on-start"]}>
         <Select items={openOnStartOptions} defaultValue="top">
-          <SelectTrigger>
+          <SelectTrigger variant="ghost:primary">
             <SelectValue />
           </SelectTrigger>
           <SelectContent side="left">
