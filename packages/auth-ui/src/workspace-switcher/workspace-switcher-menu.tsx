@@ -51,6 +51,7 @@ export function WorkspaceSwitcherMenu({
         render={
           <Button
             variant="ghost"
+            color="tertiary"
             disabled={disabled}
             className="h-8 w-full justify-normal rounded-sm px-3 py-1.5"
           >
@@ -60,7 +61,7 @@ export function WorkspaceSwitcherMenu({
                 {name}
               </span>
             </div>
-            <Icon.Chevron side="down" className="size-3.5 fill-icoTer" />
+            <Icon.Chevron side="down" className="size-3.5" />
           </Button>
         }
       />
@@ -88,7 +89,7 @@ export function WorkspaceSwitcherMenu({
                 className="text-xs/tight font-medium focus-within:shadow-notion"
                 onClick={onOpenSettings}
               >
-                <Icon.Settings className="size-3.5 fill-icoSec" />
+                <Icon.Settings className="size-3.5" />
                 Settings
               </Button>
               <Button
@@ -97,7 +98,7 @@ export function WorkspaceSwitcherMenu({
                 className="text-xs/tight font-medium focus-within:shadow-notion"
                 onClick={onInviteMembers}
               >
-                <Icon.PersonCircle className="size-3.5 fill-icoSec" />
+                <Icon.PersonCircle className="size-3.5" />
                 People
               </Button>
             </div>

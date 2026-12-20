@@ -162,7 +162,7 @@ export function TeamspaceActionCell({
               disabled={isArchiving}
               onClick={(e) => e.stopPropagation()}
             >
-              <Icon.Dots className="size-4 fill-current" />
+              <Icon.Dots />
             </Button>
           }
         />
@@ -245,13 +245,18 @@ export function TeamMemberActionCell({
       <TooltipPreset description="Teamspace settings and members...">
         <DropdownMenuTrigger
           render={
-            <Button variant="ghost" size="xs" disabled={isPending}>
+            <Button
+              variant="ghost"
+              color="tertiary"
+              size="xs"
+              disabled={isPending}
+            >
               <span className="text-texPri">
                 {t(`roles.${role}.label`, {
                   defaultValue: teamspaceRoles[role].label,
                 })}
               </span>
-              <Icon.Chevron side="down" className="size-2.5 fill-icoTer" />
+              <Icon.Chevron side="down" className="size-2.5" />
             </Button>
           }
         />

@@ -98,7 +98,7 @@ function SettingsRule({
               aria-label="Learn more"
               onClick={() => window.open(href)}
             >
-              <Icon.QuestionMarkCircled className="fill-current" />
+              <Icon.QuestionMarkCircled />
             </Button>
           )}
         </div>

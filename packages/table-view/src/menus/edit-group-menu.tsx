@@ -302,11 +302,12 @@ function GroupItem({
         />
       }
     >
-      <MenuItemAction className="flex items-center text-texTer [&_svg]:fill-current">
+      <MenuItemAction className="flex items-center">
         <Button
           tabIndex={0}
           aria-label={`Toggle ${id} group visibility`}
           variant="ghost"
+          color="tertiary"
           size="icon-xs"
           onClick={(e) => {
             e.stopPropagation();

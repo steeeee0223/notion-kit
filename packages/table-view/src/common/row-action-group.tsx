@@ -57,11 +57,12 @@ export function RowActionGroup({ className, row }: RowActionGroupProps) {
       >
         <Button
           variant="ghost"
+          color="tertiary"
           size="icon-xs"
           aria-label="Add row"
           onClick={addNextRow}
         >
-          <Icon.Plus className="size-3.5 fill-icoTer" />
+          <Icon.Plus className="size-3.5" />
         </Button>
       </TooltipPreset>
       <DropdownMenuFilter>

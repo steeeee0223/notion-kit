@@ -96,7 +96,7 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
                         aria-label="Edit"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <Icon.PencilLine className="fill-current" />
+                        <Icon.PencilLine />
                       </Button>
                     }
                   />
@@ -132,7 +132,7 @@ export function BoardCard({ groupId, index, row }: BoardCardProps) {
                           ref={actionTriggerRef}
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <Icon.Dots className="size-4 fill-current" />
+                          <Icon.Dots />
                         </Button>
                       }
                     />

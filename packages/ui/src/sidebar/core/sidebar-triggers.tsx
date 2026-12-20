@@ -96,7 +96,7 @@ function SidebarClose({
         )}
         {...props}
       >
-        <Icon.ArrowChevronDoubleBackward className="fill-current" />
+        <Icon.ArrowChevronDoubleBackward />
       </Button>
     </TooltipPreset>
   );
@@ -131,7 +131,7 @@ function SidebarOpen({
         className={cn("transition", className)}
         {...props}
       >
-        <Icon.Menu className="fill-current" />
+        <Icon.Menu />
       </Button>
     </TooltipPreset>
   );

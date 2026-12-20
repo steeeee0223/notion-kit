@@ -131,7 +131,7 @@ export function TitleCompactSlot({
                     className="rounded-md bg-bacPri shadow-sm"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <Icon.PencilLine className="fill-current" />
+                    <Icon.PencilLine />
                   </Button>
                 }
               />

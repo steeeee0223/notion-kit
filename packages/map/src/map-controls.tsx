@@ -105,15 +105,10 @@ function MapViewModeIcon({ mode }: { mode: MapViewMode }) {
   const is3D = mode === "3d";
 
   return (
-    <svg
-      aria-hidden="true"
-      role="graphics-symbol"
-      viewBox="0 0 20 20"
-      className="size-4"
-    >
+    <svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 20 20">
       <path
         d="M4 6.5 10 3l6 3.5-6 3.5L4 6.5Z"
-        className={cn("fill-current", is3D ? "opacity-100" : "opacity-40")}
+        className={is3D ? "opacity-100" : "opacity-40"}
       />
       {is3D ? (
         <>

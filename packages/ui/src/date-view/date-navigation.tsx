@@ -21,12 +21,13 @@ export function DateNavigation({
     <div data-slot={slot} className="flex items-center">
       <Button
         variant="ghost"
+        color="tertiary"
         size="xs"
         aria-label="Previous"
         disabled={disabled}
         onClick={onPrevious}
       >
-        <Icon.Chevron side="left" className="fill-icoTer" />
+        <Icon.Chevron side="left" />
       </Button>
       <Button
         variant="ghost"
@@ -39,12 +40,13 @@ export function DateNavigation({
       </Button>
       <Button
         variant="ghost"
+        color="tertiary"
         size="xs"
         aria-label="Next"
         disabled={disabled}
         onClick={onNext}
       >
-        <Icon.Chevron side="right" className="fill-icoTer" />
+        <Icon.Chevron side="right" />
       </Button>
     </div>
   );

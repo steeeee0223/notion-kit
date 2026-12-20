@@ -100,7 +100,7 @@ export function RegionSection() {
               disabled={!tz}
             >
               {`(${gmt}) ${tz}`}
-              <Icon.Chevron side="down" className="fill-icoTer" />
+              <Icon.Chevron side="down" />
             </Button>
           )}
         />

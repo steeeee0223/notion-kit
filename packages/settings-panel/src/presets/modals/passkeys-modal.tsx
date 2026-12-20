@@ -65,9 +65,9 @@ export function PasskeysModal() {
           disabled={isPending}
         >
           {passkeys.length > 0 ? (
-            <Icon.Plus className="mr-1.5 size-3.5 fill-current" />
+            <Icon.Plus className="mr-1.5 size-3.5" />
           ) : (
-            <Icon.PersonWithKey className="mr-1.5 size-3.5 fill-current" />
+            <Icon.PersonWithKey className="mr-1.5 size-3.5" />
           )}
           {t("add")}
         </Button>
@@ -148,11 +148,12 @@ function PasskeyCard({
           render={
             <Button
               variant="ghost"
+              color="tertiary"
               size="icon-xs"
               className="ml-auto"
               aria-label="More options"
             >
-              <Icon.Dots className="fill-icoTer" />
+              <Icon.Dots />
             </Button>
           }
         />

@@ -45,7 +45,7 @@ export function HintButton({
       className={cn("-ml-1.5", className)}
       onClick={click}
     >
-      <IconComponent className="fill-current" />
+      <IconComponent />
       {label}
     </Button>
   );

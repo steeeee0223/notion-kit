@@ -177,7 +177,7 @@ function SortRule({ id: currentId, desc, index }: SortRuleProps) {
                 aria-label="Remove sort"
                 onClick={removeRule}
               >
-                <Icon.Close className="fill-current" />
+                <Icon.Close />
               </Button>
             </MenuItemAction>
           </Sortable.Item>

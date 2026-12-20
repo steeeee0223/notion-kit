@@ -109,7 +109,7 @@ function ListViewContentInner({
                 className="flex h-7.5 w-full justify-normal rounded-md px-2 text-texTer"
                 onClick={() => table.addRow()}
               >
-                <Icon.Plus className="size-3.5 fill-current" />
+                <Icon.Plus className="size-3.5" />
                 New page
               </Button>
             )}

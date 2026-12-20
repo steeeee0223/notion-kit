@@ -174,7 +174,7 @@ export function People() {
                 aria-label="Search"
                 onClick={toggleSearch}
               >
-                <Icon.CollectionSearch className="block size-4 shrink-0 fill-current" />
+                <Icon.CollectionSearch />
               </Button>
               <Input
                 ref={inputRef}
@@ -197,7 +197,7 @@ export function People() {
                 aria-label="Export guests as CSV"
                 onClick={downloadCsv}
               >
-                <Icon.ArrowDownPage className="block size-5 shrink-0 fill-current" />
+                <Icon.ArrowDownPage className="size-5" />
               </Button>
             </TooltipPreset>
             <Button
@@ -208,7 +208,7 @@ export function People() {
               onClick={() => setAddMembersOpen(true)}
             >
               {tabs["add-members"]}
-              <Icon.Chevron side="down" className="size-3 fill-current" />
+              <Icon.Chevron side="down" className="size-3" />
             </Button>
             <AddMembers
               open={addMembersOpen}

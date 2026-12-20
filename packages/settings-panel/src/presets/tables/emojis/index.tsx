@@ -60,7 +60,7 @@ export function EmojisTable({
               aria-label={trans.search}
               onClick={toggleSearch}
             >
-              <Icon.CollectionSearch className="fill-icoTer" />
+              <Icon.CollectionSearch />
             </Button>
             <Input
               ref={inputRef}

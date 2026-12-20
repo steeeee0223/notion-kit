@@ -111,7 +111,7 @@ export function TrashBox({
                                 aria-label="Restore"
                                 onClick={(e) => handleRestore(e, page.id)}
                               >
-                                <Icon.Undo className="size-4" />
+                                <Icon.Undo />
                               </Button>
                             </TooltipPreset>
                             <Dialog>
@@ -124,7 +124,7 @@ export function TrashBox({
                                       aria-label="Delete from Trash"
                                       onClick={(e) => e.stopPropagation()}
                                     >
-                                      <Icon.Trash className="size-4" />
+                                      <Icon.Trash />
                                     </Button>
                                   }
                                 />

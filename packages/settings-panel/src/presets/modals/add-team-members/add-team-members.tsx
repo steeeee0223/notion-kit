@@ -73,7 +73,7 @@ export function AddTeamMembers({
           </div>
           <DialogFooter className="flex-row justify-between">
             <Button type="button" variant="soft" size="sm" disabled>
-              <Icon.Link className="size-3.5 fill-current" />
+              <Icon.Link className="size-3.5" />
               {t("copy-link")}
             </Button>
             <Button type="submit" variant="solid" size="sm" disabled={disabled}>

@@ -40,7 +40,7 @@ export function CopyButton({ className, value }: CopyButtonProps) {
               void copy(value);
             }}
           >
-            <Icon.Copy className="size-3.5 fill-current" />
+            <Icon.Copy className="size-3.5" />
           </Button>
         </TooltipPreset>
       </div>

@@ -65,11 +65,12 @@ export function ViewNav({ rowId }: ViewNavProps) {
           >
             <Button
               variant="ghost"
+              color="tertiary"
               size="icon-xs"
               aria-label="Close row"
               onClick={() => table.openRow(null)}
             >
-              <Icon.ArrowChevronDoubleBackward className="size-5 rotate-180 fill-icoTer" />
+              <Icon.ArrowChevronDoubleBackward className="size-5 rotate-180" />
             </Button>
           </TooltipPreset>
         )}
@@ -88,11 +89,12 @@ export function ViewNav({ rowId }: ViewNavProps) {
           >
             <Button
               variant="ghost"
+              color="tertiary"
               size="icon-xs"
               aria-label="Open in full page"
               onClick={() => table.openRowInFullPage(rowId)}
             >
-              <Icon.ArrowExpandDiagonalSmall className="size-5 fill-icoTer" />
+              <Icon.ArrowExpandDiagonalSmall className="size-5" />
             </Button>
           </TooltipPreset>
         )}
@@ -150,24 +152,26 @@ export function ViewNav({ rowId }: ViewNavProps) {
       <div className="z-10 flex shrink-0 grow-0 items-center justify-end gap-0.5 pl-3">
         <Button
           variant="ghost"
+          color="tertiary"
           size="icon-xs"
           aria-label="Previous row"
           disabled={!previousRowId}
           onClick={() => previousRowId && table.openRow(previousRowId)}
         >
-          <Icon.Chevron side="left" className="fill-icoTer" />
+          <Icon.Chevron side="left" />
         </Button>
         <Button
           variant="ghost"
+          color="tertiary"
           size="icon-xs"
           aria-label="Next row"
           disabled={!nextRowId}
           onClick={() => nextRowId && table.openRow(nextRowId)}
         >
-          <Icon.Chevron className="fill-icoTer" />
+          <Icon.Chevron />
         </Button>
-        <Button variant="ghost" size="icon-xs">
-          <Icon.Dots className="fill-icoTer" />
+        <Button variant="ghost" color="tertiary" size="icon-xs">
+          <Icon.Dots />
         </Button>
       </div>
     </div>

@@ -49,7 +49,7 @@ export function History({ pageId, fetchLogs }: HistoryProps) {
       <DrawerTrigger
         render={
           <NavbarItem hint={hint} className="w-7" onClick={handleClick}>
-            <Icon.Clock className="size-5 fill-current" />
+            <Icon.Clock className="size-5" />
           </NavbarItem>
         }
       />
@@ -62,7 +62,7 @@ export function History({ pageId, fetchLogs }: HistoryProps) {
               onClick={() => setOpen(false)}
               size="icon-xs"
             >
-              <Icon.ArrowChevronDoubleBackward className="size-5 rotate-180 fill-current" />
+              <Icon.ArrowChevronDoubleBackward className="size-5 rotate-180" />
             </Button>
           </TooltipPreset>
         </div>

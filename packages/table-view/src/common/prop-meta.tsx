@@ -92,13 +92,14 @@ export function MetaFields({
                   >
                     <Button
                       variant="ghost"
+                      color="tertiary"
                       size="icon-xs"
                       tabIndex={0}
                       className="ml-1 grow-0"
                       aria-label={`Add ${kind} description`}
                       onClick={toggleDesc}
                     >
-                      <Icon.InfoFilled className="fill-icoTer hover:fill-icoSec" />
+                      <Icon.InfoFilled />
                     </Button>
                   </TooltipPreset>
                 }

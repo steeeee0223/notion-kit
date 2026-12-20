@@ -97,7 +97,7 @@ function ToolbarContent({ className }: ToolbarProps) {
       </TableViewMenuRoot>
       <Button variant="solid">
         New
-        <Icon.Chevron side="down" className="size-3 fill-current" />
+        <Icon.Chevron side="down" className="size-3" />
       </Button>
     </div>
   );

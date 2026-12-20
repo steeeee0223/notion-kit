@@ -59,7 +59,7 @@ export function DocItemActions({
                 aria-label="More actions"
                 onClick={(e) => e.stopPropagation()}
               >
-                <Icon.Dots className="size-3 fill-current" />
+                <Icon.Dots className="size-3" />
               </Button>
             }
           />
@@ -133,7 +133,7 @@ export function DocItemActions({
             onCreate?.();
           }}
         >
-          <Icon.Plus className="size-3 fill-current" />
+          <Icon.Plus className="size-3" />
         </Button>
       </TooltipPreset>
     </MenuItemAction>

@@ -104,7 +104,7 @@ export function GeneralContent({
                   size={null}
                   className="h-11 w-full min-w-0 shrink-0 justify-normal gap-3.5 py-2 text-sm/tight text-redTexAccPri hover:bg-transparent"
                 >
-                  <Icon.ArrowLineRight className="size-5 fill-current" />
+                  <Icon.ArrowLineRight className="size-5" />
                   <div className="flex flex-col items-start">
                     <div className="truncate text-sm/5 text-redTexAccPri">
                       {t("leave")}

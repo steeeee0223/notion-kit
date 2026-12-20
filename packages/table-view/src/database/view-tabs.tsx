@@ -447,11 +447,12 @@ function ViewItem({
     >
       {active && <MenuItemCheck />}
       {onEdit && (
-        <MenuItemAction className="ml-1.5 flex items-center text-texTer [&_svg]:fill-current">
+        <MenuItemAction className="ml-1.5 flex items-center">
           <Button
             tabIndex={0}
             aria-label={`Edit ${name}`}
             variant="ghost"
+            color="tertiary"
             size="icon-xs"
             className="p-0"
             onClick={(e) => {

@@ -12,7 +12,6 @@ import type { MarkerOptions, PopupOptions } from "maplibre-gl";
 import { createPortal } from "react-dom";
 
 import { cn } from "@notion-kit/cn";
-import { Icon } from "@notion-kit/icons";
 import { CloseButton, popup as popupStyle } from "@notion-kit/ui/primitives";
 
 import { useMap } from "./use-map";
@@ -201,9 +200,7 @@ export function MapPopupClose({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       aria-label="Close popup"
       className="absolute top-2 right-2 z-10"
-    >
-      <Icon.Close className="size-3.5 fill-current" />
-    </CloseButton>
+    />
   );
 }
 

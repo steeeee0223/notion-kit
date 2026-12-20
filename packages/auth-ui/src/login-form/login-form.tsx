@@ -111,7 +111,7 @@ export function LoginForm({
             disabled={disabled}
             onClick={() => loginWithOauth("google")}
           >
-            <Icon.GoogleLogo className="absolute left-2.5 fill-inherit" />
+            <Icon.GoogleLogo className="absolute left-2.5" />
             Continue with Google
           </Button>
           <Button
@@ -120,15 +120,15 @@ export function LoginForm({
             disabled={disabled}
             onClick={() => loginWithOauth("github")}
           >
-            <Icon.GithubLogo className="absolute left-2.5 fill-inherit" />
+            <Icon.GithubLogo className="absolute left-2.5" />
             Continue with Github
           </Button>
           <Button size="md" className="relative w-full" disabled>
-            <Icon.AppleLogo className="absolute left-2.5 fill-inherit" />
+            <Icon.AppleLogo className="absolute left-2.5" />
             Continue with Apple
           </Button>
           <Button size="md" className="relative w-full" disabled>
-            <Icon.MicrosoftLogo className="absolute left-2.5 fill-inherit" />
+            <Icon.MicrosoftLogo className="absolute left-2.5" />
             Continue with Microsoft
           </Button>
           <Button
@@ -137,11 +137,11 @@ export function LoginForm({
             disabled={disabled}
             onClick={loginWithPasskey}
           >
-            <Icon.PersonWithKey className="absolute left-2.5 fill-inherit" />
+            <Icon.PersonWithKey className="absolute left-2.5" />
             Login with passkey
           </Button>
           <Button size="md" className="relative w-full" disabled>
-            <Icon.Buildings className="absolute left-2.5 fill-inherit" />
+            <Icon.Buildings className="absolute left-2.5" />
             Single sign-on (SSO)
           </Button>
         </div>

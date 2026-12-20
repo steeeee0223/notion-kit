@@ -56,11 +56,12 @@ function PropertyItem({ info, onRestore, onDelete }: PropertyItemProps) {
       }
       closeOnClick={false}
     >
-      <MenuItemAction className="flex items-center text-texTer">
+      <MenuItemAction className="flex items-center">
         <Button
           tabIndex={0}
           aria-label={`Restore ${info.name}`}
           variant="ghost"
+          color="tertiary"
           size="icon-xs"
           className="p-0 disabled:opacity-40"
           onClick={(e) => {
@@ -68,12 +69,13 @@ function PropertyItem({ info, onRestore, onDelete }: PropertyItemProps) {
             onRestore();
           }}
         >
-          <Icon.Undo className="size-3.5 fill-current" />
+          <Icon.Undo className="size-3.5" />
         </Button>
         <Button
           tabIndex={0}
           aria-label={`Delete ${info.name}`}
           variant="ghost"
+          color="tertiary"
           size="icon-xs"
           className="disabled:opacity-40"
           onClick={(e) => {
@@ -81,7 +83,7 @@ function PropertyItem({ info, onRestore, onDelete }: PropertyItemProps) {
             onDelete();
           }}
         >
-          <Icon.Trash className="fill-current" />
+          <Icon.Trash />
         </Button>
       </MenuItemAction>
     </DropdownMenuItem>

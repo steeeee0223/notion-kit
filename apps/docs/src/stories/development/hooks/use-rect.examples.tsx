@@ -25,7 +25,7 @@ export function DefaultExample() {
       >
         <Icon.Chevron
           side={expanded ? "down" : "right"}
-          className="size-8 fill-icoPri transition-[rotate]"
+          className="size-8 transition-[rotate]"
         />
       </Button>
       <Code codeObject={rect} />

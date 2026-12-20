@@ -77,11 +77,12 @@ export function TimelineSidebarTrigger({
     <TooltipPreset side="top" description={description}>
       <Button
         variant="ghost"
+        color="tertiary"
         size="xs"
         aria-label={description}
         onClick={onClick}
       >
-        <Icon.ArrowChevronDoubleSmall side="right" className="fill-icoTer" />
+        <Icon.ArrowChevronDoubleSmall side="right" />
       </Button>
     </TooltipPreset>
   );
@@ -100,12 +101,13 @@ export function TimelineSidebarClose({
     <TooltipPreset side="top" description={description}>
       <Button
         variant="ghost"
+        color="tertiary"
         size="xs"
         aria-label={description}
         className="absolute inset-e-2 top-2 z-840"
         onClick={onClick}
       >
-        <Icon.ArrowChevronDoubleSmall side="left" className="fill-icoTer" />
+        <Icon.ArrowChevronDoubleSmall side="left" />
       </Button>
     </TooltipPreset>
   );

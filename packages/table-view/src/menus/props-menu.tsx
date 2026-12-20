@@ -199,12 +199,13 @@ function PropertyItem({
         />
       }
     >
-      <MenuItemAction className="flex items-center text-texTer [&_svg]:fill-current">
+      <MenuItemAction className="flex items-center">
         <Button
           tabIndex={0}
           aria-label={`Toggle ${name} visibility`}
           disabled={type === "title"}
           variant="ghost"
+          color="tertiary"
           size="icon-xs"
           className="p-0 disabled:opacity-40"
           onClick={(e) => {

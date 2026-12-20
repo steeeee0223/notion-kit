@@ -203,6 +203,7 @@ function TodoItemCard({
           render={
             <Button
               variant="ghost"
+              color="tertiary"
               size="icon-xs"
               className={cn(
                 "opacity-0 transition-opacity duration-200",
@@ -212,7 +213,7 @@ function TodoItemCard({
                 "has-[button[aria-expanded='true']]:opacity-100",
               )}
             >
-              <Icon.Dots className="size-4 fill-icoTer" />
+              <Icon.Dots />
             </Button>
           }
         />
@@ -255,10 +256,11 @@ function TrashBox() {
           render={
             <Button
               variant="ghost"
+              color="tertiary"
               size="md"
               className="rounded-full shadow-out-md"
             >
-              <Icon.Trash className="size-5 fill-icoTer" />
+              <Icon.Trash className="size-5" />
               {archivedTodos.length > 0 && (
                 <span className="ml-1 text-xs text-texSec">
                   {archivedTodos.length}
@@ -294,10 +296,11 @@ function TrashBox() {
                     render={
                       <Button
                         variant="ghost"
+                        color="tertiary"
                         size="icon-xs"
                         className="absolute right-0.5 bottom-0.5 flex size-4 items-center justify-center p-0 opacity-0 transition-opacity duration-150 group-hover/block:opacity-100"
                       >
-                        <Icon.Dots className="size-2.5 fill-icoTer" />
+                        <Icon.Dots className="size-2.5" />
                       </Button>
                     }
                   />

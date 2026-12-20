@@ -27,7 +27,7 @@ export function HeaderDropdown({
             className="relative flex text-texSec"
             aria-label="More actions"
           >
-            <Icon.Dots className="size-3 fill-current" />
+            <Icon.Dots className="size-3" />
           </Button>
         }
       />

@@ -28,9 +28,9 @@ export function SortingToggle({ title, isSorted, toggle }: SortingToggleProps) {
       <TextCell value={title} className="font-normal" />
       {isSorted &&
         (isSorted === "asc" ? (
-          <Icon.ArrowUp className="size-3 fill-icoTer" />
+          <Icon.ArrowUp className="size-3" />
         ) : (
-          <Icon.ArrowDown className="size-3 fill-icoTer" />
+          <Icon.ArrowDown className="size-3" />
         ))}
     </Button>
   );

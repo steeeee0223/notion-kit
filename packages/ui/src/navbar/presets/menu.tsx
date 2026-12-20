@@ -25,7 +25,7 @@ export function Menu({ page, onChangeState }: MenuProps) {
       <DropdownMenuTrigger
         render={
           <NavbarItem hint="Style, export, and more...">
-            <Icon.Dots className="size-4 fill-current" />
+            <Icon.Dots />
           </NavbarItem>
         }
       />

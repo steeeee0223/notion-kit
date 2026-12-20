@@ -56,13 +56,14 @@ export function OptionMeta({
               >
                 <Button
                   variant="ghost"
+                  color="tertiary"
                   size="icon-xs"
                   tabIndex={0}
                   className="ml-1 grow-0"
                   onClick={toggleDesc}
                   aria-label="Add property description"
                 >
-                  <Icon.InfoFilled className="fill-icoTer hover:fill-icoSec" />
+                  <Icon.InfoFilled />
                 </Button>
               </TooltipPreset>
             }

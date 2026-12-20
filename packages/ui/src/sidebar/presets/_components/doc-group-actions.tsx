@@ -19,7 +19,7 @@ export function DocGroupActions({ onCreate }: DocGroupActionsProps) {
             onCreate?.();
           }}
         >
-          <Icon.Plus className="size-3 fill-current" />
+          <Icon.Plus className="size-3" />
         </Button>
       </TooltipPreset>
     </MenuItemAction>

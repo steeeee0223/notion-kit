@@ -100,13 +100,14 @@ function TableFrame({ children }: React.PropsWithChildren) {
               <Button
                 tabIndex={0}
                 variant="ghost"
+                color="primary"
                 size="icon-xs"
                 aria-expanded={row.getIsExpanded()}
                 aria-label={row.getIsExpanded() ? "Close" : "Open"}
                 onPointerDown={row.getToggleExpandedHandler()}
               >
                 <Icon.ArrowCaretFillSmall
-                  className="size-[0.8em] fill-icoPri transition-[rotate]"
+                  className="size-[0.8em] transition-[rotate]"
                   side={row.getIsExpanded() ? "down" : "right"}
                 />
               </Button>

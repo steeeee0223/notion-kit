@@ -113,7 +113,7 @@ export function EmojiForm({ emoji, onSave }: EmojiFormProps) {
                     className="justify-normal bg-bacSecTra p-3.5 text-texSec"
                     onClick={() => fileRef.current?.click()}
                   >
-                    <Icon.Photo className="size-5 shrink-0 fill-icoTer" />
+                    <Icon.Photo className="size-5 fill-icoTer" />
                     {t("upload")}
                   </Button>
                 )}

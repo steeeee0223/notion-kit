@@ -48,11 +48,11 @@ export const TeamspacesCell = ({
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="ghost" size="xs">
+              <Button variant="ghost" color="tertiary" size="xs">
                 <span className="text-texPri">
                   {t("teamspaces", { count: teamspaces.length })}
                 </span>
-                <Icon.Chevron side="down" className="size-2.5 fill-icoTer" />
+                <Icon.Chevron side="down" className="size-2.5" />
               </Button>
             }
           />
@@ -165,7 +165,7 @@ export function MemberActionCell({ isSelf, onDelete }: MemberActionCellProps) {
       <DropdownMenuTrigger
         render={
           <Button variant="ghost" size="icon-2xs" aria-label="More options">
-            <Icon.Dots className="size-4 fill-current" />
+            <Icon.Dots />
           </Button>
         }
       />
@@ -268,7 +268,7 @@ export function GuestActionCell({
             disabled={isUpgrading}
             aria-label="More options"
           >
-            <Icon.Dots className="size-4 fill-current" />
+            <Icon.Dots />
           </Button>
         }
       />
@@ -320,7 +320,7 @@ export function InvitationActionCell({ onCancel }: InvitationActionCellProps) {
             disabled={isCancelling}
             aria-label="More options"
           >
-            <Icon.Dots className="size-4 fill-current" />
+            <Icon.Dots />
           </Button>
         }
       />

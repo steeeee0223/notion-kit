@@ -98,11 +98,12 @@ function LayoutMenuContent({
           {LAYOUT_OPTIONS.map((layout) => (
             <Button
               key={layout.value}
+              color="secondary"
               aria-selected={currentLayout === layout.value}
               onClick={() => table.setTableLayout(layout.value)}
               className={cn(
-                "flex flex-col gap-0 p-1.5 text-xs text-texSec [&_svg]:my-1 [&_svg]:fill-current",
-                "aria-selected:text-bluTexAccPri aria-selected:shadow-notion",
+                "flex flex-col gap-0 p-1.5 text-xs [&_svg]:my-1",
+                "aria-selected:fill-bluIcoAccPri aria-selected:text-bluTexAccPri aria-selected:shadow-notion",
               )}
               // TODO Not all layouts are implemented yet
               disabled={

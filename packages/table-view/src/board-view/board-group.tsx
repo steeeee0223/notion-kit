@@ -71,7 +71,7 @@ export function BoardGroup({ index, row, cards }: BoardGroupProps) {
               className="w-full rounded-lg leading-tight"
               onClick={addRow}
             >
-              <Icon.Plus className="fill-current" />
+              <Icon.Plus />
               New page
             </Button>
           )}

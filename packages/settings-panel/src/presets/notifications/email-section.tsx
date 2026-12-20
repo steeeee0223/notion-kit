@@ -19,7 +19,7 @@ export function EmailSection() {
       </SettingsRule>
       <SettingsRule {...trans.announcements}>
         <Button size="sm">
-          <Icon.ArrowDiagonalUpRight className="mr-2 size-4 fill-current" />
+          <Icon.ArrowDiagonalUpRight className="mr-2" />
           {trans.announcements.button}
         </Button>
       </SettingsRule>

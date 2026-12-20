@@ -388,10 +388,11 @@ const RowActionMenuContent = () => {
               render={
                 <Button
                   variant="ghost"
+                  color="tertiary"
                   aria-label="Row actions"
                   className="h-6 w-4.5"
                 >
-                  <Icon.DragHandle className="size-3.5 fill-icoTer" />
+                  <Icon.DragHandle className="size-3.5" />
                 </Button>
               }
             />

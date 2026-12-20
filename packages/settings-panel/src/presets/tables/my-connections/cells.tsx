@@ -50,7 +50,7 @@ export function ActionCell({
       <DropdownMenuTrigger
         render={
           <Button variant="ghost" size="icon-2xs" aria-label="More options">
-            <Icon.Dots className="size-4 fill-current" />
+            <Icon.Dots />
           </Button>
         }
       />

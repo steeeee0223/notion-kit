@@ -16,20 +16,37 @@ Compare your global CSS against the generated theme. Remove obsolete declaration
 
 ## Replace colors by role
 
-| Previous variable        | New variable     | Example utility change                 |
-| ------------------------ | ---------------- | -------------------------------------- |
-| `--primary`, `--default` | `--nk-texPri`    | `text-primary` → `text-texPri`         |
-| `--secondary`            | `--nk-texSec`    | `text-secondary` → `text-texSec`       |
-| `--muted`                | `--nk-texTer`    | `text-muted` → `text-texTer`           |
-| `--icon-secondary`       | `--nk-icoSec`    | `fill-icon-secondary` → `fill-icoSec`  |
-| `--bg-main`              | `--nk-bacPri`    | `bg-main` → `bg-bacPri`                |
-| `--bg-sidebar`           | `--nk-bacSec`    | `bg-sidebar` → `bg-bacSec`             |
-| `--bg-modal`             | `--nk-bacEle`    | `bg-modal` → `bg-bacEle`               |
-| `--bg-popover`           | `--nk-popBac`    | `bg-popover` → `bg-popBac`             |
-| `--border`               | `--nk-borPriTra` | `border-border` → `border-borPriTra`   |
-| `--border-cell`          | `--nk-borPri`    | `border-border-cell` → `border-borPri` |
+| Previous variable               | New variable        | Example utility change                                        |
+| ------------------------------- | ------------------- | ------------------------------------------------------------- |
+| `--primary`, `--default` (text) | `--nk-texPri`       | `text-default` → `text-texPri`                                |
+| `--default` (hover overlay)     | `--nk-butHovBac`    | `hover:bg-default/5` → `hover:bg-butHovBac`                   |
+| `--default` (divider)           | `--nk-borPriTra`    | `border-default/10` → `border-borPriTra`                      |
+| `--secondary`                   | `--nk-texSec`       | `text-secondary` → `text-texSec`                              |
+| `--muted`                       | `--nk-texTer`       | `text-muted` → `text-texTer`                                  |
+| `--icon-secondary`              | `--nk-icoSec`       | `fill-icon-secondary` → `fill-icoSec`                         |
+| `--bg-main`                     | `--nk-bacPri`       | `bg-main` → `bg-bacPri`                                       |
+| `--bg-sidebar`                  | `--nk-bacSec`       | `bg-sidebar` → `bg-bacSec`                                    |
+| `--bg-modal`                    | `--nk-bacEle`       | `bg-modal` → `bg-bacEle`                                      |
+| `--bg-popover`                  | `--nk-popBac`       | `bg-popover` → `bg-popBac`                                    |
+| `--border`                      | `--nk-borPriTra`    | `border-border` → `border-borPriTra`                          |
+| `--border-cell`                 | `--nk-borPri`       | `border-border-cell` → `border-borPri`                        |
+| `--icon`                        | `--nk-icoTer`       | `fill-icon` → `fill-icoTer`                                   |
+| `--icon-primary`, `--menu-icon` | `--nk-icoPri`       | `fill-menu-icon` → `fill-icoPri`                              |
+| `--sidebar-primary`             | `--nk-texAccPri`    | `text-sidebar-primary` → `text-texAccPri`                     |
+| `--tooltip-primary`             | `--nk-texInvPri`    | `text-tooltip-primary` → `text-texInvPri`                     |
+| `--tooltip-secondary`           | `--nk-texInvSec`    | `text-tooltip-secondary` → `text-texInvSec`                   |
+| `--bg-tooltip`                  | `--nk-bacAccPri`    | `bg-tooltip` → `bg-bacAccPri`                                 |
+| `--bg-input`                    | `--nk-bacSecTra`    | `bg-input` → `bg-bacSecTra`                                   |
+| `--bg-timeline`                 | `--nk-timBac`       | `bg-timeline` → `bg-timBac`                                   |
+| `--bg-timeline-dark`            | `--nk-timDarBac`    | `bg-timeline-dark` → `bg-timDarBac`                           |
+| `--border-button`               | `--nk-borPriTra`    | `border-border-button` → `border-borPriTra`                   |
+| `--blue` (action background)    | `--nk-bluBacAccPri` | `bg-blue` → `bg-bluBacAccPri`                                 |
+| `--blue-hover`                  | `--nk-bluBacAccSec` | `hover:bg-blue-hover` → `hover:bg-bluBacAccSec`               |
+| `--red` (action background)     | `--nk-redBacAccPri` | `bg-red` → `bg-redBacAccPri`                                  |
+| `--orange` (text)               | `--nk-oraTexAccPri` | `text-orange` → `text-oraTexAccPri`                           |
+| `--ring` (focus indicator)      | `--nk-focSha`       | `focus-visible:ring-ring` → `focus-visible:shadow-focus-ring` |
 
-Use the Button color and size props for both text and icon buttons. Remove manual fill and size overrides when the preset matches. Review both themes against [Theme & Colors](/docs/getting-started/theme).
+Choose a token for each use of a shared color. For example, use `text-bluTexAccPri` for a blue label and `fill-bluIcoAccPri` for a standalone blue icon. Replace the entire focus ring, including its width utility, when switching to a shadow. Review both themes against [Theme & Colors](/docs/getting-started/theme).
 
 ## Update Button calls
 
@@ -49,6 +66,19 @@ Use the Button color and size props for both text and icon buttons. Remove manua
 Replace `outline` red with `soft` red. Keep `solid` red for the final confirmation. Use secondary for a muted outline. Reserve tertiary for ghost controls.
 
 Replace `className="size-5"` on compact icon buttons with `size="icon-2xs"`. Use `ButtonGroup` for joined buttons. Keep `variant={null}` for controls that define their own appearance.
+
+Set `variant`, `color` and `size` on the Button. Remove `fill-current`, fixed fills and ancestor selectors such as `[&_svg]:fill-current` so monochrome icons inherit the button’s icon color on hover, press and disable. Icons default to 16px. Keep custom sizes, rotations, animations and independent colors such as brand colors.
+
+```tsx
+<Button
+  variant="ghost"
+  color="tertiary"
+  size="icon-xs"
+  aria-label="More actions"
+>
+  <Icon.Dots />
+</Button>
+```
 
 For inline navigation, use `<TextLink render={<a href="/help">Help</a>} />`. For an inline action, use `<TextLink variant="blue" onClick={handleClick}>Try again</TextLink>`.
 

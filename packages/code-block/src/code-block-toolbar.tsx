@@ -39,7 +39,7 @@ export function CodeBlockToolbar() {
               aria-label="Copy"
               onClick={() => copy(state.code)}
             >
-              <Icon.Duplicate className="size-4 fill-icoSec" />
+              <Icon.Duplicate className="fill-icoSec" />
             </Button>
           </TooltipPreset>
           {!readonly && (
@@ -51,7 +51,7 @@ export function CodeBlockToolbar() {
                 aria-label="Caption"
                 onClick={() => store.enableCaption()}
               >
-                <Icon.Caption className="size-4 fill-icoSec" />
+                <Icon.Caption className="fill-icoSec" />
               </Button>
             </TooltipPreset>
           )}
@@ -65,7 +65,7 @@ export function CodeBlockToolbar() {
                     size="icon-xs"
                     aria-label="More"
                   >
-                    <Icon.EllipsisSmall className="size-4 fill-icoSec" />
+                    <Icon.EllipsisSmall className="fill-icoSec" />
                   </Button>
                 }
               />

@@ -94,7 +94,7 @@ export function TeamspaceDetail({
                       size={null}
                       className="h-7 rounded-full bg-bacSecTra px-2.5 hover:bg-butPreBac"
                     >
-                      <Icon.Check className="block h-full w-3 fill-current" />
+                      <Icon.Check className="h-full w-3" />
                       {t("joined")}
                     </Button>
                   }

@@ -264,11 +264,12 @@ function NodeActions({
         render={
           <Button
             variant="ghost"
+            color="tertiary"
             size="icon-sm"
             aria-label="Actions"
             className={className}
           >
-            <Icon.Dots className="size-4 fill-icoTer" />
+            <Icon.Dots />
           </Button>
         }
       />

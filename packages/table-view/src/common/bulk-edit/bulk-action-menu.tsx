@@ -46,9 +46,10 @@ export function BulkActionMenu({ rowIds }: BulkActionMenuProps) {
             <Button
               aria-label="More bulk actions"
               variant="ghost"
+              color="primary"
               className="h-full shrink-0 rounded-none"
             >
-              <Icon.Dots className="size-4 fill-icoPri" />
+              <Icon.Dots />
             </Button>
           }
         />

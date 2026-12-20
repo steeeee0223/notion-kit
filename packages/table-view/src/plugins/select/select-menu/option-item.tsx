@@ -76,7 +76,7 @@ export function OptionItem({
                 size="icon-2xs"
                 aria-label="More"
               >
-                <Icon.Dots className="size-3.5 fill-current" />
+                <Icon.Dots className="size-3.5" />
               </Button>
             }
           />

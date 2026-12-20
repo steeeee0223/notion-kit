@@ -83,7 +83,7 @@ export function AccountSection() {
                   )}
                   aria-disabled={isPending}
                 >
-                  <Icon.Close className="size-2 fill-current" />
+                  <Icon.Close className="size-2" />
                 </Button>
               </div>
             </TooltipPreset>

@@ -328,7 +328,7 @@ function SortableHandle({
       )}
       {...props}
     >
-      {children ?? <Icon.DragHandle className="size-3 fill-current" />}
+      {children ?? <Icon.DragHandle className="size-3" />}
     </Button>
   );
 }

@@ -196,13 +196,11 @@ function TripRow({
       <Button
         type="button"
         variant="ghost"
+        color="tertiary"
         className="h-auto w-full justify-start gap-2 p-2 text-left"
         onClick={onToggle}
       >
-        <Icon.Chevron
-          side={expanded ? "down" : "right"}
-          className="size-3 shrink-0 fill-icoTer"
-        />
+        <Icon.Chevron side={expanded ? "down" : "right"} className="size-3" />
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-medium text-texPri">
             {title}
