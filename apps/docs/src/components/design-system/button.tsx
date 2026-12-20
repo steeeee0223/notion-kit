@@ -14,9 +14,9 @@ const choices = [
   ["ghost", "secondary", "Settings", Icon.Settings],
   ["ghost", "tertiary", "New page", Icon.Plus],
   ["solid", "blue", "Create", Icon.Plus],
-  ["solid", "red", "Confirm deletion", Icon.Close],
+  ["solid", "red", "Confirm deletion", Icon.Trash],
   ["soft", "blue", "Invite", Icon.Plus],
-  ["soft", "red", "Delete workspace", Icon.Close],
+  ["soft", "red", "Delete workspace", Icon.Trash],
 ] as const;
 
 const layout =
@@ -116,12 +116,6 @@ const linkStates = ["Rest", "Hover", "Focus"];
 const closeStates = ["Rest", "Hover", "Active", "Focus", "Disabled"];
 
 // Show simultaneous pseudo-states without moving keyboard focus.
-const emphasis = {
-  primary: "",
-  secondary: "fill-icoPri text-texPri",
-  tertiary: "fill-icoSec text-texSec",
-};
-
 export function ButtonStates() {
   return (
     <div className={layout}>
@@ -151,9 +145,9 @@ export function ButtonStates() {
                         state === "Focus"
                           ? "shadow-focus-ring"
                           : state === "Hover"
-                            ? `bg-butHovBac ${emphasis[color]}`
+                            ? "bg-butHovBac"
                             : state === "Active"
-                              ? `bg-butPreBac ${emphasis[color]}`
+                              ? "bg-butPreBac"
                               : undefined
                       }
                     >

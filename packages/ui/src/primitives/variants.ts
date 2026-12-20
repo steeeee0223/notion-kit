@@ -110,16 +110,7 @@ export function buttonVariants({
 
   const tone =
     color === "primary" || color === "tertiary" ? color : "secondary";
-  return cn(
-    base,
-    neutralColors[tone],
-    disabled,
-    tone === "secondary" &&
-      "enabled:hover:fill-icoPri enabled:hover:text-texPri enabled:active:fill-icoPri enabled:active:text-texPri",
-    tone === "tertiary" &&
-      "enabled:hover:fill-icoSec enabled:hover:text-texSec enabled:active:fill-icoSec enabled:active:text-texSec",
-    className,
-  );
+  return cn(base, neutralColors[tone], disabled, className);
 }
 
 export const menuItemVariants = cva(
