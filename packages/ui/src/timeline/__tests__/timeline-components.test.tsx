@@ -327,7 +327,7 @@ describe("timeline components", () => {
 
     const column = container.querySelector('[data-slot="timeline-column"]');
     expect(column).toHaveStyle({ width: "150px", left: "300px" });
-    expect(column).toHaveClass("border-l", "bg-default/5");
+    expect(column).toHaveClass("border-l", "bg-bacSecTra");
   });
 
   it("TimelineColumns_HoveredWhileIdle_ShowsAddHelperAtPointerColumn", () => {

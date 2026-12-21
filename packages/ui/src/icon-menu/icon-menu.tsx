@@ -82,7 +82,7 @@ function IconMenuContent({
         <div className="flex grow-0">
           <Button
             onClick={onRemove}
-            variant="hint"
+            variant="ghost"
             size="sm"
             className="my-1 p-1"
           >
@@ -137,8 +137,9 @@ export function IconMenu({
           render={
             <Button
               variant={null}
+              size={null}
               className={cn(
-                "size-fit rounded-md border text-secondary disabled:opacity-100",
+                "size-fit rounded-md border text-texSec disabled:opacity-100",
                 className,
               )}
             >

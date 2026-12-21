@@ -103,7 +103,7 @@ const WithPointClickContent = () => {
         >
           <div className="min-w-24">
             <p className="font-medium">{selected.name}</p>
-            <p className="text-xs text-muted">{selected.category}</p>
+            <p className="text-xs text-texTer">{selected.category}</p>
           </div>
         </MapPopup>
       )}

@@ -11,7 +11,7 @@ import { cn } from "@notion-kit/cn";
 import { Spinner } from "@/primitives";
 
 const variants = {
-  base: "relative rounded-md flex justify-center items-center flex-col cursor-pointer min-h-[150px] min-w-[200px] bg-input hover:bg-input/80 transition-colors duration-200 ease-in-out",
+  base: "relative rounded-md flex justify-center items-center flex-col cursor-pointer min-h-[150px] min-w-[200px] bg-bacSecTra hover:bg-bacSecTra/80 transition-colors duration-200 ease-in-out",
   image:
     "border-0 p-0 min-h-0 min-w-0 relative shadow-md bg-slate-200 dark:bg-slate-900 rounded-md",
   active: "border-2",
@@ -134,8 +134,8 @@ function SingleImageDropzone({
   return (
     <div className="relative">
       {disabled && (
-        <div className="absolute inset-y-0 z-50 flex size-full items-center justify-center bg-main/80">
-          <Spinner className="size-6 fill-icon" />
+        <div className="absolute inset-y-0 z-50 flex size-full items-center justify-center bg-bacPri/80">
+          <Spinner className="size-6 fill-icoTer" />
         </div>
       )}
       <div
@@ -156,7 +156,7 @@ function SingleImageDropzone({
           />
         ) : (
           // Upload Icon
-          <div className="flex flex-col items-center justify-center gap-2 text-xs text-default/45">
+          <div className="flex flex-col items-center justify-center gap-2 text-xs text-texTer">
             <UploadCloudIcon className="size-7" />
             Click or drag file to this area
           </div>

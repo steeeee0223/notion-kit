@@ -41,7 +41,7 @@ function ClickPopup() {
     >
       <div className="min-w-24">
         <p className="text-xs font-medium">Clicked at</p>
-        <p className="font-mono text-xs text-muted">
+        <p className="font-mono text-xs text-texTer">
           {popup.lng.toFixed(4)}, {popup.lat.toFixed(4)}
         </p>
       </div>

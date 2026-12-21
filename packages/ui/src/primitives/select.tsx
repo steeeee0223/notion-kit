@@ -4,10 +4,11 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
+import { Button, type ButtonProps } from "./button";
 import { popup, positioner } from "./design";
 import { MenuGroup, MenuItem, MenuItemCheck, MenuLabel } from "./menu";
 import { Separator } from "./separator";
-import { buttonVariants, type MenuItemVariants } from "./variants";
+import type { MenuItemVariants } from "./variants";
 
 function Select<Value = string, Multiple extends boolean | undefined = false>({
   ...props
@@ -39,19 +40,27 @@ function SelectIcon({ ...props }: SelectPrimitive.Icon.Props) {
   return <SelectPrimitive.Icon data-slot="select-icon" {...props} />;
 }
 
+interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
+  variant?: Exclude<
+    ButtonProps["variant"],
+    `solid:${string}` | `soft:${string}` | null
+  >;
+  size?: Extract<ButtonProps["size"], "xs" | "sm">;
+}
+
 function SelectTrigger({
+  variant,
+  size,
   className,
   children,
   ...props
-}: SelectPrimitive.Trigger.Props) {
+}: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
+      render={<Button variant={variant} size={size} />}
       className={cn(
-        buttonVariants({ variant: null }),
-        "relative flex h-7 w-full min-w-0 shrink-0 items-center justify-normal p-2 text-primary",
-        "focus-within:shadow-notion disabled:opacity-30",
-        "placeholder:text-secondary data-placeholder:text-secondary",
+        "relative flex w-full min-w-0 shrink-0 justify-normal placeholder:text-texSec",
         "[&>span]:line-clamp-1",
         className,
       )}
@@ -59,7 +68,7 @@ function SelectTrigger({
     >
       {children}
       <SelectIcon className="ml-auto shrink-0">
-        <Icon.Chevron side="down" className="fill-icon" />
+        <Icon.Chevron side="down" className="fill-icoTer" />
       </SelectIcon>
     </SelectPrimitive.Trigger>
   );

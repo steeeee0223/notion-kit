@@ -53,7 +53,7 @@ function SidebarRail({
       aria-label="Toggle Sidebar"
       tabIndex={-1}
       className={cn(
-        "absolute top-0 right-0 h-full w-0.5 cursor-ew-resize bg-default/10 opacity-0 transition group-hover:opacity-100",
+        "absolute top-0 right-0 h-full w-0.5 cursor-ew-resize bg-bacTerTra opacity-0 transition group-hover:opacity-100",
         className,
       )}
       //* For sidebar resizing
@@ -82,20 +82,21 @@ function SidebarClose({
     >
       <Button
         data-slot="sidebar-close"
-        variant="hint"
+        variant="ghost"
+        size="icon-xs"
         aria-label="Close sidebar"
         onClick={(e) => {
           onClick?.(e);
           toggleSidebar();
         }}
         className={cn(
-          "absolute top-3.5 right-3 size-6 opacity-0 transition group-hover:opacity-100",
+          "absolute top-3.5 right-3 opacity-0 transition group-hover:opacity-100",
           isMobile && "opacity-100",
           className,
         )}
         {...props}
       >
-        <Icon.ArrowChevronDoubleBackward className="fill-current" />
+        <Icon.ArrowChevronDoubleBackward />
       </Button>
     </TooltipPreset>
   );
@@ -120,16 +121,17 @@ function SidebarOpen({
       align="start"
     >
       <Button
-        variant="hint"
+        variant="ghost"
+        size="icon-xs"
         onClick={(e) => {
           onClick?.(e);
           toggleSidebar();
         }}
         aria-label="Open sidebar"
-        className={cn("size-6 p-0 transition", className)}
+        className={cn("transition", className)}
         {...props}
       >
-        <Icon.Menu className="fill-current" />
+        <Icon.Menu />
       </Button>
     </TooltipPreset>
   );

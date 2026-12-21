@@ -4,6 +4,7 @@ import { cn } from "@notion-kit/cn";
 import { ComboboxChips, ComboboxChipsInput } from "@notion-kit/ui/primitives";
 
 import { CellRenderer, DefaultIcon } from "@/common";
+import { selectEditorPopover } from "@/common/editor-styles";
 
 import type { CellRendererProps } from "./renderers";
 import {
@@ -17,7 +18,7 @@ export function propertyMetadata(type: string, name: string, desc: string) {
     meta: {
       name,
       desc,
-      icon: <DefaultIcon type={type} className="fill-menu-icon" />,
+      icon: <DefaultIcon type={type} className="fill-icoPri" />,
     },
     default: { name, icon: <DefaultIcon type={type} /> },
   };
@@ -45,7 +46,7 @@ export function PropertyCell({
       disabled={cell.disabled}
       emptyContent={
         cell.surface === "row-view" && isEmpty ? (
-          <span className="text-muted">Empty</span>
+          <span className="text-texTer">Empty</span>
         ) : undefined
       }
       hideWhenEmpty={compact}
@@ -82,20 +83,14 @@ export function PropertyEditorCell({
       disabled={disabled}
       emptyContent={
         surface === "row-view" && isEmpty ? (
-          <PropertyCellValues wrapped={wrapped} className="text-muted">
+          <PropertyCellValues wrapped={wrapped} className="text-texTer">
             Empty
           </PropertyCellValues>
         ) : undefined
       }
       hideWhenEmpty={surface === "list" || surface === "board"}
       isEmpty={isEmpty}
-      popover={{
-        align: "start",
-        side: "bottom",
-        sideOffset: (rect) => -rect.height,
-        className:
-          "max-h-[773px] min-h-[34px] w-75 overflow-visible backdrop-filter-none",
-      }}
+      popover={selectEditorPopover}
       renderEditor={renderEditor}
       surface={surface}
       triggerClassName={getCellTriggerClass({

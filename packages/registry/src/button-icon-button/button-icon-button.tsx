@@ -3,8 +3,8 @@ import { Button } from "@notion-kit/ui/primitives";
 
 export default function IconButton() {
   return (
-    <Button variant="icon">
-      <Icon.TypesText className="size-4" />
+    <Button size="icon-lg" aria-label="Text style">
+      <Icon.TypesText />
     </Button>
   );
 }

@@ -4,9 +4,10 @@ import { Menu } from "@base-ui/react/menu";
 import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
-import { Button } from "./button";
+import { CloseButton } from "./button";
 import { popup, positioner } from "./design";
 import * as _Icon from "./icons";
+import { inputFieldClassName } from "./input-styles";
 import {
   MenuGroup,
   MenuItem,
@@ -92,7 +93,7 @@ function DropdownMenuSubTrigger({
             <MenuItemAction>
               <Icon.Chevron
                 side="right"
-                className="ml-1.5 h-full w-3 fill-icon transition-[rotate] group-aria-expanded/item:rotate-90"
+                className="ml-1.5 h-full w-3 fill-icoTer transition-[rotate] group-aria-expanded/item:rotate-90"
               />
             </MenuItemAction>
           )}
@@ -312,26 +313,21 @@ function DropdownMenuInput({ className, ...props }: Menu.Input.Props) {
   return (
     <div
       data-slot="dropdown-menu-input-wrapper"
-      className="sticky top-0 flex min-w-0 flex-auto flex-col bg-popover px-3 pt-3 pb-2"
+      className="sticky top-0 flex min-w-0 flex-auto flex-col bg-popBac px-3 pt-3 pb-2"
     >
       <div className={cn(inputVariants({ className }))}>
         <Menu.Input
           data-slot="dropdown-menu-input"
-          className="block h-full resize-none border-none outline-hidden file:bg-inherit file:font-medium placeholder:text-default/45 disabled:cursor-not-allowed disabled:opacity-50"
+          className={inputFieldClassName}
           {...props}
         />
         <Menu.Clear
           data-slot="dropdown-menu-clear"
           aria-label="Clear input"
           render={
-            <Button
-              type="button"
-              variant="close"
-              size="circle"
-              className="ml-1 focus-visible:shadow-notion"
-            >
+            <CloseButton className="ml-1 focus-visible:shadow-notion">
               <_Icon.Clear />
-            </Button>
+            </CloseButton>
           }
         />
       </div>
@@ -354,7 +350,7 @@ function DropdownMenuEmpty({ className, ...props }: Menu.Empty.Props) {
     <Menu.Empty
       data-slot="dropdown-menu-empty"
       className={cn(
-        "flex min-h-7 items-center p-2 text-sm/tight text-secondary select-none empty:hidden",
+        "flex min-h-7 items-center p-2 text-sm/tight text-texSec select-none empty:hidden",
         className,
       )}
       {...props}

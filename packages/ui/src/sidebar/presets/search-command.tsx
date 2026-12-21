@@ -14,6 +14,7 @@ import {
   CommandList,
   CommandSeparator,
   MenuItemAction,
+  TextLink,
 } from "@/primitives";
 
 interface SearchCommandProps {
@@ -75,12 +76,12 @@ export function SearchCommand({
                 onClick={() => handleSelect(page)}
                 className="group min-h-9"
               >
-                <MenuItemAction className="flex h-3 flex-0 items-center text-xs text-muted">
+                <MenuItemAction className="flex h-3 flex-0 items-center text-xs text-texTer">
                   <span className="truncate group-data-highlighted:hidden">
                     {toDateString(page.lastEditedAt)}
                   </span>
                   <span className="hidden size-3 group-data-highlighted:block">
-                    <Icon.Enter className="shrink-0 fill-default/45" />
+                    <Icon.Enter className="shrink-0 fill-icoTer" />
                   </span>
                 </MenuItemAction>
               </CommandItem>
@@ -90,35 +91,32 @@ export function SearchCommand({
         <CommandEmpty className="my-auto flex w-full items-center py-8 leading-tight select-none">
           <div className="mx-3 min-w-0 flex-auto">
             <div className="truncate">
-              <div role="alert" className="m-0 font-medium text-secondary">
+              <div role="alert" className="m-0 font-medium text-texSec">
                 No results
               </div>
             </div>
             <div className="overflow-hidden text-sm text-ellipsis whitespace-normal">
-              <div className="text-muted">
+              <div className="text-texTer">
                 Some results may be in your deleted pages.
                 <br />
-                <button
-                  onClick={jumpToTrash}
-                  className="inline cursor-pointer leading-6 text-blue select-none"
-                >
+                <TextLink variant="blue" onClick={jumpToTrash}>
                   Search deleted pages
-                </button>
+                </TextLink>
               </div>
             </div>
           </div>
         </CommandEmpty>
       </CommandList>
       <CommandSeparator />
-      <footer className="flex h-7 w-full shrink-0 grow-0 items-center truncate text-sm/tight text-muted select-none">
+      <footer className="flex h-7 w-full shrink-0 grow-0 items-center truncate text-sm/tight text-texTer select-none">
         <div className="mx-3 min-w-0 flex-auto">
           <ul className="m-0 inline-flex list-none items-center gap-5 truncate p-0">
             <li className="flex h-max items-center gap-1.5">
-              <Icon.ArrowUpDown className="inline size-3 shrink-0 fill-secondary" />
+              <Icon.ArrowUpDown className="inline size-3 shrink-0 fill-icoSec" />
               Select
             </li>
             <li className="flex h-max items-center gap-1.5">
-              <Icon.Enter className="inline size-3 shrink-0 fill-secondary" />
+              <Icon.Enter className="inline size-3 shrink-0 fill-icoSec" />
               Open
             </li>
           </ul>

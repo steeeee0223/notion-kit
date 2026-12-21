@@ -45,7 +45,7 @@ export function CodeBlockCaption({
         className={cn(
           "w-full max-w-full py-1.5 pl-0.5 text-sm/[1.4] wrap-break-word whitespace-break-spaces text-[rgb(168,164,156)] focus-visible:outline-none",
           !readonly &&
-            "caret-primary empty:before:text-[rgb(168,164,156)]/50 empty:before:content-[attr(data-placeholder)]",
+            "caret-texPri empty:before:text-[rgb(168,164,156)]/50 empty:before:content-[attr(data-placeholder)]",
           className,
         )}
         onKeyDown={(e) => {

@@ -62,7 +62,7 @@ const TimelineSubRangeRow = React.memo(function TimelineSubRangeRow({
   return (
     <div
       data-slot="timeline-sub-range-row"
-      className="relative box-border h-8 overflow-hidden shadow-[inset_0_-1px_0_0_var(--color-border)]"
+      className="relative box-border h-8 overflow-hidden shadow-[inset_0_-1px_0_0_var(--nk-borPriTra)]"
     >
       {subRanges.map((item, i) => {
         const index = startIndex + i;
@@ -71,7 +71,7 @@ const TimelineSubRangeRow = React.memo(function TimelineSubRangeRow({
             key={index}
             data-slot="timeline-sub-range"
             className={cn(
-              "absolute top-0 flex h-7 items-center justify-center text-xs text-muted",
+              "absolute top-0 flex h-7 items-center justify-center text-xs text-texTer",
               item.isToday && "text-white",
             )}
             style={{ width, left: index * width }}
@@ -139,7 +139,7 @@ export function TimelineRangeHeader({ className }: TimelineRangeHeaderProps) {
       style={{ width: totalWidth }}
     >
       {/* Sticky header */}
-      <div className="sticky top-0 z-20 h-(--timeline-header-height) w-full bg-main">
+      <div className="sticky top-0 z-20 h-(--timeline-header-height) w-full bg-bacPri">
         {/* Primary range row */}
         <div
           className="flex h-(--timeline-row-height)"

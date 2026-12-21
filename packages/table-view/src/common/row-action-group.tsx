@@ -56,12 +56,12 @@ export function RowActionGroup({ className, row }: RowActionGroupProps) {
         className="text-center"
       >
         <Button
-          variant="hint"
+          variant="ghost:tertiary"
+          size="icon-xs"
           aria-label="Add row"
-          className="size-6"
           onClick={addNextRow}
         >
-          <Icon.Plus className="size-3.5 fill-icon" />
+          <Icon.Plus className="size-3.5" />
         </Button>
       </TooltipPreset>
       <DropdownMenuFilter>
@@ -98,7 +98,7 @@ export function RowActionGroup({ className, row }: RowActionGroupProps) {
         id={`row-select-${row.id}`}
         size="sm"
         checked={row.getIsSelected()}
-        className="ml-1.5 cursor-pointer rounded-xs accent-blue"
+        className="ml-1.5 cursor-pointer rounded-xs accent-bluBacAccPri"
         aria-label={`Select row ${row.id}`}
         onCheckedChange={(checked) => row.toggleSelected(checked)}
       />

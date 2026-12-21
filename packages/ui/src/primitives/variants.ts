@@ -27,66 +27,126 @@ const typographyVariants = cva("", {
 export type Typography = VariantProps<typeof typographyVariants>["type"];
 export const typography = (type: Typography) => typographyVariants({ type });
 
+const buttonColor = cva("", {
+  variants: {
+    variant: {
+      outline:
+        "border border-borPriTra enabled:hover:bg-outButHovBac enabled:active:bg-outButPreBac disabled:border-borSec",
+      ghost:
+        "enabled:hover:bg-butHovBac enabled:active:bg-butPreBac aria-pressed:bg-butPreBac",
+      solid: "font-medium shadow-button disabled:shadow-none",
+    },
+    color: {
+      primary: "fill-icoPri text-texPri",
+      secondary: "fill-icoSec text-texSec",
+      tertiary: "fill-icoTer text-texTer",
+      "solid:blue":
+        "bg-bluBacAccPri fill-bluIcoInvPri text-bluTexInvPri enabled:hover:bg-bluBacAccSec enabled:active:bg-bluBacAccPri disabled:bg-bluBacSec",
+      "solid:red":
+        "bg-redBacAccPri fill-redIcoInvPri text-redTexInvPri enabled:hover:bg-redBacAccSec enabled:active:bg-redBacAccPri disabled:bg-redBacSec",
+      "soft:blue":
+        "bg-bluBacSecTra fill-bluIcoAccPri text-bluTexAccPri enabled:hover:bg-bluBacTerTra enabled:active:bg-bluBacTer disabled:bg-bluBacPriTra",
+      "soft:red":
+        "bg-redBacSecTra fill-redIcoAccPri text-redTexAccPri enabled:hover:bg-redBacTerTra enabled:active:bg-redBacTer disabled:bg-redBacPriTra",
+    },
+    state: {
+      neutral: "disabled:fill-icoDis disabled:text-texDis",
+      blue: "focus-visible:shadow-button-focus disabled:fill-bluIcoTer disabled:text-bluTexTer",
+      red: "disabled:fill-redIcoTer disabled:text-redTexTer",
+    },
+  },
+});
+
 export const buttonVariants = cva(
   [
-    "inline-flex animate-bg-in cursor-pointer items-center justify-center gap-1.5 rounded-sm text-sm font-normal whitespace-nowrap select-none",
-    "hover:bg-default/5 focus-visible:outline-hidden",
-    "disabled:cursor-not-allowed disabled:bg-transparent disabled:opacity-40",
+    "inline-flex animate-bg-in cursor-pointer items-center justify-center gap-1.5 rounded-sm text-sm/tight font-normal whitespace-nowrap select-none",
+    "fill-current focus-visible:shadow-focus-ring focus-visible:outline-hidden disabled:cursor-not-allowed",
     "[&_svg]:block [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ],
   {
     variants: {
       variant: {
-        primary: "border border-border-button fill-primary text-primary",
-        icon: "size-9 rounded-md border border-border-button text-icon",
-        "nav-icon": "size-7 text-icon",
-        link: "text-primary underline-offset-4 hover:bg-transparent hover:underline",
-        blue: "border border-border bg-blue font-medium text-white shadow-xs hover:bg-blue-hover hover:text-white disabled:bg-blue/40",
-        "soft-blue":
-          "bg-blue/5 text-blue shadow-xs hover:bg-blue/15 disabled:bg-blue/5",
-        hint: "font-medium text-muted",
-        red: "border border-red/50 text-red hover:bg-red/10 focus:bg-red/10",
-        "red-fill":
-          "bg-red text-white hover:bg-red/65 disabled:bg-red dark:hover:bg-red/35",
-        white: "border border-white text-white",
-        cell: "flex justify-normal rounded-none",
-        /**
-         * For close icon only
-         */
-        close:
-          "flex size-[18px] shrink-0 rounded-full bg-default/5 hover:bg-default/15 dark:hover:bg-default/0",
+        outline: buttonColor({
+          variant: "outline",
+          color: "primary",
+          state: "neutral",
+        }),
+        "outline:primary": buttonColor({
+          variant: "outline",
+          color: "primary",
+          state: "neutral",
+        }),
+        "outline:secondary": buttonColor({
+          variant: "outline",
+          color: "secondary",
+          state: "neutral",
+        }),
+        ghost: buttonColor({
+          variant: "ghost",
+          color: "secondary",
+          state: "neutral",
+        }),
+        "ghost:primary": buttonColor({
+          variant: "ghost",
+          color: "primary",
+          state: "neutral",
+        }),
+        "ghost:secondary": buttonColor({
+          variant: "ghost",
+          color: "secondary",
+          state: "neutral",
+        }),
+        "ghost:tertiary": buttonColor({
+          variant: "ghost",
+          color: "tertiary",
+          state: "neutral",
+        }),
+        "solid:blue": buttonColor({
+          variant: "solid",
+          color: "solid:blue",
+          state: "blue",
+        }),
+        "solid:red": buttonColor({
+          variant: "solid",
+          color: "solid:red",
+          state: "red",
+        }),
+        "soft:blue": buttonColor({ color: "soft:blue", state: "blue" }),
+        "soft:red": buttonColor({ color: "soft:red", state: "red" }),
       },
       size: {
-        xs: "h-6 px-1.5 text-xs",
-        sm: "h-8 px-3",
-        md: "h-9 px-4 py-2",
-        lg: "h-10 rounded-md px-8",
-        circle: "rounded-full",
+        xs: "h-6 px-1.5",
+        sm: "h-7 px-2",
+        md: "h-8 px-3",
+        lg: "h-9 px-4",
+        "icon-2xs": "size-5",
+        "icon-xs": "size-6",
+        "icon-sm": "size-7",
+        "icon-md": "size-8",
+        "icon-lg": "size-9",
       },
     },
-    defaultVariants: {
-      variant: "primary",
-    },
+    defaultVariants: { variant: "outline", size: "sm" },
   },
 );
 export type ButtonVariants = VariantProps<typeof buttonVariants>;
 
 export const menuItemVariants = cva(
   [
-    "mx-1 flex min-h-7 w-[calc(100%-8px)] animate-bg-in cursor-pointer items-center rounded-md px-2 text-sm/tight select-none hover:bg-default/5 focus-visible:outline-hidden",
-    "fill-menu-icon [&_svg]:block [&_svg]:shrink-0",
-    "data-highlighted:bg-default/10",
-    "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-40",
+    "mx-1 flex min-h-7 w-[calc(100%-8px)] animate-bg-in cursor-pointer items-center rounded-md px-2 text-sm/tight select-none hover:bg-bacTerTra focus-visible:outline-hidden",
+    "fill-icoPri [&_svg]:block [&_svg]:shrink-0",
+    "data-highlighted:bg-bacTerTra",
+    "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:fill-icoDis data-disabled:text-texDis",
   ],
   {
     variants: {
       variant: {
-        default: "text-primary",
-        secondary: "fill-secondary text-secondary",
+        default: "text-texPri",
+        secondary: "fill-icoSec text-texSec",
         sidebar:
-          "fill-secondary text-sidebar-primary aria-selected:bg-default/10 aria-selected:text-primary",
-        warning: "hover:fill-red hover:text-red",
-        error: "fill-red text-red",
+          "fill-icoSec text-texAccPri aria-selected:bg-bacTerTra aria-selected:text-texPri",
+        warning: "hover:fill-redIcoAccPri hover:text-redTexAccPri",
+        error: "fill-redIcoAccPri text-redTexAccPri",
       },
     },
     defaultVariants: {
@@ -96,25 +156,19 @@ export const menuItemVariants = cva(
 );
 export type MenuItemVariants = VariantProps<typeof menuItemVariants>;
 
+const inputBorder =
+  "ring-1 ring-borPriTra ring-inset has-[input[aria-invalid='true']]:bg-redBacAccPri/15 has-[input[aria-invalid='true']]:ring-2 has-[input[aria-invalid='true']]:ring-redBorAccPri";
+
 export const inputVariants = cva(
   [
-    "relative flex w-full cursor-text items-center rounded-md bg-input text-primary transition-colors",
+    "relative flex w-full cursor-text items-center rounded-md bg-bacSecTra text-texPri transition-colors",
     "[&_input]:block [&_input]:w-full [&_input]:bg-transparent [&_input]:p-0 [&_input]:text-inherit",
   ],
   {
     variants: {
       variant: {
-        default: [
-          "ring-1 ring-ring ring-inset focus-within:shadow-notion",
-          "has-[input[aria-invalid='true']]:bg-red/15 has-[input[aria-invalid='true']]:ring-2 has-[input[aria-invalid='true']]:ring-red",
-        ],
-        /**
-         * default style but not focusable
-         */
-        plain: [
-          "ring-1 ring-ring ring-inset",
-          "has-[input[aria-invalid='true']]:bg-red/15 has-[input[aria-invalid='true']]:ring-2 has-[input[aria-invalid='true']]:ring-red",
-        ],
+        default: [inputBorder, "focus-within:shadow-notion"],
+        plain: inputBorder,
         /**
          * transparent and without border
          */

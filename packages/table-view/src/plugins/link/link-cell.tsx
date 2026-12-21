@@ -18,7 +18,7 @@ export function LinkCellValue({ type, data, wrapped }: LinkCellValueProps) {
         href={getHref(type, data)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline animate-bg-in cursor-pointer text-inherit underline decoration-muted underline-offset-2 select-none"
+        className="inline animate-bg-in cursor-pointer text-inherit underline decoration-texTer underline-offset-2 select-none"
       >
         {data}
       </a>

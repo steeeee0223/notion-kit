@@ -19,7 +19,7 @@ export function TimelineToolbar({
     <div
       data-slot="timeline-toolbar"
       className={cn(
-        "z-30 flex h-(--timeline-row-height) items-center bg-main",
+        "z-30 flex h-(--timeline-row-height) items-center bg-bacPri",
         className,
       )}
       {...props}
@@ -64,7 +64,7 @@ export function TimelineHeaderToolbar({
         <div
           className="-ms-7.5 h-full w-7.5"
           style={{
-            backgroundImage: `linear-gradient(calc(var(--direction) * -90deg), var(--c-bacPri) 20%, var(--ca-conBacTra) 100%)`,
+            backgroundImage: `linear-gradient(calc(var(--direction, 1) * -90deg), var(--nk-bacPri) 20%, var(--nk-conBacTra) 100%)`,
           }}
         />
         <TimelineRangeSelect

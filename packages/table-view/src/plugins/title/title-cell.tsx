@@ -18,6 +18,10 @@ import {
 
 import { CellTrigger } from "@/common/cell-trigger";
 import { RowViewIcon } from "@/common/default-icon";
+import {
+  editorInputClassName,
+  textEditorPopover,
+} from "@/common/editor-styles";
 import { TextInputPopover } from "@/common/text-input-popover";
 import type { CellRendererProps } from "@/plugins/renderers";
 import { useTableViewCtx } from "@/table-contexts";
@@ -58,7 +62,8 @@ export function TitleTableSlot({
                   tabIndex={0}
                   aria-label={ROW_VIEW_OPTIONS[rowView].tooltip}
                   size="xs"
-                  className="rounded-md bg-main fill-secondary leading-tight font-medium tracking-[0.5px] text-secondary uppercase shadow-sm"
+                  variant="outline:secondary"
+                  className="rounded-md bg-bacPri fill-icoSec leading-tight font-medium tracking-[0.5px] uppercase shadow-sm"
                   onClick={(e) => {
                     e.stopPropagation();
                     table.openRow(row.id);
@@ -74,7 +79,7 @@ export function TitleTableSlot({
             {icon && <IconBlock icon={icon} className="contents" />}
             <span
               className={cn(
-                "mr-[5px] ml-1 inline leading-normal font-medium underline decoration-muted underline-offset-2",
+                "mr-[5px] ml-1 inline leading-normal font-medium underline decoration-texTer underline-offset-2",
                 wrappedClassName(wrapped),
               )}
             >
@@ -122,21 +127,22 @@ export function TitleCompactSlot({
                     tabIndex={0}
                     aria-label="Edit"
                     size="xs"
-                    className="rounded-md bg-main text-secondary shadow-sm"
+                    variant="outline:secondary"
+                    className="rounded-md bg-bacPri shadow-sm"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <Icon.PencilLine className="fill-current" />
+                    <Icon.PencilLine />
                   </Button>
                 }
               />
             </TooltipPreset>
             <PopoverContent
               side="bottom"
-              className="max-h-[773px] min-h-[38px] w-60 overflow-visible backdrop-filter-none"
+              className={textEditorPopover.className}
             >
               <Input
                 spellCheck
-                className="max-h-[771px] min-h-9 border-none bg-transparent wrap-break-word whitespace-pre-wrap caret-primary"
+                className={editorInputClassName}
                 variant="flat"
                 {...inputProps}
                 onKeyDown={(event) => {
@@ -156,7 +162,7 @@ export function TitleCompactSlot({
       <div className="contents h-5 items-center">
         {icon && <IconBlock icon={icon} className="contents" />}
         <span className="mr-[5px] ml-1 inline leading-normal font-medium">
-          {data ? value : <span className="text-muted">New page</span>}
+          {data ? value : <span className="text-texTer">New page</span>}
         </span>
       </div>
     </CellTrigger>

@@ -89,7 +89,7 @@ export function MermaidPreview({
       {...props}
     >
       {error ? (
-        <div className="flex items-start gap-2 text-xs text-red">
+        <div className="flex items-start gap-2 text-xs text-redTexAccPri">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 16 16"
@@ -110,7 +110,7 @@ export function MermaidPreview({
           dangerouslySetInnerHTML={{ __html: svg }}
         />
       ) : (
-        <div className="flex items-center justify-center py-6 text-xs text-muted">
+        <div className="flex items-center justify-center py-6 text-xs text-texTer">
           Rendering diagram...
         </div>
       )}

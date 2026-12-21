@@ -7,7 +7,7 @@ import { StopsPanel } from "./stops-panel";
 useLayerStore.getState().register({
   id: "stops",
   name: "Stops",
-  icon: <GoogleIcon.PinDrop className="size-4 fill-primary" />,
+  icon: <GoogleIcon.PinDrop className="size-4 fill-icoPri" />,
   MapLayer: StopsLayer,
   PanelContent: StopsPanel,
   defaultEnabled: true,

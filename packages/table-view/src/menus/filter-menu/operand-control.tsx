@@ -239,10 +239,7 @@ function RelativeDateOperand({
           updateRule({ amount, unit: nextUnit });
         }}
       >
-        <SelectTrigger
-          aria-label="Relative date unit"
-          className="w-24 border border-border"
-        >
+        <SelectTrigger aria-label="Relative date unit" className="w-24">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -420,7 +417,7 @@ function OptionPicker({
       <ComboboxTrigger
         ref={triggerRef}
         aria-label="Value select"
-        className="h-7 min-w-24 flex-1 justify-start rounded-md border border-border bg-input px-2 text-primary"
+        className="h-7 min-w-24 flex-1 justify-start rounded-md border border-borPriTra bg-bacSecTra px-2 text-texPri"
       >
         {first ? (
           getOptionIcon ? (
@@ -432,12 +429,12 @@ function OptionPicker({
             <OptionTag name={first.name} color={first.color ?? "default"} />
           )
         ) : (
-          <span className="text-sm text-secondary">
+          <span className="text-sm text-texSec">
             {multiple ? "Choose options" : "Choose option"}
           </span>
         )}
         {multiple && selected.length > 1 && (
-          <span className="ml-1 text-secondary">+{selected.length - 1}</span>
+          <span className="ml-1 text-texSec">+{selected.length - 1}</span>
         )}
       </ComboboxTrigger>
       <ComboboxContent anchor={triggerRef}>
@@ -506,7 +503,7 @@ function OptionSearch({
         <ComboboxInput
           aria-label="Search options"
           placeholder="Search options"
-          className="h-7 w-full rounded-md border border-border px-2 pr-9"
+          className="h-7 w-full rounded-md border border-borPriTra px-2 pr-9"
         />
       )}
       <ComboboxClear
@@ -565,10 +562,7 @@ function DateOperand({ rule, root }: { rule: FilterRule; root: FilterGroup }) {
           }
         }}
       >
-        <SelectTrigger
-          aria-label="Date preset select"
-          className="w-32 border border-border"
-        >
+        <SelectTrigger aria-label="Date preset select" className="w-32">
           <SelectValue placeholder="Select date" />
         </SelectTrigger>
         <SelectContent>
@@ -674,10 +668,7 @@ function CustomDateOperand({
       <PopoverTrigger
         aria-label="Custom date select"
         render={
-          <Button
-            type="button"
-            className="h-7 min-w-32 flex-1 justify-start px-2 font-normal"
-          >
+          <Button type="button" className="min-w-32 flex-1 justify-start">
             {authoritative || "Select date"}
           </Button>
         }
@@ -777,10 +768,7 @@ function DateRangeOperand({
       <PopoverTrigger
         aria-label="Date range select"
         render={
-          <Button
-            type="button"
-            className="h-7 min-w-40 flex-1 justify-start px-2 font-normal"
-          >
+          <Button type="button" className="min-w-40 flex-1 justify-start">
             {start && end ? `${start} → ${end}` : "Select a range"}
           </Button>
         }

@@ -24,7 +24,7 @@ export function PropertySettingMenu<Value extends string>({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger label={label} icon={icon}>
-        <span className="truncate text-muted">
+        <span className="truncate text-texTer">
           {options.find((option) => option.value === value)?.label}
         </span>
       </DropdownMenuSubTrigger>

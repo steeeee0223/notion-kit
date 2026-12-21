@@ -22,11 +22,11 @@ export function HeaderDropdown({
       <DropdownMenuTrigger
         render={
           <Button
-            variant={null}
-            className="relative flex size-5 text-secondary"
+            variant="ghost:tertiary"
+            size="icon-xs"
             aria-label="More actions"
           >
-            <Icon.Dots className="size-3 fill-current" />
+            <Icon.Dots className="size-3" />
           </Button>
         }
       />

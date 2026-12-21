@@ -52,8 +52,8 @@ function IconGridItem({
             onClick={() => onSelect(item)}
             render={
               <Button
-                variant="hint"
-                className="size-12 rounded-lg bg-input fill-current text-primary data-highlighted:bg-default/10 data-highlighted:ring-2 data-highlighted:ring-blue [&_svg]:size-6!"
+                variant="ghost:primary"
+                className="size-12 rounded-lg bg-bacSecTra fill-current data-highlighted:bg-bacTerTra data-highlighted:ring-2 data-highlighted:ring-bluBorAccPri [&_svg]:size-6!"
               >
                 <item.Component />
               </Button>
@@ -169,7 +169,7 @@ function IconDialog({
         <div className="grid min-w-0 gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] sm:items-center">
           <div
             ref={previewRef}
-            className="flex aspect-square items-center justify-center rounded-xl bg-input fill-current p-10 text-primary [&_svg]:size-full!"
+            className="flex aspect-square items-center justify-center rounded-xl bg-bacSecTra fill-current p-10 text-texPri [&_svg]:size-full!"
           >
             <item.Component />
           </div>
@@ -180,7 +180,7 @@ function IconDialog({
             <Button size="md" onClick={copySvg}>
               Copy SVG
             </Button>
-            <p role="status" className="min-h-5 text-sm text-secondary">
+            <p role="status" className="min-h-5 text-sm text-texSec">
               {copyError
                 ? "Unable to copy SVG. Please try again."
                 : copiedText
@@ -211,7 +211,7 @@ export function NotionIcons() {
 
   return (
     // eslint-disable-next-line better-tailwindcss/no-unknown-classes -- Fumadocs typography utility.
-    <div className="not-prose text-primary">
+    <div className="not-prose text-texPri">
       <Autocomplete
         items={icons}
         itemToStringValue={(item) => item.name}

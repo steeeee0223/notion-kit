@@ -295,14 +295,14 @@ function ViewsMenu({ database, hiddenCount }: ViewsMenuProps) {
       <DropdownMenuTrigger
         render={
           hiddenCount > 0 ? (
-            <Button variant="hint" aria-label="More views">
+            <Button variant="ghost" aria-label="More views">
               {hiddenCount} more...
             </Button>
           ) : (
             <Button
-              variant="nav-icon"
+              variant="ghost"
+              size="icon-sm"
               aria-label={database.canEdit ? "Add view" : "More views"}
-              className="[&_svg]:fill-current"
             >
               {database.canEdit ? <Icon.Plus /> : <Icon.Dots />}
             </Button>
@@ -447,12 +447,12 @@ function ViewItem({
     >
       {active && <MenuItemCheck />}
       {onEdit && (
-        <MenuItemAction className="ml-1.5 flex items-center text-muted [&_svg]:fill-current">
+        <MenuItemAction className="ml-1.5 flex items-center">
           <Button
             tabIndex={0}
             aria-label={`Edit ${name}`}
-            variant="hint"
-            className="size-6 p-0"
+            variant="ghost:tertiary"
+            size="icon-xs"
             onClick={(e) => {
               e.stopPropagation();
               onEdit();

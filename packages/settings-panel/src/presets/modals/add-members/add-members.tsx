@@ -77,10 +77,10 @@ export function AddMembers({
       <DialogContent hideClose className="w-115">
         <DialogHeader>
           <DialogIcon>
-            <Icon.InviteMemberSmall className="size-9 fill-icon" />
+            <Icon.InviteMemberSmall className="size-9 fill-icoTer" />
           </DialogIcon>
           <DialogTitle typography="h2">{t("title")}</DialogTitle>
-          <DialogDescription className="text-muted">
+          <DialogDescription className="text-texTer">
             {t("description")}
           </DialogDescription>
         </DialogHeader>
@@ -109,7 +109,7 @@ export function AddMembers({
             <DialogFooter>
               <Button
                 type="submit"
-                variant="blue"
+                variant="solid:blue"
                 size="sm"
                 className="w-full"
                 disabled={
@@ -123,7 +123,7 @@ export function AddMembers({
                 render={
                   <Button
                     type="button"
-                    variant="hint"
+                    variant="ghost"
                     size="sm"
                     className="w-full"
                     disabled={form.formState.isSubmitting}

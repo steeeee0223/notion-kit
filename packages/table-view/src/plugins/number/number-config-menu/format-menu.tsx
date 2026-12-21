@@ -23,7 +23,7 @@ export function FormatMenu({ format, onUpdate }: FormatMenuProps) {
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger label="Number format">
-        <div className="text-muted">
+        <div className="text-texTer">
           {options.find((option) => option.value === format)?.label}
         </div>
       </DropdownMenuSubTrigger>

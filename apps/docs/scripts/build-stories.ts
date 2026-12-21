@@ -4,7 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { z } from "zod";
 
-import { registryIndex } from "@notion-kit/registry";
+import { registryIndex, type RegistryIndex } from "@notion-kit/registry";
 
 import { storyTitle } from "@/lib/story";
 
@@ -49,6 +49,11 @@ const groups = [
   "unsplash",
 ];
 
+const registryDefaults: Partial<Record<RegistryIndex, object>> = {
+  "select-default": { variant: "outline", size: "sm" },
+  "select-custom": { variant: "outline:secondary", size: "sm" },
+};
+
 const output = new Map<string, string>();
 const page = (title: string, body: string) =>
   `---\ntitle: ${title}\n---\n\n${body}`;
@@ -64,6 +69,7 @@ import { defineStory } from '@/lib/story';
 
 ${registryIndex
   .map((name) => {
+    const initial = registryDefaults[name] ?? {};
     const height =
       /^(calendar|settings-panel|sidebar|table-view|timeline|kanban)/.test(name)
         ? 800
@@ -73,7 +79,7 @@ ${registryIndex
     return `export const ${exportName(name)} = defineStory({
   Component: lazy(() => import('@notion-kit/registry/${name}')),
   displayName: ${JSON.stringify(storyTitle(name))},
-  args: { initial: {} },
+  args: { initial: ${JSON.stringify(initial)} },
   frame: { src: '/story/registry/${name}/story', height: ${height} },
 });`;
   })

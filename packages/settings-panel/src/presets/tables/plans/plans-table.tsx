@@ -28,7 +28,7 @@ export function PlansTable({ canUpgrade, onUpgrade }: PlansTableProps) {
         <div className="flex w-full flex-col gap-7 py-[22px] opacity-100">
           {contentTables.map(({ title, data }) => (
             <div key={title} className="flex w-full flex-col gap-3">
-              <div className="px-3 text-xs font-semibold text-secondary">
+              <div className="px-3 text-xs font-semibold text-texSec">
                 {title}
               </div>
               <DataTable type="content" columns={contentColumns} data={data} />
@@ -37,9 +37,9 @@ export function PlansTable({ canUpgrade, onUpgrade }: PlansTableProps) {
         </div>
       )}
       <Button
-        variant="hint"
+        variant="ghost:primary"
         size="sm"
-        className="h-7 font-semibold text-primary"
+        className="font-semibold"
         onClick={() => setToggle((prev) => !prev)}
       >
         {toggle ? "Compare all features" : "Collapse"}

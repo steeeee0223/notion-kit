@@ -36,6 +36,9 @@ jobs:
         shell: bash
         run: cp .env.example .env
 
+      - name: Check theme mappings
+        run: pnpm theme:check
+
       - name: Build
         run: pnpm build:packages
 

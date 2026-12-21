@@ -75,19 +75,14 @@ function PaymentMethodForm({ onConfirm }: PaymentMethodFormProps) {
       <div className="flex items-center justify-end gap-2">
         <DialogClose
           render={
-            <Button
-              type="button"
-              variant="hint"
-              size="sm"
-              className="text-secondary"
-            >
+            <Button type="button" variant="ghost" size="sm">
               {t("cancel")}
             </Button>
           }
         />
         <Button
           type="button"
-          variant="blue"
+          variant="solid:blue"
           size="sm"
           disabled={!isReady || !isComplete || isPending}
           onClick={handleSubmit}
@@ -103,12 +98,12 @@ function PaymentMethodForm({ onConfirm }: PaymentMethodFormProps) {
 function PaymentSkeleton() {
   return (
     <div className="flex flex-col gap-3">
-      <div className="h-7 animate-pulse rounded-md bg-input" />
+      <div className="h-7 animate-pulse rounded-md bg-bacSecTra" />
       <div className="grid grid-cols-2 gap-3">
-        <div className="h-7 animate-pulse rounded-md bg-input" />
-        <div className="h-7 animate-pulse rounded-md bg-input" />
+        <div className="h-7 animate-pulse rounded-md bg-bacSecTra" />
+        <div className="h-7 animate-pulse rounded-md bg-bacSecTra" />
       </div>
-      <div className="h-7 animate-pulse rounded-md bg-input" />
+      <div className="h-7 animate-pulse rounded-md bg-bacSecTra" />
     </div>
   );
 }

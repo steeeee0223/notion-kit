@@ -69,18 +69,18 @@ export function EditLogDialog({
               )}
             </ul>
             {state.status === "loading" && (
-              <p role="status" className="py-3 text-sm text-secondary">
+              <p role="status" className="py-3 text-sm text-texSec">
                 Loading edit logs…
               </p>
             )}
             {state.status === "success" && state.items.length === 0 && (
-              <p role="status" className="py-3 text-sm text-secondary">
+              <p role="status" className="py-3 text-sm text-texSec">
                 No edit logs yet
               </p>
             )}
             {state.status === "error" ? (
               <div className="flex flex-col items-start gap-2 py-3">
-                <p role="alert" className="text-sm text-secondary">
+                <p role="alert" className="text-sm text-texSec">
                   Could not load edit logs.
                 </p>
                 <Button onClick={onRetry}>Retry</Button>
@@ -88,7 +88,7 @@ export function EditLogDialog({
             ) : (
               state.nextCursor !== null && (
                 <Button
-                  variant="hint"
+                  variant="ghost"
                   size="sm"
                   className="my-3"
                   onClick={onLoadMore}

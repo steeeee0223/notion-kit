@@ -85,8 +85,8 @@ function TagsInput({
   return (
     <div
       className={cn(
-        "flex min-h-10 w-full flex-wrap gap-2 rounded-sm border border-border bg-default/5 px-3 py-2 text-sm",
-        "placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-50",
+        "flex min-h-10 w-full flex-wrap gap-2 rounded-sm border border-borPriTra bg-bacSecTra px-3 py-2 text-sm",
+        "placeholder:text-texTer disabled:cursor-not-allowed disabled:opacity-50",
         "focus-visible:outline-none",
         className,
       )}
@@ -105,8 +105,9 @@ function TagsInput({
         >
           <span className="truncate">{tag.value}</span>
           <Button
-            variant="hint"
-            className="size-5 shrink-0 hover:bg-transparent hover:text-icon"
+            variant="ghost"
+            size="icon-2xs"
+            className="shrink-0 hover:bg-transparent hover:text-icoTer"
             tabIndex={0}
             onClick={() => onDeleteTag(getValue(tag))}
           >

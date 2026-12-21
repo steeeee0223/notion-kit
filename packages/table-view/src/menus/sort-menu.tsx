@@ -80,7 +80,7 @@ export function SortMenu() {
         <DropdownMenuItem
           closeOnClick={false}
           variant="warning"
-          className="text-secondary"
+          className="text-texSec"
           icon={<Icon.Trash />}
           label="Delete sort"
           onClick={() => table.resetSorting()}
@@ -154,7 +154,7 @@ function SortRule({ id: currentId, desc, index }: SortRuleProps) {
                     >
                       <SelectTrigger
                         aria-label="Sort direction select"
-                        className="my-0 w-full max-w-45 border border-border"
+                        className="max-w-45"
                       >
                         <SelectValue />
                       </SelectTrigger>
@@ -172,12 +172,12 @@ function SortRule({ id: currentId, desc, index }: SortRuleProps) {
           >
             <MenuItemAction className="flex items-center">
               <Button
-                variant="hint"
-                className="size-5"
+                variant="ghost"
+                size="icon-2xs"
                 aria-label="Remove sort"
                 onClick={removeRule}
               >
-                <Icon.Close className="fill-current" />
+                <Icon.Close />
               </Button>
             </MenuItemAction>
           </Sortable.Item>
@@ -236,7 +236,7 @@ function PropSelectMenu({ onSelect }: { onSelect: () => void }) {
                 ))}
               </DropdownMenuGroup>
             </DropdownMenuList>
-            <DropdownMenuEmpty className="px-3 text-start text-muted">
+            <DropdownMenuEmpty className="px-3 text-start text-texTer">
               No results
             </DropdownMenuEmpty>
           </>

@@ -30,7 +30,7 @@ export function OptionSettings({ options, onUpdate }: OptionSettingsProps) {
   };
 
   return (
-    <div className="mx-2.5 mt-3 flex flex-col items-center gap-2 overflow-hidden rounded-sm bg-default/5 py-3">
+    <div className="mx-2.5 mt-3 flex flex-col items-center gap-2 overflow-hidden rounded-sm bg-bacSecTra py-3">
       <div className="flex h-7 w-full items-center gap-4 px-4">
         <div className="flex-[6_1_0] text-sm">Color</div>
         <div className="flex flex-[6_1_0] flex-wrap gap-2">
@@ -42,7 +42,7 @@ export function OptionSettings({ options, onUpdate }: OptionSettingsProps) {
                 if (color !== null) onUpdate({ color });
               }}
             >
-              <SelectTrigger aria-label="Color select">
+              <SelectTrigger variant="ghost:primary" aria-label="Color select">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

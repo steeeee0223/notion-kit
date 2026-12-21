@@ -37,9 +37,9 @@ export function PluginsToolbar({
               <DropdownMenuTrigger
                 render={
                   <Button
-                    variant="nav-icon"
+                    variant="ghost"
+                    size="icon-md"
                     aria-label={plugin.meta.name}
-                    className="size-8 [&_svg]:size-4 [&_svg]:fill-current"
                   >
                     {plugin.meta.icon}
                   </Button>

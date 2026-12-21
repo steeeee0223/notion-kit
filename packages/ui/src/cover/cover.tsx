@@ -18,7 +18,7 @@ function Cover({ url, alt, preview, ...props }: CoverProps) {
     <div
       className={cn(
         "group relative h-[30vh] max-h-70 w-full",
-        url ? "bg-main" : "h-[12vh]",
+        url ? "bg-bacPri" : "h-[12vh]",
       )}
     >
       {!!url && (
@@ -30,7 +30,7 @@ function Cover({ url, alt, preview, ...props }: CoverProps) {
       )}
       {url && !preview && (
         <div className="absolute right-5 bottom-5 flex items-center gap-x-2 opacity-0 group-hover:opacity-100">
-          <div className="rounded-sm bg-popover">
+          <div className="rounded-sm bg-popBac">
             <CoverPicker {...props}>
               <Button size="sm">
                 <ImageIcon className="mr-2 size-4" />
@@ -38,7 +38,7 @@ function Cover({ url, alt, preview, ...props }: CoverProps) {
               </Button>
             </CoverPicker>
           </div>
-          <div className="rounded-sm bg-popover">
+          <div className="rounded-sm bg-popBac">
             <Button onClick={props.onRemove} size="sm">
               <X className="mr-2 size-4" />
               Remove

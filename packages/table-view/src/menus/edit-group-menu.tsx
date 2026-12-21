@@ -75,7 +75,7 @@ export function EditGroupMenu() {
           <div className="ml-auto">
             <Button
               tabIndex={0}
-              variant="soft-blue"
+              variant="soft:blue"
               className="h-[initial] min-w-0 shrink bg-transparent px-1.5 py-0.5 text-xs/tight shadow-none"
               onClick={table.toggleAllGroupsVisible}
             >
@@ -163,7 +163,7 @@ function GroupingMethodControl({ colId }: { colId: string }) {
         return (
           <DropdownMenuSub>
             <DropdownMenuSubTrigger label="Group using">
-              <MenuItemAction className="text-muted">
+              <MenuItemAction className="text-texTer">
                 {selected.name}
               </MenuItemAction>
             </DropdownMenuSubTrigger>
@@ -221,7 +221,7 @@ function GroupSortControl({ colId }: { colId: string }) {
         return (
           <DropdownMenuSub>
             <DropdownMenuSubTrigger label="Sort groups">
-              <MenuItemAction className="text-muted">
+              <MenuItemAction className="text-texTer">
                 {selectedLabel}
               </MenuItemAction>
             </DropdownMenuSubTrigger>
@@ -302,12 +302,12 @@ function GroupItem({
         />
       }
     >
-      <MenuItemAction className="flex items-center text-muted [&_svg]:fill-current">
+      <MenuItemAction className="flex items-center">
         <Button
           tabIndex={0}
           aria-label={`Toggle ${id} group visibility`}
-          variant="hint"
-          className="size-6"
+          variant="ghost:tertiary"
+          size="icon-xs"
           onClick={(e) => {
             e.stopPropagation();
             onVisibilityChange();

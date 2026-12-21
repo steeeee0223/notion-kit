@@ -32,7 +32,7 @@ export function ActivePlanSection() {
     <SettingsSection title={trans.title} hideSeparator>
       <Card
         style={{ width: "unset" }}
-        className="relative flex flex-wrap justify-between gap-8 rounded-lg bg-popover p-5 shadow-md"
+        className="relative flex flex-wrap justify-between gap-8 rounded-lg bg-popBac p-5 shadow-md"
       >
         <CardContent className="flex flex-col gap-1.5">
           <CardTitle className="relative flex items-center gap-1 self-stretch text-[22px]/[26px] tracking-[-0.1px]">
@@ -41,14 +41,14 @@ export function ActivePlanSection() {
               <Icon.QuestionMarkCircled className="block size-5 shrink-0 grow-0 overflow-visible fill-[rgb(199,198,196)]" />
             )}
           </CardTitle>
-          <CardDescription className="text-sm text-primary">
+          <CardDescription className="text-sm text-texPri">
             {trans.plan[activePlan].description}
           </CardDescription>
           <div className="text-xs text-[#787774]">
             {trans.plan[activePlan].comment}
           </div>
         </CardContent>
-        <Card className="w-full max-w-[300px] flex-1 flex-wrap border-none bg-[#f9f9f8] px-4 py-3.5 dark:bg-modal">
+        <Card className="w-full max-w-[300px] flex-1 flex-wrap border-none bg-[#f9f9f8] px-4 py-3.5 dark:bg-bacEle">
           <CardContent
             className={cn(
               "relative flex flex-wrap justify-between gap-1.5",
@@ -69,9 +69,9 @@ export function ActivePlanSection() {
                 className={canUpgrade ? "hidden" : "w-[174px]"}
               >
                 <Button
-                  variant="blue"
+                  variant="solid:blue"
                   size="sm"
-                  className="h-7 px-2.5"
+                  className="px-2.5"
                   disabled={!canUpgrade}
                 >
                   {trans.ai.button}

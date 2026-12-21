@@ -42,7 +42,7 @@ export function RenamePopover({
       <PopoverTrigger render={children} />
       <PopoverContent className="flex w-95 items-center gap-1.5 px-2 py-1">
         <IconMenu
-          className="size-7 shrink-0 border border-border-button hover:bg-default/5"
+          className="size-7 shrink-0 border border-borStrTra hover:bg-butHovBac"
           onSelect={(icon) => onChange({ title, icon })}
           onRemove={() =>
             onChange({ title, icon: { type: "lucide", src: "file" } })

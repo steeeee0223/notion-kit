@@ -52,10 +52,10 @@ function IdConfigMenu({
           placeholder="TASK"
         />
       </Field>
-      <p className="text-sm text-muted">{examples}, …</p>
+      <p className="text-sm text-texTer">{examples}, …</p>
       <Button
         type="submit"
-        variant="blue"
+        variant="solid:blue"
         size="sm"
         disabled={prefix === config.prefix}
       >

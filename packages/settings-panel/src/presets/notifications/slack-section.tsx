@@ -23,7 +23,7 @@ export function SlackSection() {
     <SettingsSection title={trans.title}>
       <SettingsRule {...trans.slack}>
         <Select items={options} defaultValue="off">
-          <SelectTrigger>
+          <SelectTrigger variant="ghost:primary">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

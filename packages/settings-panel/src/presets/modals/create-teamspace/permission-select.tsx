@@ -37,7 +37,7 @@ export function PermissionSelect({
       }}
       disabled={disabled}
     >
-      <SelectTrigger className="h-fit justify-between border border-border pl-0 text-left">
+      <SelectTrigger className="h-auto">
         <SelectValue>
           {(value: Permission) => {
             const permission = permissionOptions.find(

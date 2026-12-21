@@ -21,8 +21,9 @@ export function DocIcon({ node, defaultIcon }: DocIconProps) {
         onToggle={() => tree.expand(node.id)}
         render={
           <Button
-            variant="hint"
-            className="relative hidden size-5 group-hover/icon:flex"
+            variant="ghost"
+            size="icon-2xs"
+            className="relative hidden group-hover/icon:flex"
             aria-label={expanded ? "collapse" : "expand"}
           >
             <Icon.Chevron

@@ -81,7 +81,7 @@ const WithPopupContent = () => {
       <MapMarkerContent />
       <MapMarkerPopup closeButton className="min-w-36">
         <p className="font-semibold">Taipei 101</p>
-        <p className="text-xs text-muted">Iconic 101-floor skyscraper</p>
+        <p className="text-xs text-texTer">Iconic 101-floor skyscraper</p>
       </MapMarkerPopup>
     </MapMarker>
   );

@@ -93,7 +93,7 @@ export function RouteDetailsSheet() {
         </SheetHeader>
 
         {selectedRouteContext?.routeId && (
-          <div className="border-b px-4 py-2 text-xs text-secondary">
+          <div className="border-b px-4 py-2 text-xs text-texSec">
             Route ID: {selectedRouteContext.routeId}
           </div>
         )}
@@ -126,20 +126,20 @@ export function RouteDetailsSheet() {
         </div>
 
         <div className="flex items-center gap-2 border-b px-4 py-2">
-          <Icon.Map className="size-3.5 fill-icon" />
-          <span className="text-xs text-secondary">Trips</span>
+          <Icon.Map className="size-3.5 fill-icoTer" />
+          <span className="text-xs text-texSec">Trips</span>
         </div>
 
         <div className="flex-1 overflow-y-auto px-4 py-2">
           {isTripsLoading && routeId && (
             <div className="flex items-center justify-center py-12">
-              <div className="size-5 animate-spin rounded-full border-2 border-secondary border-t-primary" />
+              <div className="size-5 animate-spin rounded-full border-2 border-texSec border-t-texPri" />
             </div>
           )}
 
           {!isTripsLoading && routeId && trips.length === 0 && (
-            <div className="flex flex-col items-center justify-center gap-2 py-12 text-secondary">
-              <Icon.Map className="size-8 fill-icon" />
+            <div className="flex flex-col items-center justify-center gap-2 py-12 text-texSec">
+              <Icon.Map className="size-8 fill-icoTer" />
               <span className="text-sm">No trips in this time range</span>
             </div>
           )}
@@ -192,54 +192,51 @@ function TripRow({
     .join(" · ");
 
   return (
-    <div className="border-b border-default/10 py-2 last:border-0">
+    <div className="border-b border-texPri/10 py-2 last:border-0">
       <Button
         type="button"
-        variant="hint"
+        variant="ghost:tertiary"
         className="h-auto w-full justify-start gap-2 p-2 text-left"
         onClick={onToggle}
       >
-        <Icon.Chevron
-          side={expanded ? "down" : "right"}
-          className="size-3 shrink-0 fill-icon"
-        />
+        <Icon.Chevron side={expanded ? "down" : "right"} className="size-3" />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-sm font-medium text-primary">
+          <div className="truncate text-sm font-medium text-texPri">
             {title}
           </div>
-          <div className="truncate text-xs text-secondary">
+          <div className="truncate text-xs text-texSec">
             {timeRange || trip.tripId}
           </div>
         </div>
-        <span className="shrink-0 text-xs text-secondary">{subtitle}</span>
+        <span className="shrink-0 text-xs text-texSec">{subtitle}</span>
       </Button>
 
       {loading && (
         <div className="flex items-center justify-center py-6">
-          <div className="size-4 animate-spin rounded-full border-2 border-secondary border-t-primary" />
+          <div className="size-4 animate-spin rounded-full border-2 border-texSec border-t-texPri" />
         </div>
       )}
 
       {expanded && !loading && stops.length === 0 && (
-        <div className="px-8 py-3 text-xs text-secondary">
+        <div className="px-8 py-3 text-xs text-texSec">
           No stops available for this trip
         </div>
       )}
 
       {expanded && !loading && stops.length > 0 && (
-        <div className="mx-4 mt-2 mb-3 border-l-2 border-default/20 pb-2">
-          <div className="mb-2 pl-4 text-xs text-secondary">
+        <div className="mx-4 mt-2 mb-3 border-l-2 border-texPri/20 pb-2">
+          <div className="mb-2 pl-4 text-xs text-texSec">
             {stops.length} stops
           </div>
           <div className="space-y-4">
             {stops.map((stop) => (
               <div key={stop.id} className="relative pl-6">
-                <div className="absolute top-1.5 left-[-5px] size-2 rounded-full bg-primary" />
+                <div className="absolute top-1.5 left-[-5px] size-2 rounded-full bg-bacAccPri" />
                 <div className="flex flex-col">
-                  <span className="text-sm font-medium text-primary">
+                  <span className="text-sm font-medium text-texPri">
                     {stop.stopName}
                   </span>
-                  <span className="text-xs text-secondary">{stop.stopId}</span>
+                  <span className="text-xs text-texSec">{stop.stopId}</span>
                 </div>
               </div>
             ))}

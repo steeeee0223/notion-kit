@@ -42,7 +42,7 @@ function Stage({
         </Badge>
         <Button
           size="sm"
-          variant="hint"
+          variant="ghost"
           onClick={() => {
             setStatus("ready");
             setResetKey((value) => value + 1);
@@ -55,11 +55,11 @@ function Stage({
       <div
         ref={stageRef}
         className={cn(
-          "relative overflow-hidden rounded-lg border border-border bg-popover shadow-lg",
+          "relative overflow-hidden rounded-lg border border-borPriTra bg-popBac shadow-lg",
           stageClassName,
         )}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-size-[32px_32px] opacity-25" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--nk-borPriTra)_1px,transparent_1px),linear-gradient(to_bottom,var(--nk-borPriTra)_1px,transparent_1px)] bg-size-[32px_32px] opacity-25" />
 
         <div className={cn("relative z-10", innerClassName)}>
           {children({ slingShotProps })}
@@ -94,12 +94,12 @@ export function DefaultExample() {
           <SlingShot.Power />
 
           <SlingShot.Item>
-            <div className="flex h-24 w-36 flex-col justify-between rounded-lg border border-border bg-modal p-4 shadow-lg">
+            <div className="flex h-24 w-36 flex-col justify-between rounded-lg border border-borPriTra bg-bacEle p-4 shadow-lg">
               <div className="flex items-center justify-between">
-                <Icon.Lightning className="size-5 text-blue" />
+                <Icon.Lightning className="size-5 text-bluTexAccPri" />
                 <Badge variant="blue">New</Badge>
               </div>
-              <div className="text-sm font-medium text-primary">
+              <div className="text-sm font-medium text-texPri">
                 Wrapped card
               </div>
             </div>
@@ -107,14 +107,14 @@ export function DefaultExample() {
 
           <SlingShot.Goal
             id="card-pig"
-            className="absolute top-72 left-68 z-20 flex size-14 items-center justify-center rounded-lg border border-border bg-modal text-xl shadow-lg"
+            className="absolute top-72 left-68 z-20 flex size-14 items-center justify-center rounded-lg border border-borPriTra bg-bacEle text-xl shadow-lg"
           >
             🐖
           </SlingShot.Goal>
 
           <SlingShot.Item>
-            <div className="flex size-20 items-center justify-center rounded-lg bg-input shadow-lg">
-              <Icon.ArrowInCircleUpFill className="size-8 text-orange" />
+            <div className="flex size-20 items-center justify-center rounded-lg bg-bacSecTra shadow-lg">
+              <Icon.ArrowInCircleUpFill className="size-8 text-oraTexAccPri" />
             </div>
           </SlingShot.Item>
 
@@ -137,8 +137,8 @@ export function DefaultExample() {
             render={({ isHit }) => (
               <div
                 className={cn(
-                  "flex size-16 items-center justify-center rounded-full border border-border bg-modal text-2xl shadow-lg transition",
-                  isHit && "scale-110 border-red/60",
+                  "flex size-16 items-center justify-center rounded-full border border-borPriTra bg-bacEle text-2xl shadow-lg transition",
+                  isHit && "scale-110 border-redBorAccPri/60",
                 )}
               >
                 🎯
@@ -173,12 +173,12 @@ export function SoftLandingExample() {
           <SlingShot.Power />
 
           <SlingShot.Item>
-            <div className="flex h-24 w-36 flex-col justify-between rounded-lg border border-border bg-modal p-4 shadow-lg">
+            <div className="flex h-24 w-36 flex-col justify-between rounded-lg border border-borPriTra bg-bacEle p-4 shadow-lg">
               <div className="flex items-center justify-between">
-                <Icon.Lightning className="size-5 text-blue" />
+                <Icon.Lightning className="size-5 text-bluTexAccPri" />
                 <Badge variant="blue">New</Badge>
               </div>
-              <div className="text-sm font-medium text-primary">
+              <div className="text-sm font-medium text-texPri">
                 Wrapped card
               </div>
             </div>
@@ -186,7 +186,7 @@ export function SoftLandingExample() {
 
           <SlingShot.Goal
             id="card-pig"
-            className="absolute top-72 left-68 z-20 flex size-14 items-center justify-center rounded-lg border border-border bg-modal text-xl shadow-lg"
+            className="absolute top-72 left-68 z-20 flex size-14 items-center justify-center rounded-lg border border-borPriTra bg-bacEle text-xl shadow-lg"
           >
             🐖
           </SlingShot.Goal>
@@ -221,8 +221,8 @@ export function NoGoalExample() {
           <SlingShot.Power />
 
           <SlingShot.Item>
-            <div className="flex size-16 items-center justify-center rounded-lg border border-border bg-modal shadow-lg">
-              <Icon.ArrowInCircleUpFill className="size-7 text-blue" />
+            <div className="flex size-16 items-center justify-center rounded-lg border border-borPriTra bg-bacEle shadow-lg">
+              <Icon.ArrowInCircleUpFill className="size-7 text-bluTexAccPri" />
             </div>
           </SlingShot.Item>
         </SlingShot>

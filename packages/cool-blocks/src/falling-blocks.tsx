@@ -585,7 +585,7 @@ function PlayButton({ onClick, ...props }: FallingBlocksPlayButtonProps) {
 
   return (
     <Button
-      variant="blue"
+      variant="solid:blue"
       size="sm"
       onClick={(e) => {
         triggerReplay();

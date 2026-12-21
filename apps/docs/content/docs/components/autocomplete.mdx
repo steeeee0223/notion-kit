@@ -22,7 +22,7 @@ description: A Base UI autocomplete composed with Notion-style menu groups, item
                 label={item}
                 icon={group.icon}
               >
-                <MenuItemAction className="text-xs text-muted">
+                <MenuItemAction className="text-xs text-texTer">
                   {group.label.slice(0, -1)}
                 </MenuItemAction>
               </AutocompleteItem>
@@ -53,7 +53,7 @@ Use `AutocompleteContent variant="inline"` when another primitive owns the overl
 <Popover>
   <PopoverTrigger
     render={
-      <Button variant="hint" size="sm">
+      <Button variant="ghost" size="sm">
         Open menu
       </Button>
     }
@@ -75,7 +75,7 @@ Use `AutocompleteContent variant="inline"` when another primitive owns the overl
                     label={item}
                     icon={group.icon}
                   >
-                    <MenuItemAction className="text-xs text-muted">
+                    <MenuItemAction className="text-xs text-texTer">
                       {group.label.slice(0, -1)}
                     </MenuItemAction>
                   </AutocompleteItem>

@@ -87,8 +87,8 @@ export function StopDeparturesSheet() {
         </SheetHeader>
         {selectedStop && (
           <div className="grid grid-cols-2 gap-x-2 gap-y-1 border-b px-4 py-2 text-xs">
-            <span className="text-secondary">Stop key</span>
-            <span className="text-secondary">Location</span>
+            <span className="text-texSec">Stop key</span>
+            <span className="text-texSec">Location</span>
             <span className="truncate">
               {selectedStop.latitude.toFixed(5)},{" "}
               {selectedStop.longitude.toFixed(5)}
@@ -96,8 +96,8 @@ export function StopDeparturesSheet() {
           </div>
         )}
         <div className="flex items-center gap-2 border-b px-4 py-2">
-          <Icon.Clock className="size-3.5 fill-icon" />
-          <span className="text-xs text-secondary">
+          <Icon.Clock className="size-3.5 fill-icoTer" />
+          <span className="text-xs text-texSec">
             Upcoming departures (next 2h)
           </span>
         </div>
@@ -105,13 +105,13 @@ export function StopDeparturesSheet() {
         <div className="flex-1 overflow-y-auto">
           {isLoading && (
             <div className="flex items-center justify-center py-12">
-              <div className="size-5 animate-spin rounded-full border-2 border-secondary border-t-primary" />
+              <div className="size-5 animate-spin rounded-full border-2 border-texSec border-t-texPri" />
             </div>
           )}
 
           {!isLoading && grouped.length === 0 && (
-            <div className="flex flex-col items-center justify-center gap-2 py-12 text-secondary">
-              <Icon.Clock className="size-8 fill-icon" />
+            <div className="flex flex-col items-center justify-center gap-2 py-12 text-texSec">
+              <Icon.Clock className="size-8 fill-icoTer" />
               <span className="text-sm">No upcoming departures</span>
             </div>
           )}
@@ -146,12 +146,12 @@ export function StopDeparturesSheet() {
                         "relative rounded-md border px-2 py-1 text-xs font-medium",
                         dep.isRealtime
                           ? "border-[#448361]/30 bg-[#448361]/10 text-[#448361]"
-                          : "border-default/20 bg-default/5 text-primary",
+                          : "border-texPri/20 bg-bacSecTra text-texPri",
                       )}
                     >
                       <span>{dep.time}</span>
                       {dep.isRealtime && dep.scheduledTime && (
-                        <span className="ml-1 text-[10px] text-secondary line-through">
+                        <span className="ml-1 text-[10px] text-texSec line-through">
                           {dep.scheduledTime}
                         </span>
                       )}

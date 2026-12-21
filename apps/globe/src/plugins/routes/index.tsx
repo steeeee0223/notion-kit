@@ -8,7 +8,7 @@ import { RoutesPanel } from "./routes-panel";
 useLayerStore.getState().register({
   id: "routes",
   name: "Routes",
-  icon: <GoogleIcon.Route className="size-4 fill-primary" />,
+  icon: <GoogleIcon.Route className="size-4 fill-icoPri" />,
   MapLayer: RoutesLayer,
   PanelContent: RoutesPanel,
   defaultEnabled: true,

@@ -42,7 +42,7 @@ function Icon({
     return (
       <Avatar className={className}>
         <AvatarFallback className="bg-transparent">
-          <Spinner className={cn("fill-icon", className)} />
+          <Spinner className={cn("fill-icoTer", className)} />
         </AvatarFallback>
         <AvatarImage src={icon.src} alt="icon" />
       </Avatar>
@@ -53,9 +53,7 @@ function Icon({
   }
   if (isEmoji(icon)) {
     return (
-      <div className={cn("text-center text-primary", className)}>
-        {icon.src}
-      </div>
+      <div className={cn("text-center text-texPri", className)}>{icon.src}</div>
     );
   }
   return (
@@ -70,7 +68,7 @@ interface LetterProps {
 
 function Letter({ className, letter }: LetterProps) {
   return (
-    <div className={cn("bg-default/10 text-center text-secondary", className)}>
+    <div className={cn("bg-bacTerTra text-center text-texSec", className)}>
       {letter}
     </div>
   );

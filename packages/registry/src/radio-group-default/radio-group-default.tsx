@@ -29,15 +29,15 @@ export default function RadioGroupDefault({
           key={plan.value}
           htmlFor={`plan-${plan.value}`}
           className={cn(
-            "flex h-[54px] cursor-pointer items-center gap-3 rounded-lg border border-border px-3 pr-4 transition-colors",
-            "has-data-checked:border-blue has-data-checked:bg-blue/5",
-            "hover:bg-primary/5",
+            "flex h-[54px] cursor-pointer items-center gap-3 rounded-lg border border-borPriTra px-3 pr-4 transition-colors",
+            "has-data-checked:border-bluBorAccPri has-data-checked:bg-bluBacAccPri/5",
+            "hover:bg-bacAccPri/5",
             "has-disabled:cursor-default has-disabled:opacity-50 has-disabled:hover:bg-transparent",
           )}
         >
           <div className="flex flex-1 flex-col gap-0.5">
             <span className="text-[13px]/[18px] font-medium">{plan.label}</span>
-            <span className="text-xs/4 text-secondary">{plan.price}</span>
+            <span className="text-xs/4 text-texSec">{plan.price}</span>
           </div>
           <RadioGroupItem id={`plan-${plan.value}`} value={plan.value} />
         </label>

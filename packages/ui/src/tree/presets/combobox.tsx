@@ -69,7 +69,11 @@ function ComboboxTree<T extends TreeItemData>({ tree }: ComboboxTreeProps<T>) {
                       variant="sidebar"
                       className="focus:shadow-notion"
                       icon={
-                        <Button variant="hint" className="relative size-5">
+                        <Button
+                          variant="ghost"
+                          size="icon-2xs"
+                          className="relative"
+                        >
                           {node.icon}
                         </Button>
                       }
@@ -140,16 +144,17 @@ function ComboboxTreeList<T extends TreeItemData>({
             value={node.title}
             data-slot="tree-item"
             variant="sidebar"
-            className="focus:bg-default/5"
+            className="focus:bg-bacSecTra"
             icon={
               <div className="group/icon">
                 <TreePrimitive.ExpandIndicator
                   onToggle={() => tree.expand(node.id)}
                   render={
                     <Button
-                      variant="hint"
+                      variant="ghost"
+                      size="icon-2xs"
                       className={cn(
-                        "relative size-5",
+                        "relative",
                         node.icon && "hidden group-hover/icon:flex",
                       )}
                       aria-label={state.expanded ? "collapse" : "expand"}

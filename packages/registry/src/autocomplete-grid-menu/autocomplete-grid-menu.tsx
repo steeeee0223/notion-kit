@@ -194,8 +194,9 @@ function GridItem({ item }: { item: IconOption }) {
         value={item}
         render={
           <Button
-            className="size-8 data-highlighted:bg-default/10"
-            variant="hint"
+            className="data-highlighted:bg-bacTerTra"
+            variant="ghost"
+            size="icon-md"
           >
             {item.icon}
           </Button>
@@ -211,7 +212,7 @@ export default function AutocompleteGridMenu() {
       <Popover defaultOpen>
         <PopoverTrigger
           render={
-            <Button variant="hint" size="sm">
+            <Button variant="ghost" size="sm">
               Open menu
             </Button>
           }

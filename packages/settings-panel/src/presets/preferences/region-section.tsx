@@ -66,7 +66,7 @@ export function RegionSection() {
             setDialogOpen(true);
           }}
         >
-          <SelectTrigger>
+          <SelectTrigger variant="ghost:primary">
             <SelectValue />
           </SelectTrigger>
           <SelectContent side="bottom" align="end">
@@ -93,13 +93,9 @@ export function RegionSection() {
           currentTz={timezone}
           onChange={(timezone) => update({ timezone })}
           renderTrigger={({ tz, gmt }) => (
-            <Button
-              variant="hint"
-              className="h-7 p-2 font-normal text-primary"
-              disabled={!tz}
-            >
+            <Button variant="ghost:primary" className="p-2" disabled={!tz}>
               {`(${gmt}) ${tz}`}
-              <Icon.Chevron side="down" className="fill-icon" />
+              <Icon.Chevron side="down" />
             </Button>
           )}
         />

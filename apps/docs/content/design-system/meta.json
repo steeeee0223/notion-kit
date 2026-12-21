@@ -1,0 +1,5 @@
+{
+  "title": "Design system",
+  "root": true,
+  "pages": ["index", "color-palette", "button"]
+}

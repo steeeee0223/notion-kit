@@ -18,7 +18,7 @@ function SettingsSidebar({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "w-[240px] shrink-0 grow-0 overflow-y-auto rounded-l-lg bg-[#fbfbfa] py-1 dark:bg-default/5",
+        "w-[240px] shrink-0 grow-0 overflow-y-auto rounded-l-lg bg-[#fbfbfa] py-1 dark:bg-bacSecTra",
         className,
       )}
       {...props}
@@ -39,10 +39,7 @@ function SettingsSidebarTitle({
 }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn(
-        "px-4 py-1 text-xs font-semibold text-secondary",
-        className,
-      )}
+      className={cn("px-4 py-1 text-xs font-semibold text-texSec", className)}
       {...props}
     />
   );
@@ -52,7 +49,7 @@ function SettingsContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "w-full grow overflow-x-hidden overflow-y-scroll rounded-r-lg bg-modal px-15 py-9",
+        "w-full grow overflow-x-hidden overflow-y-scroll rounded-r-lg bg-bacEle px-15 py-9",
         className,
       )}
       {...props}

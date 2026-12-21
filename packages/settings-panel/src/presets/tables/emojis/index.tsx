@@ -49,18 +49,18 @@ export function EmojisTable({
   return data.length > 0 ? (
     <div className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-secondary">
+        <span className="text-texSec">
           {t("tables.emojis.count", { count: data.length })}
         </span>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-0.5">
             <Button
-              variant="hint"
-              className="size-7"
+              variant="ghost"
+              size="icon-sm"
               aria-label={trans.search}
               onClick={toggleSearch}
             >
-              <Icon.CollectionSearch className="fill-icon" />
+              <Icon.CollectionSearch />
             </Button>
             <Input
               ref={inputRef}
@@ -77,9 +77,7 @@ export function EmojisTable({
             />
           </div>
           <AddEmojiDialog onCreate={onCreate}>
-            <Button variant="blue" size="sm" className="h-7">
-              {trans["add-emoji"]}
-            </Button>
+            <Button variant="solid:blue">{trans["add-emoji"]}</Button>
           </AddEmojiDialog>
         </div>
       </div>
@@ -101,8 +99,8 @@ export function EmojisTable({
     </div>
   ) : (
     <div className="mt-25 flex flex-col items-center justify-center gap-3">
-      <Icon.EmojiFace className="size-16 fill-icon" />
-      <span className="max-w-50 text-center text-xs text-secondary">
+      <Icon.EmojiFace className="size-16 fill-icoTer" />
+      <span className="max-w-50 text-center text-xs text-texSec">
         {trans.empty}
       </span>
       <AddEmojiDialog onCreate={onCreate}>

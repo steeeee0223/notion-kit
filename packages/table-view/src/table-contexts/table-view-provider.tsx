@@ -112,7 +112,7 @@ export function TableView<TPlugins extends CellPlugin[] = DefaultPlugins>({
         <Table.Root className="flex flex-col gap-4">
           <Table.Content
             data-slot="table-view-toolbar-container"
-            className="sticky top-0 z-(--z-row) w-full min-w-0 overflow-x-clip bg-main pb-2"
+            className="sticky top-0 z-(--z-row) w-full min-w-0 overflow-x-clip bg-bacPri pb-2"
           >
             <ViewControls />
           </Table.Content>

@@ -33,7 +33,7 @@ function MenuLabel({ className, title, children, ...props }: MenuLabelProps) {
       data-slot="menu-label"
       className={cn(
         typography("label"),
-        "my-1 flex fill-default/45 px-3.5 text-secondary select-none",
+        "my-1 flex fill-icoTer px-3.5 text-texSec select-none",
         className,
       )}
       {...props}
@@ -87,7 +87,7 @@ function MenuItem({
             <div className="truncate">{label}</div>
             <div
               id="menu-item-desc"
-              className="overflow-hidden text-xs text-ellipsis whitespace-normal text-secondary"
+              className="overflow-hidden text-xs text-ellipsis whitespace-normal text-texSec"
             >
               {desc}
             </div>
@@ -125,18 +125,18 @@ function MenuItemCheck() {
       data-slot="menu-item-check"
       className="pointer-events-none w-3.5"
     >
-      <Icon.Check className="size-full fill-primary" />
+      <Icon.Check className="size-full fill-icoPri" />
     </MenuItemAction>
   );
 }
 
 function MenuItemSelect({ className, children }: MenuItemActionProps) {
   return (
-    <MenuItemAction className={cn("flex items-center text-muted", className)}>
+    <MenuItemAction className={cn("flex items-center text-texTer", className)}>
       {children}
       <Icon.Chevron
         side="right"
-        className="ml-1.5 h-full w-3 fill-icon transition-[rotate] group-data-[state='open']/item:rotate-90"
+        className="ml-1.5 h-full w-3 fill-icoTer transition-[rotate] group-data-[state='open']/item:rotate-90"
       />
     </MenuItemAction>
   );
@@ -148,7 +148,7 @@ function MenuItemShortcut({
 }: React.ComponentProps<"span">) {
   return (
     <MenuItemAction data-slot="menu-item-shortcut" {...props}>
-      <span className="font-sans text-xs whitespace-nowrap text-muted">
+      <span className="font-sans text-xs whitespace-nowrap text-texTer">
         {children}
       </span>
     </MenuItemAction>
@@ -190,7 +190,7 @@ function MenuFooter({ className, ...props }: React.ComponentProps<"footer">) {
     <footer
       data-slot="menu-footer"
       className={cn(
-        "flex min-h-7 w-full flex-col items-center px-3 py-1 text-xs text-muted",
+        "flex min-h-7 w-full flex-col items-center px-3 py-1 text-xs text-texTer",
         className,
       )}
       {...props}

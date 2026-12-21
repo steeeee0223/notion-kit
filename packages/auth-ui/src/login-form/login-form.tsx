@@ -16,6 +16,7 @@ import {
   Input,
   Separator,
   Spinner,
+  TextLink,
   toast,
 } from "@notion-kit/ui/primitives";
 
@@ -110,7 +111,7 @@ export function LoginForm({
             disabled={disabled}
             onClick={() => loginWithOauth("google")}
           >
-            <Icon.GoogleLogo className="absolute left-2.5 fill-inherit" />
+            <Icon.GoogleLogo className="absolute left-2.5" />
             Continue with Google
           </Button>
           <Button
@@ -119,15 +120,15 @@ export function LoginForm({
             disabled={disabled}
             onClick={() => loginWithOauth("github")}
           >
-            <Icon.GithubLogo className="absolute left-2.5 fill-inherit" />
+            <Icon.GithubLogo className="absolute left-2.5" />
             Continue with Github
           </Button>
           <Button size="md" className="relative w-full" disabled>
-            <Icon.AppleLogo className="absolute left-2.5 fill-inherit" />
+            <Icon.AppleLogo className="absolute left-2.5" />
             Continue with Apple
           </Button>
           <Button size="md" className="relative w-full" disabled>
-            <Icon.MicrosoftLogo className="absolute left-2.5 fill-inherit" />
+            <Icon.MicrosoftLogo className="absolute left-2.5" />
             Continue with Microsoft
           </Button>
           <Button
@@ -136,17 +137,17 @@ export function LoginForm({
             disabled={disabled}
             onClick={loginWithPasskey}
           >
-            <Icon.PersonWithKey className="absolute left-2.5 fill-inherit" />
+            <Icon.PersonWithKey className="absolute left-2.5" />
             Login with passkey
           </Button>
           <Button size="md" className="relative w-full" disabled>
-            <Icon.Buildings className="absolute left-2.5 fill-inherit" />
+            <Icon.Buildings className="absolute left-2.5" />
             Single sign-on (SSO)
           </Button>
         </div>
         <Separator />
         {forgotPasswordStage === "link_sent" ? (
-          <div className="text-center text-sm text-secondary">
+          <div className="text-center text-sm text-texSec">
             If an account exists for this email, you will receive a password
             reset link.
           </div>
@@ -199,20 +200,20 @@ export function LoginForm({
                         }
                       />
                       {mode === "sign_in" && (
-                        <div
-                          role="button"
-                          className="inline cursor-pointer text-xs font-semibold text-blue select-none hover:text-red"
-                          onPointerDown={handlePasswordForgot}
+                        <TextLink
+                          variant="blue"
+                          className="text-xs font-semibold"
+                          onClick={handlePasswordForgot}
                         >
                           Forgot your password?
-                        </div>
+                        </TextLink>
                       )}
                     </FormItem>
                   )}
                 />
               )}
               <Button
-                variant="blue"
+                variant="solid:blue"
                 size="md"
                 type="submit"
                 className="w-full"
@@ -229,14 +230,15 @@ export function LoginForm({
         )}
       </div>
       {/* Footer */}
-      <div className="text-center text-xs text-balance text-secondary *:[a]:text-muted *:[a]:underline *:[a]:underline-offset-2 *:[a]:hover:text-blue">
+      <div className="text-center text-xs text-balance text-texSec">
         By continuing, you acknowledge that you understand and agree to the{" "}
-        <a href="/">Terms & Conditions</a> and <a href="/">Privacy Policy</a>.
+        <TextLink render={<a href="/">Terms & Conditions</a>} /> and{" "}
+        <TextLink render={<a href="/">Privacy Policy</a>} />.
       </div>
-      <div
-        role="button"
-        className="cursor-pointer text-xs font-semibold text-blue select-none hover:text-red"
-        onPointerDown={() => {
+      <TextLink
+        variant="blue"
+        className="text-xs font-semibold"
+        onClick={() => {
           resetForm();
           onModeChange?.(mode === "sign_in" ? "sign_up" : "sign_in");
         }}
@@ -244,7 +246,7 @@ export function LoginForm({
         {mode === "sign_up"
           ? "Already have an account?"
           : "Don't have an account?"}
-      </div>
+      </TextLink>
     </div>
   );
 }

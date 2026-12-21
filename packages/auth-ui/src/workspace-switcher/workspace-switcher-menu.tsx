@@ -50,17 +50,17 @@ export function WorkspaceSwitcherMenu({
       <DropdownMenuTrigger
         render={
           <Button
-            variant="hint"
+            variant="ghost:tertiary"
             disabled={disabled}
             className="h-8 w-full justify-normal rounded-sm px-3 py-1.5"
           >
             <div className="flex max-w-[150px] items-center gap-x-2">
               {activeWorkspace && <IconBlock size="sm" icon={icon} />}
-              <span className="overflow-hidden text-start font-medium text-ellipsis text-primary">
+              <span className="overflow-hidden text-start font-medium text-ellipsis text-texPri">
                 {name}
               </span>
             </div>
-            <Icon.Chevron side="down" className="size-3.5 fill-icon" />
+            <Icon.Chevron side="down" className="size-3.5" />
           </Button>
         }
       />
@@ -72,10 +72,10 @@ export function WorkspaceSwitcherMenu({
                 <IconBlock size="md" icon={icon} />
               </div>
               <div className="flex flex-col truncate">
-                <div className="truncate text-sm font-medium text-primary">
+                <div className="truncate text-sm font-medium text-texPri">
                   {activeWorkspace.name}
                 </div>
-                <div className="truncate text-xs text-secondary">
+                <div className="truncate text-xs text-texSec">
                   {planTitle[activeWorkspace.plan]} ·{" "}
                   {activeWorkspace.memberCount} member
                 </div>
@@ -84,18 +84,20 @@ export function WorkspaceSwitcherMenu({
             <div className="inline-flex gap-2">
               <Button
                 tabIndex={0}
-                className="h-7 px-2 text-xs/tight font-medium text-secondary focus-within:shadow-notion"
+                variant="outline:secondary"
+                className="text-xs/tight font-medium focus-within:shadow-notion"
                 onClick={onOpenSettings}
               >
-                <Icon.Settings className="size-3.5 fill-secondary" />
+                <Icon.Settings className="size-3.5" />
                 Settings
               </Button>
               <Button
                 tabIndex={0}
-                className="h-7 px-2 text-xs/tight font-medium text-secondary focus-within:shadow-notion"
+                variant="outline:secondary"
+                className="text-xs/tight font-medium focus-within:shadow-notion"
                 onClick={onInviteMembers}
               >
-                <Icon.PersonCircle className="size-3.5 fill-secondary" />
+                <Icon.PersonCircle className="size-3.5" />
                 People
               </Button>
             </div>

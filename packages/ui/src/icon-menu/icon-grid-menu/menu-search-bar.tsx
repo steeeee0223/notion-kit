@@ -16,7 +16,7 @@ export function MenuSearchBar({ onRandomSelect, Palette }: MenuSearchBarProps) {
         placeholder="Filter..."
       />
       <TooltipPreset description="Random">
-        <Button variant="icon" className="size-7" onClick={onRandomSelect}>
+        <Button size="icon-sm" aria-label="Random" onClick={onRandomSelect}>
           <Shuffle size={16} />
         </Button>
       </TooltipPreset>

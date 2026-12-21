@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import type { ComponentProps } from "react";
 
 import { Icon } from "@notion-kit/icons";
 import {
@@ -27,22 +27,21 @@ const options = [
   },
 ] as const;
 
-export default function Custom() {
-  const [value, setValue] = useState<(typeof options)[number]["value"]>("on");
-  const selectedOption = options.find((option) => option.value === value);
+type Props = Pick<ComponentProps<typeof SelectTrigger>, "variant" | "size">;
 
+export default function Custom({
+  variant = "outline:secondary",
+  size = "sm",
+}: Props) {
   return (
-    <Select
-      items={options}
-      value={value}
-      onValueChange={(nextValue) => {
-        if (nextValue !== null) setValue(nextValue);
-      }}
-    >
-      <SelectTrigger className="w-fit">
-        <SelectValue aria-label={selectedOption?.label}>
-          <div className="truncate text-secondary">{selectedOption?.label}</div>
-        </SelectValue>
+    <Select items={options} defaultValue="on">
+      <SelectTrigger
+        aria-label="Sort direction"
+        variant={variant}
+        size={size}
+        className="w-fit"
+      >
+        <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

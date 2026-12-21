@@ -25,7 +25,7 @@ export function Menu({ page, onChangeState }: MenuProps) {
       <DropdownMenuTrigger
         render={
           <NavbarItem hint="Style, export, and more...">
-            <Icon.Dots className="size-4 fill-current" />
+            <Icon.Dots />
           </NavbarItem>
         }
       />
@@ -39,7 +39,7 @@ export function Menu({ page, onChangeState }: MenuProps) {
           />
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <div className="flex flex-col items-center p-2 text-xs text-muted">
+        <div className="flex flex-col items-center p-2 text-xs text-texTer">
           <div className="w-full">Last edited by: {page.lastEditedBy}</div>
           <div className="w-full">{toDateString(page.lastEditedAt)}</div>
         </div>

@@ -100,7 +100,7 @@ export default function Page() {
 
   return (
     <TooltipProvider>
-      <main className="relative flex h-screen w-screen flex-col items-center justify-center gap-10 bg-main p-10">
+      <main className="relative flex h-screen w-screen flex-col items-center justify-center gap-10 bg-bacPri p-10">
         <div className="absolute top-10 right-10 z-10 flex items-center gap-2">
           <Tooltip description="Change theme">
             {/* The toggle's sun/moon icons use fill, unlike the stroked lucide icons. */}
@@ -110,7 +110,8 @@ export default function Page() {
           </Tooltip>
           <Tooltip description="View documentation">
             <Button
-              variant="nav-icon"
+              variant="ghost"
+              size="icon-sm"
               onClick={() => openLink("https://notion-ui.vercel.app/docs")}
             >
               <BookTextIcon className="size-5" />
@@ -118,7 +119,8 @@ export default function Page() {
           </Tooltip>
           <Tooltip description="View on Github">
             <Button
-              variant="nav-icon"
+              variant="ghost"
+              size="icon-sm"
               onClick={() =>
                 openLink("https://github.com/steeeee0223/notion-kit")
               }
@@ -127,7 +129,7 @@ export default function Page() {
             </Button>
           </Tooltip>
         </div>
-        <div className="text-3xl text-primary">Notion Clone - Database</div>
+        <div className="text-3xl text-texPri">Notion Clone - Database</div>
         <div className="relative flex max-h-150 w-screen grow flex-col justify-center">
           <div className="h-full shrink-0 overflow-auto">
             <Database

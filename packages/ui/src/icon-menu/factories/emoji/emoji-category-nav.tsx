@@ -1,5 +1,3 @@
-import { cn } from "@notion-kit/cn";
-
 import { Button, TooltipPreset } from "@/primitives";
 
 import { CATEGORIES, type EmojiCategoryList } from "./constants";
@@ -22,11 +20,9 @@ export function EmojiCategoryNav({
         return (
           <TooltipPreset key={catId} description={cat.label}>
             <Button
-              variant="hint"
-              className={cn(
-                "size-8",
-                activeSectionId === catId && "bg-default/15",
-              )}
+              variant="ghost"
+              size="icon-md"
+              aria-pressed={activeSectionId === catId}
               onClick={() => scrollToSection(catId)}
             >
               {cat.icon}

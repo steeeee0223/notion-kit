@@ -72,7 +72,7 @@ function BoardCardContent({ card }: { card: BoardCard }) {
       <div className="font-medium wrap-break-word whitespace-pre-wrap">
         {card.title}
       </div>
-      <div className="mt-3 flex items-center gap-1.5 text-xs text-secondary">
+      <div className="mt-3 flex items-center gap-1.5 text-xs text-texSec">
         <Icon.Clock className="size-3.5 fill-current" />
         {card.detail}
       </div>
@@ -82,7 +82,7 @@ function BoardCardContent({ card }: { card: BoardCard }) {
 
 function BoardCardPreview({ card }: { card: BoardCard }) {
   return (
-    <div className="min-h-10 rounded-lg border border-border-button bg-popover px-2.5 py-2 text-sm dark:border-none">
+    <div className="min-h-10 rounded-lg border border-borStrTra bg-popBac px-2.5 py-2 text-sm dark:border-none">
       <BoardCardContent card={card} />
     </div>
   );
@@ -100,7 +100,7 @@ function SortableBoardCard({
   return (
     <Kanban.Item id={card.id} index={index} group={columnId}>
       <Kanban.ItemHandle className="float-end" aria-label="Move card">
-        <Icon.DragHandle className="size-3.5 fill-current" />
+        <Icon.DragHandle className="size-3.5" />
       </Kanban.ItemHandle>
       <BoardCardContent card={card} />
     </Kanban.Item>
@@ -115,10 +115,10 @@ function BoardColumnPreview({
   itemIds: string[];
 }) {
   return (
-    <div className="flex w-65 flex-col gap-2 rounded-lg bg-main p-2">
+    <div className="flex w-65 flex-col gap-2 rounded-lg bg-bacPri p-2">
       <div className="flex items-center gap-2">
         <Badge variant={column.variant}>{column.title}</Badge>
-        <span className="text-xs text-muted">{itemIds.length}</span>
+        <span className="text-xs text-texTer">{itemIds.length}</span>
       </div>
       {itemIds.map((id) => {
         const card = boardCardsById.get(id);
@@ -149,15 +149,15 @@ function KanbanColumn({
             {column.title}
           </Badge>
         </h3>
-        <span className="text-xs text-muted">{itemIds.length}</span>
+        <span className="text-xs text-texTer">{itemIds.length}</span>
         <Button
-          variant="hint"
+          variant="ghost"
           size="xs"
           aria-label={`${column.title} actions`}
           className="ml-auto opacity-0 group-hover/kanban-column:opacity-100"
           onClick={(e) => e.stopPropagation()}
         >
-          <Icon.Dots className="size-3.5 fill-current" />
+          <Icon.Dots className="size-3.5" />
         </Button>
       </Kanban.ColumnHeader>
 
@@ -177,8 +177,12 @@ function KanbanColumn({
         })}
       </Kanban.ColumnContent>
 
-      <Button size="sm" className="w-full rounded-lg text-secondary">
-        <Icon.Plus className="fill-current" />
+      <Button
+        size="sm"
+        variant="outline:secondary"
+        className="w-full rounded-lg"
+      >
+        <Icon.Plus />
         New page
       </Button>
     </Kanban.Column>

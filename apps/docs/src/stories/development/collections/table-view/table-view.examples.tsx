@@ -8,7 +8,7 @@ import { Database, mockData, mockEditLogs, mockProps } from "./database";
 
 const ExampleLayout = ({ children }: { children: ReactNode }) => (
   <div className="w-full min-w-0 py-24">
-    <p className="mb-3 px-24 text-sm text-secondary">
+    <p className="mb-3 px-24 text-sm text-texSec">
       Edit logs show static sample history. New edits do not add log entries.
     </p>
     {children}

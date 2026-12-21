@@ -104,11 +104,12 @@ function ListViewContentInner({
             {!locked && (
               <Button
                 tabIndex={0}
-                variant="cell"
-                className="h-7.5 w-full rounded-md px-2 text-muted"
+                variant={null}
+                size={null}
+                className="flex h-7.5 w-full justify-normal rounded-md px-2 text-texTer"
                 onClick={() => table.addRow()}
               >
-                <Icon.Plus className="size-3.5 fill-current" />
+                <Icon.Plus className="size-3.5" />
                 New page
               </Button>
             )}

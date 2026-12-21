@@ -33,7 +33,7 @@ export function UserAvatar({ user, borderColor, className }: UserAvatarProps) {
           style={{ borderColor }}
         >
           <AvatarImage src={user.avatarUrl} />
-          <AvatarFallback className="bg-main text-xs font-semibold">
+          <AvatarFallback className="bg-bacPri text-xs font-semibold">
             {user.name[0]}
           </AvatarFallback>
         </Avatar>

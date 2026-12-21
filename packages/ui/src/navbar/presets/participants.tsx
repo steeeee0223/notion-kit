@@ -40,7 +40,7 @@ export function Participants({
           description={`Viewed by ${otherUsers.length - MAX_SHOWN_USERS} more people`}
           sideOffset={10}
         >
-          <div className="ml-2 text-sm whitespace-nowrap text-secondary select-none">{`+${otherUsers.length - MAX_SHOWN_USERS}`}</div>
+          <div className="ml-2 text-sm whitespace-nowrap text-texSec select-none">{`+${otherUsers.length - MAX_SHOWN_USERS}`}</div>
         </TooltipPreset>
       )}
     </div>

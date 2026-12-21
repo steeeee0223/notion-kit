@@ -141,7 +141,7 @@ function TodoInput() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex gap-2 border-b border-border p-3"
+      className="flex gap-2 border-b border-borPriTra p-3"
     >
       <Input
         value={value}
@@ -152,9 +152,9 @@ function TodoInput() {
 
       <Button
         type="submit"
-        variant="blue"
+        variant="solid:blue"
         size="sm"
-        className="h-7"
+
         disabled={!value.trim()}
       >
         Add
@@ -187,7 +187,7 @@ function TodoItemCard({
     <Eject
       ref={ejectRef}
       mode="disappear"
-      className="flex items-center gap-2 rounded-md border border-border/50 bg-popover px-3 py-2 shadow-sm"
+      className="flex items-center gap-2 rounded-md border border-borPriTra/50 bg-popBac px-3 py-2 shadow-sm"
     >
       {hoverGroup === "todo" && (
         <div className="opacity-0 transition-opacity duration-200 group-hover/todo:opacity-100">
@@ -195,23 +195,24 @@ function TodoItemCard({
         </div>
       )}
       <Checkbox size="sm" checked={false} onCheckedChange={handleCheck} />
-      <span className="flex-1 text-sm text-primary select-none">
+      <span className="flex-1 text-sm text-texPri select-none">
         {todo.label}
       </span>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
             <Button
-              variant="hint"
+              variant="ghost:tertiary"
+              size="icon-xs"
               className={cn(
-                "size-6 opacity-0 transition-opacity duration-200",
+                "opacity-0 transition-opacity duration-200",
                 hoverGroup === "launched"
                   ? "group-hover/launched:opacity-100"
                   : "group-hover/todo:opacity-100",
                 "has-[button[aria-expanded='true']]:opacity-100",
               )}
             >
-              <Icon.Dots className="size-4 fill-icon" />
+              <Icon.Dots />
             </Button>
           }
         />
@@ -253,13 +254,13 @@ function TrashBox() {
         <PopoverTrigger
           render={
             <Button
-              variant="hint"
+              variant="ghost:tertiary"
               size="md"
               className="rounded-full shadow-out-md"
             >
-              <Icon.Trash className="size-5 fill-icon" />
+              <Icon.Trash className="size-5" />
               {archivedTodos.length > 0 && (
-                <span className="ml-1 text-xs text-secondary">
+                <span className="ml-1 text-xs text-texSec">
                   {archivedTodos.length}
                 </span>
               )}
@@ -271,31 +272,32 @@ function TrashBox() {
           align="end"
           className="h-80 w-100 overflow-hidden p-0"
         >
-          <div className="fixed top-0 left-0 p-3 text-sm font-medium text-secondary">
+          <div className="fixed top-0 left-0 p-3 text-sm font-medium text-texSec">
             Trash ({archivedTodos.length})
           </div>
           <FallingBlocks.Root
             runId={runId}
             count={archivedTodos.length}
-            className="size-full bg-input"
+            className="size-full bg-bacSecTra"
           >
             {archivedTodos.map((todo) => (
               <FallingBlocks.Item
                 key={todo.id}
-                className="group/block relative flex size-[62px] cursor-grab flex-col items-center justify-center rounded-md border border-border bg-popover p-1 shadow-sm select-none"
+                className="group/block relative flex size-[62px] cursor-grab flex-col items-center justify-center rounded-md border border-borPriTra bg-popBac p-1 shadow-sm select-none"
               >
                 <Checkbox size="xs" disabled />
-                <span className="mt-0.5 w-full truncate px-0.5 text-center text-[8px] text-secondary line-through">
+                <span className="mt-0.5 w-full truncate px-0.5 text-center text-[8px] text-texSec line-through">
                   {todo.label}
                 </span>
                 <DropdownMenu>
                   <DropdownMenuTrigger
                     render={
                       <Button
-                        variant="hint"
+                        variant="ghost:tertiary"
+                        size="icon-xs"
                         className="absolute right-0.5 bottom-0.5 flex size-4 items-center justify-center p-0 opacity-0 transition-opacity duration-150 group-hover/block:opacity-100"
                       >
-                        <Icon.Dots className="size-2.5 fill-icon" />
+                        <Icon.Dots className="size-2.5" />
                       </Button>
                     }
                   />
@@ -383,7 +385,7 @@ function SlingShotPlayground() {
   );
 
   return (
-    <div ref={screenRef} className="relative flex h-screen w-screen bg-main">
+    <div ref={screenRef} className="relative flex h-screen w-screen bg-bacPri">
       <SlingShot
         boundsRef={screenRef}
         onGoalHit={({ itemId }) => archiveTodo(itemId)}
@@ -396,7 +398,7 @@ function SlingShotPlayground() {
         <SlingShot.Item id="dummy" className="hidden" />
 
         <div className="flex w-1/2 items-start justify-center p-12">
-          <div className="w-full max-w-md rounded-lg border border-border bg-popover shadow-out-md">
+          <div className="w-full max-w-md rounded-lg border border-borPriTra bg-popBac shadow-out-md">
             <TodoInput />
             <LaunchedTodoList />
             <ActiveTodoList />

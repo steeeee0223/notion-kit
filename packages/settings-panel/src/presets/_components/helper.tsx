@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { cn } from "@notion-kit/cn";
 import { Trans, TransProps } from "@notion-kit/i18n";
 import { Icon } from "@notion-kit/icons";
@@ -8,6 +6,7 @@ import {
   AvatarImage,
   Avatar as AvatarRoot,
   Button,
+  TextLink,
 } from "@notion-kit/ui/primitives";
 
 import { SettingsPlan } from "../../core";
@@ -40,13 +39,13 @@ export function HintButton({
   return (
     <Button
       type="button"
-      variant="hint"
+      variant="ghost"
       size="xs"
       tabIndex={-1}
       className={cn("-ml-1.5", className)}
       onClick={click}
     >
-      <IconComponent className="fill-current" />
+      <IconComponent />
       {label}
     </Button>
   );
@@ -77,9 +76,7 @@ export function Content({
         </div>
       )}
       <div className="flex items-center">{children}</div>
-      {description && (
-        <p className="mt-2 text-xs text-secondary">{description}</p>
-      )}
+      {description && <p className="mt-2 text-xs text-texSec">{description}</p>}
       {hint && (
         <div className="mt-3">
           <HintButton icon="help" label={hint} href={href} />
@@ -89,8 +86,10 @@ export function Content({
   );
 }
 
-interface TextLinksProps
-  extends Pick<TransProps, "i18nKey" | "values">, React.ComponentProps<"a"> {
+interface TextLinksProps extends Pick<TransProps, "i18nKey" | "values"> {
+  children?: React.ReactNode;
+  target?: React.ComponentProps<"a">["target"];
+  onClick?: () => void;
   hrefs?: string | string[];
 }
 
@@ -99,30 +98,45 @@ export function TextLinks({
   values,
   children = "-",
   hrefs,
-  ...props
+  target,
+  onClick,
 }: TextLinksProps) {
-  const Links = useMemo(() => {
-    const urls = Array.isArray(hrefs) ? hrefs : [hrefs];
-    return urls.map((url, i) => (
-      <a
-        key={i}
-        rel="noopener noreferrer"
-        className="cursor-pointer underline transition select-none hover:text-red"
-        {...props}
-        href={url}
-      >
-        {children}
-      </a>
-    ));
-  }, [children, props, hrefs]);
+  const urls = Array.isArray(hrefs) ? hrefs : [hrefs];
+  const links = urls.map((url, i) => {
+    if (url)
+      return (
+        <TextLink
+          key={i}
+          render={({ children: label, ...linkProps }) => (
+            <a
+              {...linkProps}
+              href={url}
+              target={target}
+              rel="noopener noreferrer"
+            >
+              {label}
+            </a>
+          )}
+        >
+          {children}
+        </TextLink>
+      );
+    if (onClick)
+      return (
+        <TextLink key={i} onClick={onClick}>
+          {children}
+        </TextLink>
+      );
+    return <span key={i}>{children}</span>;
+  });
 
-  return <Trans i18nKey={i18nKey} values={values} components={Links} />;
+  return <Trans i18nKey={i18nKey} values={values} components={links} />;
 }
 
 export function NotImplemented() {
   return (
-    <div className="inline-flex w-full items-center rounded-sm bg-default/5 p-4 text-sm font-medium">
-      <Icon.Gear className="mr-2 size-5 fill-icon" />
+    <div className="inline-flex w-full items-center rounded-sm bg-bacSecTra p-4 text-sm font-medium">
+      <Icon.Gear className="mr-2 size-5 fill-icoTer" />
       Under construction
     </div>
   );

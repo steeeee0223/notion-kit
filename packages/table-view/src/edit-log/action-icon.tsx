@@ -46,10 +46,12 @@ export function ActionIcon({
   if (action === "change-layout") {
     return (
       <span aria-hidden="true" className="shrink-0">
-        <LayoutIcon layout={layout!} className="size-4 fill-icon" />
+        <LayoutIcon layout={layout!} className="size-4 fill-icoTer" />
       </span>
     );
   }
   const Component = actionIcons[action];
-  return <Component aria-hidden="true" className="size-4 shrink-0 fill-icon" />;
+  return (
+    <Component aria-hidden="true" className="size-4 shrink-0 fill-icoTer" />
+  );
 }

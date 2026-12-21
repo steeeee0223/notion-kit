@@ -41,8 +41,11 @@ function PaginationDot({ active, label, onClick }: PaginationDotProps) {
       aria-selected={active}
       onClick={onClick}
       variant={null}
-      size="circle"
-      className={cn("size-1.5", active ? "bg-icon" : "bg-default/20")}
+      size="icon-xs"
+      className={cn(
+        "size-1.5 rounded-full",
+        active ? "bg-bacAccSec" : "bg-bacAccPri/20",
+      )}
     />
   );
 }
@@ -51,14 +54,14 @@ function VideoPreview({ src }: { src: string }) {
   const videoSrc = `${src}?playsinline=true&dnt=true&autoplay=true&background=true&loop=true&muted=true`;
 
   return (
-    <div className="flex min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg border-[1.5px] border-border bg-input">
+    <div className="flex min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg border-[1.5px] border-borPriTra bg-bacSecTra">
       <div className="aspect-240/319 h-full w-auto shrink-0">
         <div className="relative w-full pb-[132.917%]">
           <iframe
             title="Video preview"
             allowFullScreen
             src={videoSrc}
-            className="absolute inset-s-0 top-0 size-full border-0 bg-transparent opacity-100 shadow-[0_1px_0_0_var(--border)] transition-opacity duration-220"
+            className="absolute inset-s-0 top-0 size-full border-0 bg-transparent opacity-100 shadow-[0_1px_0_0_var(--nk-borPriTra)] transition-opacity duration-220"
           />
         </div>
       </div>
@@ -118,7 +121,7 @@ function LearningStepsDialog({
                   />
                 ))}
               </div>
-              <Button variant="hint" size="sm" onClick={handleNext}>
+              <Button variant="ghost" size="sm" onClick={handleNext}>
                 {isLast ? "Done" : "Next"}
               </Button>
             </DialogFooter>

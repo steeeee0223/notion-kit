@@ -74,7 +74,7 @@ function MapViewContentInner({ resources }: { resources: MapViewResources }) {
     return (
       <Table.Content
         data-testid="map-view-locked-empty"
-        className="py-8 text-sm text-secondary"
+        className="py-8 text-sm text-texSec"
       >
         Add a Place property to display pins in Map.
       </Table.Content>
@@ -154,11 +154,11 @@ function MapViewReady({
               <MapMarkerContent>
                 <Button
                   type="button"
-                  variant="hint"
+                  variant="ghost"
                   aria-label={pin.title}
                   className="drop-shadow-md hover:bg-transparent"
                 >
-                  <Icon.MapPinFill className="size-6.5 fill-blue" />
+                  <Icon.MapPinFill className="size-6.5 fill-bluIcoAccPri" />
                 </Button>
               </MapMarkerContent>
               <MapMarkerTooltip offset={30}>

@@ -47,11 +47,7 @@ function ToolbarContent({ className }: ToolbarProps) {
           id={FILTER_MENU_TOOLBAR_TRIGGER_ID}
           handle={filterMenu.handle}
           render={
-            <Button
-              variant="nav-icon"
-              aria-label="Filter"
-              className="[&_svg]:fill-current"
-            >
+            <Button variant="ghost" size="icon-sm" aria-label="Filter">
               <Icon.FilterSmall />
             </Button>
           }
@@ -61,11 +57,7 @@ function ToolbarContent({ className }: ToolbarProps) {
         id={SORT_MENU_TOOLBAR_TRIGGER_ID}
         handle={sortMenu.handle}
         render={
-          <Button
-            variant="nav-icon"
-            aria-label="Sort"
-            className="[&_svg]:fill-current"
-          >
+          <Button variant="ghost" size="icon-sm" aria-label="Sort">
             <Icon.ArrowUpDownSmall />
           </Button>
         }
@@ -85,10 +77,10 @@ function ToolbarContent({ className }: ToolbarProps) {
             <DropdownMenuTrigger
               render={
                 <Button
-                  variant="nav-icon"
+                  variant="ghost"
+                  size="icon-sm"
                   aria-label="Settings"
                   ref={settingsRef}
-                  className="[&_svg]:fill-current"
                 >
                   <Icon.SlidersSmall />
                 </Button>
@@ -103,9 +95,9 @@ function ToolbarContent({ className }: ToolbarProps) {
           </>
         )}
       </TableViewMenuRoot>
-      <Button variant="blue" size="sm" className="h-7 px-2">
+      <Button variant="solid:blue">
         New
-        <Icon.Chevron side="down" className="size-3 fill-current" />
+        <Icon.Chevron side="down" className="size-3" />
       </Button>
     </div>
   );
@@ -121,11 +113,12 @@ function ToolbarSearch() {
     <div className="flex items-center">
       <TooltipPreset description="Search" side="top">
         <Button
-          variant="nav-icon"
+          variant="ghost"
+          size="icon-sm"
           aria-label="Search"
           aria-controls={searchInputId}
           aria-expanded={searchOpen}
-          className="[&_svg]:fill-current"
+
           onClick={() => {
             setSearchOpen(!searchOpen);
             if (!searchOpen) inputRef.current?.focus();
@@ -169,9 +162,10 @@ function ToolbarItem({ icon, label }: ToolbarItemProps) {
   return (
     <TooltipPreset description={label} side="top">
       <Button
-        variant="nav-icon"
+        variant="ghost"
+        size="icon-sm"
         aria-label={label}
-        className="@max-md/toolbar:hidden [&_svg]:fill-current"
+        className="@max-md/toolbar:hidden"
       >
         {icon}
       </Button>

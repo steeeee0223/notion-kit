@@ -49,7 +49,7 @@ export function CodeBlockContent({
     <div
       data-slot="code-block-content"
       className={cn(
-        "h-full rounded-lg bg-[rgba(66,35,3,.031)] p-[22px] dark:bg-default/5",
+        "h-full rounded-lg bg-[rgba(66,35,3,.031)] p-[22px] dark:bg-bacSecTra",
         className,
       )}
       {...props}
@@ -65,7 +65,7 @@ export function CodeBlockContent({
         {/* Container for overlay pattern */}
         <div
           className={cn(
-            "relative min-h-[1em] shrink grow text-start text-[85%] text-primary",
+            "relative min-h-[1em] shrink grow text-start text-[85%] text-texPri",
             // In wrap mode: constrain width so content wraps
             state.wrap && "min-w-0",
           )}
@@ -92,7 +92,7 @@ export function CodeBlockContent({
               autoComplete="off"
               aria-label="Code editor"
               className={cn(
-                "absolute inset-0 size-full resize-none bg-transparent p-[inherit] text-transparent caret-primary focus-visible:outline-none",
+                "absolute inset-0 size-full resize-none bg-transparent p-[inherit] text-transparent caret-texPri focus-visible:outline-none",
                 state.wrap &&
                   "overflow-hidden wrap-anywhere break-all whitespace-pre-wrap",
               )}

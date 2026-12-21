@@ -116,7 +116,7 @@ export default function ComboboxMultipleFloating({
         <Badge variant="tag">Max {maxChips}</Badge>
         <Button
           type="button"
-          variant="hint"
+          variant="ghost"
           size="sm"
           onClick={() => setValue([])}
         >
@@ -124,7 +124,7 @@ export default function ComboboxMultipleFloating({
         </Button>
       </div>
       {limitReached && (
-        <p className="text-sm/tight text-secondary">
+        <p className="text-sm/tight text-texSec">
           Remove a chip before selecting another option.
         </p>
       )}

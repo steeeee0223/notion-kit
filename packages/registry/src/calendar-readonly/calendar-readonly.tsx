@@ -43,7 +43,7 @@ export default function CalendarReadonly() {
         <CalendarHeaderToolbar />
         <CalendarContent />
       </CalendarProvider>
-      <p className="mt-2 text-sm text-secondary" aria-live="polite">
+      <p className="mt-2 text-sm text-texSec" aria-live="polite">
         {opened
           ? `Opened: ${opened}`
           : "Times are in UTC. Browse dates and select an event to open it. Editing is disabled."}

@@ -244,10 +244,10 @@ export function RelationEditor({
           variant="floating"
           onClose={close}
           addon={
-            <span className="flex max-w-1/2 shrink-0 items-center gap-1 pr-1.5 text-secondary">
+            <span className="flex max-w-1/2 shrink-0 items-center gap-1 pr-1.5 text-texSec">
               In
               <DataSourceIcon icon={target.icon} inline />
-              <span className="truncate font-medium text-primary">
+              <span className="truncate font-medium text-texPri">
                 {target.name}
               </span>
             </span>
@@ -318,14 +318,16 @@ function RowItem({
         <TooltipPreset description={action} side="top">
           <Button
             tabIndex={-1}
-            className="size-6 bg-popover p-0"
+            size="icon-xs"
+            variant="outline:secondary"
+            className="bg-popBac"
             aria-label={`${action} ${name}`}
             onClick={onToggle}
           >
             {linked ? (
-              <Icon.Minus className="size-3.5 fill-icon" />
+              <Icon.Minus className="size-3.5" />
             ) : (
-              <Icon.Plus className="size-3.5 fill-icon" />
+              <Icon.Plus className="size-3.5" />
             )}
           </Button>
         </TooltipPreset>

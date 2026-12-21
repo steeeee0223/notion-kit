@@ -55,7 +55,7 @@ export function NumberConfigMenu({
             />
           )}
           {/* footer desc. */}
-          <div className="mx-2.5 mt-3 pb-1 text-xs text-muted">
+          <div className="mx-2.5 mt-3 pb-1 text-xs text-texTer">
             Changes apply to all views showing this property.
           </div>
         </DropdownMenuGroup>

@@ -67,7 +67,7 @@ function CalendarViewContentInner({
     return (
       <Table.Content
         data-testid="calendar-view-locked-empty"
-        className="py-8 text-sm text-secondary"
+        className="py-8 text-sm text-texSec"
       >
         Add a Date property to display events in Calendar.
       </Table.Content>
@@ -208,7 +208,7 @@ function CalendarRowTitle({
     <span className="flex min-w-0 items-center gap-1 overflow-hidden">
       {!event.allDay && (
         <time
-          className="shrink-0 text-secondary"
+          className="shrink-0 text-texSec"
           dateTime={new Date(event.startAt).toISOString()}
         >
           {new Intl.DateTimeFormat("en", {

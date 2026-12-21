@@ -102,7 +102,7 @@ const LogoutCell = ({
     <Dialog>
       <DialogTrigger
         render={
-          <Button size="xs" className="h-7 px-2 text-secondary">
+          <Button variant="soft:red">
             {t("tables.sessions.actions.logout")}
           </Button>
         }

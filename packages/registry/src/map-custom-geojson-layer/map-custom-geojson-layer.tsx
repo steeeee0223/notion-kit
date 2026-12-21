@@ -158,14 +158,17 @@ function CustomGeoJsonLayer() {
       <div className="absolute top-3 left-3 z-10">
         <Button
           size="sm"
-          variant={isLayerVisible ? "primary" : "white"}
+          variant="outline"
+          className={
+            isLayerVisible ? undefined : "border-texInvPri text-texInvPri"
+          }
           onClick={toggleLayer}
         >
           {isLayerVisible ? "Hide parks" : "Show parks"}
         </Button>
       </div>
       {hoveredPark && (
-        <div className="absolute bottom-3 left-3 z-10 rounded-md border bg-main px-3 py-2 text-sm font-medium shadow-sm backdrop-blur-sm">
+        <div className="absolute bottom-3 left-3 z-10 rounded-md border bg-bacPri px-3 py-2 text-sm font-medium shadow-sm backdrop-blur-sm">
           {hoveredPark}
         </div>
       )}

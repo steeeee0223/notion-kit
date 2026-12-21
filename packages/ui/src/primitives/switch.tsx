@@ -6,7 +6,7 @@ const switchVariants = cva(
   [
     "peer inline-flex shrink-0 cursor-pointer items-center rounded-full border-none p-0.5 transition-all outline-none",
     "focus-visible:shadow-notion disabled:cursor-not-allowed disabled:opacity-50",
-    "data-checked:bg-blue data-unchecked:bg-default/15",
+    "data-checked:bg-bluBacAccPri data-unchecked:bg-bacTer",
   ],
   {
     variants: {

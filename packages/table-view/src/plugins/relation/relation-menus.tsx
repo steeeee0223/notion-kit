@@ -192,7 +192,7 @@ function TwoWayLabel() {
     <div className="flex items-center gap-1">
       Two-way relation
       <TooltipPreset description={TWO_WAY_HINT}>
-        <Icon.QuestionMarkCircled className="size-3.5 fill-icon" />
+        <Icon.QuestionMarkCircled className="size-3.5 fill-icoTer" />
       </TooltipPreset>
     </div>
   );
@@ -262,7 +262,7 @@ export function NewRelationMenu({ propId }: { propId: string }) {
         />
       </DropdownMenuGroup>
       <div className="flex flex-col px-3 pt-1 pb-3">
-        <Button variant="blue" size="sm" onClick={addRelation}>
+        <Button variant="solid:blue" size="sm" onClick={addRelation}>
           Add relation
         </Button>
       </div>
@@ -314,7 +314,7 @@ function TwoWaySubmenu({
         icon={<Icon.ArrowLeftRight />}
         label={<TwoWayLabel />}
       >
-        <span className="truncate text-muted">
+        <span className="truncate text-texTer">
           {reciprocalId ? "On" : "Off"}
         </span>
       </DropdownMenuSubTrigger>

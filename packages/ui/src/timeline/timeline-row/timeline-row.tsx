@@ -358,7 +358,7 @@ function TimelineRowTrack({
       <div
         data-slot="timeline-item"
         data-notion-slot="notion-timeline-item"
-        className="absolute z-(--timeline-item-z) my-px flex h-[34px] rounded-md bg-popover shadow-out-md"
+        className="absolute z-(--timeline-item-z) my-px flex h-[34px] rounded-md bg-popBac shadow-out-md"
         style={{
           width: Math.round(meta.width),
           insetInlineStart: Math.round(meta.offset),

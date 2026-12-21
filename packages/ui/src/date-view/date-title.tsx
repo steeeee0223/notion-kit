@@ -6,7 +6,7 @@ export function DateTitle({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "inline-flex h-8 items-center text-sm font-medium text-primary",
+        "inline-flex h-8 items-center text-sm font-medium text-texPri",
         className,
       )}
       {...props}

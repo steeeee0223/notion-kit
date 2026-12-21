@@ -400,7 +400,7 @@ function KanbanColumn({ id, className, ...props }: KanbanColumnProps) {
         collisionDetector={kanbanCollisionDetector}
         className={cn(
           "group/kanban-column mb-4 box-content flex h-max w-65 shrink-0 flex-col items-center gap-2 rounded-lg p-2 text-sm",
-          "data-dragging:z-10 data-dragging:bg-default/5",
+          "data-dragging:z-10 data-dragging:bg-bacSecTra",
           className,
         )}
       />
@@ -476,8 +476,8 @@ function KanbanItem({
       plugins={kanbanPlugins}
       collisionDetector={kanbanCollisionDetector}
       className={cn(
-        "group/card static block h-full min-h-10 animate-bg-in overflow-hidden rounded-lg border border-border-button bg-popover px-2.5 py-2 text-inherit select-none hover:bg-default/5 dark:border-none",
-        active && "bg-default/5",
+        "group/card static block h-full min-h-10 animate-bg-in overflow-hidden rounded-lg border border-borStrTra bg-popBac px-2.5 py-2 text-inherit select-none hover:bg-butHovBac dark:border-none",
+        active && "bg-bacSecTra",
         className,
       )}
     >

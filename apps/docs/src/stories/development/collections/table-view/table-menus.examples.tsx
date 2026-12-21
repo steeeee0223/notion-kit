@@ -40,7 +40,7 @@ const ExampleLayout = ({ children }: { children: ReactNode }) => (
     defaultProperties={mockProps}
     defaultData={mockData}
   >
-    <p className="px-20 pt-4 text-sm text-secondary">
+    <p className="px-20 pt-4 text-sm text-texSec">
       Edit logs show static sample history. New edits do not add log entries.
     </p>
     <MenuCoordinatorProvider>{children}</MenuCoordinatorProvider>
@@ -68,11 +68,7 @@ const TableViewMenuContent = () => {
             handle={settingsHandle}
             ref={triggerRef}
             render={
-              <Button
-                variant="nav-icon"
-                aria-label="Settings"
-                className="[&_svg]:fill-current"
-              >
+              <Button variant="ghost" size="icon-sm" aria-label="Settings">
                 <Icon.SlidersSmall />
               </Button>
             }
@@ -127,11 +123,7 @@ const SortMenuContent = () => {
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
-                <Button
-                  variant="nav-icon"
-                  aria-label="Sort"
-                  className="[&_svg]:fill-current"
-                >
+                <Button variant="ghost" size="icon-sm" aria-label="Sort">
                   <Icon.ArrowUpDownSmall />
                 </Button>
               }
@@ -165,11 +157,7 @@ const FilterMenuContent = () => {
           <Popover>
             <PopoverTrigger
               render={
-                <Button
-                  variant="nav-icon"
-                  aria-label="Filter"
-                  className="[&_svg]:fill-current"
-                >
+                <Button variant="ghost" size="icon-sm" aria-label="Filter">
                   <Icon.FilterSmall />
                 </Button>
               }
@@ -281,7 +269,7 @@ const TypesMenuContent = () => {
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="hint" size="sm" className="w-30">
+              <Button variant="ghost" size="sm" className="w-30">
                 Types menu
               </Button>
             }
@@ -341,7 +329,7 @@ const ColumnConfigMenusContent = () => {
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button variant="hint" size="sm" className="w-30">
+            <Button variant="ghost" size="sm" className="w-30">
               Config menus
             </Button>
           }
@@ -399,11 +387,11 @@ const RowActionMenuContent = () => {
               ref={triggerRef}
               render={
                 <Button
-                  variant="hint"
+                  variant="ghost:tertiary"
                   aria-label="Row actions"
                   className="h-6 w-4.5"
                 >
-                  <Icon.DragHandle className="size-3.5 fill-icon" />
+                  <Icon.DragHandle className="size-3.5" />
                 </Button>
               }
             />

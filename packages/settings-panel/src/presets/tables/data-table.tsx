@@ -109,7 +109,7 @@ export function DataTable<TData extends RowData>({
               key={row.id}
               data-state={row.getIsSelected() && "selected"}
               onClick={() => onRowClick?.(row)}
-              className={cn(onRowClick && "cursor-pointer hover:bg-default/5")}
+              className={cn(onRowClick && "cursor-pointer hover:bg-butHovBac")}
             >
               {row.getAllCells().map((cell) => {
                 const isPinned = cell.column.getIsPinned();

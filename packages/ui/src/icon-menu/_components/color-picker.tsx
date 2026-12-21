@@ -25,7 +25,7 @@ export function ColorPicker({ palette, value, onSelect }: ColorPickerProps) {
       <TooltipPreset description="Select icon color">
         <PopoverTrigger
           render={
-            <Button variant="icon" className="size-7">
+            <Button size="icon-sm" aria-label="Choose color">
               <Circle size={16} color={value} fill={value} />
             </Button>
           }
@@ -35,7 +35,7 @@ export function ColorPicker({ palette, value, onSelect }: ColorPickerProps) {
         {Object.entries(palette).map(([name, color]) => (
           <TooltipPreset key={name} description={name} className="z-1001">
             <Button
-              variant="hint"
+              variant="ghost"
               className="size-[30px] p-0"
               onClick={() => selectColor(color)}
             >

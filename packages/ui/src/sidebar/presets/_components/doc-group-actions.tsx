@@ -11,15 +11,15 @@ export function DocGroupActions({ onCreate }: DocGroupActionsProps) {
     <MenuItemAction className="flex items-center opacity-0 transition-opacity group-hover/doc-list:opacity-100 focus-within:opacity-100">
       <TooltipPreset description="Add a page">
         <Button
-          variant="hint"
-          className="size-5"
+          variant="ghost"
+          size="icon-2xs"
           aria-label="Add a page"
           onClick={(e) => {
             e.stopPropagation();
             onCreate?.();
           }}
         >
-          <Icon.Plus className="size-3 fill-current" />
+          <Icon.Plus className="size-3" />
         </Button>
       </TooltipPreset>
     </MenuItemAction>

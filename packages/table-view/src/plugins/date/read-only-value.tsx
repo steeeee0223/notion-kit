@@ -63,7 +63,7 @@ export function ReadOnlyDateValue({
   const parsed = dateValueSchema.safeParse(value);
   if (!parsed.success) return textValue;
   if (parsed.data.start === undefined)
-    return <span className="text-muted">Empty</span>;
+    return <span className="text-texTer">Empty</span>;
   return (
     <DatePickerCellValue
       data={parsed.data}

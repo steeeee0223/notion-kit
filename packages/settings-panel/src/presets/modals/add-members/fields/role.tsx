@@ -56,7 +56,7 @@ export function RolesField() {
                 onValueChange={field.onChange}
                 disabled={field.disabled}
               >
-                <SelectTrigger className="h-auto rounded-md border border-border p-3 text-left">
+                <SelectTrigger className="h-auto py-2">
                   <SelectValue>
                     {(value: Role) => (
                       <RoleOption
@@ -101,12 +101,12 @@ interface RoleOptionProps {
 function RoleOption({ option }: RoleOptionProps) {
   return (
     <div className="flex min-w-0 items-start gap-3">
-      <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center text-icon">
+      <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center text-icoTer">
         {option.icon}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-sm text-primary">{option.label}</div>
-        <div className="text-xs whitespace-normal text-secondary">
+        <div className="truncate text-sm text-texPri">{option.label}</div>
+        <div className="text-xs whitespace-normal text-texSec">
           {option.desc}
         </div>
       </div>

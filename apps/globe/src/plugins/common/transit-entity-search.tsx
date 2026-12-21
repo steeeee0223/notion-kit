@@ -82,7 +82,7 @@ export function TransitEntitySearch<T>({
           <AutocompleteInput placeholder={placeholder} />
           <AutocompleteContent variant="inline">
             {!isLoading && (
-              <AutocompleteEmpty className="py-6 text-center text-sm text-secondary">
+              <AutocompleteEmpty className="py-6 text-center text-sm text-texSec">
                 No matches found
               </AutocompleteEmpty>
             )}

@@ -33,13 +33,14 @@ export function CopyButton({ className, value }: CopyButtonProps) {
             tabIndex={0}
             aria-label="Copy to Clipboard"
             size="xs"
-            className="rounded-md bg-main text-secondary shadow-sm"
+            variant="outline:secondary"
+            className="rounded-md bg-bacPri shadow-sm"
             onClick={(e) => {
               e.stopPropagation();
               void copy(value);
             }}
           >
-            <Icon.Copy className="size-3.5 fill-current" />
+            <Icon.Copy className="size-3.5" />
           </Button>
         </TooltipPreset>
       </div>

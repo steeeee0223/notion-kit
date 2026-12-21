@@ -18,11 +18,11 @@ export function FilterSelector() {
             handle={filterMenu.handle}
             render={
               <Button
-                variant="soft-blue"
+                variant="soft:blue"
                 size="xs"
-                className="gap-1 rounded-full px-2 text-sm [&_svg]:fill-current"
+                className="gap-1 rounded-full px-2 text-sm"
               >
-                <Icon.FilterSmall className="size-4" />
+                <Icon.FilterSmall />
                 {count} {count === 1 ? "rule" : "rules"}
                 <Icon.Chevron side="down" className="size-3" />
               </Button>

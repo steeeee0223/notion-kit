@@ -88,7 +88,7 @@ export function title(): TableUiPlugin<TitlePlugin> {
     meta: {
       name: "Title",
       desc: "",
-      icon: <DefaultIcon type="title" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="title" className="fill-icoPri" />,
     },
     default: { name: "Title", icon: <DefaultIcon type="title" /> },
     disablePropertyTooltip: true,
@@ -97,7 +97,7 @@ export function title(): TableUiPlugin<TitlePlugin> {
       const parsed = snapshotSchema.safeParse({ value, config });
       if (!parsed.success) return textValue;
       if (!parsed.data.value.trim())
-        return <span className="text-muted">Empty</span>;
+        return <span className="text-texTer">Empty</span>;
       return <TextCellValue data={parsed.data.value} wrapped />;
     },
     renderConfigMenu: createConfigMenuRenderer<TitlePlugin>(

@@ -135,9 +135,8 @@ export function People() {
           >
             <div className="flex items-center gap-4">
               <Button
-                variant="soft-blue"
+                variant="soft:blue"
                 size="sm"
-                className="h-7"
                 disabled={isResetting}
                 onClick={copyLink}
               >
@@ -154,27 +153,27 @@ export function People() {
           <div className="flex grow">
             <TabsTrigger value={PeopleTabs.Members}>
               {tabs.members}
-              <span className="text-muted">{members.length}</span>
+              <span className="text-texTer">{members.length}</span>
             </TabsTrigger>
             <TabsTrigger value={PeopleTabs.Guests}>
               {tabs.guests}
-              <span className="text-muted">{guests.length}</span>
+              <span className="text-texTer">{guests.length}</span>
             </TabsTrigger>
             <TabsTrigger value={PeopleTabs.Groups}>{tabs.groups}</TabsTrigger>
             <TabsTrigger value={PeopleTabs.Invitations}>
               {tabs.invitations}
-              <span className="text-muted">{invitations.length}</span>
+              <span className="text-texTer">{invitations.length}</span>
             </TabsTrigger>
           </div>
           <div ref={searchRef} className="flex items-center justify-end gap-1">
             <div className="flex items-center">
               <Button
-                variant="hint"
-                className="size-7"
+                variant="ghost"
+                size="icon-sm"
                 aria-label="Search"
                 onClick={toggleSearch}
               >
-                <Icon.CollectionSearch className="block size-4 shrink-0 fill-[#787774]" />
+                <Icon.CollectionSearch />
               </Button>
               <Input
                 ref={inputRef}
@@ -192,24 +191,23 @@ export function People() {
             </div>
             <TooltipPreset description="Export guests as CSV" side="top">
               <Button
-                variant="hint"
-                className="size-7"
+                variant="ghost"
+                size="icon-sm"
                 aria-label="Export guests as CSV"
                 onClick={downloadCsv}
               >
-                <Icon.ArrowDownPage className="block size-5 shrink-0 fill-[#787774]" />
+                <Icon.ArrowDownPage className="size-5" />
               </Button>
             </TooltipPreset>
             <Button
-              variant="blue"
+              variant="solid:blue"
               size="sm"
-              className="h-7 px-2"
               // TODO Member can send a request to invite member
               disabled={!scopes.has(Scope.MemberAdd)}
               onClick={() => setAddMembersOpen(true)}
             >
               {tabs["add-members"]}
-              <Icon.Chevron side="down" className="size-3 fill-current" />
+              <Icon.Chevron side="down" className="size-3" />
             </Button>
             <AddMembers
               open={addMembersOpen}
@@ -254,14 +252,14 @@ export function People() {
               workspace.plan === Plan.EDUCATION) && (
               <>
                 <section className="max-w-75 text-sm">
-                  <Icon.Group className="mb-2 h-auto w-8 shrink-0 fill-default/45" />
+                  <Icon.Group className="mb-2 h-auto w-8 shrink-0 fill-icoTer" />
                   <header className="font-semibold">{upgradeText.title}</header>
-                  <p className="mt-1 mb-4 text-secondary">
+                  <p className="mt-1 mb-4 text-texSec">
                     {upgradeText.description}
                   </p>
                   <footer className="mb-4 flex flex-wrap gap-x-3 gap-y-2">
                     <Button
-                      variant="blue"
+                      variant="solid:blue"
                       size="sm"
                       onClick={() => setUpgradeOpen(true)}
                     >

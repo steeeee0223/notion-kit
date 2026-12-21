@@ -32,8 +32,8 @@ export default function Page() {
   }, [data, isLoading, router, activeWorkspace]);
 
   return (
-    <main className="flex h-screen w-screen flex-col items-center justify-center gap-10 bg-main">
-      <div className="text-lg text-primary">Home</div>
+    <main className="flex h-screen w-screen flex-col items-center justify-center gap-10 bg-bacPri">
+      <div className="text-lg text-texPri">Home</div>
       <LoginForm
         mode={mode}
         callbackURL="/"

@@ -1,11 +1,8 @@
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable jsx-a11y/anchor-is-valid */
 "use client";
 
 import { useCopyToClipboard } from "@notion-kit/hooks";
 import { useTranslation } from "@notion-kit/i18n";
-import { toast, TooltipPreset } from "@notion-kit/ui/primitives";
+import { TextLink, toast, TooltipPreset } from "@notion-kit/ui/primitives";
 
 import { SettingsRule, SettingsSection } from "../../core";
 import { useWorkspace } from "../hooks";
@@ -29,14 +26,10 @@ export function SetupSection() {
           sideOffset={15}
           align="center"
         >
-          <div className="min-w-max px-15 text-xs/4 text-secondary">
-            <a
-              onClick={() => copy(workspace.id)}
-              rel="noopener noreferrer"
-              className="inline cursor-pointer underline select-none hover:text-red-600"
-            >
+          <div className="min-w-max px-15 text-xs/4 text-texSec">
+            <TextLink onClick={() => copy(workspace.id)}>
               {workspace.id}
-            </a>
+            </TextLink>
           </div>
         </TooltipPreset>
       </SettingsRule>

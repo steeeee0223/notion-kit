@@ -125,7 +125,7 @@ export function createTeamspaceColumns({
       },
       cell: ({ row }) => {
         const updatedAt = toDateString(row.original.updatedAt);
-        return <TextCell className="text-sm text-primary" value={updatedAt} />;
+        return <TextCell className="text-sm text-texPri" value={updatedAt} />;
       },
     },
     {

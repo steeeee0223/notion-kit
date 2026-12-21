@@ -109,6 +109,27 @@ prop when you want `SelectValue` to render item labels automatically.
   }}
 />
 
+### SelectTrigger
+
+The trigger renders a Button. Use `outline` for a primary outline or
+`ghost:primary` for primary text without a border. The `ghost` shorthand
+uses secondary text.
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"outline" | "outline:primary" | "outline:secondary" | "ghost" | "ghost:primary" | "ghost:secondary" | "ghost:tertiary"',
+      default: '"outline"',
+      description: "Button style and color.",
+    },
+    size: {
+      type: '"xs" | "sm"',
+      default: '"sm"',
+      description: "Trigger height and horizontal padding.",
+    },
+  }}
+/>
+
 ### SelectGroup
 
 Groups related options. Every `SelectItem` must be rendered inside a `SelectGroup`.

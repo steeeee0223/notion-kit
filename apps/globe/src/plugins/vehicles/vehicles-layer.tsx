@@ -70,13 +70,13 @@ export function VehiclesLayer() {
             </div>
 
             <div className="grid grid-cols-2 gap-x-2 gap-y-1">
-              <span className="text-secondary">Route ID</span>
+              <span className="text-texSec">Route ID</span>
               <span className="truncate">{selected.routeId}</span>
-              <span className="text-secondary">Type</span>
+              <span className="text-texSec">Type</span>
               <span className="truncate">{selected.vehicleType}</span>
-              <span className="text-secondary">Plate</span>
+              <span className="text-texSec">Plate</span>
               <span className="truncate">{selected.licensePlate}</span>
-              <span className="text-secondary">Updated</span>
+              <span className="text-texSec">Updated</span>
               <span className="truncate">
                 {formatDistanceToNow(selected.lastUpdateTime)}
               </span>
@@ -84,7 +84,7 @@ export function VehiclesLayer() {
 
             <Button
               size="sm"
-              variant="blue"
+              variant="solid:blue"
               className="mt-2 w-full"
               onClick={() => {
                 useRouteStore.getState().setSelectedRouteContext({

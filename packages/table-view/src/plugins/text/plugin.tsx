@@ -4,6 +4,7 @@ import type { TextPlugin } from "@notion-kit/table-hook/plugins";
 
 import { CellRenderer, DefaultIcon, TextInputPopoverContent } from "@/common";
 import { BulkEditorPopover } from "@/common/bulk-edit/bulk-editor";
+import { textEditorPopover } from "@/common/editor-styles";
 
 import type { TableUiPlugin } from "../registry";
 import {
@@ -39,18 +40,12 @@ export function text(): TableUiPlugin<TextPlugin> {
         disabled={props.disabled}
         emptyContent={
           props.surface === "row-view" && isEmpty ? (
-            <div className="leading-normal text-muted">Empty</div>
+            <div className="leading-normal text-texTer">Empty</div>
           ) : undefined
         }
         hideWhenEmpty={props.surface === "list" || props.surface === "board"}
         isEmpty={isEmpty}
-        popover={{
-          align: "start",
-          side: "bottom",
-          sideOffset: (rect) => -rect.height,
-          className:
-            "max-h-[773px] min-h-[38px] w-60 overflow-visible backdrop-filter-none",
-        }}
+        popover={textEditorPopover}
         renderEditor={(close) => (
           <TextInputPopoverContent
             value={props.data}
@@ -76,7 +71,7 @@ export function text(): TableUiPlugin<TextPlugin> {
     meta: {
       name: "Text",
       desc: "Add text that can be formatted. Great for summaries, notes, or descriptions.",
-      icon: <DefaultIcon type="text" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="text" className="fill-icoPri" />,
     },
     default: { name: "Text", icon: <DefaultIcon type="text" /> },
     renderCell: createCellRenderer(renderCell),
@@ -84,7 +79,7 @@ export function text(): TableUiPlugin<TextPlugin> {
       const parsed = snapshotSchema.safeParse({ value, config });
       if (!parsed.success) return textValue;
       if (!parsed.data.value.trim())
-        return <span className="text-muted">Empty</span>;
+        return <span className="text-texTer">Empty</span>;
       return <TextCellValue data={parsed.data.value} wrapped />;
     },
     renderBulkEditor: createBulkEditorRenderer<TextPlugin>(

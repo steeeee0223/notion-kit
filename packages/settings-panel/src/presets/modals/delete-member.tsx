@@ -33,7 +33,7 @@ export function DeleteMember({ onDelete }: DeleteMemberProps) {
     <DialogContent className="flex w-[406px] flex-col items-start justify-center gap-6 p-5">
       <DialogHeader>
         <div className="flex items-center justify-center">
-          <Icon.UserX className="size-9 shrink-0 fill-default/45 p-1" />
+          <Icon.UserX className="size-9 shrink-0 fill-icoTer p-1" />
         </div>
         <DialogTitle className="px-6 text-lg/[22px]">{t("title")}</DialogTitle>
         <DialogDescription>{t("description")}</DialogDescription>
@@ -51,7 +51,7 @@ export function DeleteMember({ onDelete }: DeleteMemberProps) {
       <DialogFooter>
         <Button
           onClick={onRemove}
-          variant="blue"
+          variant="solid:blue"
           size="sm"
           className="w-full font-semibold"
         >
@@ -60,7 +60,7 @@ export function DeleteMember({ onDelete }: DeleteMemberProps) {
         </Button>
         <DialogClose
           render={
-            <Button variant="hint" size="sm" className="h-7 w-fit">
+            <Button variant="ghost" className="w-fit">
               {t("cancel")}
             </Button>
           }

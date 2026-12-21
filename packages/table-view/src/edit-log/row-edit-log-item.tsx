@@ -5,7 +5,7 @@ import type { RowEditLog } from "./types";
 
 export function RowEditLogItem({ record }: { record: RowEditLog }) {
   return (
-    <li className="flex min-w-0 items-center gap-4 border-b border-border py-3 last:border-b-0">
+    <li className="flex min-w-0 items-center gap-4 border-b border-borPriTra py-3 last:border-b-0">
       <EditLogTime editedAt={record.editedAt} />
       <div className="flex min-w-0 items-center gap-2 overflow-x-auto">
         <PropertyIcon property={record.property} />

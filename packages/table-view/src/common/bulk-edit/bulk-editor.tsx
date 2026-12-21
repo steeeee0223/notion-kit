@@ -44,12 +44,7 @@ export function BulkEditorPopover<Data>({
       <TooltipPreset description={label} side="top">
         <PopoverTrigger
           render={
-            <Button
-              variant="cell"
-              aria-label={label}
-              disabled={disabled}
-              className="h-full shrink-0 rounded-none border-r px-2"
-            >
+            <Button size="icon-md" aria-label={label} disabled={disabled}>
               {icon}
             </Button>
           }
@@ -78,10 +73,9 @@ export function BulkEditorToggle({
   return (
     <TooltipPreset description={label} side="top">
       <Button
-        variant="cell"
+        size="icon-md"
         aria-label={label}
         disabled={disabled}
-        className="h-full shrink-0 rounded-none border-r px-2"
         onClick={(event) => {
           event.stopPropagation();
           onClick();

@@ -37,7 +37,7 @@ function Root({
         data-segment-day={segment.day}
         data-dragging={calendar.draft?.id === event.id || undefined}
         className={cn(
-          "group relative size-full min-w-0 rounded-md border bg-main shadow-sm",
+          "group relative size-full min-w-0 rounded-md border bg-bacPri shadow-sm",
           calendar.draft?.id === event.id && "opacity-40",
           className,
         )}
@@ -69,6 +69,7 @@ function Item({
       {...props}
       ref={composeRefs(ref, draggable.ref, draggable.handleRef)}
       variant={null}
+      size={null}
       aria-label={event.name || "Untitled event"}
       data-slot="calendar-event-item"
       title={`${event.name} — ${format(zonedDate(event.startAt, calendar.timeZone), "MMM d, HH:mm xxx")}`}
@@ -91,7 +92,7 @@ function Item({
         {children ?? (
           <>
             {!event.allDay && (
-              <span className="me-1 text-secondary">
+              <span className="me-1 text-texSec">
                 {format(zonedDate(event.startAt, calendar.timeZone), "HH:mm")}
               </span>
             )}
@@ -127,6 +128,7 @@ function Resize({ edge, className, ref, ...props }: CalendarEventResizeProps) {
       {...props}
       ref={composeRefs(ref, draggable.ref, draggable.handleRef)}
       variant={null}
+      size={null}
       aria-label={`Resize ${edge}`}
       data-slot="calendar-event-resize"
       data-edge={edge}
@@ -153,7 +155,7 @@ function Resize({ edge, className, ref, ...props }: CalendarEventResizeProps) {
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute rounded-sm bg-primary",
+          "pointer-events-none absolute rounded-sm bg-bacAccPri",
           segment.area === "time" ? "inset-x-1.5 h-1" : "inset-y-1.5 w-1",
           segment.area === "time"
             ? edge === "start"
@@ -189,7 +191,7 @@ export function CalendarEventContent({
       <div
         data-slot="calendar-event-preview"
         aria-hidden
-        className="pointer-events-none size-full truncate rounded-md border border-primary bg-main px-2 py-1 text-xs shadow-md"
+        className="pointer-events-none size-full truncate rounded-md border border-texPri bg-bacPri px-2 py-1 text-xs shadow-md"
       >
         {props.event.name}
       </div>

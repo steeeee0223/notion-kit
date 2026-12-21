@@ -8,6 +8,7 @@ import {
 
 import { CellRenderer, DefaultIcon, TextInputPopoverContent } from "@/common";
 import { BulkEditorPopover } from "@/common/bulk-edit/bulk-editor";
+import { textEditorPopover } from "@/common/editor-styles";
 
 import type { ReadOnlyValueProps, TableUiPlugin } from "../registry";
 import {
@@ -34,7 +35,7 @@ export function email(): TableUiPlugin<EmailPlugin> {
     meta: {
       name: "Email",
       desc: "Accepts an email address and launches your mail client when clicked.",
-      icon: <DefaultIcon type="email" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="email" className="fill-icoPri" />,
     },
     default: { name: "Email", icon: <DefaultIcon type="email" /> },
     renderCell: createCellRenderer(renderCell),
@@ -54,7 +55,7 @@ export function phone(): TableUiPlugin<PhonePlugin> {
     meta: {
       name: "Phone",
       desc: "Accepts a phone number and prompts your device to call it when clicked.",
-      icon: <DefaultIcon type="phone" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="phone" className="fill-icoPri" />,
     },
     default: { name: "Phone", icon: <DefaultIcon type="phone" /> },
     renderCell: createCellRenderer(renderCell),
@@ -74,7 +75,7 @@ export function url(): TableUiPlugin<UrlPlugin> {
     meta: {
       name: "URL",
       desc: "Accepts a link to a website and opens the link in a new tab when clicked.",
-      icon: <DefaultIcon type="url" className="fill-menu-icon" />,
+      icon: <DefaultIcon type="url" className="fill-icoPri" />,
     },
     default: { name: "URL", icon: <DefaultIcon type="url" /> },
     renderCell: createCellRenderer(renderCell),
@@ -93,7 +94,7 @@ function renderReadOnlyLink(
   const parsed = snapshotSchema.safeParse({ value, config });
   if (!parsed.success) return textValue;
   if (!parsed.data.value.trim())
-    return <span className="text-muted">Empty</span>;
+    return <span className="text-texTer">Empty</span>;
   return <LinkCellValue type={type} data={parsed.data.value} wrapped />;
 }
 
@@ -130,18 +131,12 @@ function renderLinkCell(
       disabled={props.disabled}
       emptyContent={
         props.surface === "row-view" && isEmpty ? (
-          <div className="leading-normal text-muted">Empty</div>
+          <div className="leading-normal text-texTer">Empty</div>
         ) : undefined
       }
       hideWhenEmpty={props.surface === "list" || props.surface === "board"}
       isEmpty={isEmpty}
-      popover={{
-        align: "start",
-        side: "bottom",
-        sideOffset: (rect) => -rect.height,
-        className:
-          "max-h-[773px] min-h-[38px] w-60 overflow-visible backdrop-filter-none",
-      }}
+      popover={textEditorPopover}
       renderEditor={(close) => (
         <TextInputPopoverContent
           value={props.data}

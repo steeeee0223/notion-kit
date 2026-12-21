@@ -38,14 +38,14 @@ export default function HomePage() {
     >
       <div className="flex w-full flex-col pb-16">
         {/* Disclaimer Banner */}
-        <div className="bg-blue/10 px-4 py-3 text-center text-sm text-blue">
+        <div className="bg-bluBacAccPri/10 px-4 py-3 text-center text-sm text-bluTexAccPri">
           All images and illustrations on this page are the property of Notion.
           Please support them by checking out the official{" "}
           <Link
             to="https://notion.so"
             target="_blank"
             rel="noreferrer"
-            className="font-semibold underline hover:text-red"
+            className="font-semibold underline hover:text-redTexAccPri"
           >
             Notion App
           </Link>
@@ -61,19 +61,19 @@ export default function HomePage() {
                 "gap-y-3 lg:grid-flow-col lg:grid-rows-[1fr_repeat(4,max-content)_1fr]",
               )}
             >
-              <p className="text-sm font-semibold tracking-wider text-primary uppercase">
+              <p className="text-sm font-semibold tracking-wider text-texPri uppercase">
                 Docs
               </p>
               <h1 className="text-5xl font-extrabold tracking-tight lg:max-w-100">
                 The next gen of UI components
               </h1>
-              <p className="text-lg text-secondary md:text-xl lg:max-w-100">
+              <p className="text-lg text-texSec md:text-xl lg:max-w-100">
                 Simple. Powerful. Beautiful. Build Notion-style applications
                 efficiently with our flexible React building blocks.
               </p>
               <div className="flex items-center gap-3">
                 <Button
-                  variant="blue"
+                  variant="solid:blue"
                   size="lg"
                   className="rounded-md px-5"
                   render={<Link to="/docs/components/button" />}
@@ -81,7 +81,7 @@ export default function HomePage() {
                   Browse Components
                 </Button>
                 <Button
-                  variant="soft-blue"
+                  variant="soft:blue"
                   size="lg"
                   className="rounded-md px-5"
                   render={<Link to="/docs" />}
@@ -101,7 +101,7 @@ export default function HomePage() {
         </section>
 
         {/* Feature Grid 1 */}
-        <section className="bg-popover py-16 md:py-24">
+        <section className="bg-popBac py-16 md:py-24">
           <div className="container mx-auto px-4 md:px-6">
             <div className="mb-12 text-center md:text-left">
               <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
@@ -125,12 +125,12 @@ export default function HomePage() {
               </h2>
             </div>
             <div className="flex flex-col gap-6">
-              <div className="flex flex-col items-center overflow-hidden rounded-2xl bg-input shadow-lg md:flex-row">
+              <div className="flex flex-col items-center overflow-hidden rounded-2xl bg-bacSecTra shadow-lg md:flex-row">
                 <div className="flex-1 p-8 md:p-12">
                   <h3 className="mb-4 text-2xl font-bold md:text-3xl">
                     Notion-styled & Flexible by default
                   </h3>
-                  <p className="text-lg text-secondary">
+                  <p className="text-lg text-texSec">
                     Notion Kit components are designed to adapt to your brand,
                     whether you use Tailwind CSS or your own custom styling
                     solution.
@@ -146,14 +146,14 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-              <div className="rounded-2xl bg-input p-8 text-center shadow-lg md:p-12">
+              <div className="rounded-2xl bg-bacSecTra p-8 text-center shadow-lg md:p-12">
                 <blockquote className="mx-auto max-w-3xl text-xl/relaxed font-medium italic md:text-2xl">
                   "Notion Kit saved us weeks of UI development time. We just
                   dropped the components into our React app and styled them to
                   match our brand in minutes."
                 </blockquote>
                 <div className="mt-6 font-semibold">Frontend Engineer</div>
-                <div className="text-sm text-secondary">
+                <div className="text-sm text-texSec">
                   Building a Notion-like Workspace
                 </div>
               </div>
@@ -162,7 +162,7 @@ export default function HomePage() {
         </section>
 
         {/* Feature Section 3 */}
-        <section className="bg-popover py-16 md:py-24">
+        <section className="bg-popBac py-16 md:py-24">
           <div className="container mx-auto px-4 md:px-6">
             <div className="mb-12 text-center md:text-left">
               <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
@@ -210,10 +210,10 @@ export default function HomePage() {
               ].map((pillar, i) => (
                 <div key={i} className="flex flex-col items-center text-center">
                   <h3 className="mb-3 text-xl font-bold">{pillar.title}</h3>
-                  <p className="mb-6 text-secondary">{pillar.desc}</p>
+                  <p className="mb-6 text-texSec">{pillar.desc}</p>
                   <Link
                     to="/registry"
-                    className="inline-flex items-center font-semibold text-primary underline decoration-primary underline-offset-4 hover:border-b-2"
+                    className="inline-flex items-center font-semibold text-texPri underline decoration-texPri underline-offset-4 hover:border-b-2"
                   >
                     {pillar.link} <ArrowRight className="ml-1 size-4" />
                   </Link>
@@ -224,7 +224,7 @@ export default function HomePage() {
         </section>
 
         {/* Feature Section 4 */}
-        <section className="bg-popover py-16 md:py-24">
+        <section className="bg-popBac py-16 md:py-24">
           <div className="container mx-auto px-4 md:px-6">
             <div className="mb-12 text-center">
               <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
@@ -248,7 +248,7 @@ export default function HomePage() {
               </h2>
               <Link
                 to="/docs/getting-started/installation"
-                className="inline-flex items-center font-semibold whitespace-nowrap text-primary underline decoration-primary underline-offset-4 hover:border-b-2"
+                className="inline-flex items-center font-semibold whitespace-nowrap text-texPri underline decoration-texPri underline-offset-4 hover:border-b-2"
               >
                 Read the installation guide{" "}
                 <ArrowRight className="ml-1 size-4" />

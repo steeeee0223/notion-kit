@@ -43,7 +43,7 @@ export function DiscoverSection({
           />
         ))}
       </div>
-      <Button variant="hint" size="xs" className="h-7" onClick={toggle}>
+      <Button variant="ghost" size="sm" onClick={toggle}>
         {trans.discover.buttons[isToggle ? "more" : "less"]}
       </Button>
       <div className="flex flex-0 flex-col items-start">

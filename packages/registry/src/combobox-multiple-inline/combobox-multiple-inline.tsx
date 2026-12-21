@@ -104,7 +104,7 @@ export default function ComboboxMultipleInline({
   );
 
   return (
-    <div className="w-90 rounded-md border border-border bg-input shadow-md">
+    <div className="w-90 rounded-md border border-borPriTra bg-bacSecTra shadow-md">
       <Combobox<string, true>
         multiple
         inline
@@ -162,11 +162,11 @@ export default function ComboboxMultipleInline({
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <div className="flex items-center justify-between gap-2 border-t border-border p-2">
+      <div className="flex items-center justify-between gap-2 border-t border-borPriTra p-2">
         <Badge variant="tag">Max {maxChips}</Badge>
         <Button
           type="button"
-          variant="hint"
+          variant="ghost"
           size="sm"
           onClick={() => setValue([])}
         >
@@ -174,7 +174,7 @@ export default function ComboboxMultipleInline({
         </Button>
       </div>
       {limitReached && (
-        <p className="px-2 pb-2 text-sm/tight text-secondary">
+        <p className="px-2 pb-2 text-sm/tight text-texSec">
           Remove a chip before selecting another option.
         </p>
       )}

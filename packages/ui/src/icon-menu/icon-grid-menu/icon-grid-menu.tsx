@@ -53,7 +53,7 @@ export function IconGridMenu({
       <AutocompleteContent variant="inline">
         {factory.isLoading && (
           <AutocompleteStatus className="flex items-center gap-2">
-            <Spinner className="fill-icon" />
+            <Spinner className="fill-icoTer" />
             Searching...
           </AutocompleteStatus>
         )}

@@ -19,7 +19,7 @@ function Label({
         "data-slot": "label",
         className: cn(
           typography("label"),
-          "text-secondary peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+          "text-texSec peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
           className,
         ),
       },

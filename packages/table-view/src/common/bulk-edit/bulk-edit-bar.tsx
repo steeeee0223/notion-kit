@@ -1,3 +1,5 @@
+import { ButtonGroup } from "@notion-kit/ui/primitives";
+
 import { BulkEditorScope } from "@/plugins/renderers";
 import { useTableViewCtx } from "@/table-contexts";
 
@@ -27,11 +29,12 @@ export function BulkEditBar({ disabled }: { disabled?: boolean }) {
           );
         });
         return (
-          <div
+          <ButtonGroup
+            aria-label="Bulk edit"
             data-testid="bulk-edit-bar"
-            className="sticky inset-s-0 top-0 z-(--z-row) flex h-8 w-fit max-w-full items-center overflow-x-auto rounded-md border border-border bg-main whitespace-nowrap shadow-sm"
+            className="sticky inset-s-0 top-0 z-(--z-row) max-w-full overflow-x-auto bg-bacPri whitespace-nowrap shadow-sm"
           >
-            <span className="inline-flex h-full items-center border-r px-2.5 text-sm text-blue">
+            <span className="inline-flex items-center rounded-s-sm border border-borPriTra px-2.5 text-sm text-bluTexAccPri">
               {rowIds.length} row{rowIds.length === 1 ? "" : "s"} selected
             </span>
             {columns.map((column) => (
@@ -42,7 +45,7 @@ export function BulkEditBar({ disabled }: { disabled?: boolean }) {
               />
             ))}
             <BulkActionMenu rowIds={rowIds} />
-          </div>
+          </ButtonGroup>
         );
       }}
     </table.Subscribe>

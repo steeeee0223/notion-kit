@@ -46,7 +46,7 @@ function MeterBar({
       {children}
       <MeterTrack
         data-slot="meter-bar-track"
-        className="relative h-1 min-h-1 w-full overflow-hidden rounded-full bg-default/10"
+        className="relative h-1 min-h-1 w-full overflow-hidden rounded-full bg-bacTerTra"
       >
         <MeterIndicator
           data-slot="meter-bar-indicator"
@@ -105,7 +105,7 @@ function MeterRing({
           r={r}
           fill="none"
           strokeWidth="2"
-          className="stroke-default/10"
+          className="stroke-icoPri/10"
         />
 
         <MeterIndicator

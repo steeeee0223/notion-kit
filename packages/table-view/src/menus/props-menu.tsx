@@ -199,13 +199,13 @@ function PropertyItem({
         />
       }
     >
-      <MenuItemAction className="flex items-center text-muted [&_svg]:fill-current">
+      <MenuItemAction className="flex items-center">
         <Button
           tabIndex={0}
           aria-label={`Toggle ${name} visibility`}
           disabled={type === "title"}
-          variant="hint"
-          className="size-6 p-0 disabled:opacity-40"
+          variant="ghost:tertiary"
+          size="icon-xs"
           onClick={(e) => {
             e.stopPropagation();
             onVisibilityChange();
@@ -215,7 +215,7 @@ function PropertyItem({
         </Button>
         <Icon.Chevron
           side="right"
-          className="ml-1.5 h-full w-3 animate-bg-out fill-icon"
+          className="ml-1.5 h-full w-3 animate-bg-out fill-icoTer"
         />
       </MenuItemAction>
     </Sortable.Item>

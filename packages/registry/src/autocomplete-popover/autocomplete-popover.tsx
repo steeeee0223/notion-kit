@@ -25,12 +25,12 @@ const GROUPS = [
   {
     label: "Pages",
     items: PAGES,
-    icon: <Icon.Newspaper className="size-4 fill-menu-icon" />,
+    icon: <Icon.Newspaper className="size-4 fill-icoPri" />,
   },
   {
     label: "Actions",
     items: ACTIONS,
-    icon: <Icon.Lightning className="size-4 fill-menu-icon" />,
+    icon: <Icon.Lightning className="size-4 fill-icoPri" />,
   },
 ];
 
@@ -39,7 +39,7 @@ export default function AutocompletePopover() {
     <Popover defaultOpen>
       <PopoverTrigger
         render={
-          <Button variant="hint" size="sm">
+          <Button variant="ghost" size="sm">
             Open menu
           </Button>
         }
@@ -66,7 +66,7 @@ export default function AutocompletePopover() {
                         label={item}
                         icon={group.icon}
                       >
-                        <MenuItemAction className="text-xs text-muted">
+                        <MenuItemAction className="text-xs text-texTer">
                           {group.label.slice(0, -1)}
                         </MenuItemAction>
                       </AutocompleteItem>

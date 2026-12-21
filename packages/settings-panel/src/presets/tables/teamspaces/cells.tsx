@@ -38,14 +38,14 @@ export function TeamspaceCell({ name, icon, memberCount }: TeamspaceCellProps) {
   const trans = t("teamspaces", { returnObjects: true });
 
   return (
-    <div className="flex h-14 min-w-[30px] items-center text-sm text-primary">
+    <div className="flex h-14 min-w-[30px] items-center text-sm text-texPri">
       <div className="flex items-center gap-3 overflow-hidden">
         <IconBlock icon={icon} className="size-7 rounded-md p-1 text-xl/6" />
         <div className="flex min-w-0 flex-col">
           <div className="flex">
             <div className="truncate leading-[18px]">{name}</div>
           </div>
-          <div className="truncate text-xs text-secondary">
+          <div className="truncate text-xs text-texSec">
             {memberCount} {trans.members} • {trans.joined}
           </div>
         </div>
@@ -89,15 +89,8 @@ export function AccessSelectCell({
           value={permission}
           disabled={isUpdating}
         >
-          <SelectTrigger className="w-auto">
-            <SelectValue>
-              {(permission: (typeof permissionOptions)[number]) => (
-                <TextCell
-                  className="min-w-0 text-sm"
-                  value={permission.label}
-                />
-              )}
-            </SelectValue>
+          <SelectTrigger variant="ghost:primary" className="w-auto">
+            <SelectValue />
           </SelectTrigger>
           <SelectContent align="center">
             <SelectGroup>
@@ -119,13 +112,11 @@ interface OwnersCellProps {
 
 export function OwnersCell({ ownedBy, count }: OwnersCellProps) {
   return (
-    <div className="flex h-14 min-w-15 items-center gap-1.5 overflow-hidden text-sm text-primary">
+    <div className="flex h-14 min-w-15 items-center gap-1.5 overflow-hidden text-sm text-texPri">
       <Avatar src={ownedBy.avatarUrl} fallback={ownedBy.name} />
       <div className="contents">
         <div className="shrink truncate">{ownedBy.name}</div>
-        {count > 1 && (
-          <div className="shrink-0 text-secondary">+{count - 1}</div>
-        )}
+        {count > 1 && <div className="shrink-0 text-texSec">+{count - 1}</div>}
       </div>
     </div>
   );
@@ -158,13 +149,13 @@ export function TeamspaceActionCell({
         <DropdownMenuTrigger
           render={
             <Button
-              variant="hint"
-              className="size-5"
+              variant="ghost"
+              size="icon-2xs"
               aria-label="More options"
               disabled={isArchiving}
               onClick={(e) => e.stopPropagation()}
             >
-              <Icon.Dots className="size-4 fill-current" />
+              <Icon.Dots />
             </Button>
           }
         />
@@ -247,13 +238,13 @@ export function TeamMemberActionCell({
       <TooltipPreset description="Teamspace settings and members...">
         <DropdownMenuTrigger
           render={
-            <Button variant="hint" size="xs" disabled={isPending}>
-              <span className="text-primary">
+            <Button variant="ghost:tertiary" size="xs" disabled={isPending}>
+              <span className="text-texPri">
                 {t(`roles.${role}.label`, {
                   defaultValue: teamspaceRoles[role].label,
                 })}
               </span>
-              <Icon.Chevron side="down" className="size-2.5 fill-icon" />
+              <Icon.Chevron side="down" className="size-2.5" />
             </Button>
           }
         />

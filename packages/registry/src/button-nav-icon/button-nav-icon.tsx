@@ -3,8 +3,8 @@ import { Button } from "@notion-kit/ui/primitives";
 
 export default function NavIcon() {
   return (
-    <Button variant="nav-icon">
-      <Icon.CommentFilled className="size-4 text-default/45" />
+    <Button variant="ghost" size="icon-sm" aria-label="Comments">
+      <Icon.CommentFilled />
     </Button>
   );
 }

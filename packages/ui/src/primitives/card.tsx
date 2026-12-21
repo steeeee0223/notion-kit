@@ -5,7 +5,7 @@ import { cn, cva, type VariantProps } from "@notion-kit/cn";
 const cardVariants = cva("rounded-lg shadow-xs", {
   variants: {
     asButton: {
-      true: "cursor-pointer select-none hover:bg-default/5",
+      true: "cursor-pointer select-none hover:bg-butHovBac",
     },
   },
   defaultVariants: { asButton: false },
@@ -17,7 +17,7 @@ interface CardProps
 const Card = ({ className, asButton, ...props }: CardProps) => (
   <div
     className={cn(
-      "border border-border bg-transparent text-primary",
+      "border border-borPriTra bg-transparent text-texPri",
 
       cardVariants({ asButton }),
       className,
@@ -52,7 +52,7 @@ const CardDescription = ({
   className,
   ...props
 }: React.ComponentProps<"p">) => (
-  <p className={cn("text-sm text-muted", className)} {...props} />
+  <p className={cn("text-sm text-texTer", className)} {...props} />
 );
 CardDescription.displayName = "CardDescription";
 

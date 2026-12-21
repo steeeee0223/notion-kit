@@ -50,6 +50,7 @@
     "eslint": "catalog:",
     "jsdom": "catalog:rtl",
     "monocart-coverage-reports": "^3.3.0",
+    "postcss": "8.5.32",
     "prettier": "catalog:",
     "tailwindcss": "catalog:tailwind-v4",
     "typescript": "catalog:",

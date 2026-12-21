@@ -66,17 +66,17 @@ export function OptionItem({
           label={<OptionTag name={option.name} color={option.color} />}
         />
       </TooltipPreset>
-      <MenuItemAction className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center text-muted">
+      <MenuItemAction className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center text-texTer">
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
               <Button
                 tabIndex={0}
-                variant="hint"
-                className="size-5"
+                variant="ghost"
+                size="icon-2xs"
                 aria-label="More"
               >
-                <Icon.Dots className="size-3.5 fill-current" />
+                <Icon.Dots className="size-3.5" />
               </Button>
             }
           />

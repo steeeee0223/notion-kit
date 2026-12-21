@@ -106,14 +106,14 @@ export function MembersContent({
       <section>
         <Title title={t("members-title")} />
         <div className="flex flex-col gap-1.5">
-          <div className="sticky top-0 z-10 flex items-center gap-1 bg-modal pb-2">
+          <div className="sticky top-0 z-10 flex items-center gap-1 bg-bacEle pb-2">
             <Dialog
               open={openAddTeamMembers}
               onOpenChange={handleAddTeamMembers}
             >
               <DialogTrigger
                 render={
-                  <Button variant="blue" size="sm">
+                  <Button variant="solid:blue" size="sm">
                     {t("add-members")}
                   </Button>
                 }
@@ -127,8 +127,8 @@ export function MembersContent({
                 }}
               />
             </Dialog>
-            <Button variant="soft-blue" size="sm" disabled>
-              <Icon.Link className="size-3 fill-current" />
+            <Button variant="soft:blue" size="sm" disabled>
+              <Icon.Link className="size-3" />
               {t("copy-link")}
             </Button>
             <Input

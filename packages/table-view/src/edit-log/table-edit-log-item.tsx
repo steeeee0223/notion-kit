@@ -13,7 +13,7 @@ export function EditLogTime({ editedAt }: { editedAt: number }) {
   return (
     <time
       dateTime={date.toISOString()}
-      className="shrink-0 text-xs whitespace-nowrap text-secondary"
+      className="shrink-0 text-xs whitespace-nowrap text-texSec"
     >
       {date.toLocaleString(undefined, {
         dateStyle: "medium",
@@ -26,7 +26,7 @@ export function EditLogTime({ editedAt }: { editedAt: number }) {
 export function TableEditLogItem({ record }: { record: TableEditLog }) {
   const property = record.cell?.property ?? record.property;
   return (
-    <li className="flex min-w-0 items-center gap-4 border-b border-border py-3 last:border-b-0">
+    <li className="flex min-w-0 items-center gap-4 border-b border-borPriTra py-3 last:border-b-0">
       <EditLogTime editedAt={record.editedAt} />
       <div className="flex min-w-0 items-center gap-2 overflow-x-auto">
         {property ? (

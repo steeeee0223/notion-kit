@@ -28,7 +28,7 @@ const DefaultContent = () => {
     <MapPopup longitude={121.5654} latitude={25.033} closeButton>
       <div className="min-w-36">
         <p className="font-semibold">Taipei 101</p>
-        <p className="text-xs text-muted">
+        <p className="text-xs text-texTer">
           One of the tallest buildings in the world
         </p>
       </div>

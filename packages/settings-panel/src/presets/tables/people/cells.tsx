@@ -41,18 +41,18 @@ export const TeamspacesCell = ({
   return (
     <div className="flex items-center">
       {teamspaces.length < 1 ? (
-        <div className="w-auto cursor-default p-2 text-sm text-muted">
+        <div className="w-auto cursor-default p-2 text-sm text-texTer">
           {t("no-access")}
         </div>
       ) : (
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="hint" size="xs">
-                <span className="text-primary">
+              <Button variant="ghost:tertiary" size="xs">
+                <span className="text-texPri">
                   {t("teamspaces", { count: teamspaces.length })}
                 </span>
-                <Icon.Chevron side="down" className="size-2.5 fill-icon" />
+                <Icon.Chevron side="down" className="size-2.5" />
               </Button>
             }
           />
@@ -86,9 +86,7 @@ export function RoleCell({ className, role }: RoleCellProps) {
   });
 
   return (
-    <div
-      className={cn("w-auto cursor-default text-sm text-secondary", className)}
-    >
+    <div className={cn("w-auto cursor-default text-sm text-texSec", className)}>
       {t(role)}
     </div>
   );
@@ -127,14 +125,8 @@ export function RoleSelectCell({
           }}
           disabled={isUpdating}
         >
-          <SelectTrigger className="w-auto">
-            <SelectValue>
-              {(value: PartialRole) => (
-                <div className="min-w-0 truncate text-secondary">
-                  {roleOptions[value].label}
-                </div>
-              )}
-            </SelectValue>
+          <SelectTrigger variant="ghost:secondary" className="w-auto">
+            <SelectValue />
           </SelectTrigger>
           <SelectContent align="center">
             <SelectGroup>
@@ -166,8 +158,8 @@ export function MemberActionCell({ isSelf, onDelete }: MemberActionCellProps) {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="hint" className="size-5" aria-label="More options">
-            <Icon.Dots className="size-4 fill-current" />
+          <Button variant="ghost" size="icon-2xs" aria-label="More options">
+            <Icon.Dots />
           </Button>
         }
       />
@@ -200,15 +192,13 @@ export function AccessCell({ access }: AccessCellProps) {
   return (
     <div className="flex items-center">
       {access.length < 1 ? (
-        <div className="min-w-30 cursor-default pl-2 text-sm text-muted">
+        <div className="min-w-30 cursor-default pl-2 text-sm text-texTer">
           {t("no-access")}
         </div>
       ) : (
         <Select items={[{ items: access }]}>
-          <SelectTrigger>
-            <SelectValue>
-              <AccessCellDisplay pages={access.length} />
-            </SelectValue>
+          <SelectTrigger variant="ghost:secondary">
+            <SelectValue>{t("pages", { count: access.length })}</SelectValue>
           </SelectTrigger>
           <SelectContent align="center">
             <SelectGroup>
@@ -228,17 +218,6 @@ export function AccessCell({ access }: AccessCellProps) {
     </div>
   );
 }
-
-const AccessCellDisplay = ({ pages }: { pages: number }) => {
-  const { t } = useTranslation("settings", {
-    keyPrefix: "tables.people.cells",
-  });
-  return (
-    <div className="min-w-0 truncate text-secondary">
-      {t("pages", { count: pages })}
-    </div>
-  );
-};
 
 interface GuestActionCellProps {
   name: string;
@@ -264,12 +243,13 @@ export function GuestActionCell({
       <DropdownMenuTrigger
         render={
           <Button
-            variant="hint"
-            className="size-5"
+            variant="ghost"
+            size="icon-2xs"
+
             disabled={isUpgrading}
             aria-label="More options"
           >
-            <Icon.Dots className="size-4 fill-current" />
+            <Icon.Dots />
           </Button>
         }
       />
@@ -315,12 +295,13 @@ export function InvitationActionCell({ onCancel }: InvitationActionCellProps) {
       <DropdownMenuTrigger
         render={
           <Button
-            variant="hint"
-            className="size-5"
+            variant="ghost"
+            size="icon-2xs"
+
             disabled={isCancelling}
             aria-label="More options"
           >
-            <Icon.Dots className="size-4 fill-current" />
+            <Icon.Dots />
           </Button>
         }
       />

@@ -79,7 +79,7 @@ export function EditPropMenu({ propId }: EditPropMenuProps) {
             >
               <MenuItemSelect>
                 <div className="flex items-center truncate">
-                  <Icon.LockedFilled className="h-full w-3.5 fill-icon" />
+                  <Icon.LockedFilled className="h-full w-3.5 fill-icoTer" />
                   <div className="inline-block min-h-1 min-w-1" />
                   <span>{uiPlugin.meta.name}</span>
                 </div>
@@ -108,7 +108,7 @@ export function EditPropMenu({ propId }: EditPropMenuProps) {
               label={
                 <div className="flex items-center">
                   AI Autofill
-                  <div className="ml-1.5 inline-block w-fit self-center rounded-sm bg-blue/10 px-1 py-0.5 text-[11px]/[1.3] font-medium tracking-normal whitespace-nowrap text-blue">
+                  <div className="ml-1.5 inline-block w-fit self-center rounded-sm bg-bluBacAccPri/10 px-1 py-0.5 text-[11px]/[1.3] font-medium tracking-normal whitespace-nowrap text-bluTexAccPri">
                     New
                   </div>
                 </div>

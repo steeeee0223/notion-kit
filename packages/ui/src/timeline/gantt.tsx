@@ -61,13 +61,13 @@ export const GanttCreateMarkerTrigger: FC<GanttCreateMarkerTriggerProps> = ({
         style={{ transform: `translateX(${x}px)` }}
       >
         <button
-          className="bg-card z-50 inline-flex size-4 items-center justify-center rounded-full"
+          className="z-50 inline-flex size-4 items-center justify-center rounded-full bg-bacEle"
           onClick={handleClick}
           type="button"
         >
-          <Icon.Plus className="size-3 fill-icon" />
+          <Icon.Plus className="size-3 fill-icoTer" />
         </button>
-        <div className="rounded-full border border-border bg-main px-2 py-1 text-xs whitespace-nowrap text-primary backdrop-blur-lg">
+        <div className="rounded-full border border-borPriTra bg-bacPri px-2 py-1 text-xs whitespace-nowrap text-texPri backdrop-blur-lg">
           {formatDate(date, "MMM dd, yyyy")}
         </div>
       </div>
@@ -103,7 +103,7 @@ export const GanttMarker: FC<
           render={
             <div
               className={cn(
-                "group bg-card pointer-events-auto sticky top-0 flex flex-col flex-nowrap items-center justify-center rounded-b-md px-2 py-1 text-xs whitespace-nowrap text-primary select-auto",
+                "group pointer-events-auto sticky top-0 flex flex-col flex-nowrap items-center justify-center rounded-b-md bg-bacEle px-2 py-1 text-xs whitespace-nowrap text-texPri select-auto",
                 className,
               )}
             >
@@ -120,13 +120,13 @@ export const GanttMarker: FC<
               className="flex items-center gap-2"
               onClick={handleRemove}
             >
-              <Icon.Trash className="size-5 fill-red" />
+              <Icon.Trash className="size-5 fill-redIcoAccPri" />
               Remove marker
             </ContextMenuItem>
           ) : null}
         </ContextMenuContent>
       </ContextMenu>
-      <div className={cn("bg-card h-full w-px", className)} />
+      <div className={cn("h-full w-px bg-bacEle", className)} />
     </div>
   );
 });

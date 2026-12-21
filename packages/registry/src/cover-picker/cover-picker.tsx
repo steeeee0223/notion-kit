@@ -8,7 +8,7 @@ export default function Picker() {
   return (
     <CoverPicker unsplashAPIKey={UNSPLASH_ACCESS_KEY}>
       <Button size="sm">
-        <Icon.Photo className="mr-2 size-4" />
+        <Icon.Photo className="mr-2" />
         Change cover
       </Button>
     </CoverPicker>

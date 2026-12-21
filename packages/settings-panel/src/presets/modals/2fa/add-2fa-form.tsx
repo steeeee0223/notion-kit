@@ -93,11 +93,11 @@ export function Add2FAForm({
                 fallback={preferredName}
                 className="size-9 *:data-[slot=avatar-fallback]:text-2xl"
               />
-              <Icon.LockedFilled className="absolute -right-1 -bottom-1 size-5 fill-red" />
+              <Icon.LockedFilled className="absolute -right-1 -bottom-1 size-5 fill-redIcoAccPri" />
             </DialogIcon>
             <DialogTitle>{t("title")}</DialogTitle>
             {!error && (
-              <DialogDescription className="text-primary">
+              <DialogDescription className="text-texPri">
                 {email}
               </DialogDescription>
             )}
@@ -124,7 +124,7 @@ export function Add2FAForm({
           <DialogFooter>
             <Button
               type="submit"
-              variant="blue"
+              variant="solid:blue"
               size="sm"
               className="w-full"
               disabled={formState.isSubmitting || isSendingEmail}
@@ -133,7 +133,7 @@ export function Add2FAForm({
             </Button>
             <Button
               type="button"
-              variant="hint"
+              variant="ghost"
               size="sm"
               className="w-full"
               disabled={formState.isSubmitting || isSendingEmail}

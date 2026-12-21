@@ -98,11 +98,12 @@ function LayoutMenuContent({
           {LAYOUT_OPTIONS.map((layout) => (
             <Button
               key={layout.value}
+              variant="outline:secondary"
               aria-selected={currentLayout === layout.value}
               onClick={() => table.setTableLayout(layout.value)}
               className={cn(
-                "flex flex-col gap-0 p-1.5 text-xs text-secondary [&_svg]:my-1 [&_svg]:fill-current",
-                "aria-selected:text-blue aria-selected:shadow-notion",
+                "flex flex-col gap-0 p-1.5 text-xs [&_svg]:my-1",
+                "aria-selected:fill-bluIcoAccPri aria-selected:text-bluTexAccPri aria-selected:shadow-notion",
               )}
               // TODO Not all layouts are implemented yet
               disabled={
@@ -196,7 +197,7 @@ function PropertyMenu({
         disabled={locked || properties.length === 0}
         label={label}
       >
-        <MenuItemAction className="flex items-center text-muted">
+        <MenuItemAction className="flex items-center text-texTer">
           {currentProperty?.name ?? "None"}
         </MenuItemAction>
       </DropdownMenuSubTrigger>
@@ -240,7 +241,7 @@ function DateRangeMenu({
         disabled={locked}
         label={layout === "calendar" ? "Show calendar as" : "Show timeline as"}
       >
-        <MenuItemAction className="flex items-center text-muted">
+        <MenuItemAction className="flex items-center text-texTer">
           {options.find((option) => option.value === current)?.label}
         </MenuItemAction>
       </DropdownMenuSubTrigger>
@@ -274,7 +275,7 @@ function RowViewMenu({ locked }: { locked: boolean }) {
       {(current) => (
         <DropdownMenuSub>
           <DropdownMenuSubTrigger disabled={locked} label="Open pages in">
-            <MenuItemAction className="flex items-center text-muted">
+            <MenuItemAction className="flex items-center text-texTer">
               {ROW_VIEW_OPTIONS[current].label}
             </MenuItemAction>
           </DropdownMenuSubTrigger>

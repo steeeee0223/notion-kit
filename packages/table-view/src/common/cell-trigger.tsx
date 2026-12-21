@@ -3,6 +3,12 @@ import React, { createContext, use, useMemo, type ReactNode } from "react";
 import { cn } from "@notion-kit/cn";
 import { buttonVariants } from "@notion-kit/ui/primitives";
 
+export const cellTriggerClassName = buttonVariants({
+  variant: null,
+  size: null,
+  className: "flex justify-normal rounded-none",
+});
+
 type CellTriggerProps = Omit<
   React.ComponentProps<"div">,
   "aria-disabled" | "aria-label" | "role"
@@ -67,11 +73,7 @@ export function CellTrigger({
       tabIndex={disabled ? -1 : (tabIndex ?? 0)}
       aria-disabled={disabled}
       aria-label={scope.ariaLabel}
-      className={cn(
-        buttonVariants({ variant: "cell" }),
-        scope.className,
-        className,
-      )}
+      className={cn(cellTriggerClassName, scope.className, className)}
       onClick={(event) => {
         if (disabled) {
           event.preventDefault();

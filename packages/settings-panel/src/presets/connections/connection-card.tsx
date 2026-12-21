@@ -50,7 +50,7 @@ export const ConnectionCard = ({
           />
         </CardHeader>
         <CardTitle className="text-sm/[1.3] font-medium">{title}</CardTitle>
-        <CardDescription className="max-h-[72px] overflow-hidden text-xs/[1.3] text-secondary">
+        <CardDescription className="max-h-[72px] overflow-hidden text-xs/[1.3] text-texSec">
           {description}
         </CardDescription>
         <div className="flex gap-1">
@@ -68,9 +68,9 @@ export const ConnectionCard = ({
       </CardContent>
       <CardFooter className="p-0">
         <Button
-          variant="soft-blue"
+          variant="soft:blue"
           size="sm"
-          className="h-7 w-full"
+          className="w-full"
           disabled={isConnecting}
           onClick={onConnect}
         >

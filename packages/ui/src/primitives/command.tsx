@@ -71,7 +71,7 @@ function CommandDialog<ItemValue = string>({
           <AutocompleteContent
             data-slot="command"
             variant="inline"
-            className="flex size-full flex-col overflow-hidden rounded-md bg-modal text-primary focus-visible:outline-none"
+            className="flex size-full flex-col overflow-hidden rounded-md bg-bacEle text-texPri focus-visible:outline-none"
           >
             {children}
           </AutocompleteContent>

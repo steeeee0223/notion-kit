@@ -31,17 +31,17 @@ export function DeleteGuest({ name, onDelete }: DeleteGuestProps) {
     <DialogContent className="w-75">
       <DialogHeader>
         <DialogIcon>
-          <Icon.UserX className="size-9 fill-default/45" />
+          <Icon.UserX className="size-9 fill-icoTer" />
         </DialogIcon>
         <DialogTitle typography="h2">{t("title", { name })}</DialogTitle>
       </DialogHeader>
-      <DialogDescription className="text-muted">
+      <DialogDescription className="text-texTer">
         {t("description")}
       </DialogDescription>
       <DialogFooter>
         <Button
           onClick={onRemove}
-          variant="red-fill"
+          variant="solid:red"
           size="sm"
           className="w-full font-semibold"
         >
@@ -50,7 +50,7 @@ export function DeleteGuest({ name, onDelete }: DeleteGuestProps) {
         </Button>
         <DialogClose
           render={
-            <Button variant="hint" size="sm" className="h-7 w-fit">
+            <Button variant="ghost" className="w-fit">
               {t("cancel")}
             </Button>
           }

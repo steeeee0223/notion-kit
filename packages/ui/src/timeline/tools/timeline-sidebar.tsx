@@ -25,7 +25,7 @@ export function TimelineSidebar({
     >
       <div
         dir="ltr"
-        className="box-border h-full w-(--timeline-sidebar-width) border-e border-e-border bg-main whitespace-nowrap shadow-sm [clip-path:polygon(0%_0%,120%_0%,120%_100%,0%_100%)]"
+        className="box-border h-full w-(--timeline-sidebar-width) border-e border-e-borPriTra bg-bacPri whitespace-nowrap shadow-sm [clip-path:polygon(0%_0%,120%_0%,120%_100%,0%_100%)]"
       >
         <div className="absolute z-990 w-full" />
         <div className="pointer-events-none mt-0 h-0" />
@@ -45,7 +45,7 @@ export function TimelineSidebarHeader({
     <div
       data-slot="timeline-sidebar-header"
       className={cn(
-        "sticky top-0 z-870 box-border shrink-0 bg-main",
+        "sticky top-0 z-870 box-border shrink-0 bg-bacPri",
         className,
       )}
       {...props}
@@ -76,12 +76,12 @@ export function TimelineSidebarTrigger({
   return (
     <TooltipPreset side="top" description={description}>
       <Button
-        variant="hint"
+        variant="ghost:tertiary"
         size="xs"
         aria-label={description}
         onClick={onClick}
       >
-        <Icon.ArrowChevronDoubleSmall side="right" className="fill-icon" />
+        <Icon.ArrowChevronDoubleSmall side="right" />
       </Button>
     </TooltipPreset>
   );
@@ -99,13 +99,13 @@ export function TimelineSidebarClose({
   return (
     <TooltipPreset side="top" description={description}>
       <Button
-        variant="hint"
+        variant="ghost:tertiary"
         size="xs"
         aria-label={description}
         className="absolute inset-e-2 top-2 z-840"
         onClick={onClick}
       >
-        <Icon.ArrowChevronDoubleSmall side="left" className="fill-icon" />
+        <Icon.ArrowChevronDoubleSmall side="left" />
       </Button>
     </TooltipPreset>
   );

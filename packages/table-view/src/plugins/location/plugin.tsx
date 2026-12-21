@@ -20,6 +20,7 @@ import {
   FieldLabel,
   Input,
   Separator,
+  TextLink,
 } from "@notion-kit/ui/primitives";
 
 import { useTableViewCtx } from "@/table-contexts";
@@ -270,7 +271,7 @@ function LocationEditor({
                             />
                           </div>
                           {detail && (
-                            <div className="truncate text-xs text-secondary">
+                            <div className="truncate text-xs text-texSec">
                               {detail}
                             </div>
                           )}
@@ -291,23 +292,26 @@ function LocationEditor({
             </ComboboxGroup>
           </ComboboxList>
           {(locationStatus || searchStatus) && (
-            <p role="status" className="px-3 pb-2 text-sm text-muted">
+            <p role="status" className="px-3 pb-2 text-sm text-texTer">
               {locationStatus || searchStatus}
             </p>
           )}
         </ComboboxContent>
       </Combobox>
       {searchQuery && (
-        <footer className="border-t border-border px-3 py-2 text-xs text-secondary">
+        <footer className="border-t border-borPriTra px-3 py-2 text-xs text-texSec">
           Results may be limited.{" "}
-          <a
-            className="underline"
-            href="https://www.notion.com/help/maps"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Learn more
-          </a>
+          <TextLink
+            render={
+              <a
+                href="https://www.notion.com/help/maps"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Learn more
+              </a>
+            }
+          />
           .
         </footer>
       )}
@@ -317,7 +321,7 @@ function LocationEditor({
           <div className="flex flex-col gap-2 p-2">
             {noSuggestions && !draft && (
               <Button
-                variant="hint"
+                variant="ghost"
                 onClick={() => {
                   geolocationRequest.current?.abort();
                   setLocationStatus("");
@@ -371,16 +375,20 @@ function LocationEditor({
             {value && (
               <div className="flex items-center justify-between gap-2">
                 {locationLabel(value) && (
-                  <a
-                    className="text-sm underline"
-                    href={locationMapUrl(value)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Open in maps
-                  </a>
+                  <TextLink
+                    className="text-sm"
+                    render={
+                      <a
+                        href={locationMapUrl(value)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Open in maps
+                      </a>
+                    }
+                  />
                 )}
-                <Button variant="hint" onClick={() => save(null)}>
+                <Button variant="ghost" onClick={() => save(null)}>
                   Clear
                 </Button>
               </div>

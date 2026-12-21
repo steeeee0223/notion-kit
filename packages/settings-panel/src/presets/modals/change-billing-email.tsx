@@ -63,19 +63,14 @@ export function ChangeBillingEmail({
           <div className="flex items-center justify-end gap-2">
             <DialogClose
               render={
-                <Button
-                  type="button"
-                  variant="hint"
-                  size="sm"
-                  className="text-secondary"
-                >
+                <Button type="button" variant="ghost" size="sm">
                   {t("cancel")}
                 </Button>
               }
             />
             <Button
               type="submit"
-              variant="blue"
+              variant="solid:blue"
               size="sm"
               disabled={form.formState.isSubmitting}
             >

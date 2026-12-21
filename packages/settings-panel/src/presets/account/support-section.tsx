@@ -29,13 +29,17 @@ export function SupportSection() {
       </SettingsRule>
       <SettingsRule
         {...trans.delete}
-        className="**:data-[slot=settings-rule-title]:text-red"
+        className="**:data-[slot=settings-rule-title]:text-redTexAccPri"
       >
         <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
           <DialogTrigger
             render={
-              <Button variant="hint" className="size-5">
-                <Icon.Chevron side="right" className="size-3 fill-default/35" />
+              <Button
+                variant="ghost"
+                size="icon-2xs"
+                aria-label={trans.delete.title}
+              >
+                <Icon.Chevron side="right" className="size-3 fill-icoPri/35" />
               </Button>
             }
           />

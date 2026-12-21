@@ -12,8 +12,7 @@ import type { MarkerOptions, PopupOptions } from "maplibre-gl";
 import { createPortal } from "react-dom";
 
 import { cn } from "@notion-kit/cn";
-import { Icon } from "@notion-kit/icons";
-import { Button, popup as popupStyle } from "@notion-kit/ui/primitives";
+import { CloseButton, popup as popupStyle } from "@notion-kit/ui/primitives";
 
 import { useMap } from "./use-map";
 import { usePopupOptions } from "./use-map-state";
@@ -189,24 +188,19 @@ function MapDefaultMarkerIcon() {
   return (
     <div
       data-slot="map-default-marker-icon"
-      className="relative size-4 rounded-full border-2 border-white bg-blue shadow-lg"
+      className="relative size-4 rounded-full border-2 border-white bg-bluBacAccPri shadow-lg"
     />
   );
 }
 
 export function MapPopupClose({ onClick }: { onClick: () => void }) {
   return (
-    <Button
+    <CloseButton
       data-slot="map-popup-close"
-      type="button"
       onClick={onClick}
       aria-label="Close popup"
-      variant="close"
-      size="circle"
       className="absolute top-2 right-2 z-10"
-    >
-      <Icon.Close className="size-3.5 fill-current" />
-    </Button>
+    />
   );
 }
 
@@ -339,7 +333,7 @@ export function MapMarkerLabel({
       data-slot="map-marker-label"
       className={cn(
         "absolute left-1/2 -translate-x-1/2 whitespace-nowrap",
-        "text-[10px] font-medium text-primary",
+        "text-[10px] font-medium text-texPri",
         positionClasses[position],
         className,
       )}

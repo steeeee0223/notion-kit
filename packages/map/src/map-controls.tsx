@@ -55,7 +55,7 @@ function MapControlGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="map-control-group"
       className={cn(
         groupVariants(),
-        "w-7 items-center overflow-hidden rounded-md border border-border bg-main py-0.5 shadow-sm",
+        "w-7 items-center overflow-hidden rounded-md border border-borPriTra bg-bacPri py-0.5 shadow-sm",
         className,
       )}
       {...props}
@@ -72,8 +72,9 @@ function MapControlButton({
     <TooltipPreset description={label} collisionPadding={16} side="left">
       <Button
         type="button"
-        variant="hint"
-        className={cn("size-6 [&_svg]:fill-current", className)}
+        variant="ghost"
+        size="icon-xs"
+        className={className}
         aria-label={label}
         {...props}
       />
@@ -104,15 +105,10 @@ function MapViewModeIcon({ mode }: { mode: MapViewMode }) {
   const is3D = mode === "3d";
 
   return (
-    <svg
-      aria-hidden="true"
-      role="graphics-symbol"
-      viewBox="0 0 20 20"
-      className="size-4"
-    >
+    <svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 20 20">
       <path
         d="M4 6.5 10 3l6 3.5-6 3.5L4 6.5Z"
-        className={cn("fill-current", is3D ? "opacity-100" : "opacity-40")}
+        className={is3D ? "opacity-100" : "opacity-40"}
       />
       {is3D ? (
         <>
@@ -322,8 +318,8 @@ function MapCompass({ className }: MapControlProps) {
       >
         <path d="M12 2L16 12H12V2Z" className="fill-red-500" />
         <path d="M12 2L8 12H12V2Z" className="fill-red-300" />
-        <path d="M12 22L16 12H12V22Z" className="fill-icon" />
-        <path d="M12 22L8 12H12V22Z" className="fill-icon-secondary" />
+        <path d="M12 22L16 12H12V22Z" className="fill-icoTer" />
+        <path d="M12 22L8 12H12V22Z" className="fill-icoSec" />
       </svg>
     </MapControlButton>
   );

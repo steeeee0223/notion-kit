@@ -16,10 +16,11 @@ const popupVariants = cva(
   {
     variants: {
       color: {
+        popover: "rounded-xl bg-popBac text-texPri shadow-out-lg outline-none",
         popup:
-          "rounded-lg border border-border bg-popover text-primary shadow-md outline-none",
-        tooltip: "rounded-sm bg-tooltip text-tooltip-primary",
-        aside: "bg-main text-primary shadow-lg",
+          "rounded-lg border border-borPriTra bg-popBac text-texPri shadow-md outline-none",
+        tooltip: "rounded-[6px] bg-bacAccPri text-texInvPri",
+        aside: "bg-bacPri text-texPri shadow-lg",
       },
       position: {
         transform: cn(
@@ -35,12 +36,6 @@ const popupVariants = cva(
         fullscreen: "w-full md:max-w-[calc(100%-2rem)]",
       },
       type: {
-        /**
-         * @variation
-         * - color: `popup`
-         * - position: `transform`
-         * - layout: `null`
-         */
         popover: cn(
           "w-72 overflow-hidden",
           // "flex w-72 flex-col gap-2.5 p-2.5 text-sm"
@@ -85,7 +80,6 @@ const popupVariants = cva(
          */
         combobox: cn(
           "group/combobox-content relative max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] data-[chips=true]:min-w-(--anchor-width)",
-          // "*:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none",
         ),
         /**
          * @variation
@@ -93,7 +87,7 @@ const popupVariants = cva(
          * - position: `centered`
          * - layout: `fullscreen`
          */
-        dialog: cn("grid gap-4 rounded-xl p-4 text-sm"),
+        dialog: cn("grid gap-4 rounded-xl bg-bacEle p-4 text-sm"),
         /**
          * @variation
          * - color: `aside`
@@ -114,7 +108,7 @@ const popupVariants = cva(
          * - layout: `null`
          */
         tooltip: cn(
-          "flex w-fit max-w-55 flex-col items-center gap-1 rounded-sm px-2 py-1 text-xs/[1.4] font-medium wrap-break-word",
+          "flex w-fit max-w-55 flex-col items-center gap-1 px-2 py-[5px] text-[12px]/[1.4] font-medium wrap-break-word",
           "has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
           "data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95",
         ),
@@ -129,7 +123,7 @@ export function popup({ type }: { type: PopupVariants["type"] }) {
     case "popover":
       return popupVariants({
         type,
-        color: "popup",
+        color: "popover",
         position: "transform",
         layout: null,
       });

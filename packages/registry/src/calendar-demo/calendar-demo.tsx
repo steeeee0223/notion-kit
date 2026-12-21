@@ -91,7 +91,7 @@ export default function CalendarDemo({
         <CalendarHeaderToolbar />
         <CalendarContent />
       </CalendarProvider>
-      <p className="mt-2 text-sm text-secondary" aria-live="polite">
+      <p className="mt-2 text-sm text-texSec" aria-live="polite">
         {opened
           ? `Opened: ${opened}`
           : readOnly

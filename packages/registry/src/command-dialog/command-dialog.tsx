@@ -19,21 +19,21 @@ const ACTIONS = [
   {
     value: "new-page",
     label: "New page",
-    icon: <Icon.Plus className="size-4 fill-menu-icon" />,
+    icon: <Icon.Plus className="size-4 fill-icoPri" />,
     section: "Create",
     shortcut: "N",
   },
   {
     value: "invite",
     label: "Invite members",
-    icon: <Icon.InviteMemberSmall className="size-4 fill-menu-icon" />,
+    icon: <Icon.InviteMemberSmall className="size-4 fill-icoPri" />,
     section: "Workspace",
     shortcut: "I",
   },
   {
     value: "archive",
     label: "Archive page",
-    icon: <Icon.ArchiveBox className="size-4 fill-menu-icon" />,
+    icon: <Icon.ArchiveBox className="size-4 fill-icoPri" />,
     section: "Page",
     shortcut: "A",
   },
@@ -66,7 +66,7 @@ export default function CommandDialogDemo() {
                   icon={action.icon}
                   onClick={() => setOpen(false)}
                 >
-                  <MenuItemAction className="flex items-center gap-2 text-xs text-muted">
+                  <MenuItemAction className="flex items-center gap-2 text-xs text-texTer">
                     <span>{action.section}</span>
                     <span>{action.shortcut}</span>
                   </MenuItemAction>

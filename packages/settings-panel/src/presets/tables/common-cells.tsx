@@ -24,18 +24,13 @@ interface SortingToggleProps {
 
 export function SortingToggle({ title, isSorted, toggle }: SortingToggleProps) {
   return (
-    <Button
-      variant="hint"
-      size="xs"
-      onClick={toggle}
-      className="px-1 text-secondary"
-    >
+    <Button variant="ghost" size="xs" onClick={toggle} className="px-1">
       <TextCell value={title} className="font-normal" />
       {isSorted &&
         (isSorted === "asc" ? (
-          <Icon.ArrowUp className="size-3 fill-icon" />
+          <Icon.ArrowUp className="size-3" />
         ) : (
-          <Icon.ArrowDown className="size-3 fill-icon" />
+          <Icon.ArrowDown className="size-3" />
         ))}
     </Button>
   );
@@ -50,8 +45,8 @@ export function UserCell({ user }: UserCellProps) {
       <div className="flex w-full items-center gap-2.5">
         <Avatar src={user.avatarUrl} fallback={user.name} className="size-7" />
         <div className="max-w-[164px]">
-          <div className="truncate text-sm text-primary">{user.name}</div>
-          <div className="truncate text-xs text-secondary">{user.email}</div>
+          <div className="truncate text-sm text-texPri">{user.name}</div>
+          <div className="truncate text-xs text-texSec">{user.email}</div>
         </div>
       </div>
     </div>

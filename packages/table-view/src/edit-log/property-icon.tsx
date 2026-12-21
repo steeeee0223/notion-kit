@@ -15,7 +15,7 @@ export function PropertyIcon({
   return (
     <span
       aria-hidden="true"
-      className="shrink-0 [&_svg]:size-4 [&_svg]:fill-icon"
+      className="shrink-0 [&_svg]:size-4 [&_svg]:fill-icoTer"
     >
       {property.icon ? (
         <IconBlock icon={property.icon} />

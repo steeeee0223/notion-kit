@@ -40,7 +40,7 @@ export function RoleField() {
                 onValueChange={field.onChange}
                 disabled={field.disabled}
               >
-                <SelectTrigger className="mb-0 w-[170px] text-muted">
+                <SelectTrigger variant="ghost:tertiary" className="w-[170px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

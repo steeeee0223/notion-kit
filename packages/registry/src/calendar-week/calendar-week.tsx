@@ -75,7 +75,7 @@ export default function CalendarWeek() {
         <CalendarHeaderToolbar />
         <CalendarContent />
       </CalendarProvider>
-      <p className="mt-2 text-sm text-secondary">
+      <p className="mt-2 text-sm text-texSec">
         Times are in UTC. Select an empty slot to create an event. Drag events
         between the all-day area and time grid to convert them.
       </p>
