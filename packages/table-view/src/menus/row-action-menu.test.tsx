@@ -30,7 +30,6 @@ import { RowActionMenu } from "./row-action-menu";
 mockResizeObserver();
 
 const anyString: unknown = expect.any(String);
-const blobUrl: unknown = expect.stringMatching(/^blob:/);
 
 function lastAction(callback: { mock: { lastCall: unknown[] | undefined } }) {
   return (
@@ -381,6 +380,11 @@ describe("RowActionMenu", () => {
 
   it("RowActionMenu_FileIconUpload_UpdatesRowIconResource", async () => {
     // Arrange
+    const file = new File(["image"], "task.png", { type: "image/png" });
+    // Vitest cannot read jsdom 31's Blob bytes when creating object URLs.
+    const createObjectURL = vi
+      .spyOn(URL, "createObjectURL")
+      .mockReturnValue("blob:task");
     const onDataChange = vi.fn();
     const { menu, tableView } = await openRowActionMenu({
       properties: mockProperties,
@@ -392,21 +396,19 @@ describe("RowActionMenu", () => {
     fireEvent.click(await screen.findByRole("tab", { name: "Upload" }));
     const input =
       document.querySelector<HTMLInputElement>('input[type="file"]');
-    await tableView.user.upload(
-      input!,
-      new File(["image"], "task.png", { type: "image/png" }),
-    );
+    await tableView.user.upload(input!, file);
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
 
     // Assert
     await waitFor(() => expect(onDataChange).toHaveBeenCalledOnce());
+    expect(createObjectURL).toHaveBeenCalledWith(file);
     expect(lastAction(onDataChange)).toEqual({
       id: anyString,
       type: "data.row.update",
       payload: {
         rowId: "row1",
         previous: { icon: undefined },
-        next: { icon: { type: "url", src: blobUrl } },
+        next: { icon: { type: "url", src: "blob:task" } },
       },
     });
   });

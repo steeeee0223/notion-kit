@@ -127,7 +127,7 @@ describe("filter tree domain", () => {
   ])("fails closed without throwing for a malformed %s", (_case, state) => {
     expect(() =>
       evaluateTableFilter(
-        state as never,
+        state,
         row,
         properties,
         { text: plugin("text", (() => true) as never) },
@@ -136,7 +136,7 @@ describe("filter tree domain", () => {
     ).not.toThrow();
     expect(
       evaluateTableFilter(
-        state as never,
+        state,
         row,
         properties,
         { text: plugin("text", (() => true) as never) },

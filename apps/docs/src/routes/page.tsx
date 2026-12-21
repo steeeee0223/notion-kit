@@ -6,7 +6,7 @@ import {
   DocsDescription,
   DocsPage,
   DocsTitle,
-} from "fumadocs-ui/page";
+} from "fumadocs-ui/layouts/docs/page";
 import { Link, useLocation } from "react-router";
 
 import { mdxComponents } from "@/components/mdx-components";
