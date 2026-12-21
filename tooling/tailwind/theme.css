@@ -1,5 +1,6 @@
 /* Semantic colors use the same role names in both themes. */
 @theme inline {
+  /* Generated colors. Run pnpm theme:gen to update. */
   --color-bluTexPri: var(--nk-bluTexPri);
   --color-bluTexSec: var(--nk-bluTexSec);
   --color-bluTexTer: var(--nk-bluTexTer);
@@ -363,6 +364,7 @@
   --color-timDarBac: var(--nk-timDarBac);
   --color-conBacTra: var(--nk-conBacTra);
   --color-popBac: var(--nk-popBac);
+  /* End generated colors */
   --shadow-out-lg: var(--nk-shaOutLg);
   --shadow-button-focus: var(--nk-butBluFocRin);
   --shadow-focus-ring: var(--nk-focSha);
@@ -406,6 +408,7 @@
     0px 8px 12px 0px #19191907, 0px 2px 6px 0px #19191907,
     0px 0px 0px 1px #2a1c0012;
 
+  /* Color tokens */
   --nk-bluTexPri: #264a72;
   --nk-bluTexSec: #387dc9;
   --nk-bluTexTer: #83abe1;
@@ -769,6 +772,7 @@
   --nk-timDarBac: #f7f7f7;
   --nk-conBacTra: #fff0;
   --nk-popBac: #fff;
+  /* End color tokens */
   --nk-shaOutLg:
     0px 20px 24px 0px #1919190d, 0px 5px 8px 0px #19191907,
     0px 0px 0px 1px #2a1c0012;

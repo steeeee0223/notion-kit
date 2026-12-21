@@ -15,6 +15,7 @@
     "./base.css": "./base.css"
   },
   "scripts": {
+    "theme:gen": "node generate-colors.mjs",
     "clean": "git clean -xdf .cache .turbo node_modules",
     "format": "prettier --check . --ignore-path ../../.gitignore"
   },

@@ -33,10 +33,17 @@
         "MAP_POSTGRES_URL"
       ]
     },
+    "@notion-kit/tailwind-config#theme:gen": {
+      "cache": false
+    },
+    "build:css": {
+      "dependsOn": ["@notion-kit/tailwind-config#theme:gen"],
+      "cache": false
+    },
     "dev": {
-      "dependsOn": ["^dev"],
+      "dependsOn": ["@notion-kit/ui#build:css", "@notion-kit/map#build:css"],
       "cache": false,
-      "persistent": false
+      "persistent": true
     },
     "format": {
       "outputs": [".cache/.prettiercache"],
