@@ -43,6 +43,9 @@ jobs:
         run: pnpm build:packages
 
       - name: Lint
+        # Limit concurrent Tailwind workers to avoid Synckit timeouts.
+        env:
+          TURBO_CONCURRENCY: 2
         run: pnpm lint:ws && pnpm lint:affected
 
   format:
