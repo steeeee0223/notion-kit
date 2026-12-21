@@ -226,8 +226,8 @@ catalogs:
       specifier: ^9.10.0
       version: 9.10.0
     '@fastify/websocket':
-      specifier: ^11.3.7
-      version: 11.3.7
+      specifier: ^11.3.8
+      version: 11.3.8
     '@scalar/fastify-api-reference':
       specifier: ^1.88.0
       version: 1.88.0
@@ -859,7 +859,7 @@ importers:
         version: 9.10.0(supports-color@7.2.0)
       '@fastify/websocket':
         specifier: catalog:fastify
-        version: 11.3.7
+        version: 11.3.8
       '@scalar/fastify-api-reference':
         specifier: catalog:fastify
         version: 1.88.0
@@ -3380,8 +3380,8 @@ packages:
   '@fastify/swagger@9.10.0':
     resolution: {integrity: sha512-29BHpYYAApaxRmdi/yFFmVNihO//RpNl2OkJmkAKsThioo/j4E110DwWDCzje75NlHS/n0YsbnJt7boJfJG4dA==}
 
-  '@fastify/websocket@11.3.7':
-    resolution: {integrity: sha512-fkkS87CkAOY/MzvJrB94S729RxvIbLHXv2LNGkPifli4/q4IdeicpcFoxgJ3oVmIRVNSi4W6FZai5AmRhzhhTw==}
+  '@fastify/websocket@11.3.8':
+    resolution: {integrity: sha512-S4FhzLUOl0RNz0/sk93TP1DX4vhObG4y9nG3RzTH2O/iyrVhJm1uSxvYbpj8EGI1pCfFOz0BUOBR9I1aOwqy3g==}
 
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
@@ -11450,7 +11450,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@fastify/websocket@11.3.7':
+  '@fastify/websocket@11.3.8':
     dependencies:
       duplexify: 4.1.3
       fastify-plugin: 6.0.1

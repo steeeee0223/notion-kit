@@ -94,7 +94,7 @@ catalogs:
     fastify: ^5.12.8
     "@fastify/cors": ^11.4.3
     "@fastify/swagger": ^9.10.0
-    "@fastify/websocket": ^11.3.7
+    "@fastify/websocket": ^11.3.8
     "@scalar/fastify-api-reference": ^1.88.0
   tanstack-router:
     "@tanstack/react-router": ^1.170.46
