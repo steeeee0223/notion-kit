@@ -239,10 +239,7 @@ function RelativeDateOperand({
           updateRule({ amount, unit: nextUnit });
         }}
       >
-        <SelectTrigger
-          aria-label="Relative date unit"
-          className="w-24"
-        >
+        <SelectTrigger aria-label="Relative date unit" className="w-24">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -565,10 +562,7 @@ function DateOperand({ rule, root }: { rule: FilterRule; root: FilterGroup }) {
           }
         }}
       >
-        <SelectTrigger
-          aria-label="Date preset select"
-          className="w-32"
-        >
+        <SelectTrigger aria-label="Date preset select" className="w-32">
           <SelectValue placeholder="Select date" />
         </SelectTrigger>
         <SelectContent>

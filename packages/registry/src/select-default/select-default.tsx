@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentProps, useState } from "react";
+import { useState, type ComponentProps } from "react";
 
 import {
   Select,
@@ -18,10 +18,7 @@ const options = [
 
 type Props = Pick<ComponentProps<typeof SelectTrigger>, "variant" | "size">;
 
-export default function Default({
-  variant = "outline",
-  size = "sm",
-}: Props) {
+export default function Default({ variant = "outline", size = "sm" }: Props) {
   const [value, setValue] = useState("light");
 
   return (
