@@ -28,7 +28,7 @@ catalogs:
     next: ^16.5.1
     "@next/eslint-plugin-next": ^16.5.1
   test:
-    "@playwright/test": ^1.66.0
+    "@playwright/test": ^1.66.1
     vite: 8.4.0
     vitest: 5.1.2
     "@vitejs/plugin-react": 6.3.0
