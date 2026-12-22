@@ -79,7 +79,7 @@ catalogs:
     "@supabase/supabase-js": ^2.120.0
   stripe:
     stripe: ^23.4.0
-    "@stripe/react-stripe-js": ^8.0.0
+    "@stripe/react-stripe-js": ^8.0.1
     "@stripe/stripe-js": ^10.5.0
   fns:
     date-fns: ^4.4.0
