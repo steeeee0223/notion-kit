@@ -1,4 +1,5 @@
 import { use } from "react";
+import { useFumadocsLoader } from "fumadocs-core/source/client";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import {
@@ -7,10 +8,16 @@ import {
   DocsPage,
   DocsTitle,
 } from "fumadocs-ui/layouts/docs/page";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 
 import { mdxComponents } from "@/components/mdx-components";
-import { pageTree, resolvePage, sections } from "@/lib/source";
+import {
+  collections,
+  pageTree,
+  resolvePage,
+  sections,
+  sources,
+} from "@/lib/source";
 import styles from "@/styles/docs.css?url";
 
 import type { Route } from "./+types/page";
@@ -23,10 +30,16 @@ export async function loader({ url }: Route.LoaderArgs) {
   const resolved = resolvePage(url.pathname);
   if (!resolved)
     throw new Response("Not Found", { status: 404, statusText: "Not Found" });
-  await resolved.page.data.preload();
+  const { section, page } = resolved;
+  const { title, description, full, links } = page.data;
   return {
-    title: resolved.page.data.title,
-    description: resolved.page.data.description,
+    section,
+    path: page.path,
+    tree: await sources[section].serializePageTree(pageTree),
+    title,
+    description,
+    full,
+    links,
   };
 }
 
@@ -35,30 +48,29 @@ export const meta: Route.MetaFunction = ({ loaderData: data }) => [
   { name: "description", content: data.description },
 ];
 
-export default function Page() {
-  const { pathname } = useLocation();
-  const resolved = resolvePage(pathname);
-  if (!resolved) throw new Error("Documentation page is missing");
-  const { page } = resolved;
-  const MDX = page.data.body;
-  const content = use(page.data.load());
+export default function Page({ loaderData }: Route.ComponentProps) {
+  const { section, path, tree, title, description, full, links } =
+    useFumadocsLoader(loaderData);
+  const page = collections[section].client().getPage(path);
+  if (!page) throw new Error(`Missing MDX module: ${section}/${path}`);
+  const { body: MDX, toc } = use(page.load());
   return (
     <DocsLayout
-      tree={pageTree}
+      tree={tree}
       nav={{ title: "Notion UI" }}
       githubUrl="https://github.com/steeeee0223/notion-kit"
       tabs={[...sections]}
     >
       <DocsPage
-        toc={content.toc}
-        full={page.data.full}
-        className={page.data.full ? "max-w-none" : undefined}
+        toc={toc}
+        full={full}
+        className={full ? "max-w-none" : undefined}
       >
-        <DocsTitle>{page.data.title}</DocsTitle>
-        <DocsDescription>{page.data.description}</DocsDescription>
-        {page.data.links && (
+        <DocsTitle>{title}</DocsTitle>
+        <DocsDescription>{description}</DocsDescription>
+        {links && (
           <div className="flex flex-wrap gap-2">
-            {page.data.links.map((link) => (
+            {links.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
