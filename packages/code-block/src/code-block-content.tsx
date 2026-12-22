@@ -1,26 +1,18 @@
 import React, { useCallback, useRef, useState } from "react";
 
 import { cn } from "@notion-kit/cn";
-import { Button } from "@notion-kit/ui/primitives";
 
-import type { CodeLineVariant } from "./annotations";
-import { lineAtOffset, lineVariantsByPriority } from "./annotations";
+import { AnnotationPopover, getSelection } from "./annotation-popover";
+import { lineAtOffset } from "./annotations";
 import { useCodeBlock } from "./code-block-provider";
 import { MermaidPreview } from "./mermaid-preview";
-
-const labels: Record<CodeLineVariant, string> = {
-  highlighted: "Highlight",
-  added: "+ Added",
-  removed: "− Removed",
-};
-const actions = [...lineVariantsByPriority, undefined];
 
 export function CodeBlockContent({
   className,
   ...props
 }: React.ComponentProps<"div">) {
   const { state, store, readonly, annotatable } = useCodeBlock();
-  const [selection, setSelection] = useState<[number, number]>();
+  const [selection, setSelection] = useState<ReturnType<typeof getSelection>>();
   const gutter = state.lineNumbers
     ? String(lineAtOffset(state.code, state.code.length)).length + 3
     : state.annotations
@@ -99,18 +91,8 @@ export function CodeBlockContent({
               }}
               onSelect={(e) => {
                 if (!annotatable) return;
-                const {
-                  selectionStart: start,
-                  selectionEnd: end,
-                  value,
-                } = e.currentTarget;
-                if (start === end) return setSelection(undefined);
-                const first = lineAtOffset(value, start);
-                const last = first + lineAtOffset(value, end - 1, start) - 1;
-                setSelection((previous) =>
-                  previous?.[0] === first && previous[1] === last
-                    ? previous
-                    : [first, last],
+                setSelection(
+                  getSelection(e.currentTarget, highlightRef.current),
                 );
               }}
               spellCheck={false}
@@ -130,41 +112,10 @@ export function CodeBlockContent({
       </div>
 
       {annotatable && !readonly && selection && (
-        <div
-          role="group"
-          aria-label="Line annotations"
-          className="flex flex-wrap gap-1 text-xs"
-        >
-          {actions.map((variant) => (
-            <Button
-              onKeyDown={(e) => {
-                if (e.key === "Escape") {
-                  setSelection(undefined);
-                  textareaRef.current?.focus();
-                }
-              }}
-              type="button"
-              variant="ghost"
-              size="sm"
-              key={variant ?? "clear"}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                store.annotate(...selection, variant);
-                const editor = textareaRef.current;
-                if (editor) {
-                  editor.focus();
-                  editor.setSelectionRange(
-                    editor.selectionEnd,
-                    editor.selectionEnd,
-                  );
-                }
-                setSelection(undefined);
-              }}
-            >
-              {variant ? labels[variant] : "Clear"}
-            </Button>
-          ))}
-        </div>
+        <AnnotationPopover
+          selection={selection}
+          onClose={() => setSelection(undefined)}
+        />
       )}
       {/* Live mermaid diagram preview */}
       {state.lang === "mermaid" && <MermaidPreview />}

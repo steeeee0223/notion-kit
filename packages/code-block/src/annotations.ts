@@ -1,8 +1,4 @@
-export const lineVariantsByPriority = [
-  "highlighted",
-  "added",
-  "removed",
-] as const;
+const lineVariantsByPriority = ["highlighted", "added", "removed"] as const;
 export type CodeLineVariant = (typeof lineVariantsByPriority)[number];
 export type CodeLineSelection = number | readonly [start: number, end: number];
 export type CodeBlockAnnotations = Partial<

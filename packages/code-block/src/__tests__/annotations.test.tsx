@@ -57,7 +57,11 @@ it("marks a selection ending at the start of the next line without numbers", asy
   editor.focus();
   editor.setSelectionRange(0, 8);
   fireEvent.select(editor);
-  fireEvent.click(view.getByText("+ Added"));
+  const popup = await view.findByRole("dialog", { name: "Line annotations" });
+  expect(editor).toHaveFocus();
+  expect(view.container).not.toContainElement(popup);
+  fireEvent.click(view.getByRole("button", { name: "Added" }));
+  expect(view.queryByRole("dialog")).toBeNull();
   expect(onChange).toHaveBeenCalledWith(
     expect.objectContaining({
       code: value.code,
