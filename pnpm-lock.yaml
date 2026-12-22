@@ -305,8 +305,8 @@ catalogs:
       version: 31.3.0
   stripe:
     '@stripe/react-stripe-js':
-      specifier: ^8.0.0
-      version: 8.0.0
+      specifier: ^8.0.1
+      version: 8.0.1
     '@stripe/stripe-js':
       specifier: ^10.5.0
       version: 10.5.0
@@ -1764,7 +1764,7 @@ importers:
         version: link:../utils
       '@stripe/react-stripe-js':
         specifier: catalog:stripe
-        version: 8.0.0(@stripe/stripe-js@10.5.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 8.0.1(@stripe/stripe-js@10.5.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@stripe/stripe-js':
         specifier: catalog:stripe
         version: 10.5.0
@@ -5605,8 +5605,8 @@ packages:
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
-  '@stripe/react-stripe-js@8.0.0':
-    resolution: {integrity: sha512-8ygdInpm78TRcndxOtz1jCncXcqwrIDfS18G+WHDC2oIePVyrDqUlKqKe+1nC947E2j3C0mPI6Ilbsxd6UNHIA==}
+  '@stripe/react-stripe-js@8.0.1':
+    resolution: {integrity: sha512-lBc6Cj7HypGJrSfPNZtxbjObEAtNgJ+ztjCR3LJfJ8ReTTZM3es8KlbAbcfG57IsJZ4CACc+7Ecx3M4dW85NOQ==}
     peerDependencies:
       '@stripe/stripe-js': '>=10.3.0 <11.0.0'
       react: '>=16.8.0 <20.0.0'
@@ -13431,7 +13431,7 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@stripe/react-stripe-js@8.0.0(@stripe/stripe-js@10.5.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@stripe/react-stripe-js@8.0.1(@stripe/stripe-js@10.5.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@stripe/stripe-js': 10.5.0
       prop-types: 15.8.1
