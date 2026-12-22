@@ -20,6 +20,13 @@ const development = defineDocs({
   docs: { async: true, schema },
 });
 
+export const collections = {
+  docs,
+  "design-system": designSystem,
+  registry,
+  development,
+};
+
 export const sources = {
   docs: loader({ baseUrl: "/docs", source: docs.toFumadocsSource() }),
   "design-system": loader({
