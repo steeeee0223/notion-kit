@@ -1,4 +1,9 @@
-import { CodeBlock, MermaidPreview } from "@notion-kit/code-block";
+import {
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockToolbar,
+  MermaidPreview,
+} from "@notion-kit/code-block";
 
 const sampleMermaidSequence = `sequenceDiagram
     participant U as User
@@ -21,6 +26,24 @@ export function MermaidPreviewingExample() {
       defaultValue={{ code: sampleMermaidSequence, lang: "mermaid" }}
     >
       <MermaidPreview />
+    </CodeBlock>
+  );
+}
+
+export function AnnotationsExample() {
+  return (
+    <CodeBlock
+      annotatable
+      className="w-120"
+      defaultValue={{
+        lang: "typescript",
+        code: "function greet(name: string) {\n  return name;\n  const message = 'Hello ' + name;\n  return message;\n}\n\ngreet('Sam');",
+        lineNumbers: true,
+        annotations: { removed: [2], added: [[3, 4]], highlighted: [7] },
+      }}
+    >
+      <CodeBlockToolbar />
+      <CodeBlockContent />
     </CodeBlock>
   );
 }

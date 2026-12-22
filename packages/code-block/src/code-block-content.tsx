@@ -1,24 +1,31 @@
-import React, { useCallback, useRef } from "react";
+import React, { useCallback, useRef, useState } from "react";
 
 import { cn } from "@notion-kit/cn";
+import { Button } from "@notion-kit/ui/primitives";
 
+import type { CodeLineVariant } from "./annotations";
+import { lineAtOffset, lineVariantsByPriority } from "./annotations";
 import { useCodeBlock } from "./code-block-provider";
 import { MermaidPreview } from "./mermaid-preview";
 
-/**
- * CodeBlockContent uses the Shiki playground pattern:
- * - A <span> displays the syntax-highlighted HTML
- * - A transparent <textarea> overlays it for editing
- * - The user types in the textarea but sees the highlighted code
- *
- * Code wrapping is handled via Shiki transformer which applies inline styles
- * directly to the pre/code elements when wrap mode is enabled.
- */
+const labels: Record<CodeLineVariant, string> = {
+  highlighted: "Highlight",
+  added: "+ Added",
+  removed: "− Removed",
+};
+const actions = [...lineVariantsByPriority, undefined];
+
 export function CodeBlockContent({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const { state, store, readonly } = useCodeBlock();
+  const { state, store, readonly, annotatable } = useCodeBlock();
+  const [selection, setSelection] = useState<[number, number]>();
+  const gutter = state.lineNumbers
+    ? String(lineAtOffset(state.code, state.code.length)).length + 3
+    : state.annotations
+      ? 2
+      : 0;
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const highlightRef = useRef<HTMLSpanElement>(null);
 
@@ -32,7 +39,8 @@ export function CodeBlockContent({
   }, []);
 
   const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    store.updateCode(e.target.value);
+    store.updateCode(e.target.value, e.target.selectionStart);
+    setSelection(undefined);
     // Sync scroll after input
     requestAnimationFrame(syncScroll);
   };
@@ -55,7 +63,6 @@ export function CodeBlockContent({
       {...props}
     >
       <div
-        key="line-numbers notion-code-block"
         className={cn(
           "flex py-3",
           // In normal mode: horizontal scroll; in wrap mode: hidden overflow to constrain width
@@ -69,13 +76,13 @@ export function CodeBlockContent({
             // In wrap mode: constrain width so content wraps
             state.wrap && "min-w-0",
           )}
-          style={fontStyle}
+          style={{ ...fontStyle, marginInlineStart: gutter + "ch" }}
         >
           {/* Highlighted code display - wrap styles applied via Shiki transformer */}
           <span
             ref={highlightRef}
-            aria-hidden="true"
-            className="pointer-events-none"
+            aria-hidden={!readonly}
+            className={readonly ? undefined : "pointer-events-none"}
             dangerouslySetInnerHTML={{ __html: state.html }}
           />
 
@@ -83,9 +90,29 @@ export function CodeBlockContent({
           {!readonly && (
             <textarea
               ref={textareaRef}
+              wrap={state.wrap ? "soft" : "off"}
               value={state.code}
               onChange={handleInput}
               onScroll={syncScroll}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setSelection(undefined);
+              }}
+              onSelect={(e) => {
+                if (!annotatable) return;
+                const {
+                  selectionStart: start,
+                  selectionEnd: end,
+                  value,
+                } = e.currentTarget;
+                if (start === end) return setSelection(undefined);
+                const first = lineAtOffset(value, start);
+                const last = first + lineAtOffset(value, end - 1, start) - 1;
+                setSelection((previous) =>
+                  previous?.[0] === first && previous[1] === last
+                    ? previous
+                    : [first, last],
+                );
+              }}
               spellCheck={false}
               autoCorrect="off"
               autoCapitalize="off"
@@ -102,6 +129,43 @@ export function CodeBlockContent({
         </div>
       </div>
 
+      {annotatable && !readonly && selection && (
+        <div
+          role="group"
+          aria-label="Line annotations"
+          className="flex flex-wrap gap-1 text-xs"
+        >
+          {actions.map((variant) => (
+            <Button
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  setSelection(undefined);
+                  textareaRef.current?.focus();
+                }
+              }}
+              type="button"
+              variant="ghost"
+              size="sm"
+              key={variant ?? "clear"}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                store.annotate(...selection, variant);
+                const editor = textareaRef.current;
+                if (editor) {
+                  editor.focus();
+                  editor.setSelectionRange(
+                    editor.selectionEnd,
+                    editor.selectionEnd,
+                  );
+                }
+                setSelection(undefined);
+              }}
+            >
+              {variant ? labels[variant] : "Clear"}
+            </Button>
+          ))}
+        </div>
+      )}
       {/* Live mermaid diagram preview */}
       {state.lang === "mermaid" && <MermaidPreview />}
     </div>

@@ -12,10 +12,20 @@ import { codeToHtml } from "shiki";
 
 import { Store, useStore } from "@notion-kit/hooks";
 
+import type { CodeBlockAnnotations, CodeLineVariant } from "./annotations";
+import {
+  lineAtOffset,
+  lineVariants,
+  markLines,
+  moveAnnotations,
+} from "./annotations";
 import { createWrapTransformer, formatCode } from "./transformers";
+import { createLineTransformer } from "./transformers/wrap";
 
 /** Public state that can be controlled externally */
 export interface CodeBlockValue {
+  annotations?: CodeBlockAnnotations;
+  lineNumbers?: boolean;
   /** The source code content */
   code: string;
   /** Programming language for syntax highlighting */
@@ -30,8 +40,7 @@ export interface CodeBlockValue {
   ts?: number;
 }
 
-/** Internal state including derived values */
-export interface CodeBlockState extends CodeBlockValue {
+interface CodeBlockState extends CodeBlockValue {
   ts: number;
   blockId: string;
   /** Highlighted HTML output */
@@ -47,22 +56,43 @@ interface CodeBlockActions {
 }
 
 class CodeBlockStore extends Store<CodeBlockState> implements CodeBlockActions {
-  private highlightTimeout: NodeJS.Timeout | null = null;
+  private cachedLines?: {
+    code: string;
+    annotations?: CodeBlockAnnotations;
+    lines: ReadonlyMap<number, CodeLineVariant>;
+  };
+
+  get lines() {
+    const { code, annotations } = this.getSnapshot();
+    const cached = this.cachedLines;
+    if (cached?.code === code && cached.annotations === annotations)
+      return cached.lines;
+    const lines = lineVariants(
+      annotations,
+      annotations ? lineAtOffset(code, code.length) : 0,
+    );
+    this.cachedLines = { code, annotations, lines };
+    return lines;
+  }
+
+  private revision = 0;
   private onChange?: (value: CodeBlockValue) => void;
 
   constructor(
-    initialState?: Partial<CodeBlockState>,
+    initial: Partial<CodeBlockValue> & { blockId: string },
     onChange?: (value: CodeBlockValue) => void,
   ) {
     super({
-      blockId: "",
-      code: "",
-      lang: "text",
-      theme: "github-dark",
+      blockId: initial.blockId,
+      code: initial.code ?? "",
+      lang: initial.lang ?? "text",
+      theme: initial.theme ?? "github-dark",
+      caption: initial.caption,
+      annotations: initial.annotations,
+      lineNumbers: initial.lineNumbers ?? false,
+      wrap: initial.wrap ?? false,
       html: "",
-      wrap: false,
       ts: Date.now(),
-      ...initialState,
     });
     this.onChange = onChange;
   }
@@ -73,50 +103,74 @@ class CodeBlockStore extends Store<CodeBlockState> implements CodeBlockActions {
 
   /** Notify external onChange handler */
   private notifyChange = () => {
-    const { code, lang, theme, caption, wrap, ts } = this.getSnapshot();
-    this.onChange?.({ code, lang, theme, caption, wrap, ts });
+    const { code, lang, theme, caption, wrap, annotations, lineNumbers, ts } =
+      this.getSnapshot();
+    this.onChange?.({
+      code,
+      lang,
+      theme,
+      caption,
+      wrap,
+      annotations,
+      lineNumbers,
+      ts,
+    });
   };
 
-  highlight = async (data: Partial<CodeBlockValue>) => {
-    const { code, lang, theme, wrap } = { ...this.getSnapshot(), ...data };
-    try {
-      const html = await codeToHtml(code, {
-        lang: lang as BundledLanguage,
-        theme,
-        transformers: [createWrapTransformer(wrap)],
-      }).then((html) =>
-        // Add a trailing <br> to prevent the last empty line from collapsing
-        // This ensures the textarea and highlighted code stay in sync
-        html.replace(/<\/code><\/pre>$/, "<br /></code></pre>"),
+  highlight = async () => {
+    const revision = ++this.revision;
+    const { code, lang, theme, wrap, lineNumbers } = this.getSnapshot();
+    const lines = this.lines;
+    const render = (language: string, color: string) =>
+      codeToHtml(code, {
+        lang: language as BundledLanguage,
+        theme: color,
+        transformers: [
+          createWrapTransformer(wrap),
+          createLineTransformer(lines, !!lineNumbers),
+        ],
+      });
+    const html = await render(lang, theme)
+      .catch(() => render("text", "github-dark"))
+      .catch(
+        () =>
+          `<pre><code>${code.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}<br /></code></pre>`,
       );
-      this.setHtml(html);
-    } catch {
-      // Fallback to escaped plain text if highlighting fails
-      this.setHtml(
-        `<pre><code>${code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}<br /></code></pre>`,
-      );
-    }
+    if (revision === this.revision) this.setHtml(html);
   };
 
-  /** Update code and trigger re-highlight */
-  updateCode = (code: string) => {
-    this.setState((v) => ({ ...v, code, ts: Date.now() }));
+  updateCode = (code: string, caret?: number) => {
+    this.setState((v) => ({
+      ...v,
+      code,
+      annotations: moveAnnotations(v.code, code, v.annotations, caret),
+      ts: Date.now(),
+    }));
     this.notifyChange();
+  };
 
-    // Debounce highlighting
-    if (this.highlightTimeout) {
-      clearTimeout(this.highlightTimeout);
-    }
-    this.highlightTimeout = setTimeout(() => {
-      void this.highlight({ code });
-    }, 50);
+  annotate = (start: number, end: number, variant?: CodeLineVariant) => {
+    this.setState((v) => ({
+      ...v,
+      annotations: markLines(v.code, v.annotations, start, end, variant),
+      ts: Date.now(),
+    }));
+    this.notifyChange();
+  };
+
+  clearAnnotations = () => {
+    this.setState((v) => ({ ...v, annotations: undefined, ts: Date.now() }));
+    this.notifyChange();
+  };
+
+  toggleLineNumbers = () => {
+    this.setState((v) => ({ ...v, lineNumbers: !v.lineNumbers }));
+    this.notifyChange();
   };
 
   setLang = (lang: string) => {
     this.setState((v) => ({ ...v, lang, ts: Date.now() }));
     this.notifyChange();
-    // Trigger re-highlight with new language
-    void this.highlight({ lang });
   };
 
   setHtml = (html: string) => {
@@ -126,16 +180,12 @@ class CodeBlockStore extends Store<CodeBlockState> implements CodeBlockActions {
   setTheme = (theme: string) => {
     this.setState((v) => ({ ...v, theme, ts: Date.now() }));
     this.notifyChange();
-    // Trigger re-highlight with new theme
-    void this.highlight({ theme });
   };
 
   toggleWrap = () => {
     const newWrap = !this.getSnapshot().wrap;
     this.setState((v) => ({ ...v, wrap: newWrap, ts: Date.now() }));
     this.notifyChange();
-    // Trigger re-highlight with new wrap state
-    void this.highlight({ wrap: newWrap });
   };
 
   setCaption = (caption?: string) => {
@@ -158,42 +208,38 @@ class CodeBlockStore extends Store<CodeBlockState> implements CodeBlockActions {
   /** Format current code using Prettier */
   formatCode = async () => {
     const { code, lang } = this.getSnapshot();
+    if (this.lines.size > 0) return;
     const formatted = await formatCode(code, lang);
-    if (formatted !== code) {
+    const current = this.getSnapshot();
+    if (
+      formatted !== code &&
+      current.code === code &&
+      current.lang === lang &&
+      this.lines.size === 0
+    ) {
       this.setState((v) => ({ ...v, code: formatted, ts: Date.now() }));
       this.notifyChange();
-      await this.highlight({ code: formatted });
     }
   };
 
   /** Sync external controlled value to internal state */
   syncFromExternal = (value: Partial<CodeBlockValue>) => {
     const current = this.getSnapshot();
-    const updates: Partial<CodeBlockState> = {};
-    let needsHighlight = false;
-
-    if (value.code !== undefined && value.code !== current.code) {
-      updates.code = value.code;
-      needsHighlight = true;
-    }
-    if (value.lang !== undefined && value.lang !== current.lang) {
-      updates.lang = value.lang;
-      needsHighlight = true;
-    }
-    if (value.theme !== undefined && value.theme !== current.theme) {
-      updates.theme = value.theme;
-      needsHighlight = true;
-    }
-    if (value.caption !== undefined && value.caption !== current.caption) {
-      updates.caption = value.caption;
-    }
-
-    if (Object.keys(updates).length > 0) {
+    const updates = {
+      annotations: value.annotations,
+      lineNumbers: value.lineNumbers ?? current.lineNumbers,
+      wrap: value.wrap ?? current.wrap,
+      code: value.code ?? current.code,
+      lang: value.lang ?? current.lang,
+      theme: value.theme ?? current.theme,
+      caption: value.caption ?? current.caption,
+    };
+    if (
+      Object.entries(updates).some(
+        ([key, next]) => current[key as keyof typeof updates] !== next,
+      )
+    ) {
       this.setState((v) => ({ ...v, ...updates }));
-    }
-
-    if (needsHighlight) {
-      void this.highlight(updates);
     }
   };
 }
@@ -203,6 +249,7 @@ const CodeBlockContext = createContext<{
   store: CodeBlockStore;
   lastEditedBy?: string;
   readonly?: boolean;
+  annotatable?: boolean;
 } | null>(null);
 
 export function useCodeBlock() {
@@ -223,15 +270,17 @@ export interface CodeBlockProviderProps extends React.PropsWithChildren {
   onChange?: (value: CodeBlockValue) => void;
   /** When true, prevents editing code, language, and caption */
   readonly?: boolean;
+  annotatable?: boolean;
 }
 
 export function CodeBlockProvider({
   children,
   value,
-  defaultValue,
+  defaultValue = {},
   lastEditedBy,
   onChange,
   readonly,
+  annotatable,
 }: CodeBlockProviderProps) {
   const blockId = useId();
   const isControlled = value !== undefined;
@@ -242,11 +291,10 @@ export function CodeBlockProvider({
     () =>
       new CodeBlockStore(
         {
+          ...(value ?? defaultValue),
           blockId,
-          code: value?.code ?? defaultValue?.code ?? "",
-          lang: value?.lang ?? defaultValue?.lang ?? "text",
-          theme: value?.theme ?? defaultValue?.theme ?? "github-dark",
-          caption: value?.caption ?? defaultValue?.caption,
+          theme: value?.theme ?? defaultValue.theme,
+          caption: value?.caption ?? defaultValue.caption,
         },
         notifyChanges ? onChange : undefined,
       ),
@@ -267,19 +315,21 @@ export function CodeBlockProvider({
     }
   }, [isControlled, value, store]);
 
-  // Highlight when code, language, theme or wrap changes
   useEffect(() => {
-    void store.highlight({
-      code: state.code,
-      lang: state.lang,
-      theme: state.theme,
-      wrap: state.wrap ?? false,
-    });
-  }, [store, state.lang, state.theme, state.code, state.wrap]);
+    void store.highlight();
+  }, [
+    store,
+    state.lang,
+    state.theme,
+    state.code,
+    state.wrap,
+    state.annotations,
+    state.lineNumbers,
+  ]);
 
   const ctx = useMemo(
-    () => ({ state, store, lastEditedBy, readonly }),
-    [state, store, lastEditedBy, readonly],
+    () => ({ state, store, lastEditedBy, readonly, annotatable }),
+    [state, store, lastEditedBy, readonly, annotatable],
   );
 
   return <CodeBlockContext value={ctx}>{children}</CodeBlockContext>;
