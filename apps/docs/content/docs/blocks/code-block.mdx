@@ -15,6 +15,8 @@ description: Display and edit code with syntax highlighting, formatting, and Mer
 
 - Code formatting via [Prettier](https://prettier.io) (JavaScript, TypeScript, JSON, HTML, CSS, SCSS, Less, Markdown, YAML, GraphQL)
 
+- Line numbers, highlights, and diff markers
+
 - Code wrapping toggle
 
 - Copy to clipboard
@@ -120,24 +122,28 @@ When language is set to `mermaid`, a live diagram preview is rendered alongside 
 </CodeBlock>
 ```
 
-## Line annotations
+### Line annotations
 
-Select text to mark whole lines when `annotatable` is enabled. The More menu toggles line numbers independently. Readonly blocks display annotations without editing controls.
+Select text in the example to highlight whole lines, mark them as added or removed, or clear their annotations. Try turning off **Line numbers** in the **More** menu and selecting text again.
+
+<RegistryStory name="code-block-annotations" />
 
 ```tsx
 <CodeBlock
   annotatable
   defaultValue={{
-    code: "const count = 1;\nconst count = 2;\nlog(count);\nsave(count);",
+    code: sampleCode,
     lang: "typescript",
     lineNumbers: true,
-    annotations: { removed: [1], added: [2], highlighted: [[3, 4]] },
+    annotations: { removed: [2], added: [[3, 4]], highlighted: [7] },
   }}
 >
   <CodeBlockToolbar />
   <CodeBlockContent />
 </CodeBlock>
 ```
+
+Readonly blocks display annotations without editing controls.
 
 Use one-based line numbers and inclusive ranges. For example, `[1, [3, 5], 8]` selects lines 1, 3 through 5, and 8. Each line has one variant. For overlapping input, `removed` takes precedence over `added`, then `highlighted`. Selecting a new variant replaces the previous one.
 

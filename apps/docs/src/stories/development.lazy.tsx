@@ -21,11 +21,6 @@ export const authCreateWorkspaceForm = {
 };
 
 export const blocksCodeBlock = {
-  AnnotationsExample: lazy(() =>
-    import("./development/blocks/code-block.examples").then((module) => ({
-      default: module.AnnotationsExample,
-    })),
-  ),
   MermaidPreviewingExample: lazy(() =>
     import("./development/blocks/code-block.examples").then((module) => ({
       default: module.MermaidPreviewingExample,

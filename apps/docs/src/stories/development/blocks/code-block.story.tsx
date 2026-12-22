@@ -11,14 +11,3 @@ export const MermaidPreviewing = defineStory({
     height: 800,
   },
 });
-
-export const Annotations = defineStory({
-  Component: blocksCodeBlock.AnnotationsExample,
-  displayName: "Line annotations",
-  args: { initial: {} },
-  frame: {
-    src: "/story/development/blocks/code-block/Annotations",
-    width: 1280,
-    height: 800,
-  },
-});
