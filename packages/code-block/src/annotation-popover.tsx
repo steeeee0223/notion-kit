@@ -46,14 +46,21 @@ function selectionRect(line: Element, start: number, end: number) {
     }
     offset = next;
   }
-  const rects = Array.from(range.getClientRects()).filter(
-    (rect) => rect.width > 0,
-  );
-  const first = rects[0];
-  if (!first) return line.getBoundingClientRect();
-  const row = rects.filter((rect) => rect.top < first.bottom);
-  const left = Math.min(...row.map((rect) => rect.left));
-  const right = Math.max(...row.map((rect) => rect.right));
+  return firstRowRect(range.getClientRects()) ?? line.getBoundingClientRect();
+}
+
+function firstRowRect(rects: DOMRectList) {
+  let first: DOMRect | undefined;
+  let left = Infinity;
+  let right = -Infinity;
+  for (const rect of rects) {
+    if (rect.width <= 0) continue;
+    first ??= rect;
+    if (rect.top >= first.bottom) continue;
+    left = Math.min(left, rect.left);
+    right = Math.max(right, rect.right);
+  }
+  if (!first) return;
   return new DOMRect(left, first.top, right - left, first.height);
 }
 
@@ -125,7 +132,7 @@ export function AnnotationPopover({ selection, onClose }: Props) {
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-md"
+                size="icon-xs"
                 aria-label={label}
                 onClick={() => apply(variant)}
               >
@@ -135,7 +142,7 @@ export function AnnotationPopover({ selection, onClose }: Props) {
           ))}
         </TooltipProvider>
         <Separator orientation="vertical" className="mx-1 my-1.5" />
-        <Button type="button" variant="ghost" size="sm" onClick={() => apply()}>
+        <Button type="button" variant="ghost" size="xs" onClick={() => apply()}>
           Clear
         </Button>
       </PopoverContent>
