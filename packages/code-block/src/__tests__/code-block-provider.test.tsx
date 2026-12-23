@@ -4,8 +4,7 @@
  */
 
 import type { ReactNode } from "react";
-import { useState } from "react";
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, render, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { CodeBlockValue } from "../code-block-provider";
@@ -197,35 +196,26 @@ describe("CodeBlockProvider", () => {
     });
 
     it("should sync state when controlled value changes", () => {
-      // Create a controlled wrapper that allows value updates
-      function ControlledWrapper({ children }: { children: ReactNode }) {
-        const [value, setValue] = useState<CodeBlockValue>({
-          code: "initial",
-          lang: "text",
-        });
-
+      function Output() {
+        const { state } = useCodeBlock();
         return (
-          <CodeBlockProvider value={value} onChange={setValue}>
-            {children}
-            <button
-              data-testid="update-value"
-              onClick={() => setValue({ code: "updated", lang: "javascript" })}
-            />
-          </CodeBlockProvider>
+          <output>
+            {state.lang} {state.code}
+          </output>
         );
       }
-
-      const { result, rerender } = renderHook(() => useCodeBlock(), {
-        wrapper: ControlledWrapper,
-      });
-
-      expect(result.current.state.code).toBe("initial");
-
-      // Trigger re-render with new value
-      rerender();
-
-      // The value should still be "initial" until the button is clicked
-      expect(result.current.state.code).toBe("initial");
+      const view = render(
+        <CodeBlockProvider value={{ code: "initial", lang: "text" }}>
+          <Output />
+        </CodeBlockProvider>,
+      );
+      expect(view.getByRole("status")).toHaveTextContent("text initial");
+      view.rerender(
+        <CodeBlockProvider value={{ code: "updated", lang: "javascript" }}>
+          <Output />
+        </CodeBlockProvider>,
+      );
+      expect(view.getByRole("status")).toHaveTextContent("javascript updated");
     });
 
     it("should not call onChange in uncontrolled mode", () => {
@@ -310,7 +300,7 @@ describe("CodeBlockProvider", () => {
   });
 
   describe("Highlighting", () => {
-    it("should generate HTML after code update (with debounce)", async () => {
+    it("should generate HTML after code update", async () => {
       const { result } = renderHook(() => useCodeBlock(), {
         wrapper: createWrapper({
           defaultValue: { code: "", lang: "javascript" },
@@ -340,8 +330,12 @@ describe("CodeBlockProvider", () => {
       // Wait for highlighting attempt
       await waitFor(
         () => {
-          // Should contain escaped HTML
-          expect(result.current.state.html).toContain("&lt;script&gt;");
+          const doc = new DOMParser().parseFromString(
+            result.current.state.html,
+            "text/html",
+          );
+          expect(doc.querySelector("code")?.textContent).toBe("<script>");
+          expect(doc.querySelector("script")).toBeNull();
         },
         { timeout: 500 },
       );

@@ -47,6 +47,7 @@ function CodeBlock({
   value,
   defaultValue,
   readonly,
+  annotatable,
   className,
   children,
   onChange,
@@ -55,6 +56,7 @@ function CodeBlock({
   return (
     <CodeBlockProvider
       readonly={readonly}
+      annotatable={annotatable}
       value={value}
       defaultValue={defaultValue}
       onChange={onChange}

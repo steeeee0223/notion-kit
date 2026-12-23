@@ -1,24 +1,23 @@
-import React, { useCallback, useRef } from "react";
+import React, { useCallback, useRef, useState } from "react";
 
 import { cn } from "@notion-kit/cn";
 
+import { AnnotationPopover, getSelection } from "./annotation-popover";
+import { lineAtOffset } from "./annotations";
 import { useCodeBlock } from "./code-block-provider";
 import { MermaidPreview } from "./mermaid-preview";
 
-/**
- * CodeBlockContent uses the Shiki playground pattern:
- * - A <span> displays the syntax-highlighted HTML
- * - A transparent <textarea> overlays it for editing
- * - The user types in the textarea but sees the highlighted code
- *
- * Code wrapping is handled via Shiki transformer which applies inline styles
- * directly to the pre/code elements when wrap mode is enabled.
- */
 export function CodeBlockContent({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const { state, store, readonly } = useCodeBlock();
+  const { state, store, readonly, annotatable } = useCodeBlock();
+  const [selection, setSelection] = useState<ReturnType<typeof getSelection>>();
+  const gutter = state.lineNumbers
+    ? String(lineAtOffset(state.code, state.code.length)).length + 3
+    : state.annotations
+      ? 2
+      : 0;
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const highlightRef = useRef<HTMLSpanElement>(null);
 
@@ -32,7 +31,8 @@ export function CodeBlockContent({
   }, []);
 
   const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    store.updateCode(e.target.value);
+    store.updateCode(e.target.value, e.target.selectionStart);
+    setSelection(undefined);
     // Sync scroll after input
     requestAnimationFrame(syncScroll);
   };
@@ -55,7 +55,6 @@ export function CodeBlockContent({
       {...props}
     >
       <div
-        key="line-numbers notion-code-block"
         className={cn(
           "flex py-3",
           // In normal mode: horizontal scroll; in wrap mode: hidden overflow to constrain width
@@ -69,13 +68,13 @@ export function CodeBlockContent({
             // In wrap mode: constrain width so content wraps
             state.wrap && "min-w-0",
           )}
-          style={fontStyle}
+          style={{ ...fontStyle, marginInlineStart: gutter + "ch" }}
         >
           {/* Highlighted code display - wrap styles applied via Shiki transformer */}
           <span
             ref={highlightRef}
-            aria-hidden="true"
-            className="pointer-events-none"
+            aria-hidden={!readonly}
+            className={readonly ? undefined : "pointer-events-none"}
             dangerouslySetInnerHTML={{ __html: state.html }}
           />
 
@@ -83,9 +82,19 @@ export function CodeBlockContent({
           {!readonly && (
             <textarea
               ref={textareaRef}
+              wrap={state.wrap ? "soft" : "off"}
               value={state.code}
               onChange={handleInput}
               onScroll={syncScroll}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setSelection(undefined);
+              }}
+              onSelect={(e) => {
+                if (!annotatable) return;
+                setSelection(
+                  getSelection(e.currentTarget, highlightRef.current),
+                );
+              }}
               spellCheck={false}
               autoCorrect="off"
               autoCapitalize="off"
@@ -102,6 +111,12 @@ export function CodeBlockContent({
         </div>
       </div>
 
+      {annotatable && !readonly && selection && (
+        <AnnotationPopover
+          selection={selection}
+          onClose={() => setSelection(undefined)}
+        />
+      )}
       {/* Live mermaid diagram preview */}
       {state.lang === "mermaid" && <MermaidPreview />}
     </div>

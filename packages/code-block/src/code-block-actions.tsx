@@ -32,6 +32,8 @@ interface CodeAction {
   value: string;
   name: string;
   icon: React.ReactNode;
+  disabled?: boolean;
+  title?: string;
   shortcut?: string;
   action?: React.ReactNode;
   onClick?: () => void | Promise<void>;
@@ -39,7 +41,8 @@ interface CodeAction {
 }
 
 export function CodeBlockActions() {
-  const { state, store, lastEditedBy, readonly } = useCodeBlock();
+  const { state, store, lastEditedBy, readonly, annotatable } = useCodeBlock();
+  const annotated = store.lines.size > 0;
   const { copy } = useCopyToClipboard({
     onSuccess: () => toast.success("Code copied to clipboard"),
   });
@@ -85,11 +88,34 @@ export function CodeBlockActions() {
     });
   }
 
+  actions.push({
+    value: "line-numbers",
+    name: "Line numbers",
+    icon: <Icon.Numbers123 />,
+    onClick: store.toggleLineNumbers,
+    action: (
+      <MenuItemAction>
+        <Switch size="sm" checked={state.lineNumbers} />
+      </MenuItemAction>
+    ),
+  });
+
+  if (!readonly && annotatable && annotated) {
+    actions.push({
+      value: "clear-all-annotations",
+      name: "Clear all annotations",
+      icon: <Icon.Trash />,
+      onClick: store.clearAnnotations,
+    });
+  }
+
   if (!readonly && isFormattable(state.lang)) {
     actions.push({
       value: "format-code",
       name: "Format code",
       icon: <Icon.Lightning />,
+      disabled: annotated,
+      title: annotated ? "Clear all annotations to format code" : undefined,
       onClick: store.formatCode,
     });
   }
@@ -164,6 +190,8 @@ export function CodeBlockActions() {
                     value={action}
                     icon={action.icon}
                     label={action.name}
+                    disabled={action.disabled}
+                    title={action.title}
                     onClick={action.onClick}
                   >
                     {action.shortcut && (

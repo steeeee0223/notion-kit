@@ -22,6 +22,7 @@ export const registryIndex = [
   "calendar-week",
   "checkbox-default",
   "checkbox-sizes",
+  "code-block-annotations",
   "code-block-controlled",
   "code-block-default",
   "code-block-mermaid",
