@@ -38,7 +38,7 @@
     "@stripe/stripe-js": "catalog:stripe",
     "fumadocs-core": "^17.0.2",
     "fumadocs-mdx": "^16.1.6",
-    "fumadocs-ui": "^17.0.2",
+    "fumadocs-ui": "^17.0.6",
     "isbot": "^5.2.4",
     "lucide-react": "catalog:ui",
     "react": "catalog:react19",
