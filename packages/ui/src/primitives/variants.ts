@@ -145,7 +145,8 @@ export const menuItemVariants = cva(
         secondary: "fill-icoSec text-texSec",
         sidebar:
           "fill-icoSec text-texAccPri aria-selected:bg-bacTerTra aria-selected:text-texPri",
-        warning: "hover:fill-redIcoAccPri hover:text-redTexAccPri",
+        warning:
+          "data-highlighted:fill-redIcoAccPri data-highlighted:text-redTexAccPri",
         error: "fill-redIcoAccPri text-redTexAccPri",
       },
     },

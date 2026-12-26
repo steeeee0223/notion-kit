@@ -3,7 +3,6 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "@notion-kit/cn";
-import { Icon } from "@notion-kit/icons";
 
 import { buttonVariants } from "./variants";
 
@@ -70,7 +69,7 @@ function BreadcrumbSeparator({ children, ...props }: ComponentProps<"li">) {
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden
-      className="shrink-0 px-1 text-texTer"
+      className="shrink-0 px-1 text-borPri"
       {...props}
     >
       {children ?? "/"}
@@ -82,10 +81,10 @@ function BreadcrumbEllipsis(props: ComponentProps<"span">) {
   return (
     <span
       data-slot="breadcrumb-ellipsis"
-      className="inline-flex size-4"
+      aria-hidden
       {...props}
     >
-      <Icon.Dots aria-hidden />
+      ...
     </span>
   );
 }

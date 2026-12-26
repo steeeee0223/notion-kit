@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useState } from "react";
 import { Menu } from "@base-ui/react/menu";
 
 import type { Page, UpdatePageParams } from "@notion-kit/schemas";
@@ -8,7 +8,6 @@ import {
   Breadcrumb,
   BreadcrumbEllipsis,
   BreadcrumbItem,
-  BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
@@ -17,14 +16,27 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   menuItemVariants,
+  TooltipPreset,
 } from "@/primitives";
 
 import { RenamePopover } from "./_components";
 
 type PageLabel = Pick<Page, "id" | "title" | "icon">;
-type Ancestor = PageLabel & { href?: string };
+type PageEntry = PageLabel & {
+  href?: string;
+  children?: readonly PageEntry[];
+};
+
+type Ancestor = PageEntry & {
+  /** Other pages at this level, in display order. */
+  siblings?: readonly PageEntry[];
+  groupTitle?: string;
+};
 
 export interface PageBreadcrumbProps {
   page: PageLabel;
@@ -46,15 +58,91 @@ function PageName({ page }: { page: PageLabel }) {
   );
 }
 
-function OverflowMenu({
-  pages,
+type Navigate = PageBreadcrumbProps["onNavigate"];
+
+function PageMenuItem({
+  page,
   onNavigate,
 }: {
-  pages: readonly Ancestor[];
-  onNavigate: PageBreadcrumbProps["onNavigate"];
+  page: PageEntry;
+  onNavigate: Navigate;
 }) {
+  const title = page.title || "Untitled";
+  const icon = page.icon && <IconBlock icon={page.icon} aria-hidden />;
+  if (page.children?.length) {
+    return (
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger label={title} icon={icon} />
+        <DropdownMenuContent
+          side="right"
+          align="start"
+          sideOffset={0}
+          className="w-60 max-w-(--available-width)"
+        >
+          <DropdownMenuGroup>
+            <PageMenuItem
+              page={{ ...page, children: undefined }}
+              onNavigate={onNavigate}
+            />
+            {page.children.map((child) => (
+              <PageMenuItem
+                key={child.id}
+                page={child}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenuSub>
+    );
+  }
+  if (page.href) {
+    return (
+      <Menu.LinkItem
+        href={page.href}
+        label={title}
+        closeOnClick
+        className={menuItemVariants({
+          className: "gap-1.5 focus-visible:bg-bacTerTra",
+        })}
+      >
+        <PageName page={page} />
+      </Menu.LinkItem>
+    );
+  }
   return (
-    <DropdownMenu>
+    <DropdownMenuItem
+      label={title}
+      icon={icon}
+      disabled={!onNavigate}
+      onClick={() => onNavigate?.(page.id)}
+    />
+  );
+}
+
+function PageMenu({
+  pages,
+  title,
+  onNavigate,
+  overflow,
+}: {
+  pages: readonly Ancestor[];
+  title: string;
+  onNavigate: Navigate;
+  overflow?: boolean;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const first = pages[0];
+  if (!first) return null;
+  const others =
+    first.siblings?.filter(
+      (item) => !pages.some((page) => page.id === item.id),
+    ) ?? [];
+  const entries = [...pages, ...others];
+  const limit = Math.max(pages.length, overflow ? 4 : 5);
+  const remaining = entries.length - limit;
+  const trigger = overflow ? (
+    <TooltipPreset description={`${pages.length} more`}>
       <DropdownMenuTrigger
         render={
           <Button
@@ -66,35 +154,47 @@ function OverflowMenu({
       >
         <BreadcrumbEllipsis />
       </DropdownMenuTrigger>
+    </TooltipPreset>
+  ) : (
+    <DropdownMenuTrigger
+      openOnHover
+      render={
+        <Button
+          variant="ghost:secondary"
+          size="xs"
+          className="min-w-0"
+          title={first.title}
+        />
+      }
+    >
+      <PageName page={first} />
+    </DropdownMenuTrigger>
+  );
+
+  return (
+    <DropdownMenu
+      modal={false}
+      onOpenChange={(open) => {
+        if (!open) setExpanded(false);
+      }}
+    >
+      {trigger}
       <DropdownMenuContent
         align="start"
-        className="w-64 max-w-(--available-width)"
+        className="w-60 max-w-(--available-width)"
       >
         <DropdownMenuGroup>
-          {pages.map((item) =>
-            item.href ? (
-              <Menu.Item
-                key={item.id}
-                nativeButton={false}
-                render={
-                  <a
-                    href={item.href}
-                    aria-label={item.title || "Untitled"}
-                    className={menuItemVariants()}
-                  />
-                }
-              >
-                <PageName page={item} />
-              </Menu.Item>
-            ) : (
-              <DropdownMenuItem
-                key={item.id}
-                label={item.title || "Untitled"}
-                icon={item.icon && <IconBlock icon={item.icon} />}
-                disabled={!onNavigate}
-                onClick={() => onNavigate?.(item.id)}
-              />
-            ),
+          <DropdownMenuLabel title={title} />
+          {(expanded ? entries : entries.slice(0, limit)).map((item) => (
+            <PageMenuItem key={item.id} page={item} onNavigate={onNavigate} />
+          ))}
+          {!expanded && remaining > 0 && (
+            <DropdownMenuItem
+              variant="secondary"
+              closeOnClick={false}
+              label={overflow ? "More pages" : `${remaining} more`}
+              onClick={() => setExpanded(true)}
+            />
           )}
         </DropdownMenuGroup>
       </DropdownMenuContent>
@@ -111,62 +211,42 @@ export function PageBreadcrumb({
   className,
   "aria-label": label,
 }: PageBreadcrumbProps) {
-  const list = useRef<HTMLOListElement>(null);
-  const [width, setWidth] = useState(0);
-  useLayoutEffect(() => {
-    const element = list.current;
-    if (!element) return;
-    const observer = new ResizeObserver(([entry]) => {
-      if (entry) setWidth(entry.contentRect.width);
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  // Reserve room for the current title and one overflow button before
-  // allocating space to the root and the nearest parents.
-  const capacity = Math.max(0, Math.floor((width - 112) / 104));
-  const overflow = ancestors.length > capacity;
-  const rootCount = overflow && capacity >= 2 ? 1 : 0;
-  const parentCount = Math.max(0, capacity - rootCount - 1);
-  const hidden = ancestors.slice(rootCount, ancestors.length - parentCount);
-  const items = overflow
-    ? [
-        ...ancestors.slice(0, rootCount),
-        hidden,
-        ...ancestors.slice(ancestors.length - parentCount),
-      ]
-    : ancestors;
+  const hidden = ancestors.slice(1, -1);
+  const root = ancestors[0];
+  const parent = ancestors.at(-1);
+  const visible = hidden.length && root && parent ? [root, parent] : ancestors;
   const name = <PageName page={page} />;
 
   return (
     <Breadcrumb className={className} aria-label={label ?? "Page path"}>
-      <BreadcrumbList ref={list} className="w-full">
-        {items.map((item) => (
-          <Fragment key={Array.isArray(item) ? "overflow" : item.id}>
-            {Array.isArray(item) ? (
-              <BreadcrumbItem className="shrink-0">
-                <OverflowMenu pages={item} onNavigate={onNavigate} />
-              </BreadcrumbItem>
-            ) : (
-              <BreadcrumbItem className="max-w-40">
-                <BreadcrumbLink
-                  href={item.href}
-                  title={item.title}
-                  render={
-                    item.href ? undefined : (
-                      <button
-                        type="button"
-                        disabled={!onNavigate}
-                        onClick={() => onNavigate?.(item.id)}
-                      />
-                    )
-                  }
-                >
-                  <PageName page={item} />
-                </BreadcrumbLink>
-              </BreadcrumbItem>
+      <BreadcrumbList className="w-full">
+        {visible.map((item, index) => (
+          <Fragment key={item.id}>
+            {index === 1 && hidden.length > 0 && (
+              <>
+                <BreadcrumbItem className="shrink-0">
+                  <PageMenu
+                    overflow
+                    pages={hidden}
+                    title={`Other pages in ${root?.title ?? "Untitled"}`}
+                    onNavigate={onNavigate}
+                  />
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+              </>
             )}
+            <BreadcrumbItem className="max-w-40">
+              <PageMenu
+                pages={[item]}
+                title={
+                  item.groupTitle ??
+                  (index === 0
+                    ? "Private"
+                    : `Other pages in ${ancestors.at(-2)?.title ?? "Untitled"}`)
+                }
+                onNavigate={onNavigate}
+              />
+            </BreadcrumbItem>
             <BreadcrumbSeparator />
           </Fragment>
         ))}

@@ -74,10 +74,7 @@ function NavigationMenuContent({
   return (
     <Primitive.Content
       data-slot="navigation-menu-content"
-      className={cn(
-        "grid w-64 max-w-(--available-width) gap-1 p-1 text-sm",
-        className,
-      )}
+      className={cn("grid w-64 max-w-(--available-width)", className)}
       {...props}
     />
   );

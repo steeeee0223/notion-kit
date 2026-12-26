@@ -37,7 +37,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         className={cn(
           popup({ type: "dialog" }),
-          "max-w-[min(24rem,calc(100%-2rem))]",
+          "max-w-[calc(100%-2rem)] md:max-w-sm",
           className,
         )}
         {...props}

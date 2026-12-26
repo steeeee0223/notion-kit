@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 
 import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
-import { PageBreadcrumb } from "@notion-kit/ui/navbar/presets";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,97 +19,12 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
   Toolbar,
   ToolbarButton,
   ToolbarGroup,
   ToolbarSeparator,
   typography,
 } from "@notion-kit/ui/primitives";
-
-const parents = [
-  { id: "workspace", title: "Workspace", href: "/docs" },
-  { id: "design", title: "Design system", href: "/design-system" },
-  {
-    id: "palette",
-    title: "Color palette",
-    href: "/design-system/color-palette",
-  },
-  { id: "button", title: "Button", href: "/design-system/button" },
-];
-
-export function BreadcrumbPreview() {
-  const [page, setPage] = useState({
-    id: "interactions",
-    title: "Interactions",
-  });
-  const [compact, setCompact] = useState(false);
-  return (
-    <div className="flex flex-col gap-3">
-      <Button
-        variant="outline:secondary"
-        className="self-start"
-        aria-pressed={compact}
-        onClick={() => setCompact(!compact)}
-      >
-        {compact ? "Wide layout" : "Narrow layout"}
-      </Button>
-      <div className="w-full rounded-md border border-borPriTra p-2">
-        <PageBreadcrumb
-          className={compact ? "max-w-64" : undefined}
-          ancestors={parents}
-          page={page}
-          onUpdate={(update) =>
-            setPage((current) => ({ ...current, ...update }))
-          }
-        />
-      </div>
-    </div>
-  );
-}
-
-export function NavigationPreview() {
-  return (
-    <NavigationMenu aria-label="Design system">
-      <NavigationMenuList>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Foundations</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <NavigationMenuLink href="/design-system">
-              Typography
-            </NavigationMenuLink>
-            <NavigationMenuLink href="/design-system/color-palette">
-              Color palette
-            </NavigationMenuLink>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Controls</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <NavigationMenuLink href="/design-system/button">
-              Button
-            </NavigationMenuLink>
-            <NavigationMenuLink
-              active
-              href="/design-system/interactions"
-              closeOnClick
-            >
-              Interactions
-            </NavigationMenuLink>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuLink href="/docs">Docs</NavigationMenuLink>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
-  );
-}
 
 export function ToolbarPreview() {
   const [bold, setBold] = useState(false);
@@ -147,6 +61,7 @@ export function ToolbarPreview() {
         </ToolbarGroup>
         <ToolbarSeparator />
         <ToolbarButton
+          variant="soft:red"
           onClick={() => {
             setBold(false);
             setItalic(false);
@@ -174,8 +89,7 @@ export function AlertDialogPreview() {
   const [deleted, setDeleted] = useState(false);
   const cancel = useRef<HTMLButtonElement>(null);
   return (
-    <div className="flex items-center justify-between gap-3">
-      <span>{deleted ? "Draft deleted" : "Release notes draft"}</span>
+    <>
       {deleted ? (
         <Button onClick={() => setDeleted(false)}>Restore demo</Button>
       ) : (
@@ -188,7 +102,7 @@ export function AlertDialogPreview() {
             <AlertDialogHeader>
               <AlertDialogTitle>Delete this draft?</AlertDialogTitle>
               <AlertDialogDescription>
-                Release notes draft will be permanently deleted.
+                This draft will be permanently deleted.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -203,7 +117,7 @@ export function AlertDialogPreview() {
           </AlertDialogContent>
         </AlertDialog>
       )}
-    </div>
+    </>
   );
 }
 
