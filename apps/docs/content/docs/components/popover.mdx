@@ -1,0 +1,79 @@
+---
+title: Popover
+description: Show contextual information or controls in a popup anchored to a trigger.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/popover
+---
+
+<RegistryStory name="popover-default" />
+
+```tsx
+import {
+  Button,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from "@notion-kit/ui/primitives";
+
+export default function PageInfo() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button />}>Page info</PopoverTrigger>
+      <PopoverContent className="p-3 text-sm" aria-label="Page info">
+        <p>Edited by Ada yesterday.</p>
+        <PopoverClose className="absolute top-3 right-3" />
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="popover-default" />
+
+## Usage
+
+`PopoverContent` supplies the portal and positioner. Name the popup with `aria-label` or `aria-labelledby` and provide a close action when needed. Set `finalFocus` to a trigger ref when keyboard dismissal should return focus there.
+
+## Examples
+
+### Shared content
+
+Use `Popover.createHandle()` when several triggers share one popup. Create the handle once per component instance. The active trigger’s `payload` determines the content.
+
+<RegistryStory name="popover-detached" />
+
+## API Reference
+
+### PopoverContent
+
+<TypeTable
+  type={{
+    container: {
+      type: "HTMLElement | ShadowRoot | React.RefObject<HTMLElement | ShadowRoot | null> | null",
+      description:
+        "Mount the portal in a specific container. By default it mounts in the document body.",
+    },
+    sideOffset: {
+      type: "number | OffsetFunction",
+      description: "Distance from the trigger in pixels.",
+      default: "4",
+    },
+    finalFocus: {
+      type: "boolean | React.RefObject<HTMLElement | null> | ((closeType: InteractionType) => void | boolean | HTMLElement | null)",
+      description: "Controls where focus goes after closing.",
+      default: "false",
+      parameters: [
+        {
+          name: "closeType",
+          type: "InteractionType",
+          description: "How the popup closed.",
+        },
+      ],
+      returns: "void | boolean | HTMLElement | null",
+    },
+  }}
+/>

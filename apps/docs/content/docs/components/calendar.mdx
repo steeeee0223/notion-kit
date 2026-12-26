@@ -1,0 +1,56 @@
+---
+title: Calendar
+description: Select a date or date range in a month grid.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/calendar
+---
+
+<RegistryStory name="calendar-default" />
+
+```tsx
+import { useState } from "react";
+
+import { Calendar } from "@notion-kit/ui/primitives";
+
+export default function PickDate() {
+  const [day, setDay] = useState<Date>();
+  return (
+    <Calendar
+      mode="single"
+      selected={day}
+      onSelect={setDay}
+      footer={day?.toLocaleDateString() ?? "Pick a date"}
+    />
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="calendar-default" />
+
+## Usage
+
+Use `mode="single"` for a date and `mode="range"` for a start and end date. The selected value and the `onSelect` callback follow the mode. Set `required` to prevent clearing the selection.
+
+The grid uses React DayPicker and defaults to a text caption for the month and year. Use `disabled` to block unavailable days and `defaultMonth` to choose the first visible month. For events and scheduling, see [Calendar views](/docs/blocks/calendar).
+
+## API Reference
+
+### Calendar
+
+<TypeTable
+  type={{
+    showOutsideDays: {
+      type: "boolean",
+      description: "Show dates from adjacent months.",
+      default: "true",
+    },
+    fixedWeeks: {
+      type: "boolean",
+      description: "Render six weeks for each month.",
+      default: "true",
+    },
+  }}
+/>

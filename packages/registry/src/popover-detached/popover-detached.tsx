@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 import {
   Button,
   Popover,
@@ -5,8 +9,10 @@ import {
   PopoverTrigger,
 } from "@notion-kit/ui/primitives";
 
-export function DetachExample() {
-  const popoverHandle = Popover.createHandle<{ text: string }>();
+export default function DetachExample() {
+  const [popoverHandle] = useState(() =>
+    Popover.createHandle<{ text: string }>(),
+  );
 
   return (
     <div className="grid grid-cols-3 gap-2">

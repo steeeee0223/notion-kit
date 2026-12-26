@@ -79,11 +79,7 @@ function BreadcrumbSeparator({ children, ...props }: ComponentProps<"li">) {
 
 function BreadcrumbEllipsis(props: ComponentProps<"span">) {
   return (
-    <span
-      data-slot="breadcrumb-ellipsis"
-      aria-hidden
-      {...props}
-    >
+    <span data-slot="breadcrumb-ellipsis" aria-hidden {...props}>
       ...
     </span>
   );

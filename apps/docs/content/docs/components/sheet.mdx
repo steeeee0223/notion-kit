@@ -1,0 +1,86 @@
+---
+title: Sheet
+description: Open a panel from an edge of the viewport.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/sheet
+---
+
+<RegistryStory name="sheet-default" />
+
+```tsx
+import {
+  Button,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@notion-kit/ui/primitives";
+
+export default function PageSettings() {
+  return (
+    <Sheet>
+      <SheetTrigger render={<Button />}>Page settings</SheetTrigger>
+      <SheetContent className="max-w-sm">
+        <SheetHeader>
+          <SheetTitle typography="h2">Page settings</SheetTitle>
+          <SheetDescription>Choose how to display this page.</SheetDescription>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="sheet-default" />
+
+## Usage
+
+`SheetContent` includes a portal, overlay and close button. Use `SheetHeader`, `SheetTitle` and `SheetDescription` to identify the panel. Put custom footer actions in `SheetFooter`.
+
+For a swipe gesture, use [Drawer](/docs/components/drawer).
+
+## API Reference
+
+### SheetContent
+
+<TypeTable
+  type={{
+    container: {
+      type: "HTMLElement | ShadowRoot | React.RefObject<HTMLElement | ShadowRoot | null> | null",
+      description:
+        "Mount the portal in a specific container. By default it mounts in the document body.",
+    },
+    side: {
+      type: '"top" | "right" | "bottom" | "left"',
+      description: "Edge that the panel opens from.",
+      default: '"right"',
+    },
+    hasOverlay: {
+      type: "boolean",
+      description: "Show the backdrop.",
+      default: "true",
+    },
+    hideClose: {
+      type: "boolean",
+      description:
+        "Hide the default close button. Provide another dismissal control.",
+    },
+  }}
+/>
+
+### SheetTitle
+
+<TypeTable
+  type={{
+    typography: {
+      type: '"h1" | "h2" | "h3" | "body" | "label" | "desc"',
+      description: "Text style of the title.",
+      default: '"h1"',
+    },
+  }}
+/>

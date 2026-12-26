@@ -1,6 +1,9 @@
 ---
 title: Command
 description: A dialog-only command palette built on the autocomplete primitive.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/command
 ---
 
 <RegistryStory name="command-dialog" />
@@ -73,62 +76,15 @@ Use `CommandDialog` for command palettes. Use `Autocomplete` directly for popove
 
 <TypeTable
   type={{
-    open: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/dialog#DialogRoot-open",
-      description: "Whether the dialog is open.",
-    },
-    onOpenChange: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/dialog#DialogRoot-onOpenChange",
-      description: "Handler called when the dialog opens or closes.",
-    },
-    items: {
-      type: "Item[] | { items: Item[] }[]",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-items",
-      description: "Items filtered by the internal autocomplete.",
-    },
-    itemToStringValue: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-itemToStringValue",
-      description: "Converts object items to searchable text.",
-    },
-    filter: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-filter",
-      description:
-        "Optional custom filter. Prefer the internal filter by default.",
-    },
-    filteredItems: {
-      type: "Item[] | { items: Item[] }[]",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-filteredItems",
-      description: "Controlled filtered result set.",
-    },
     title: {
       type: "string",
       default: '"Command Palette"',
-      description: (
-        <>
-          {" "}
-          Accessible dialog title rendered in an <code>sr-only</code>{" "}
-          header.{" "}
-        </>
-      ),
+      description: "Accessible dialog title.",
     },
     description: {
       type: "string",
       default: '"Search for a command to run..."',
       description: "Accessible dialog description.",
-    },
-    className: {
-      type: "string",
-      description: "Classes applied to the dialog content.",
     },
   }}
 />
@@ -141,20 +97,10 @@ The command search input extends `AutocompleteInput`, including its built-in sea
 
 <TypeTable
   type={{
-    placeholder: {
-      type: "string",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#input",
-      description: "Placeholder text for the command input.",
-    },
     variant: {
       type: '"default" | "flat"',
       default: '"default"',
       description: "Bordered field or full-width header with a bottom divider.",
-    },
-    className: {
-      type: "string",
-      description: "Classes for the styled field container.",
     },
   }}
 />
@@ -165,21 +111,6 @@ The former `search` and `clear` props are removed.
 
 The scrollable command result list. Extends `AutocompleteList`.
 
-### CommandCollection
-
-Renders filtered command items from `CommandDialog`.
-
-<TypeTable
-  type={{
-    children: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteCollection-children",
-      description: "Renderer for each filtered item.",
-    },
-  }}
-/>
-
 ### CommandGroup
 
 Groups related command items.
@@ -189,12 +120,6 @@ Groups related command items.
     heading: {
       type: "React.ReactNode",
       description: "Optional group heading.",
-    },
-    items: {
-      type: "Item[]",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteGroup-items",
-      description: "Group items for grouped root data.",
     },
   }}
 />
@@ -207,10 +132,6 @@ A single command row. Extends `AutocompleteItem`.
 
 <TypeTable
   type={{
-    value: {
-      type: "Item",
-      description: "The command value selected by Base UI.",
-    },
     label: {
       type: "React.ReactNode",
       default: "String(value)",
@@ -225,30 +146,13 @@ A single command row. Extends `AutocompleteItem`.
       description: "An optional description below the label.",
     },
     variant: {
-      type: '"default" | "secondary" | "sidebar" | "warning" | "error"',
+      type: '"default" | "secondary" | "sidebar" | "warning" | "error" | null',
       default: '"default"',
       description: "The visual style of the item.",
     },
     shortcut: {
       type: "React.ReactNode",
-      description: (
-        <>
-          {" "}
-          Shortcut rendered with <code>CommandShortcut</code>.{" "}
-        </>
-      ),
-    },
-    disabled: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteItem-disabled",
-      description: "Whether the command is disabled.",
-    },
-    onClick: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteItem-onClick",
-      description: "Handler called when the item is clicked.",
+      description: "Trailing shortcut hint.",
     },
   }}
 />

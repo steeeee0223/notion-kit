@@ -1,0 +1,65 @@
+---
+title: Toolbar
+description: Group related controls and move between them with arrow keys.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/toolbar
+---
+
+<RegistryStory name="toolbar-default" />
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarLink,
+  ToolbarSeparator,
+} from "@notion-kit/ui/primitives";
+
+export default function PageToolbar() {
+  return (
+    <Toolbar aria-label="Page actions">
+      <ToolbarGroup aria-label="Edit">
+        <ToolbarButton>Rename</ToolbarButton>
+        <ToolbarButton>Duplicate</ToolbarButton>
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <ToolbarLink href="/docs">Help</ToolbarLink>
+    </Toolbar>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="toolbar-default" />
+
+## Usage
+
+Give each toolbar a concise name. Group related actions with `ToolbarGroup` and separate groups with `ToolbarSeparator`. Use `ToolbarButton` for commands, `ToolbarLink` for destinations and `ToolbarInput` for text entry.
+
+Tab into the toolbar, then use Left and Right to move between controls. A vertical toolbar uses Up and Down. Give icon-only buttons an accessible name.
+
+## API Reference
+
+### ToolbarButton
+
+<TypeTable
+  type={{
+    variant: {
+      type: 'ButtonVariants["variant"]',
+      description: "Button appearance.",
+      default: '"ghost:primary"',
+      typeDescription:
+        '"outline" | "outline:primary" | "outline:secondary" | "ghost" | "ghost:primary" | "ghost:secondary" | "ghost:tertiary" | "solid:blue" | "solid:red" | "soft:blue" | "soft:red" | null',
+    },
+    size: {
+      type: 'ButtonVariants["size"]',
+      description: "Button dimensions.",
+      default: '"sm"',
+      typeDescription:
+        '"xs" | "sm" | "md" | "lg" | "icon-2xs" | "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | null',
+    },
+  }}
+/>

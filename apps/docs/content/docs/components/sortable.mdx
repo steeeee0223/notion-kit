@@ -1,6 +1,9 @@
 ---
 title: Sortable
 description: Reorder lists and collections with drag and drop.
+links:
+  - label: Base UI useRender
+    href: https://base-ui.com/react/utils/use-render
 ---
 
 <RegistryStory name="sortable-list" />
@@ -91,29 +94,6 @@ Renders the sortable item container. Accepts standard `<div>` props and Base UI 
       type: '"horizontal" | "vertical"',
       description: "Overrides the root orientation for this list.",
     },
-    render: {
-      type: "ReactElement | ((props: HTMLProps, state: {}) => ReactElement)",
-      parameters: [
-        {
-          name: "props",
-          type: "HTMLProps",
-          description: "Props and ref to spread onto the rendered element.",
-        },
-        {
-          name: "state",
-          type: "{}",
-          description: "This list does not expose component state.",
-        },
-      ],
-      returns: "ReactElement",
-      description: (
-        <>
-          {" "}
-          Replaces the default <code>&lt;div&gt;</code> while preserving list
-          props.{" "}
-        </>
-      ),
-    },
   }}
 />
 
@@ -133,27 +113,9 @@ Registers one draggable item. Accepts dnd-kit sortable options in addition to re
       required: true,
       description: "Current item index in its list or group.",
     },
-    group: {
-      type: "UniqueIdentifier",
-      description: "Optional group id for grouped sortable layouts.",
-    },
-    render: {
-      type: "ReactElement | ((props: HTMLProps, state: SortableItemState) => ReactElement)",
-      parameters: [
-        {
-          name: "props",
-          type: "HTMLProps",
-          description: "Props and ref to spread onto the rendered element.",
-        },
-        {
-          name: "state",
-          type: "SortableItemState",
-          description:
-            "The dragging, dropping, dragSource, and dropTarget flags.",
-        },
-      ],
-      returns: "ReactElement",
-      description: "Custom item render with drag/drop state.",
+    dropAnimation: {
+      type: "DropAnimation | null",
+      description: "Customize the animation when the item is dropped.",
     },
   }}
 />
@@ -162,6 +124,21 @@ Registers one draggable item. Accepts dnd-kit sortable options in addition to re
 
 Button used as the drag handle for the nearest `Sortable.Item`. It must be rendered inside a sortable item.
 
+<TypeTable
+  type={{
+    variant: {
+      type: 'ButtonVariants["variant"]',
+      default: '"ghost:tertiary"',
+      description: "Button appearance.",
+    },
+    size: {
+      type: 'ButtonVariants["size"]',
+      default: '"icon-sm"',
+      description: "Button size.",
+    },
+  }}
+/>
+
 ### Sortable.Overlay
 
 Renders dnd-kit's `DragOverlay` in a portal. Use it when you need a custom drag preview.
@@ -169,7 +146,7 @@ Renders dnd-kit's `DragOverlay` in a portal. Use it when you need a custom drag 
 <TypeTable
   type={{
     container: {
-      type: "Element | DocumentFragment",
+      type: "Element | DocumentFragment | null",
       default: "document.body",
       description: "Portal target for the drag overlay.",
     },
@@ -200,43 +177,8 @@ Moves an array after a drag end event and returns the original array when the op
 const nextItems = getSortableItemsAfterDrag(items, event);
 ```
 
-<TypeTable
-  type={{
-    items: {
-      type: "UniqueIdentifier[] | { id: UniqueIdentifier }[]",
-      description: "Ordered array to move.",
-    },
-    event: {
-      type: "DragEndEvent",
-      description: (
-        <>
-          {" "}
-          Drag end event from <code>Sortable.Root</code>.{" "}
-        </>
-      ),
-    },
-  }}
-/>
+The helper accepts an ordered array of IDs or records with an `id` and the drag-end event. It returns the reordered array with the same item type.
 
-### `type` SortableItemState
+### SortableItemState
 
-<TypeTable
-  type={{
-    dragging: {
-      type: "boolean",
-      description: "Whether the item is actively dragging.",
-    },
-    dropping: {
-      type: "boolean",
-      description: "Whether the item is completing a drop.",
-    },
-    dragSource: {
-      type: "boolean",
-      description: "Whether the item is the drag source.",
-    },
-    dropTarget: {
-      type: "boolean",
-      description: "Whether the item is the active target.",
-    },
-  }}
-/>
+The item render function receives four flags. `dragging` and `dropping` describe the active gesture and its completion. `dragSource` and `dropTarget` identify the source and the current destination.

@@ -1,0 +1,95 @@
+---
+title: Menu
+description: Compose consistent menu rows across actions, options and navigation.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/menu
+---
+
+<RegistryStory name="menu-default" />
+
+```tsx
+import { Icon } from "@notion-kit/icons";
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  MenuItemCheck,
+  MenuItemShortcut,
+} from "@notion-kit/ui/primitives";
+
+export default function PageMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button />}>
+        Page actions
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-52">
+        <DropdownMenuGroup>
+          <DropdownMenuItem label="Duplicate" icon={<Icon.Duplicate />}>
+            <MenuItemShortcut>⌘D</MenuItemShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem label="Favorite" icon={<Icon.Star />}>
+            <MenuItemCheck />
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+## Installation
+
+<Installation
+  packages="@notion-kit/ui @notion-kit/icons"
+  registryName="menu-default"
+/>
+
+## Usage
+
+Use `MenuGroup` to group related rows and `MenuLabel` to name a section. `DropdownMenuItem`, `ContextMenuItem`, `SelectItem`, `ComboboxItem` and `AutocompleteItem` supply the relevant interaction semantics and use the shared row layout.
+
+Use `MenuItemShortcut` to display a shortcut, `MenuItemCheck` for a selected item and `MenuItemSelect` for a trailing arrow. A displayed shortcut needs a separate keyboard handler. See [Menu variants](/design-system/menu) for the visual states.
+
+## API Reference
+
+### MenuItem
+
+<TypeTable
+  type={{
+    label: {
+      type: "React.ReactNode",
+      description:
+        "Main row content. A string also supplies the accessible name.",
+    },
+    icon: {
+      type: "React.ReactNode",
+      description: "Leading icon.",
+    },
+    desc: {
+      type: "string",
+      description: "Supporting text below the label.",
+    },
+    variant: {
+      type: '"default" | "secondary" | "sidebar" | "warning" | "error" | null',
+      description:
+        "Row appearance. Warning turns red when highlighted, while error stays red.",
+      default: '"default"',
+    },
+  }}
+/>
+
+### MenuLabel
+
+<TypeTable
+  type={{
+    title: {
+      type: "React.ReactNode",
+      description: "Section heading.",
+    },
+  }}
+/>

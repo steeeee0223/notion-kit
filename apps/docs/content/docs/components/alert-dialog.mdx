@@ -1,0 +1,76 @@
+---
+title: Alert Dialog
+description: Ask for confirmation before a destructive action.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/alert-dialog
+---
+
+<RegistryStory name="alert-dialog-default" />
+
+```tsx
+import { useRef } from "react";
+
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@notion-kit/ui/primitives";
+
+export default function DeleteDraft() {
+  const cancel = useRef<HTMLButtonElement>(null);
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button variant="soft:red" />}>
+        Delete draft
+      </AlertDialogTrigger>
+      <AlertDialogContent initialFocus={cancel}>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete this draft?</AlertDialogTitle>
+          <AlertDialogDescription>
+            You can’t recover a deleted draft.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogAction
+            render={<Button variant="solid:red" className="w-full" />}
+          >
+            Delete
+          </AlertDialogAction>
+          <AlertDialogCancel ref={cancel}>Cancel</AlertDialogCancel>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="alert-dialog-default" />
+
+## Usage
+
+Put the question in `AlertDialogTitle` and explain the consequence in `AlertDialogDescription`. The content supplies the portal and backdrop. The example moves initial focus to Cancel so pressing Enter cannot delete the draft by accident.
+
+Both buttons close the dialog. Attach the operation to `AlertDialogAction` with `onClick`. For an asynchronous operation, use a regular `Button` and control `open` so you can close the dialog after success.
+
+## API Reference
+
+### AlertDialogContent
+
+<TypeTable
+  type={{
+    container: {
+      type: "HTMLElement | ShadowRoot | React.RefObject<HTMLElement | ShadowRoot | null> | null",
+      description: "Mounts the portal in the supplied container.",
+    },
+  }}
+/>

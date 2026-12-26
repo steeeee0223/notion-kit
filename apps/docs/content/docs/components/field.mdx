@@ -1,0 +1,89 @@
+---
+title: Field
+description: Arrange a control with its label, help text and validation feedback.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/field
+---
+
+<RegistryStory name="field-default" />
+
+```tsx
+import { useId } from "react";
+
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  Input,
+} from "@notion-kit/ui/primitives";
+
+export default function WorkspaceField() {
+  const id = useId();
+  return (
+    <FieldGroup className="max-w-sm">
+      <Field>
+        <FieldLabel htmlFor={id}>Workspace name</FieldLabel>
+        <Input
+          id={id}
+          aria-describedby={id + "-hint"}
+          placeholder="Design team"
+        />
+        <FieldDescription id={id + "-hint"}>
+          Members see this name in the sidebar.
+        </FieldDescription>
+      </Field>
+    </FieldGroup>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="field-default" />
+
+## Usage
+
+Use `FieldGroup` to space related fields. Match `FieldLabel.htmlFor` to the control ID and reference the description with `aria-describedby`. For a set of related choices, wrap the fields in `FieldSet` and name the set with `FieldLegend`.
+
+Set `data-invalid` on `Field` and `aria-invalid` on the control. Include the `FieldError` ID in `aria-describedby` while the error is visible. For React Hook Form integration, see [Form](/docs/components/form).
+
+## API Reference
+
+### Field
+
+<TypeTable
+  type={{
+    orientation: {
+      type: '"vertical" | "horizontal" | "responsive" | null',
+      description:
+        "Stack the label, align it beside the control, or switch layouts with the field group width.",
+      default: '"vertical"',
+    },
+  }}
+/>
+
+### FieldLegend
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"legend" | "label"',
+      description: "Sets the legend text size.",
+      default: '"legend"',
+    },
+  }}
+/>
+
+### FieldError
+
+<TypeTable
+  type={{
+    errors: {
+      type: "({ message?: string } | undefined)[]",
+      description:
+        "Displays distinct validation messages when children are absent.",
+    },
+  }}
+/>

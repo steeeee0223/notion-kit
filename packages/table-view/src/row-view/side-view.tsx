@@ -11,6 +11,7 @@ import { ViewProps } from "./view-props";
 
 export function SideView({ children }: React.PropsWithChildren) {
   const { table } = useTableViewCtx();
+  const popup = React.useRef<HTMLDivElement>(null);
 
   return (
     <table.Subscribe selector={(state) => state.tableGlobal}>
@@ -29,6 +30,8 @@ export function SideView({ children }: React.PropsWithChildren) {
             onOpenChange={() => table.openRow(null)}
           >
             <SheetContent
+              ref={popup}
+              initialFocus={popup}
               hideClose
               id={visibleRowId ?? undefined}
               side="right"

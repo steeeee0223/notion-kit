@@ -150,22 +150,6 @@ Use `DropdownMenuRadioGroup` and `DropdownMenuRadioItem` for mutually exclusive 
 
 The root component. Wraps the trigger and content.
 
-### DropdownMenuTrigger
-
-The element that toggles the dropdown menu.
-
-<TypeTable
-  type={{
-    render: {
-      type: "React.ReactElement | function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuTrigger-render",
-      description:
-        "Renders a custom trigger element and merges trigger props onto it.",
-    },
-  }}
-/>
-
 ### DropdownMenuContent
 
 The popover panel that appears when the menu is open.
@@ -201,76 +185,21 @@ A single actionable item in the menu. Extends the shared `MenuItem` props.
       description: "An optional description below the label.",
     },
     variant: {
-      type: '"default" | "secondary" | "sidebar" | "warning" | "error"',
+      type: '"default" | "secondary" | "sidebar" | "warning" | "error" | null',
       default: '"default"',
       description: "The visual style of the item.",
-    },
-    disabled: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuItem-disabled",
-      description: "Whether the item is disabled.",
-    },
-    onClick: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuItem-onClick",
-      description: "Handler called when the item is clicked.",
     },
   }}
 />
 
 ### DropdownMenuCheckboxItem
 
-A menu item that can be toggled on and off. Extends `DropdownMenuItem` props.
-
 <TypeTable
   type={{
-    checked: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuCheckboxItem-checked",
-      description: "Whether the item is checked.",
-    },
-    onCheckedChange: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuCheckboxItem-onCheckedChange",
-      description: "Handler called when the checked state changes.",
-    },
-  }}
-/>
-
-### DropdownMenuRadioGroup
-
-Groups related radio items and manages their mutually exclusive value.
-
-<TypeTable
-  type={{
-    value: {
-      type: "any",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuRadioGroup-value",
-      description: "The controlled value of the selected radio item.",
-    },
-    defaultValue: {
-      type: "any",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuRadioGroup-defaultValue",
-      description: "The initially selected value when uncontrolled.",
-    },
-    onValueChange: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuRadioGroup-onValueChange",
-      description: "Handler called when the selected value changes.",
-    },
-    disabled: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuRadioGroup-disabled",
-      default: "false",
-      description: "Whether the group ignores user interaction.",
+    checkType: {
+      type: '"check" | "switch"',
+      default: '"check"',
+      description: "Show a check mark or a switch for the selected state.",
     },
   }}
 />
@@ -281,18 +210,6 @@ A menu item representing one value in a `DropdownMenuRadioGroup`. Extends the sh
 
 <TypeTable
   type={{
-    value: {
-      type: "any",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuRadioItem-value",
-      description: "The value selected when the item is activated.",
-    },
-    label: {
-      type: "string",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuRadioItem-label",
-      description: "The label text of the item.",
-    },
     icon: {
       type: "React.ReactNode",
       description: "An optional leading icon.",
@@ -302,23 +219,9 @@ A menu item representing one value in a `DropdownMenuRadioGroup`. Extends the sh
       description: "An optional description below the label.",
     },
     variant: {
-      type: '"default" | "secondary" | "sidebar" | "warning" | "error"',
+      type: '"default" | "secondary" | "sidebar" | "warning" | "error" | null',
       default: '"default"',
       description: "The visual style of the item.",
-    },
-    disabled: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuRadioItem-disabled",
-      default: "false",
-      description: "Whether the item ignores user interaction.",
-    },
-    closeOnClick: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/menu#MenuRadioItem-closeOnClick",
-      default: "false",
-      description: "Whether selecting the item closes the menu.",
     },
   }}
 />
@@ -353,5 +256,15 @@ Groups related menu items together with consistent spacing.
 Wraps a sub-menu trigger and its content.
 
 ### DropdownMenuSubTrigger
+
+<TypeTable
+  type={{
+    chevron: {
+      type: "boolean",
+      default: "true",
+      description: "Show a trailing arrow for the submenu.",
+    },
+  }}
+/>
 
 A menu item that opens a sub-menu. Accepts the same props as `DropdownMenuItem`.

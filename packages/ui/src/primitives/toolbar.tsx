@@ -3,7 +3,7 @@ import { Toolbar as Primitive } from "@base-ui/react/toolbar";
 import { cn } from "@notion-kit/cn";
 
 import { Button } from "./button";
-import { inputFieldClassName } from "./input-styles";
+import { inputFieldClassName } from "./design";
 import { Separator } from "./separator";
 import { buttonVariants, inputVariants, type ButtonVariants } from "./variants";
 

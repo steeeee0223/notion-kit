@@ -18,6 +18,7 @@ async function getDemoFilesAndDependencies(demoName: string) {
     const content = await readFile(path.join(directory, file), "utf8");
     for (const match of content.matchAll(/from\s+["']([^"']+)["']/g)) {
       const dependency = match[1];
+      if (dependency === "react-hook-form") dependencies.add(dependency);
       if (dependency?.startsWith("@notion-kit/"))
         dependencies.add(dependency.split("/").slice(0, 2).join("/"));
     }

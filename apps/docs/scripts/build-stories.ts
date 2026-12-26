@@ -8,46 +8,7 @@ import { registryIndex, type RegistryIndex } from "@notion-kit/registry";
 
 import { storyTitle } from "@/lib/story";
 
-const groups = [
-  "autocomplete",
-  "badge",
-  "button",
-  "calendar",
-  "checkbox",
-  "code-block",
-  "combobox",
-  "command",
-  "context-menu",
-  "cover",
-  "dialog",
-  "dropdown-menu",
-  "icon-block",
-  "icon-menu",
-  "input",
-  "kanban",
-  "login-form",
-  "map",
-  "meter",
-  "navbar",
-  "radio-group",
-  "resizable",
-  "select",
-  "separator",
-  "settings-panel",
-  "sidebar",
-  "single-image-dropzone",
-  "skeleton",
-  "sortable",
-  "spinner",
-  "switch",
-  "table-view",
-  "tabs",
-  "tags-input",
-  "timeline",
-  "tooltip",
-  "tree",
-  "unsplash",
-];
+import { groupRegistry, groups } from "./registry-groups";
 
 const registryDefaults: Partial<Record<RegistryIndex, object>> = {
   "select-default": { variant: "outline", size: "sm" },
@@ -90,13 +51,7 @@ ${registryIndex.map((name) => `  '${name}': ${exportName(name)},`).join("\n")}
 } satisfies Record<RegistryIndex, Story>;`,
 );
 
-const ungrouped = new Set<string>(registryIndex);
-for (const group of groups) {
-  const names = registryIndex.filter(
-    (name) => name === group || name.startsWith(`${group}-`),
-  );
-  if (!names.length) throw new Error(`Empty registry group: ${group}`);
-  for (const name of names) ungrouped.delete(name);
+for (const [group, names] of groupRegistry(registryIndex)) {
   output.set(
     `content/registry/${group}.mdx`,
     page(
@@ -115,9 +70,6 @@ pnpm dlx shadcn@latest add https://notion-ui.vercel.app/registry/${name}.json
     ),
   );
 }
-if (ungrouped.size)
-  throw new Error(`Ungrouped registry entries: ${[...ungrouped].join(", ")}`);
-
 const storyExports = z
   .object({})
   .catchall(z.object({ WithControl: z.function(), Frame: z.function() }));
@@ -165,7 +117,6 @@ for (const section of ["registry", "development"]) {
   );
 }
 
-// Keep unchanged files in place so rerunning this command does not reload pages.
 for (const [file, content] of output) {
   const next = `${content.trim()}\n`;
   if (existsSync(file) && (await readFile(file, "utf8")) === next) continue;

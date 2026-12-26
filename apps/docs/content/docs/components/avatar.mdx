@@ -1,0 +1,32 @@
+---
+title: Avatar
+description: Display a profile image with initials as a fallback.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/avatar
+---
+
+<RegistryStory name="avatar-default" />
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@notion-kit/ui/primitives";
+
+export default function MemberAvatar({ src }: { src?: string }) {
+  return (
+    <Avatar>
+      <AvatarImage src={src} alt="Ada Lovelace" />
+      <AvatarFallback delay={150} aria-label="Ada Lovelace">
+        AL
+      </AvatarFallback>
+    </Avatar>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="avatar-default" />
+
+## Usage
+
+The preview shows initials because no image URL is provided. Pass a URL through `src` to display a photo. Keep the fallback inside the same `Avatar` so both states share the circular frame. When the adjacent text already names the person, use an empty image alt and hide the decorative initials from assistive technology.

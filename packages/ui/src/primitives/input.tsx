@@ -5,8 +5,8 @@ import * as React from "react";
 import { cn } from "@notion-kit/cn";
 
 import { CloseButton } from "./button";
+import { inputFieldClassName } from "./design";
 import * as Icon from "./icons";
-import { inputFieldClassName } from "./input-styles";
 import type { InputVariants } from "./variants";
 import { inputVariants } from "./variants";
 

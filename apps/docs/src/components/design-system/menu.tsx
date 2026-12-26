@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react";
+
 import { Icon } from "@notion-kit/icons";
 import { PageBreadcrumb } from "@notion-kit/ui/navbar/presets";
 import {
@@ -60,7 +62,6 @@ const workspace = {
   title: "Workspace",
   href: "/docs",
   icon: { type: "emoji", src: "🌇" } as const,
-  groupTitle: "Private",
   siblings: [
     {
       id: "budget",
@@ -121,7 +122,6 @@ const design = {
 const ideas = {
   id: "ideas",
   title: "Ideas",
-  groupTitle: "Other pages in Design system",
   siblings: [
     {
       id: "palette",
@@ -154,54 +154,46 @@ function BreadcrumbPreview() {
   );
 }
 
+const navigationGroups = [
+  {
+    title: "Foundations",
+    links: [
+      { href: "/design-system", label: "Typography" },
+      { href: "/design-system/color-palette", label: "Color palette" },
+    ],
+  },
+  {
+    title: "Controls",
+    links: [
+      { href: "/design-system/button", label: "Button" },
+      { href: "/design-system/menu", label: "Menu" },
+      { href: "/design-system/interactions", label: "Interactions" },
+    ],
+  },
+];
+
 function NavigationPreview() {
   return (
     <NavigationMenu aria-label="Design system">
       <NavigationMenuList>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Foundations</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <MenuGroup role="presentation">
-              <NavigationMenuLink
-                href="/design-system"
-                className="block h-auto p-0"
-              >
-                <MenuItem role="presentation" label="Typography" />
-              </NavigationMenuLink>
-              <NavigationMenuLink
-                href="/design-system/color-palette"
-                className="block h-auto p-0"
-              >
-                <MenuItem role="presentation" label="Color palette" />
-              </NavigationMenuLink>
-            </MenuGroup>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Controls</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <MenuGroup role="presentation">
-              <NavigationMenuLink
-                href="/design-system/button"
-                className="block h-auto p-0"
-              >
-                <MenuItem role="presentation" label="Button" />
-              </NavigationMenuLink>
-              <NavigationMenuLink
-                href="/design-system/menu"
-                className="block h-auto p-0"
-              >
-                <MenuItem role="presentation" label="Menu" />
-              </NavigationMenuLink>
-              <NavigationMenuLink
-                href="/design-system/interactions"
-                className="block h-auto p-0"
-              >
-                <MenuItem role="presentation" label="Interactions" />
-              </NavigationMenuLink>
-            </MenuGroup>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
+        {navigationGroups.map(({ title, links }) => (
+          <NavigationMenuItem key={title}>
+            <NavigationMenuTrigger>{title}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <MenuGroup role="presentation">
+                {links.map(({ href, label }) => (
+                  <NavigationMenuLink
+                    key={href}
+                    href={href}
+                    className="block h-auto p-0"
+                  >
+                    <MenuItem role="presentation" label={label} />
+                  </NavigationMenuLink>
+                ))}
+              </MenuGroup>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        ))}
         <NavigationMenuItem>
           <NavigationMenuLink href="/docs">Docs</NavigationMenuLink>
         </NavigationMenuItem>
@@ -430,17 +422,15 @@ function SelectPreview() {
   );
 }
 
+function preventPreviewLinkNavigation(event: MouseEvent) {
+  if (event.target instanceof Element && event.target.closest("a")) {
+    event.preventDefault();
+  }
+}
+
 export function MenuExamples() {
   return (
-    <div
-      className={layout}
-      onClickCapture={(event) => {
-        // Preview links should keep the visitor on the design system page.
-        if (event.target instanceof Element && event.target.closest("a")) {
-          event.preventDefault();
-        }
-      }}
-    >
+    <div className={layout} onClickCapture={preventPreviewLinkNavigation}>
       <div className="grid gap-x-6 sm:grid-cols-2 [&_section]:flex [&_section]:min-w-0 [&_section]:flex-col [&_section]:items-start [&_section]:gap-3 [&_section]:border-b [&_section]:border-borSec [&_section]:py-5 [&_section:last-child]:border-b-0 sm:[&_section:nth-last-child(2)]:border-b-0">
         <ActionMenus />
         <SearchMenus />

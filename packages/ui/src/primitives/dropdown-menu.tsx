@@ -5,9 +5,8 @@ import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
 import { CloseButton } from "./button";
-import { popup, positioner } from "./design";
+import { inputFieldClassName, popup, positioner } from "./design";
 import * as _Icon from "./icons";
-import { inputFieldClassName } from "./input-styles";
 import {
   MenuGroup,
   MenuItem,
@@ -304,7 +303,6 @@ function DropdownMenuShortcut({
   return <MenuItemShortcut data-slot="dropdown-menu-shortcut" {...props} />;
 }
 
-/* Menu filtering */
 function DropdownMenuFilter({ ...props }: Menu.FilterProvider.Props) {
   return <Menu.FilterProvider data-slot="dropdown-menu-filter" {...props} />;
 }

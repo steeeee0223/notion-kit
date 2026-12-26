@@ -1,0 +1,87 @@
+---
+title: Drawer
+description: Open a panel that supports swipe dismissal.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/drawer
+---
+
+<RegistryStory name="drawer-default" />
+
+```tsx
+import {
+  Button,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@notion-kit/ui/primitives";
+
+export default function PageDetails() {
+  return (
+    <Drawer>
+      <DrawerTrigger render={<Button />}>Page details</DrawerTrigger>
+      <DrawerContent className="bg-bacPri shadow-out-lg">
+        <DrawerHeader>
+          <DrawerTitle>Launch plan</DrawerTitle>
+          <DrawerDescription>Last edited by Ada today.</DrawerDescription>
+        </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose render={<Button />}>Done</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="drawer-default" />
+
+## Usage
+
+`DrawerContent` includes the portal, overlay and viewport. Give the panel a visible title and a close control. The default surface is transparent, so the example supplies a background.
+
+For a right-hand panel, set `swipeDirection="right"` on `Drawer` and `side="right"` on `DrawerContent`. The first controls the gesture and the second controls placement.
+
+## API Reference
+
+### Drawer
+
+<TypeTable
+  type={{
+    direction: {
+      type: '"top" | "bottom" | "left" | "right"',
+      description:
+        "Maps top and bottom to up and down when swipeDirection is absent.",
+    },
+    shouldScaleBackground: {
+      type: "boolean",
+      description:
+        "Compatibility option. The drawer does not scale the background.",
+    },
+  }}
+/>
+
+### DrawerContent
+
+<TypeTable
+  type={{
+    side: {
+      type: '"bottom" | "right"',
+      description: "Edge of the viewport.",
+      default: '"bottom"',
+    },
+    noTitle: {
+      type: "boolean",
+      description:
+        "Adds a visually hidden title. Supply an accessible name when omitting a visible title.",
+      default: "false",
+    },
+  }}
+/>

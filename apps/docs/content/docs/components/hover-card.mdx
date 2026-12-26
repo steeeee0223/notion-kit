@@ -1,0 +1,61 @@
+---
+title: Hover Card
+description: Preview a link when a pointer rests on it or it receives focus.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/preview-card
+---
+
+<RegistryStory name="hover-card-default" />
+
+```tsx
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@notion-kit/ui/primitives";
+
+export default function PreviewLink() {
+  return (
+    <p className="text-sm">
+      See the{" "}
+      <HoverCard>
+        <HoverCardTrigger href="/docs/components/button" className="underline">
+          Button guide
+        </HoverCardTrigger>
+        <HoverCardContent>
+          <strong>Button</strong>
+          <p className="text-texSec">
+            Compare button variants, sizes and states.
+          </p>
+        </HoverCardContent>
+      </HoverCard>{" "}
+      for examples.
+    </p>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="hover-card-default" />
+
+## Usage
+
+Use a real destination on `HoverCardTrigger`. The preview supplements the link, so the destination should contain the same essential information. `HoverCardContent` includes its own portal and positioner.
+
+For an action that requires a click, use [Popover](/docs/components/popover).
+
+## API Reference
+
+### HoverCardContent
+
+<TypeTable
+  type={{
+    sideOffset: {
+      type: "number | OffsetFunction",
+      description: "Distance from the link in pixels.",
+      default: "4",
+    },
+  }}
+/>

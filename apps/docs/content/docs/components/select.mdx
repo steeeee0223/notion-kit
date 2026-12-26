@@ -1,6 +1,9 @@
 ---
 title: Select
 description: A button that opens a list of options.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/select
 ---
 
 <RegistryStory name="select-default" />
@@ -67,48 +70,6 @@ Or if you prefer using Shadcn primitives, use
 
 ## API Reference
 
-### Select
-
-A `Select` follows Base UI's composition API. Compose `Select`,
-`SelectTrigger`, `SelectValue`, `SelectContent`, `SelectGroup`, and
-`SelectItem` directly. Pass option data to `Select` with Base UI's `items`
-prop when you want `SelectValue` to render item labels automatically.
-
-<TypeTable
-  type={{
-    items: {
-      type: "object",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-items",
-      description: "Optional item data used by Base UI value lookup.",
-    },
-    value: {
-      type: "Value | Value[] | null",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-value",
-      description: "The selected value.",
-    },
-    defaultValue: {
-      type: "Value | Value[] | null",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-defaultValue",
-      description: "The uncontrolled initial value.",
-    },
-    disabled: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-disabled",
-      description: "Whether the select is disabled.",
-    },
-    onValueChange: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-onValueChange",
-      description: "Handler called when an option is selected.",
-    },
-  }}
-/>
-
 ### SelectTrigger
 
 The trigger renders a Button. Use `outline` for a primary outline or
@@ -130,19 +91,22 @@ uses secondary text.
   }}
 />
 
-### SelectGroup
-
-Groups related options. Every `SelectItem` must be rendered inside a `SelectGroup`.
+### SelectContent
 
 <TypeTable
   type={{
-    children: {
-      type: "React.ReactNode",
-      typeDescriptionLink: "https://base-ui.com/react/components/select#group",
-      description: "The grouped items.",
+    sideOffset: {
+      type: "number | OffsetFunction",
+      default: "4",
+      description:
+        "Distance in pixels from the trigger when positioning the popup beside it.",
     },
   }}
 />
+
+### SelectGroup
+
+Place every `SelectItem` inside a `SelectGroup`.
 
 ### SelectLabel
 
@@ -159,22 +123,10 @@ A non-interactive label used to title a group of options.
 
 ### SelectItem
 
-A single selectable option.
+A single selectable option. Use the Base UI option label for the visible text and keyboard matching.
 
 <TypeTable
   type={{
-    value: {
-      type: "any",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectItem-value",
-      description: "The option value.",
-    },
-    label: {
-      type: "string",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectItem-label",
-      description: "The option label.",
-    },
     icon: {
       type: "React.ReactNode",
       description: "An optional leading icon.",

@@ -1,0 +1,66 @@
+---
+title: Navigation Menu
+description: Group page links under expandable navigation items.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/navigation-menu
+---
+
+<RegistryStory name="navigation-menu-default" />
+
+```tsx
+import {
+  MenuGroup,
+  MenuItem,
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@notion-kit/ui/primitives";
+
+export default function DocsNavigation() {
+  return (
+    <NavigationMenu aria-label="Documentation">
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <MenuGroup role="presentation">
+              <NavigationMenuLink
+                href="/docs/components/button"
+                className="block h-auto p-0"
+              >
+                <MenuItem role="presentation" label="Button" />
+              </NavigationMenuLink>
+              <NavigationMenuLink
+                href="/docs/components/card"
+                className="block h-auto p-0"
+              >
+                <MenuItem role="presentation" label="Card" />
+              </NavigationMenuLink>
+            </MenuGroup>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink href="/docs">Docs</NavigationMenuLink>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
+}
+```
+
+## Installation
+
+<Installation
+  packages="@notion-kit/ui"
+  registryName="navigation-menu-default"
+/>
+
+## Usage
+
+Give the root an accessible name. Use one `NavigationMenuItem` for each trigger and its content, or place a direct link in the item. The root supplies the viewport and popup, with a 4px gap between the trigger and the popup.
+
+Use `MenuItem` for the visual row inside a navigation link. Set `role="presentation"` on the row so the anchor retains link semantics. Use [Dropdown Menu](/docs/components/dropdown-menu) for page actions.

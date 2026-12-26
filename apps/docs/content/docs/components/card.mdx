@@ -1,0 +1,64 @@
+---
+title: Card
+description: Group a title, description, content and actions in a bordered surface.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/card
+---
+
+<RegistryStory name="card-default" />
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@notion-kit/ui/primitives";
+
+export default function ProjectCard() {
+  return (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>Launch plan</CardTitle>
+        <CardDescription>Updated today</CardDescription>
+      </CardHeader>
+      <CardContent className="px-6 pb-4 text-sm">
+        Three tasks are ready for review.
+      </CardContent>
+      <CardFooter>
+        <Button render={<a href="/docs" aria-label="Open documentation" />}>
+          Open documentation
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="card-default" />
+
+## Usage
+
+Use `CardHeader` for the title and description. `CardContent` has no padding, so add spacing when the body needs to line up with the header. Place actions in `CardFooter`.
+
+For a card with a single destination, use an anchor for navigation. If you use `asButton`, wire up the click and keyboard handlers for Enter and Space. Avoid nesting interactive controls inside a button-like card.
+
+## API Reference
+
+### Card
+
+<TypeTable
+  type={{
+    asButton: {
+      type: "boolean",
+      description: "Adds button semantics, a tab stop and hover styling.",
+      default: "false",
+    },
+  }}
+/>

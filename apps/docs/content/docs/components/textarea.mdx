@@ -1,0 +1,33 @@
+---
+title: Textarea
+description: Collect multi-line plain text.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/textarea
+---
+
+<RegistryStory name="textarea-default" />
+
+```tsx
+import { useId } from "react";
+
+import { Field, FieldLabel, Textarea } from "@notion-kit/ui/primitives";
+
+export default function Notes() {
+  const id = useId();
+  return (
+    <Field className="max-w-sm">
+      <FieldLabel htmlFor={id}>Notes</FieldLabel>
+      <Textarea id={id} placeholder="Add a note…" maxLength={500} />
+    </Field>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="textarea-default" />
+
+## Usage
+
+Associate the control with `FieldLabel` using a shared ID. Pass native textarea attributes directly. `className` styles the outer container, so use it to set the field height. The textarea fills the container and disables manual resizing.

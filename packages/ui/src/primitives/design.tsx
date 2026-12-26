@@ -1,10 +1,10 @@
 import { cn, cva, type VariantProps } from "@notion-kit/cn";
 
+export const inputFieldClassName =
+  "block h-full resize-none border-none outline-hidden file:bg-inherit file:font-medium placeholder:text-texTer disabled:cursor-not-allowed disabled:opacity-50";
+
 export const positioner = cva("isolate z-(--z-menu) outline-none");
 
-/**
- * fits with base-ui's design system
- */
 const popupVariants = cva(
   [
     cn(
@@ -36,64 +36,19 @@ const popupVariants = cva(
         fullscreen: "w-full md:max-w-[calc(100%-2rem)]",
       },
       type: {
-        popover: cn(
-          "w-72 overflow-hidden",
-          // "flex w-72 flex-col gap-2.5 p-2.5 text-sm"
-        ),
-        /**
-         * @variation
-         * - color: `popup`
-         * - position: `transform`
-         * - layout: `list`
-         */
+        popover: cn("w-72 overflow-hidden"),
         select: cn(
           "relative isolate min-w-36 data-[align-trigger=true]:animate-none",
         ),
-        /**
-         * @variation
-         * - color: `popup`
-         * - position: `transform`
-         * - layout: `list`
-         */
         dropdownMenu: cn("min-w-32 data-closed:overflow-hidden"),
-        /**
-         * @variation
-         * - color: `popup`
-         * - position: `transform`
-         * - layout: `list`
-         */
         contextMenu: cn("min-w-36"),
-        /**
-         * @variation
-         * - color: `popup`
-         * - position: `transform`
-         * - layout: `list`
-         */
         autocomplete: cn(
           "group/autocomplete-content max-h-[min(calc(var(--available-height)-8px),300px)] min-w-(--anchor-width)",
         ),
-        /**
-         * @variation
-         * - color: `popup`
-         * - position: `transform`
-         * - layout: `list`
-         */
         combobox: cn(
           "group/combobox-content relative max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] data-[chips=true]:min-w-(--anchor-width)",
         ),
-        /**
-         * @variation
-         * - color: `popup`
-         * - position: `centered`
-         * - layout: `fullscreen`
-         */
         dialog: cn("grid gap-4 rounded-xl bg-bacEle p-4 text-sm"),
-        /**
-         * @variation
-         * - color: `aside`
-         * - position: `null`
-         * - layout: `null`
-         */
         sheet: cn(
           "fixed bg-clip-padding transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0",
           "data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=top]:data-ending-style:-translate-y-10 data-[side=top]:data-starting-style:-translate-y-10",
@@ -101,12 +56,6 @@ const popupVariants = cva(
           "data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-10 data-[side=right]:data-starting-style:translate-x-10",
           "data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:-translate-x-10 data-[side=left]:data-starting-style:-translate-x-10",
         ),
-        /**
-         * @variation
-         * - color: `tooltip`
-         * - position: `transform`
-         * - layout: `null`
-         */
         tooltip: cn(
           "flex w-fit max-w-55 flex-col items-center gap-1 px-2 py-[5px] text-[12px]/[1.4] font-medium wrap-break-word",
           "has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",

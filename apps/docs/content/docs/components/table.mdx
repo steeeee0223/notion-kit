@@ -1,0 +1,75 @@
+---
+title: Table
+description: Display rows and columns with a scrollable viewport.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/table
+---
+
+<RegistryStory name="table-default" />
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@notion-kit/ui/primitives";
+
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead scope="col">Task</TableHead>
+      <TableHead scope="col">Status</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableHead scope="row">Review the draft</TableHead>
+      <TableCell>Complete</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>;
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="table-default" />
+
+## Usage
+
+`Table` wraps the table in a scrolling container. Use `TableHeader` and `TableBody` for the two sections, and `TableRow` for each row. Set `scope="col"` on column headings and `scope="row"` on row headings. Use `TableCaption` to name a table when the surrounding heading does not identify it.
+
+## Examples
+
+### Empty state
+
+Use `TableEmptyCell` in a single row. Set `colSpan` to the number of visible columns.
+
+<RegistryStory name="table-empty" />
+
+### Pinned column
+
+Set `data-pinned="start"` on the first header and every cell in that column. The column stays at the start edge during horizontal scrolling.
+
+<RegistryStory name="table-pinned" />
+
+### Striped rows
+
+<RegistryStory name="table-striped" />
+
+## API Reference
+
+### Table
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"default" | "striped"',
+      description: "Choose horizontal borders or alternating row backgrounds.",
+      default: '"default"',
+    },
+  }}
+/>

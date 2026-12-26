@@ -5,9 +5,8 @@ import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
 import { CloseButton } from "./button";
-import { popup, positioner } from "./design";
+import { inputFieldClassName, popup, positioner } from "./design";
 import * as _Icon from "./icons";
-import { inputFieldClassName } from "./input-styles";
 import { MenuGroup, MenuItem, MenuLabel } from "./menu";
 import { Separator } from "./separator";
 import { inputVariants } from "./variants";

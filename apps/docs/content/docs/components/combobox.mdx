@@ -1,6 +1,9 @@
 ---
 title: Combobox
 description: A Base UI combobox with Notion-style chip input, floating and inline variants, and creatable items.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/combobox
 ---
 
 <RegistryStory name="combobox-basic" />
@@ -85,3 +88,68 @@ Accepts a flat array of records or an array of groups with `items` arrays, plus 
 `Combobox` accepts the type parameters `<Value, Multiple, Item = Value>`. With a collection, `Value` is the ID type and `Item` is the source record type. These types are inferred from `items`; when specifying them explicitly, use all three, such as `<Combobox<string, true, User>>`.
 
 This helper maps existing records to selection values. Use `ComboboxCreatableItem` and application state to add new options.
+
+### ComboboxContent
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"floating" | "inline"',
+      default: '"floating"',
+      description:
+        "Position the popup at the input or render the list in the surrounding layout.",
+    },
+    align: {
+      type: '"start" | "center" | "end"',
+      default: '"start"',
+      description: "Alignment along the anchor edge.",
+    },
+    sideOffset: {
+      type: "number | OffsetFunction",
+      default: "8",
+      description: "Distance from the input or chips container in pixels.",
+    },
+  }}
+/>
+
+### ComboboxItem
+
+<TypeTable
+  type={{
+    label: {
+      type: "React.ReactNode",
+      default: "String(value)",
+      description: "Visible label for the option.",
+    },
+    icon: {
+      type: "React.ReactNode",
+      description: "Leading icon.",
+    },
+    desc: {
+      type: "string",
+      description: "Supporting text below the label.",
+    },
+    showIndicator: {
+      type: "boolean",
+      default: "true",
+      description: "Show a check mark on selected options.",
+    },
+  }}
+/>
+
+### ComboboxChips
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"floating" | "inline"',
+      default: '"floating"',
+      description:
+        "Use a bordered control or an inline field with a bottom divider.",
+    },
+    hideClearButton: {
+      type: "boolean",
+      description: "Remove the extra space reserved for the clear button.",
+    },
+  }}
+/>

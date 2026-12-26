@@ -1,0 +1,37 @@
+---
+title: Toast
+description: Display a brief notification after an action completes.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/toast
+---
+
+<RegistryStory name="toast-default" />
+
+```tsx
+import { Button, toast } from "@notion-kit/ui/primitives";
+
+export default function SaveNotice() {
+  return (
+    <Button
+      onClick={() =>
+        toast.success("Page saved", {
+          description: "Your changes are up to date.",
+        })
+      }
+    >
+      Show notification
+    </Button>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="toast-default" />
+
+## Usage
+
+Import `Toaster` from `@notion-kit/ui/primitives` and mount `<Toaster />` once near the application root. The preview frame already includes it. Call `toast.success`, `toast.error` or `toast` from the event handler that completes the action.
+
+Use a dialog when the user must confirm an operation. For an error that blocks form submission, put the message beside the affected control.

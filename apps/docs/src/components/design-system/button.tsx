@@ -113,17 +113,16 @@ export function ButtonAppearance() {
 }
 
 const ghostStates = [
-  "Focus",
-  "Rest",
-  "Hover",
-  "Active",
-  "Toggled on",
-  "Disabled",
+  { label: "Focus", className: "shadow-focus-ring" },
+  { label: "Rest" },
+  { label: "Hover", className: "bg-butHovBac" },
+  { label: "Active", className: "bg-butPreBac" },
+  { label: "Toggled on" },
+  { label: "Disabled" },
 ];
 const linkStates = ["Rest", "Hover", "Focus"];
 const closeStates = ["Rest", "Hover", "Active", "Focus", "Disabled"];
 
-// Show simultaneous pseudo-states without moving keyboard focus.
 export function ButtonStates() {
   return (
     <div className={layout}>
@@ -132,8 +131,8 @@ export function ButtonStates() {
         <TableHeader>
           <TableRow>
             <TableHead aria-label="Color" />
-            {ghostStates.map((state) => (
-              <TableHead key={state}>{state}</TableHead>
+            {ghostStates.map(({ label }) => (
+              <TableHead key={label}>{label}</TableHead>
             ))}
           </TableRow>
         </TableHeader>
@@ -143,21 +142,13 @@ export function ButtonStates() {
               <TableHead className="font-mono" scope="row">
                 {color}
               </TableHead>
-              {ghostStates.map((state) => (
-                <TableCell key={state}>
+              {ghostStates.map(({ label, className }) => (
+                <TableCell key={label}>
                   <Button
                     variant={`ghost:${color}`}
-                    disabled={state === "Disabled"}
-                    aria-pressed={state === "Toggled on" || undefined}
-                    className={
-                      state === "Focus"
-                        ? "shadow-focus-ring"
-                        : state === "Hover"
-                          ? "bg-butHovBac"
-                          : state === "Active"
-                            ? "bg-butPreBac"
-                            : undefined
-                    }
+                    disabled={label === "Disabled"}
+                    aria-pressed={label === "Toggled on" || undefined}
+                    className={className}
                   >
                     <Icon.Plus />
                     New

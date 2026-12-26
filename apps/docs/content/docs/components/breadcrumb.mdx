@@ -1,0 +1,64 @@
+---
+title: Breadcrumb
+description: Show the current page within a hierarchy.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/breadcrumb
+---
+
+<RegistryStory name="breadcrumb-default" />
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@notion-kit/ui/primitives";
+
+export default function PagePath() {
+  return (
+    <Breadcrumb aria-label="Page path">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs/components/button">Button</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Button group</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="breadcrumb-default" />
+
+## Usage
+
+`Breadcrumb` renders a navigation landmark. Give it a distinct name when the page contains multiple navigation landmarks. `BreadcrumbList` renders an ordered list, and `BreadcrumbPage` marks the current item with `aria-current="page"`.
+
+Use `BreadcrumbEllipsis` inside a named button when you collapse intermediate items. For a path with ancestor menus, use `PageBreadcrumb` from `@notion-kit/ui/navbar/presets`. Its `ancestors` run from the root to the immediate parent. Paths longer than three levels preserve the first page, parent and current page.
+
+## API Reference
+
+### BreadcrumbSeparator
+
+<TypeTable
+  type={{
+    children: {
+      type: "React.ReactNode",
+      description: "Decorative separator hidden from assistive technology.",
+      default: '"/"',
+    },
+  }}
+/>

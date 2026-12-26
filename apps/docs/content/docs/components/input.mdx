@@ -53,12 +53,13 @@ links:
 <TypeTable
   type={{
     variant: {
-      type: '"default" | "plain" | "flat"',
+      type: '"default" | "plain" | "flat" | null',
       default: '"default"',
       description: "The visual style of the input.",
     },
     "data-size": {
-      type: 'InputVariants["size"]',
+      type: '"default" | "lg" | null',
+      default: '"default"',
       description: "The visual size of the input.",
     },
     search: {

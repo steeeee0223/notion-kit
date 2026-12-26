@@ -15,7 +15,7 @@ const comboboxInputClassName =
   "flex-1 bg-transparent outline-hidden placeholder:text-texTer disabled:cursor-not-allowed";
 
 interface ComboboxAnchorContextValue {
-  anchor: React.RefObject<HTMLElement | null>;
+  anchor: HTMLElement | null;
   ref: React.RefCallback<HTMLElement>;
 }
 
@@ -27,13 +27,12 @@ function Combobox<
   Multiple extends boolean | undefined = false,
   Item = Value,
 >(props: ComboboxPrimitive.Root.Props<Value, Multiple, Item>) {
-  const anchor = React.useRef<HTMLElement | null>(null);
-  const setAnchor = React.useCallback((node: HTMLElement | null) => {
-    anchor.current = node;
-  }, []);
+  // Let Base UI anchor single-value popups to the input. A chip list
+  // needs the full container so its popup follows the wrapped rows.
+  const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
   const ctx = React.useMemo<ComboboxAnchorContextValue>(
     () => ({ anchor, ref: setAnchor }),
-    [setAnchor],
+    [anchor],
   );
 
   return (
@@ -89,12 +88,9 @@ function ComboboxInput({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Input>) {
-  const comboboxAnchor = React.useContext(ComboboxAnchorContext);
-
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-input"
-      ref={comboboxAnchor?.ref}
       className={cn(comboboxInputClassName, className)}
       {...props}
     />

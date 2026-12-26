@@ -6,10 +6,9 @@ import { CloseButton } from "./button";
 import { popup, positioner } from "./design";
 
 function Popover<Payload = unknown>({
-  modal = false,
   ...props
 }: PopoverPrimitive.Root.Props<Payload>) {
-  return <PopoverPrimitive.Root data-slot="popover" modal={modal} {...props} />;
+  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
 Popover.createHandle = PopoverPrimitive.createHandle;

@@ -80,10 +80,7 @@ function PageMenuItem({
           className="w-60 max-w-(--available-width)"
         >
           <DropdownMenuGroup>
-            <PageMenuItem
-              page={{ ...page, children: undefined }}
-              onNavigate={onNavigate}
-            />
+            <PageMenuLeaf page={page} onNavigate={onNavigate} />
             {page.children.map((child) => (
               <PageMenuItem
                 key={child.id}
@@ -96,6 +93,18 @@ function PageMenuItem({
       </DropdownMenuSub>
     );
   }
+  return <PageMenuLeaf page={page} onNavigate={onNavigate} />;
+}
+
+function PageMenuLeaf({
+  page,
+  onNavigate,
+}: {
+  page: PageEntry;
+  onNavigate: Navigate;
+}) {
+  const title = page.title || "Untitled";
+  const icon = page.icon && <IconBlock icon={page.icon} aria-hidden />;
   if (page.href) {
     return (
       <Menu.LinkItem
@@ -134,13 +143,6 @@ function PageMenu({
   const [expanded, setExpanded] = useState(false);
   const first = pages[0];
   if (!first) return null;
-  const others =
-    first.siblings?.filter(
-      (item) => !pages.some((page) => page.id === item.id),
-    ) ?? [];
-  const entries = [...pages, ...others];
-  const limit = Math.max(pages.length, overflow ? 4 : 5);
-  const remaining = entries.length - limit;
   const trigger = overflow ? (
     <TooltipPreset description={`${pages.length} more`}>
       <DropdownMenuTrigger
@@ -183,22 +185,55 @@ function PageMenu({
         align="start"
         className="w-60 max-w-(--available-width)"
       >
-        <DropdownMenuGroup>
-          <DropdownMenuLabel title={title} />
-          {(expanded ? entries : entries.slice(0, limit)).map((item) => (
-            <PageMenuItem key={item.id} page={item} onNavigate={onNavigate} />
-          ))}
-          {!expanded && remaining > 0 && (
-            <DropdownMenuItem
-              variant="secondary"
-              closeOnClick={false}
-              label={overflow ? "More pages" : `${remaining} more`}
-              onClick={() => setExpanded(true)}
-            />
-          )}
-        </DropdownMenuGroup>
+        <PageMenuEntries
+          pages={pages}
+          title={title}
+          onNavigate={onNavigate}
+          overflow={overflow}
+          expanded={expanded}
+          onExpand={() => setExpanded(true)}
+        />
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+function PageMenuEntries({
+  pages,
+  title,
+  onNavigate,
+  overflow,
+  expanded,
+  onExpand,
+}: {
+  pages: readonly Ancestor[];
+  title: string;
+  onNavigate: Navigate;
+  overflow?: boolean;
+  expanded: boolean;
+  onExpand: () => void;
+}) {
+  const pageIds = new Set(pages.map((page) => page.id));
+  const others =
+    pages[0]?.siblings?.filter((item) => !pageIds.has(item.id)) ?? [];
+  const entries = [...pages, ...others];
+  const limit = Math.max(pages.length, overflow ? 4 : 5);
+  const remaining = entries.length - limit;
+  return (
+    <DropdownMenuGroup>
+      <DropdownMenuLabel title={title} />
+      {(expanded ? entries : entries.slice(0, limit)).map((item) => (
+        <PageMenuItem key={item.id} page={item} onNavigate={onNavigate} />
+      ))}
+      {!expanded && remaining > 0 && (
+        <DropdownMenuItem
+          variant="secondary"
+          closeOnClick={false}
+          label={overflow ? "More pages" : `${remaining} more`}
+          onClick={onExpand}
+        />
+      )}
+    </DropdownMenuGroup>
   );
 }
 

@@ -1,8 +1,6 @@
-/** Core designs */
 export * from "./design";
 export * from "./menu";
 export * from "./variants";
-/** Shadcn UI */
 export * from "./alert-dialog";
 export * from "./autocomplete";
 export * from "./avatar";
@@ -45,5 +43,4 @@ export * from "./theme";
 export * from "./toast";
 export * from "./toolbar";
 export * from "./tooltip";
-/** utils */
 export * from "./compose-refs";

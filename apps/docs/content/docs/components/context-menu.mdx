@@ -2,8 +2,8 @@
 title: Context Menu
 description: A menu that opens on right-click or long press.
 links:
-  - label: Radix UI
-    href: https://www.radix-ui.com/primitives/docs/components/context-menu
+  - label: Base UI
+    href: https://base-ui.com/react/components/context-menu
   - label: Shadcn UI
     href: https://ui.shadcn.com/docs/components/context-menu
 ---
@@ -74,33 +74,15 @@ A context menu with groups, shortcuts, submenus, checkbox items, and a destructi
 
 The root component. Wraps the trigger and content.
 
-### ContextMenuTrigger
-
-The area that activates the context menu on right-click or long-press.
-
-<TypeTable
-  type={{
-    render: {
-      type: "React.ReactElement | function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/context-menu#ContextMenuTrigger-render",
-      description:
-        "Renders a custom trigger element and merges trigger props onto it.",
-    },
-  }}
-/>
-
 ### ContextMenuContent
 
-The popover panel that appears at the pointer position.
-
 <TypeTable
   type={{
-    side: {
-      type: "Side",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/context-menu#ContextMenuPositioner-side",
-      description: "Forces the panel to a specific side.",
+    sideOffset: {
+      type: "number | OffsetFunction",
+      default: "4",
+      description:
+        "Distance from the anchor in pixels. The submenu content uses the same offset.",
     },
   }}
 />
@@ -124,42 +106,9 @@ A single actionable item in the menu. Extends the shared `MenuItem` props.
       description: "An optional description below the label.",
     },
     variant: {
-      type: '"default" | "secondary" | "sidebar" | "warning" | "error"',
+      type: '"default" | "secondary" | "sidebar" | "warning" | "error" | null',
       default: '"default"',
       description: "The visual style of the item.",
-    },
-    disabled: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/context-menu#ContextMenuItem-disabled",
-      description: "Whether the item is disabled.",
-    },
-    onClick: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/context-menu#ContextMenuItem-onClick",
-      description: "Handler called when the item is clicked.",
-    },
-  }}
-/>
-
-### ContextMenuCheckboxItem
-
-A menu item that can be toggled on and off. Extends `ContextMenuItem` props.
-
-<TypeTable
-  type={{
-    checked: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/context-menu#ContextMenuCheckboxItem-checked",
-      description: "Whether the item is checked.",
-    },
-    onCheckedChange: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/context-menu#ContextMenuCheckboxItem-onCheckedChange",
-      description: "Handler called when the checked state changes.",
     },
   }}
 />

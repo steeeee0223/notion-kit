@@ -1,0 +1,31 @@
+---
+title: Theme
+description: Apply a light, dark or system theme using next-themes.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/dark-mode
+---
+
+<RegistryStory name="theme-default" />
+
+```tsx
+import { ThemeProvider, ThemeToggle } from "@notion-kit/ui/primitives";
+
+export default function ThemePicker() {
+  return (
+    <ThemeProvider attribute="class" storageKey="notion-kit-demo-theme">
+      <ThemeToggle />
+    </ThemeProvider>
+  );
+}
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="theme-default" />
+
+## Usage
+
+Mount `ThemeProvider` once around your app. Set `attribute="class"` so the dark theme applies the `dark` class. `ThemeToggle` opens a menu for Light, Dark and System. The preview uses a separate storage key.
+
+Use `useTheme()` inside the provider to read `resolvedTheme` or call `setTheme`. See [Theme and colors](/docs/getting-started/theme) for the token names.
