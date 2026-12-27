@@ -8,7 +8,13 @@ import { Badge } from "./badge";
 import { Button, CloseButton } from "./button";
 import { popup, positioner } from "./design";
 import * as _Icon from "./icons";
-import { MenuGroup, MenuItem, MenuItemCheck, MenuLabel } from "./menu";
+import {
+  MenuGroup,
+  MenuItem,
+  MenuItemCheck,
+  MenuLabel,
+  MenuList,
+} from "./menu";
 import { Separator } from "./separator";
 
 const comboboxInputClassName =
@@ -125,7 +131,7 @@ function ComboboxContent({
           style={style}
           className={cn(
             popup({ type: "combobox" }),
-            "max-h-[min(calc(var(--available-height)-8px),300px)] min-w-(--anchor-width)",
+            "min-w-(--anchor-width)",
             className,
           )}
           {...props}
@@ -135,14 +141,11 @@ function ComboboxContent({
   );
 }
 
-function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
+function ComboboxList({ ...props }: ComboboxPrimitive.List.Props) {
   return (
     <ComboboxPrimitive.List
       data-slot="combobox-list"
-      className={cn(
-        "max-h-75 overflow-auto overflow-x-hidden focus-visible:outline-none",
-        className,
-      )}
+      render={<MenuList />}
       {...props}
     />
   );

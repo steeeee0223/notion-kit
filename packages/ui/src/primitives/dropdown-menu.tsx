@@ -312,7 +312,7 @@ function DropdownMenuInput({ className, ...props }: Menu.Input.Props) {
   return (
     <div
       data-slot="dropdown-menu-input-wrapper"
-      className="sticky top-0 flex min-w-0 flex-auto flex-col bg-popBac px-3 pt-3 pb-2"
+      className="flex min-w-0 shrink-0 flex-col bg-popBac px-3 pt-3 pb-2"
     >
       <div className={cn(inputVariants({ className }))}>
         <Menu.Input

@@ -47,10 +47,7 @@ function CodeSubmenu({
     <DropdownMenuFilter autoHighlight="always">
       <DropdownMenuSub>
         <DropdownMenuSubTrigger label={label} icon={icon} />
-        <DropdownMenuContent
-          side="left"
-          className="flex w-60 flex-col overflow-clip"
-        >
+        <DropdownMenuContent side="left" className="w-60">
           <DropdownMenuInput
             aria-label={placeholder}
             placeholder={placeholder}

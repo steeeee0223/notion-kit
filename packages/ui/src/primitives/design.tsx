@@ -35,7 +35,7 @@ const popupVariants = cva(
         centered: "fixed top-1/2 left-1/2 -translate-1/2",
       },
       layout: {
-        list: "max-h-(--available-height) w-(--anchor-width) overflow-x-hidden overflow-y-auto",
+        list: "flex max-h-[min(var(--available-height),var(--max-list-height))] w-(--anchor-width) flex-col overflow-x-hidden overflow-y-auto",
         fullscreen: "w-full md:max-w-[calc(100%-2rem)]",
       },
       type: {
@@ -72,9 +72,7 @@ const popupVariants = cva(
          * - position: `transform`
          * - layout: `list`
          */
-        autocomplete: cn(
-          "group/autocomplete-content max-h-[min(calc(var(--available-height)-8px),300px)] min-w-(--anchor-width)",
-        ),
+        autocomplete: cn("group/autocomplete-content min-w-(--anchor-width)"),
         /**
          * @variation
          * - color: `popup`

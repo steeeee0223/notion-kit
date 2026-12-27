@@ -200,11 +200,7 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
-          className={cn(
-            popup({ type: "select" }),
-            "has-data-[slot=select-input]:flex has-data-[slot=select-input]:flex-col has-data-[slot=select-input]:overflow-clip",
-            className,
-          )}
+          className={cn(popup({ type: "select" }), className)}
           {...props}
         >
           {children}

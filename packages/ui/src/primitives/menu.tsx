@@ -17,7 +17,7 @@ function MenuList({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="menu-list"
       className={cn(
-        "max-h-75 overflow-x-hidden overflow-y-auto focus-visible:outline-none",
+        "max-h-(--max-list-height) min-h-0 overflow-x-hidden overflow-y-auto focus-visible:outline-none",
         className,
       )}
       {...props}

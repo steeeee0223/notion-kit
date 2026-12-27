@@ -49,7 +49,8 @@ describe("CSS Bundle Tests", () => {
         "--nk-borPri",
         "--nk-bluBacAccPri",
         "--nk-borPriTra",
-        "--sha-out-md",
+        "--nk-shaOutMd",
+        "--max-list-height",
       ]) {
         expect(properties.has(property), property).toBe(true);
       }
