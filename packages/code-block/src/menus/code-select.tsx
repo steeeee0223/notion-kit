@@ -10,57 +10,33 @@ import {
   SelectItem,
   SelectLabel,
   SelectList,
-  SelectTrigger,
-  SelectValue,
 } from "@notion-kit/ui/primitives";
 
 import { useCodeBlock } from "../code-block-provider";
-import { CODE_BLOCK_LANGUAGES, CODE_BLOCK_THEMES } from "../constant";
+import { CODE_BLOCK_LANGUAGES } from "../constant";
 
-interface CodeSelectProps {
-  trigger?: ReactElement;
-  title: string;
-  placeholder: string;
-  options: readonly { value: string; label: string }[];
-  value: string;
-  onChange: (value: string) => void;
-}
-
-function CodeSelect({
-  trigger,
-  title,
-  placeholder,
-  options,
-  value,
-  onChange,
-}: CodeSelectProps) {
+export function LangMenu({ trigger }: { trigger: ReactElement }) {
+  const { state, store } = useCodeBlock();
   return (
     <SelectFilter autoHighlight="always">
       <Select
-        items={options}
-        value={value}
-        onValueChange={(next) => {
-          if (next !== null) onChange(next);
+        items={CODE_BLOCK_LANGUAGES}
+        value={state.lang}
+        onValueChange={(lang) => {
+          if (lang !== null) store.setLang(lang);
         }}
       >
-        {trigger ? (
-          <SelectTrigger
-            aria-label={title}
-            nativeButton={false}
-            render={trigger}
+        {trigger}
+        <SelectContent className="w-60">
+          <SelectInput
+            aria-label="Search languages"
+            placeholder="Search for a language..."
           />
-        ) : (
-          <SelectTrigger aria-label={title} variant="ghost" size="xs">
-            <SelectValue />
-          </SelectTrigger>
-        )}
-        <SelectContent side={trigger ? "left" : "bottom"} className="w-60">
-          <SelectInput aria-label={placeholder} placeholder={placeholder} />
           <SelectEmpty>No results</SelectEmpty>
           <SelectList>
             <SelectGroup>
-              <SelectLabel title={title} />
-              {options.map((option) => (
+              <SelectLabel title="Languages" />
+              {CODE_BLOCK_LANGUAGES.map((option) => (
                 <SelectItem key={option.value} {...option} />
               ))}
             </SelectGroup>
@@ -68,33 +44,5 @@ function CodeSelect({
         </SelectContent>
       </Select>
     </SelectFilter>
-  );
-}
-
-export function LangMenu({ trigger }: { trigger?: ReactElement }) {
-  const { state, store } = useCodeBlock();
-  return (
-    <CodeSelect
-      trigger={trigger}
-      title="Languages"
-      placeholder="Search for a language..."
-      options={CODE_BLOCK_LANGUAGES}
-      value={state.lang}
-      onChange={store.setLang}
-    />
-  );
-}
-
-export function ThemeMenu({ trigger }: { trigger: ReactElement }) {
-  const { state, store } = useCodeBlock();
-  return (
-    <CodeSelect
-      trigger={trigger}
-      title="Themes"
-      placeholder="Search themes..."
-      options={CODE_BLOCK_THEMES}
-      value={state.theme}
-      onChange={store.setTheme}
-    />
   );
 }

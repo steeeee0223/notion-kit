@@ -1,40 +1,73 @@
-import React from "react";
+import type { ReactNode } from "react";
 
 import { useCopyToClipboard } from "@notion-kit/hooks";
 import { Icon } from "@notion-kit/icons";
 import {
-  Autocomplete,
-  AutocompleteCollection,
-  AutocompleteContent,
-  AutocompleteGroup,
-  AutocompleteInput,
-  AutocompleteItem,
-  AutocompleteLabel,
-  AutocompleteList,
-  AutocompleteSeparator,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuEmpty,
+  DropdownMenuFilter,
+  DropdownMenuGroup,
+  DropdownMenuInput,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuList,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
   MenuFooter,
-  MenuItemAction,
-  MenuItemSelect,
-  MenuItemShortcut,
-  Switch,
   toast,
 } from "@notion-kit/ui/primitives";
 import { KEYBOARD, toDateString } from "@notion-kit/utils";
 
 import { useCodeBlock } from "./code-block-provider";
-import { LangMenu, ThemeMenu } from "./menus";
+import { CODE_BLOCK_LANGUAGES, CODE_BLOCK_THEMES } from "./constant";
 import { isFormattable } from "./transformers";
 
-interface CodeAction {
+interface CodeSubmenuProps {
+  label: string;
+  icon: ReactNode;
+  placeholder: string;
+  options: readonly { value: string; label: string }[];
   value: string;
-  name: string;
-  icon: React.ReactNode;
-  disabled?: boolean;
-  title?: string;
-  shortcut?: string;
-  action?: React.ReactNode;
-  onClick?: () => void | Promise<void>;
-  popover?: "language" | "theme";
+  onValueChange: (value: string) => void;
+}
+function CodeSubmenu({
+  label,
+  icon,
+  placeholder,
+  options,
+  value,
+  onValueChange,
+}: CodeSubmenuProps) {
+  return (
+    <DropdownMenuFilter autoHighlight="always">
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger label={label} icon={icon} />
+        <DropdownMenuContent
+          side="left"
+          className="flex w-60 flex-col overflow-clip"
+        >
+          <DropdownMenuInput
+            aria-label={placeholder}
+            placeholder={placeholder}
+          />
+          <DropdownMenuEmpty>No results</DropdownMenuEmpty>
+          <DropdownMenuList>
+            <DropdownMenuRadioGroup value={value} onValueChange={onValueChange}>
+              <DropdownMenuLabel title={label} />
+              {options.map((option) => (
+                <DropdownMenuRadioItem key={option.value} {...option} />
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuList>
+        </DropdownMenuContent>
+      </DropdownMenuSub>
+    </DropdownMenuFilter>
+  );
 }
 
 export function CodeBlockActions() {
@@ -44,152 +77,92 @@ export function CodeBlockActions() {
     onSuccess: () => toast.success("Code copied to clipboard"),
   });
 
-  const actions: CodeAction[] = [];
-
-  if (!readonly) {
-    actions.push({
-      value: "caption",
-      name: "Caption",
-      icon: <Icon.Caption />,
-      shortcut: `${KEYBOARD.CMD}${KEYBOARD.OPTION}M`,
-      onClick: () => store.enableCaption(),
-    });
-  }
-
-  actions.push(
-    {
-      value: "copy-code",
-      name: "Copy code",
-      icon: <Icon.CopyCode />,
-      onClick: () => copy(state.code),
-    },
-    {
-      value: "wrap-code",
-      name: "Wrap code",
-      icon: <Icon.ArrowTurnDownLeft />,
-      onClick: store.toggleWrap,
-      action: (
-        <MenuItemAction>
-          <Switch size="sm" checked={state.wrap} />
-        </MenuItemAction>
-      ),
-    },
-  );
-
-  if (!readonly) {
-    actions.push({
-      value: "language",
-      name: "Language",
-      icon: <Icon.CurlyBraces />,
-      popover: "language" as const,
-    });
-  }
-
-  actions.push({
-    value: "line-numbers",
-    name: "Line numbers",
-    icon: <Icon.Numbers123 />,
-    onClick: store.toggleLineNumbers,
-    action: (
-      <MenuItemAction>
-        <Switch size="sm" checked={state.lineNumbers} />
-      </MenuItemAction>
-    ),
-  });
-
-  if (!readonly && annotatable && annotated) {
-    actions.push({
-      value: "clear-all-annotations",
-      name: "Clear all annotations",
-      icon: <Icon.Trash />,
-      onClick: store.clearAnnotations,
-    });
-  }
-
-  if (!readonly && isFormattable(state.lang)) {
-    actions.push({
-      value: "format-code",
-      name: "Format code",
-      icon: <Icon.Lightning />,
-      disabled: annotated,
-      title: annotated ? "Clear all annotations to format code" : undefined,
-      onClick: store.formatCode,
-    });
-  }
-
-  actions.push({
-    value: "theme",
-    name: "Theme",
-    icon: <Icon.EmojiFace />,
-    popover: "theme" as const,
-  });
-
   return (
-    <Autocomplete
-      items={actions}
-      itemToStringValue={(action) => action.name}
-      open
-      autoHighlight="always"
-      openOnInputClick
-    >
-      <AutocompleteInput placeholder="Search actions..." />
-      <AutocompleteContent variant="inline">
-        <AutocompleteList>
-          <AutocompleteGroup>
-            <AutocompleteLabel title="Code" />
-            <AutocompleteCollection>
-              {(action: CodeAction) => {
-                if (action.popover) {
-                  const Menu =
-                    action.popover === "language" ? LangMenu : ThemeMenu;
-                  return (
-                    <Menu
-                      key={action.value}
-                      trigger={
-                        <AutocompleteItem
-                          value={action}
-                          // Select opens on mousedown, which Autocomplete normally suppresses.
-                          onPointerDownCapture={(event) =>
-                            event.preventBaseUIHandler()
-                          }
-                          icon={action.icon}
-                          label={action.name}
-                        >
-                          <MenuItemSelect />
-                        </AutocompleteItem>
-                      }
-                    />
-                  );
-                }
-
-                return (
-                  <AutocompleteItem
-                    key={action.value}
-                    value={action}
-                    icon={action.icon}
-                    label={action.name}
-                    disabled={action.disabled}
-                    title={action.title}
-                    onClick={action.onClick}
-                  >
-                    {action.shortcut && (
-                      <MenuItemShortcut>{action.shortcut}</MenuItemShortcut>
-                    )}
-                    {action.action}
-                  </AutocompleteItem>
-                );
-              }}
-            </AutocompleteCollection>
-          </AutocompleteGroup>
-          <AutocompleteSeparator />
-          <MenuFooter>
-            {lastEditedBy && (
-              <div className="w-full">Last edited by {lastEditedBy}</div>
-            )}
-            <div className="w-full">{toDateString(state.ts)}</div>
-          </MenuFooter>
-        </AutocompleteList>
-      </AutocompleteContent>
-    </Autocomplete>
+    <>
+      <DropdownMenuInput
+        aria-label="Search actions"
+        placeholder="Search actions..."
+      />
+      <DropdownMenuEmpty>No results</DropdownMenuEmpty>
+      <DropdownMenuList>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel title="Code" />
+          {!readonly && (
+            <DropdownMenuItem
+              label="Caption"
+              icon={<Icon.Caption />}
+              onClick={() => store.enableCaption()}
+            >
+              <DropdownMenuShortcut>
+                {KEYBOARD.CMD}
+                {KEYBOARD.OPTION}M
+              </DropdownMenuShortcut>
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuItem
+            label="Copy code"
+            icon={<Icon.CopyCode />}
+            onClick={() => copy(state.code)}
+          />
+          <DropdownMenuCheckboxItem
+            label="Wrap code"
+            icon={<Icon.ArrowTurnDownLeft />}
+            checkType="switch"
+            checked={state.wrap}
+            onCheckedChange={store.toggleWrap}
+          />
+          {!readonly && (
+            <CodeSubmenu
+              label="Language"
+              icon={<Icon.CurlyBraces />}
+              placeholder="Search for a language..."
+              options={CODE_BLOCK_LANGUAGES}
+              value={state.lang}
+              onValueChange={store.setLang}
+            />
+          )}
+          <DropdownMenuCheckboxItem
+            label="Line numbers"
+            icon={<Icon.Numbers123 />}
+            checkType="switch"
+            checked={state.lineNumbers}
+            onCheckedChange={store.toggleLineNumbers}
+          />
+          {!readonly && annotatable && annotated && (
+            <DropdownMenuItem
+              label="Clear all annotations"
+              icon={<Icon.Trash />}
+              onClick={store.clearAnnotations}
+            />
+          )}
+          {!readonly && isFormattable(state.lang) && (
+            <DropdownMenuItem
+              label="Format code"
+              icon={<Icon.Lightning />}
+              disabled={annotated}
+              title={
+                annotated ? "Clear all annotations to format code" : undefined
+              }
+              onClick={store.formatCode}
+            />
+          )}
+          <CodeSubmenu
+            label="Theme"
+            icon={<Icon.EmojiFace />}
+            placeholder="Search themes..."
+            options={CODE_BLOCK_THEMES}
+            value={state.theme}
+            onValueChange={store.setTheme}
+          />
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <MenuFooter>
+          {lastEditedBy && (
+            <div className="w-full">Last edited by {lastEditedBy}</div>
+          )}
+          <div className="w-full">{toDateString(state.ts)}</div>
+        </MenuFooter>
+      </DropdownMenuList>
+    </>
   );
 }

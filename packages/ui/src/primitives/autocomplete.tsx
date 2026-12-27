@@ -7,7 +7,7 @@ import { Icon } from "@notion-kit/icons";
 import { CloseButton } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
 import * as _Icon from "./icons";
-import { MenuGroup, MenuItem, MenuLabel } from "./menu";
+import { MenuGroup, MenuItem, MenuLabel, MenuList } from "./menu";
 import { Separator } from "./separator";
 import { inputVariants } from "./variants";
 
@@ -163,17 +163,11 @@ function AutocompleteContent({
   );
 }
 
-function AutocompleteList({
-  className,
-  ...props
-}: AutocompletePrimitive.List.Props) {
+function AutocompleteList({ ...props }: AutocompletePrimitive.List.Props) {
   return (
     <AutocompletePrimitive.List
       data-slot="autocomplete-list"
-      className={cn(
-        "max-h-75 overflow-x-hidden overflow-y-auto focus-visible:outline-none",
-        className,
-      )}
+      render={<MenuList />}
       {...props}
     />
   );

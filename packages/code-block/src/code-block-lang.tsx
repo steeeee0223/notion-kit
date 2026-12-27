@@ -1,4 +1,5 @@
 import { cn } from "@notion-kit/cn";
+import { SelectTrigger, SelectValue } from "@notion-kit/ui/primitives";
 
 import { useCodeBlock } from "./code-block-provider";
 import { CODE_BLOCK_LANGUAGES } from "./constant";
@@ -30,7 +31,13 @@ export function CodeBlockLang({ className }: CodeBlockLangProps) {
           {langLabel}
         </span>
       ) : (
-        <LangMenu />
+        <LangMenu
+          trigger={
+            <SelectTrigger aria-label="Languages" variant="ghost" size="xs">
+              <SelectValue />
+            </SelectTrigger>
+          }
+        />
       )}
     </div>
   );

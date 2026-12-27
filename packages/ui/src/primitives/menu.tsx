@@ -12,6 +12,19 @@ import {
   type MenuItemVariants,
 } from "./variants";
 
+function MenuList({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="menu-list"
+      className={cn(
+        "max-h-75 overflow-x-hidden overflow-y-auto focus-visible:outline-none",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
 function MenuGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -199,6 +212,7 @@ function MenuFooter({ className, ...props }: React.ComponentProps<"footer">) {
 }
 
 export {
+  MenuList,
   MenuGroup,
   MenuLabel,
   MenuItem,

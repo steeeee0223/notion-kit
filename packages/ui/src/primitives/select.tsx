@@ -6,7 +6,13 @@ import { Icon } from "@notion-kit/icons";
 
 import { Button, CloseButton, type ButtonProps } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
-import { MenuGroup, MenuItem, MenuItemCheck, MenuLabel } from "./menu";
+import {
+  MenuGroup,
+  MenuItem,
+  MenuItemCheck,
+  MenuLabel,
+  MenuList,
+} from "./menu";
 import { Separator } from "./separator";
 import { inputVariants, type MenuItemVariants } from "./variants";
 
@@ -49,11 +55,11 @@ function SelectEmpty({ className, ...props }: SelectPrimitive.Empty.Props) {
   );
 }
 
-function SelectList({ className, ...props }: SelectPrimitive.List.Props) {
+function SelectList({ ...props }: SelectPrimitive.List.Props) {
   return (
     <SelectPrimitive.List
       data-slot="select-list"
-      className={cn("max-h-75 overflow-x-hidden overflow-y-auto", className)}
+      render={<MenuList />}
       {...props}
     />
   );
@@ -196,14 +202,12 @@ function SelectContent({
           data-slot="select-content"
           className={cn(
             popup({ type: "select" }),
-            "[&:has([data-slot=select-input])>[data-slot^=select-scroll]]:hidden",
+            "has-data-[slot=select-input]:flex has-data-[slot=select-input]:flex-col has-data-[slot=select-input]:overflow-clip",
             className,
           )}
           {...props}
         >
-          <SelectScrollUpButton />
           {children}
-          <SelectScrollDownButton />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>

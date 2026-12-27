@@ -4,9 +4,10 @@ import { Icon } from "@notion-kit/icons";
 import {
   Button,
   ButtonGroup,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuFilter,
+  DropdownMenuTrigger,
   toast,
   TooltipPreset,
   TooltipProvider,
@@ -53,20 +54,22 @@ export function CodeBlockToolbar() {
             </Button>
           </TooltipPreset>
         )}
-        <Popover>
-          <TooltipPreset side="top" description="More">
-            <PopoverTrigger
-              render={
-                <Button variant="ghost" size="icon-xs" aria-label="More">
-                  <Icon.EllipsisSmall />
-                </Button>
-              }
-            />
-          </TooltipPreset>
-          <PopoverContent className="w-65">
-            <CodeBlockActions />
-          </PopoverContent>
-        </Popover>
+        <DropdownMenuFilter autoHighlight="always">
+          <DropdownMenu>
+            <TooltipPreset side="top" description="More">
+              <DropdownMenuTrigger
+                render={
+                  <Button variant="ghost" size="icon-xs" aria-label="More">
+                    <Icon.EllipsisSmall />
+                  </Button>
+                }
+              />
+            </TooltipPreset>
+            <DropdownMenuContent className="w-65">
+              <CodeBlockActions />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </DropdownMenuFilter>
       </ButtonGroup>
     </TooltipProvider>
   );

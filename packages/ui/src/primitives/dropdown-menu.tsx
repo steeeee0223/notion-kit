@@ -14,6 +14,7 @@ import {
   MenuItemCheck,
   MenuItemShortcut,
   MenuLabel,
+  MenuList,
 } from "./menu";
 import { Separator } from "./separator";
 import { Switch } from "./switch";
@@ -287,11 +288,11 @@ function DropdownMenuLabel({ title, ...props }: DropdownMenuLabelProps) {
   );
 }
 
-function DropdownMenuSeparator({ className, ...props }: Menu.Separator.Props) {
+function DropdownMenuSeparator({ ...props }: Menu.Separator.Props) {
   return (
     <Menu.Separator
       data-slot="dropdown-menu-separator"
-      render={<Separator className={className} />}
+      render={<Separator />}
       {...props}
     />
   );
@@ -333,11 +334,11 @@ function DropdownMenuInput({ className, ...props }: Menu.Input.Props) {
   );
 }
 
-function DropdownMenuList({ className, ...props }: Menu.List.Props) {
+function DropdownMenuList({ ...props }: Menu.List.Props) {
   return (
     <Menu.List
       data-slot="dropdown-menu-list"
-      className={cn("max-h-75 overflow-x-hidden overflow-y-auto", className)}
+      render={<MenuList />}
       {...props}
     />
   );

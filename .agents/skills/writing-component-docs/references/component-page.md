@@ -26,7 +26,7 @@ import { Button } from "@notion-kit/ui/primitives";
 
 <Installation packages="@notion-kit/ui" registryName="button-default" />
 
-## API reference
+## API Reference
 
 ### Button
 
@@ -40,7 +40,7 @@ import { Button } from "@notion-kit/ui/primitives";
 />
 ````
 
-Extend the API reference to cover the component's public props. Inside `TypeTable` strings, union pipes need no escaping. Escape pipes as `\|` in Markdown tables.
+Inside `TypeTable` strings, union pipes need no escaping. Escape pipes as `\|` in Markdown tables.
 
 ### Document TypeTable props
 

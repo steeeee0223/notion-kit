@@ -41,15 +41,22 @@ Do not hand-edit these generated outputs:
 
 `apps/docs/src/stories/development.lazy.tsx` is maintained manually. It is not a generated output.
 
+## Primitive API conventions
+
+- Give every public primitive page a `## API Reference` section, even when the wrapper adds no props. Skip standalone pages for internal building blocks such as `Menu`.
+- Give each documented component or hook its own `### ExportName` heading. Keep composition instructions in Anatomy or Examples.
+- For inherited props, name the source in one sentence, as in “`FormItem` accepts HTML `<div>` props.” When a component takes no props, say so directly.
+- Use `TypeTable` for added props, overrides, and wrapper-specific defaults. Omit the table when there are no entries.
+
 ## Workflow
 
 1. Read `apps/docs/README.md` and nearby authored pages for structure.
 2. Read the component implementation, public exports, prop types, and defaults. Do not infer the API from existing docs or examples.
 3. Create or reuse a registry example that renders the behavior. Keep supporting files beside the example, as the JSON builder reads that directory without recursion.
 4. For a new example, add its name to `registryIndex`. Use a name that matches a group in `build-stories.ts`. If the component needs a new group, update the script's `groups` list.
-5. Write MDX in this order: frontmatter, `RegistryStory`, a short usage snippet, Installation, Anatomy when useful, Examples, API reference.
+5. Write MDX in this order: frontmatter, `RegistryStory`, a short usage snippet, Installation, Anatomy when useful, Examples, API Reference.
 6. Use a registered example name for both `RegistryStory.name` and `Installation.registryName`. Set `Installation.packages` to the packages needed for the usage snippet.
-7. Describe public props with `TypeTable`. Follow the TypeTable rules below. Copy exact types, required status, and defaults from the implementation. Omit defaults the component does not define.
+7. For primitive pages, follow the API conventions above. For each `TypeTable`, verify types, required status, and defaults against the implementation. Omit defaults the component does not define.
 8. Run the checks below and inspect the affected pages in the browser.
 
 ## Page and API templates

@@ -284,11 +284,11 @@ function ContextMenuLabel({ title, ...props }: ContextMenuLabelProps) {
   );
 }
 
-function ContextMenuSeparator({ className, ...props }: Menu.Separator.Props) {
+function ContextMenuSeparator({ ...props }: Menu.Separator.Props) {
   return (
     <Menu.Separator
       data-slot="context-menu-separator"
-      render={<Separator className={className} />}
+      render={<Separator />}
       {...props}
     />
   );
