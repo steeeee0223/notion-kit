@@ -24,8 +24,10 @@ export default function ThemePicker() {
 
 <Installation packages="@notion-kit/ui" registryName="theme-default" />
 
-## Usage
+## Anatomy
 
-Mount `ThemeProvider` once around your app. Set `attribute="class"` so the dark theme applies the `dark` class. `ThemeToggle` opens a menu for Light, Dark and System. The preview uses a separate storage key.
-
-Use `useTheme()` inside the provider to read `resolvedTheme` or call `setTheme`. See [Theme and colors](/docs/getting-started/theme) for the token names.
+```
+<ThemeProvider>
+  <ThemeToggle />
+</ThemeProvider>
+```

@@ -43,11 +43,18 @@ export default function WorkspaceField() {
 
 <Installation packages="@notion-kit/ui" registryName="field-default" />
 
-## Usage
+## Anatomy
 
-Use `FieldGroup` to space related fields. Match `FieldLabel.htmlFor` to the control ID and reference the description with `aria-describedby`. For a set of related choices, wrap the fields in `FieldSet` and name the set with `FieldLegend`.
-
-Set `data-invalid` on `Field` and `aria-invalid` on the control. Include the `FieldError` ID in `aria-describedby` while the error is visible. For React Hook Form integration, see [Form](/docs/components/form).
+```
+<FieldGroup>
+  <Field>
+    <FieldLabel />
+    <Input />
+    <FieldDescription />
+    <FieldError />
+  </Field>
+</FieldGroup>
+```
 
 ## API Reference
 
@@ -57,8 +64,7 @@ Set `data-invalid` on `Field` and `aria-invalid` on the control. Include the `Fi
   type={{
     orientation: {
       type: '"vertical" | "horizontal" | "responsive" | null',
-      description:
-        "Stack the label, align it beside the control, or switch layouts with the field group width.",
+      description: "Label and control layout.",
       default: '"vertical"',
     },
   }}

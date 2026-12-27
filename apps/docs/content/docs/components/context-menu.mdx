@@ -70,26 +70,21 @@ A context menu with groups, shortcuts, submenus, checkbox items, and a destructi
 
 ## API Reference
 
-### ContextMenu
-
-The root component. Wraps the trigger and content.
-
 ### ContextMenuContent
 
 <TypeTable
   type={{
     sideOffset: {
       type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/menu#MenuPositioner-sideOffset",
       default: "4",
-      description:
-        "Distance from the anchor in pixels. The submenu content uses the same offset.",
+      description: "Distance from the anchor in pixels.",
     },
   }}
 />
 
 ### ContextMenuItem
-
-A single actionable item in the menu. Extends the shared `MenuItem` props.
 
 <TypeTable
   type={{
@@ -115,8 +110,6 @@ A single actionable item in the menu. Extends the shared `MenuItem` props.
 
 ### ContextMenuLabel
 
-A non-interactive label used to title a group of items.
-
 <TypeTable
   type={{
     title: {
@@ -125,22 +118,6 @@ A non-interactive label used to title a group of items.
     },
   }}
 />
-
-### ContextMenuSeparator
-
-A visual divider between groups of items.
-
-### ContextMenuShortcut
-
-Displays a keyboard shortcut hint aligned to the right of an item.
-
-### ContextMenuGroup
-
-Groups related menu items together with consistent spacing.
-
-### ContextMenuSub
-
-Wraps a sub-menu trigger and its content.
 
 ### ContextMenuSubTrigger
 

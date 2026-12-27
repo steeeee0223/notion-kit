@@ -72,10 +72,6 @@ Or if you prefer using Shadcn primitives, use
 
 ### SelectTrigger
 
-The trigger renders a Button. Use `outline` for a primary outline or
-`ghost:primary` for primary text without a border. The `ghost` shorthand
-uses secondary text.
-
 <TypeTable
   type={{
     variant: {
@@ -97,9 +93,10 @@ uses secondary text.
   type={{
     sideOffset: {
       type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/select#SelectPositioner-sideOffset",
       default: "4",
-      description:
-        "Distance in pixels from the trigger when positioning the popup beside it.",
+      description: "Distance from the trigger in pixels.",
     },
   }}
 />

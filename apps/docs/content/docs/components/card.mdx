@@ -43,11 +43,18 @@ export default function ProjectCard() {
 
 <Installation packages="@notion-kit/ui" registryName="card-default" />
 
-## Usage
+## Anatomy
 
-Use `CardHeader` for the title and description. `CardContent` has no padding, so add spacing when the body needs to line up with the header. Place actions in `CardFooter`.
-
-For a card with a single destination, use an anchor for navigation. If you use `asButton`, wire up the click and keyboard handlers for Enter and Space. Avoid nesting interactive controls inside a button-like card.
+```
+<Card>
+  <CardHeader>
+    <CardTitle />
+    <CardDescription />
+  </CardHeader>
+  <CardContent />
+  <CardFooter />
+</Card>
+```
 
 ## API Reference
 

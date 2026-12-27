@@ -35,11 +35,18 @@ export default function PageToolbar() {
 
 <Installation packages="@notion-kit/ui" registryName="toolbar-default" />
 
-## Usage
+## Anatomy
 
-Give each toolbar a concise name. Group related actions with `ToolbarGroup` and separate groups with `ToolbarSeparator`. Use `ToolbarButton` for commands, `ToolbarLink` for destinations and `ToolbarInput` for text entry.
-
-Tab into the toolbar, then use Left and Right to move between controls. A vertical toolbar uses Up and Down. Give icon-only buttons an accessible name.
+```
+<Toolbar>
+  <ToolbarGroup>
+    <ToolbarButton />
+    <ToolbarButton />
+  </ToolbarGroup>
+  <ToolbarSeparator />
+  <ToolbarLink />
+</Toolbar>
+```
 
 ## API Reference
 
@@ -49,17 +56,15 @@ Tab into the toolbar, then use Left and Right to move between controls. A vertic
   type={{
     variant: {
       type: 'ButtonVariants["variant"]',
+      typeDescriptionLink: "/docs/components/button#button",
       description: "Button appearance.",
       default: '"ghost:primary"',
-      typeDescription:
-        '"outline" | "outline:primary" | "outline:secondary" | "ghost" | "ghost:primary" | "ghost:secondary" | "ghost:tertiary" | "solid:blue" | "solid:red" | "soft:blue" | "soft:red" | null',
     },
     size: {
       type: 'ButtonVariants["size"]',
-      description: "Button dimensions.",
+      typeDescriptionLink: "/docs/components/button#button",
+      description: "Button size.",
       default: '"sm"',
-      typeDescription:
-        '"xs" | "sm" | "md" | "lg" | "icon-2xs" | "icon-xs" | "icon-sm" | "icon-md" | "icon-lg" | null',
     },
   }}
 />

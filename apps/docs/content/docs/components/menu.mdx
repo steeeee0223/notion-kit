@@ -49,11 +49,19 @@ export default function PageMenu() {
   registryName="menu-default"
 />
 
-## Usage
+## Anatomy
 
-Use `MenuGroup` to group related rows and `MenuLabel` to name a section. `DropdownMenuItem`, `ContextMenuItem`, `SelectItem`, `ComboboxItem` and `AutocompleteItem` supply the relevant interaction semantics and use the shared row layout.
-
-Use `MenuItemShortcut` to display a shortcut, `MenuItemCheck` for a selected item and `MenuItemSelect` for a trailing arrow. A displayed shortcut needs a separate keyboard handler. See [Menu variants](/design-system/menu) for the visual states.
+```
+<MenuGroup>
+  <MenuLabel />
+  <MenuItem>
+    <MenuItemShortcut />
+  </MenuItem>
+  <MenuItem>
+    <MenuItemCheck />
+  </MenuItem>
+</MenuGroup>
+```
 
 ## API Reference
 
@@ -63,8 +71,7 @@ Use `MenuItemShortcut` to display a shortcut, `MenuItemCheck` for a selected ite
   type={{
     label: {
       type: "React.ReactNode",
-      description:
-        "Main row content. A string also supplies the accessible name.",
+      description: "The item label.",
     },
     icon: {
       type: "React.ReactNode",
@@ -76,8 +83,7 @@ Use `MenuItemShortcut` to display a shortcut, `MenuItemCheck` for a selected ite
     },
     variant: {
       type: '"default" | "secondary" | "sidebar" | "warning" | "error" | null',
-      description:
-        "Row appearance. Warning turns red when highlighted, while error stays red.",
+      description: "The visual style of the item.",
       default: '"default"',
     },
   }}

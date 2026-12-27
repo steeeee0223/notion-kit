@@ -86,8 +86,6 @@ import {
 
 ### DialogContent
 
-Accepts Base UI's `Dialog.Popup` props and these additions.
-
 <TypeTable
   type={{
     hideClose: {
@@ -112,8 +110,6 @@ Accepts Base UI's `Dialog.Popup` props and these additions.
 
 ### DialogTitle and DialogDescription
 
-Accept the corresponding Base UI title and description props, plus `typography`.
-
 <TypeTable
   type={{
     typography: {
@@ -124,20 +120,9 @@ Accept the corresponding Base UI title and description props, plus `typography`.
   }}
 />
 
-### Other parts
-
-These parts retain their underlying props:
-
-- `DialogTrigger` accepts Base UI's `Dialog.Trigger` props. Its `render` prop composes with `Button`.
-- `DialogClose` accepts Base UI's `Dialog.Close` props. It renders `CloseButton` unless `render` supplies a replacement.
-- `DialogPortal` and `DialogOverlay` accept Base UI's portal and backdrop props.
-- `DialogHeader`, `DialogFooter`, and `DialogIcon` accept HTML `<div>` props and provide layout styles.
-
 ### AlertModal
 
-Imported from `@notion-kit/ui/alert-modal`. Renders confirmation content inside a parent `Dialog`, including a title and two action buttons.
-The primary action displays a spinner while `onTrigger` is pending. The secondary action closes the dialog.
-Resolving `onTrigger` does not close the dialog automatically.
+Use `AlertModal` from `@notion-kit/ui/alert-modal` inside a `Dialog`. Close the dialog after `onTrigger` succeeds.
 
 <TypeTable
   type={{

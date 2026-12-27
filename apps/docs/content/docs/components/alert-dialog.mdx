@@ -56,21 +56,20 @@ export default function DeleteDraft() {
 
 <Installation packages="@notion-kit/ui" registryName="alert-dialog-default" />
 
-## Usage
+## Anatomy
 
-Put the question in `AlertDialogTitle` and explain the consequence in `AlertDialogDescription`. The content supplies the portal and backdrop. The example moves initial focus to Cancel so pressing Enter cannot delete the draft by accident.
-
-Both buttons close the dialog. Attach the operation to `AlertDialogAction` with `onClick`. For an asynchronous operation, use a regular `Button` and control `open` so you can close the dialog after success.
-
-## API Reference
-
-### AlertDialogContent
-
-<TypeTable
-  type={{
-    container: {
-      type: "HTMLElement | ShadowRoot | React.RefObject<HTMLElement | ShadowRoot | null> | null",
-      description: "Mounts the portal in the supplied container.",
-    },
-  }}
-/>
+```
+<AlertDialog>
+  <AlertDialogTrigger />
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle />
+      <AlertDialogDescription />
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel />
+      <AlertDialogAction />
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```

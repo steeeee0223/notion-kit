@@ -58,8 +58,4 @@ export default function PageForm() {
   registryName="form-default"
 />
 
-## Usage
-
-Spread the result of `useForm` into `Form`, then place a native `form` inside it. `FormField` wraps React Hook Form’s `Controller`. Use one `FormItem` per control so it can generate unique IDs.
-
-Pass the field bindings to the actual input through `FormControl.render`. The wrapper supplies the ID, `aria-invalid` and `aria-describedby`. `FormMessage` displays the field error or its fallback children. Submit the empty example to see the required message.
+Pass the field bindings to the input through `FormControl.render`.

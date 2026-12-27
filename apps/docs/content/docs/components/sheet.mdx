@@ -38,11 +38,20 @@ export default function PageSettings() {
 
 <Installation packages="@notion-kit/ui" registryName="sheet-default" />
 
-## Usage
+## Anatomy
 
-`SheetContent` includes a portal, overlay and close button. Use `SheetHeader`, `SheetTitle` and `SheetDescription` to identify the panel. Put custom footer actions in `SheetFooter`.
-
-For a swipe gesture, use [Drawer](/docs/components/drawer).
+```
+<Sheet>
+  <SheetTrigger />
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle />
+      <SheetDescription />
+    </SheetHeader>
+    <SheetFooter />
+  </SheetContent>
+</Sheet>
+```
 
 ## API Reference
 
@@ -50,11 +59,6 @@ For a swipe gesture, use [Drawer](/docs/components/drawer).
 
 <TypeTable
   type={{
-    container: {
-      type: "HTMLElement | ShadowRoot | React.RefObject<HTMLElement | ShadowRoot | null> | null",
-      description:
-        "Mount the portal in a specific container. By default it mounts in the document body.",
-    },
     side: {
       type: '"top" | "right" | "bottom" | "left"',
       description: "Edge that the panel opens from.",

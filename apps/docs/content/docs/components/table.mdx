@@ -38,9 +38,22 @@ import {
 
 <Installation packages="@notion-kit/ui" registryName="table-default" />
 
-## Usage
+## Anatomy
 
-`Table` wraps the table in a scrolling container. Use `TableHeader` and `TableBody` for the two sections, and `TableRow` for each row. Set `scope="col"` on column headings and `scope="row"` on row headings. Use `TableCaption` to name a table when the surrounding heading does not identify it.
+```
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead />
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell />
+    </TableRow>
+  </TableBody>
+</Table>
+```
 
 ## Examples
 

@@ -41,8 +41,11 @@ export default function Checklist() {
   registryName="collapsible-default"
 />
 
-## Usage
+## Anatomy
 
-Place the trigger and panel inside the same root. The trigger exposes its expanded state to assistive technology. Use that state to rotate a chevron. Each nested root manages its own panel.
-
-Use `defaultOpen` for an initially expanded panel. Use `open` and `onOpenChange` when another control also changes the state.
+```
+<Collapsible>
+  <CollapsibleTrigger />
+  <CollapsibleContent />
+</Collapsible>
+```

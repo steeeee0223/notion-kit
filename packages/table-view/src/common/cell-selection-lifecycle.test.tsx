@@ -42,7 +42,8 @@ it("does not steal focus when switching editors", async () => {
   const view = renderTableView(createFullPluginFixture());
   await view.user.click(view.cellButton("Alpha", "Alpha"));
   await view.user.click(view.cellButton("Alpha", "first note"));
-  expect(screen.getByRole("textbox", { name: "" })).toHaveValue("first note");
+  const editor = screen.getByDisplayValue("first note");
+  await waitFor(() => expect(editor).toHaveFocus());
   await view.user.keyboard("{Escape}");
   await waitFor(() =>
     expect(view.propertyCell("Alpha", "notes")).toHaveFocus(),

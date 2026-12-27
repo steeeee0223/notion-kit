@@ -34,15 +34,22 @@ export default function PageInfo() {
 
 <Installation packages="@notion-kit/ui" registryName="popover-default" />
 
-## Usage
+## Anatomy
 
-`PopoverContent` supplies the portal and positioner. Name the popup with `aria-label` or `aria-labelledby` and provide a close action when needed. Set `finalFocus` to a trigger ref when keyboard dismissal should return focus there.
+```
+<Popover>
+  <PopoverTrigger />
+  <PopoverContent>
+    <PopoverClose />
+  </PopoverContent>
+</Popover>
+```
 
 ## Examples
 
 ### Shared content
 
-Use `Popover.createHandle()` when several triggers share one popup. Create the handle once per component instance. The active trigger’s `payload` determines the content.
+Share a `Popover.createHandle()` across triggers and pass each trigger its own `payload`.
 
 <RegistryStory name="popover-detached" />
 
@@ -52,28 +59,12 @@ Use `Popover.createHandle()` when several triggers share one popup. Create the h
 
 <TypeTable
   type={{
-    container: {
-      type: "HTMLElement | ShadowRoot | React.RefObject<HTMLElement | ShadowRoot | null> | null",
-      description:
-        "Mount the portal in a specific container. By default it mounts in the document body.",
-    },
     sideOffset: {
       type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/popover#PopoverPositioner-sideOffset",
       description: "Distance from the trigger in pixels.",
       default: "4",
-    },
-    finalFocus: {
-      type: "boolean | React.RefObject<HTMLElement | null> | ((closeType: InteractionType) => void | boolean | HTMLElement | null)",
-      description: "Controls where focus goes after closing.",
-      default: "false",
-      parameters: [
-        {
-          name: "closeType",
-          type: "InteractionType",
-          description: "How the popup closed.",
-        },
-      ],
-      returns: "void | boolean | HTMLElement | null",
     },
   }}
 />

@@ -43,11 +43,22 @@ export default function PageDetails() {
 
 <Installation packages="@notion-kit/ui" registryName="drawer-default" />
 
-## Usage
+## Anatomy
 
-`DrawerContent` includes the portal, overlay and viewport. Give the panel a visible title and a close control. The default surface is transparent, so the example supplies a background.
-
-For a right-hand panel, set `swipeDirection="right"` on `Drawer` and `side="right"` on `DrawerContent`. The first controls the gesture and the second controls placement.
+```
+<Drawer>
+  <DrawerTrigger />
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle />
+      <DrawerDescription />
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose />
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
 
 ## API Reference
 
@@ -57,13 +68,7 @@ For a right-hand panel, set `swipeDirection="right"` on `Drawer` and `side="righ
   type={{
     direction: {
       type: '"top" | "bottom" | "left" | "right"',
-      description:
-        "Maps top and bottom to up and down when swipeDirection is absent.",
-    },
-    shouldScaleBackground: {
-      type: "boolean",
-      description:
-        "Compatibility option. The drawer does not scale the background.",
+      description: "Swipe direction when swipeDirection is unset.",
     },
   }}
 />

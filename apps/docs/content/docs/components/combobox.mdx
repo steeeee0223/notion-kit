@@ -72,22 +72,16 @@ Use `<Combobox inline open>` with the inline content variant when the list is pa
 
 ## API Reference
 
-### Composition
-
-Use `Combobox` as the Base UI root and compose the lower-level parts directly:
-
-- `ComboboxInput`, `ComboboxTrigger`, `ComboboxContent`, `ComboboxList`, `ComboboxGroup`, and `ComboboxItem` for a basic floating combobox.
-- `ComboboxChips`, `ComboboxValue`, `ComboboxChip`, and `ComboboxChipsInput` for multiple selection.
-- `ComboboxCreatableItem` for unmatched search values that should become new options.
-- `Combobox inline open` with `ComboboxContent variant="inline"` when the list should render in-flow instead of as a floating overlay.
-
 ### Combobox.createItems
 
-Accepts a flat array of records or an array of groups with `items` arrays, plus `getValue` and `getLabel` accessors. Both accessors receive a record. Pass the returned collection to `Combobox items`.
+Map records to options with `getValue` and `getLabel`. Pass the collection to `items`. For grouped options, give each group an `items` array.
 
-`Combobox` accepts the type parameters `<Value, Multiple, Item = Value>`. With a collection, `Value` is the ID type and `Item` is the source record type. These types are inferred from `items`; when specifying them explicitly, use all three, such as `<Combobox<string, true, User>>`.
-
-This helper maps existing records to selection values. Use `ComboboxCreatableItem` and application state to add new options.
+```tsx
+const items = Combobox.createItems(users, {
+  getValue: (user) => user.id,
+  getLabel: (user) => user.name,
+});
+```
 
 ### ComboboxContent
 
@@ -100,12 +94,16 @@ This helper maps existing records to selection values. Use `ComboboxCreatableIte
         "Position the popup at the input or render the list in the surrounding layout.",
     },
     align: {
-      type: '"start" | "center" | "end"',
+      type: "Align",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/combobox#ComboboxPositioner-align",
       default: '"start"',
       description: "Alignment along the anchor edge.",
     },
     sideOffset: {
       type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/combobox#ComboboxPositioner-sideOffset",
       default: "8",
       description: "Distance from the input or chips container in pixels.",
     },

@@ -59,8 +59,20 @@ export default function DocsNavigation() {
   registryName="navigation-menu-default"
 />
 
-## Usage
+## Anatomy
 
-Give the root an accessible name. Use one `NavigationMenuItem` for each trigger and its content, or place a direct link in the item. The root supplies the viewport and popup, with a 4px gap between the trigger and the popup.
-
-Use `MenuItem` for the visual row inside a navigation link. Set `role="presentation"` on the row so the anchor retains link semantics. Use [Dropdown Menu](/docs/components/dropdown-menu) for page actions.
+```
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger />
+      <NavigationMenuContent>
+        <NavigationMenuLink />
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink />
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```

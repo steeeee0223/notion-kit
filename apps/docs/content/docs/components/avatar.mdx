@@ -27,6 +27,11 @@ export default function MemberAvatar({ src }: { src?: string }) {
 
 <Installation packages="@notion-kit/ui" registryName="avatar-default" />
 
-## Usage
+## Anatomy
 
-The preview shows initials because no image URL is provided. Pass a URL through `src` to display a photo. Keep the fallback inside the same `Avatar` so both states share the circular frame. When the adjacent text already names the person, use an empty image alt and hide the decorative initials from assistive technology.
+```
+<Avatar>
+  <AvatarImage />
+  <AvatarFallback />
+</Avatar>
+```

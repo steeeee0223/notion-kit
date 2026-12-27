@@ -40,11 +40,14 @@ export default function PreviewLink() {
 
 <Installation packages="@notion-kit/ui" registryName="hover-card-default" />
 
-## Usage
+## Anatomy
 
-Use a real destination on `HoverCardTrigger`. The preview supplements the link, so the destination should contain the same essential information. `HoverCardContent` includes its own portal and positioner.
-
-For an action that requires a click, use [Popover](/docs/components/popover).
+```
+<HoverCard>
+  <HoverCardTrigger />
+  <HoverCardContent />
+</HoverCard>
+```
 
 ## API Reference
 
@@ -54,6 +57,8 @@ For an action that requires a click, use [Popover](/docs/components/popover).
   type={{
     sideOffset: {
       type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/preview-card#PreviewCardPositioner-sideOffset",
       description: "Distance from the link in pixels.",
       default: "4",
     },
