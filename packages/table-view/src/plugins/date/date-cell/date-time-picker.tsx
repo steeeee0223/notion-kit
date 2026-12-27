@@ -4,7 +4,6 @@ import {
   type DateData,
 } from "@notion-kit/table-hook/plugins";
 import {
-  Button,
   Calendar,
   MenuGroup,
   MenuItem,
@@ -123,10 +122,9 @@ export function DateTimePicker({
               currentTz={config.tz}
               onChange={(tz) => onConfigChange?.((v) => ({ ...v, tz }))}
               renderTrigger={({ gmt }) => (
-                <Button variant="ghost" className="w-full justify-between">
-                  Timezone
+                <MenuItem label="Timezone">
                   <MenuItemSelect>{gmt}</MenuItemSelect>
-                </Button>
+                </MenuItem>
               )}
             />
           </>

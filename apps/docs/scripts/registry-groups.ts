@@ -27,7 +27,6 @@ export const groups = [
   "label",
   "login-form",
   "map",
-  "menu",
   "meter",
   "navbar",
   "navigation-menu",

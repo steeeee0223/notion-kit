@@ -1,6 +1,6 @@
 ---
 title: Navbar Presets
-description: Page titles, sharing controls, menus, and participant lists.
+description: Page paths, titles, sharing controls, menus, and participant lists.
 ---
 
 ## Installation
@@ -47,6 +47,51 @@ pnpm add @notion-kit/ui
       returns: "void",
       description:
         "Handler that is called when new title or icon is submitted.",
+    },
+  }}
+/>
+
+### Page Breadcrumb
+
+Open a parent menu to navigate up the page path. For paths with more than two ancestors, the ellipsis reveals the intermediate pages.
+
+<RegistryStory name="navbar-page-breadcrumb" showCode />
+
+#### API Reference
+
+<TypeTable
+  type={{
+    page: {
+      type: 'Pick<Page, "id" | "title" | "icon">',
+      required: true,
+      description: "The current page. An empty title appears as Untitled.",
+    },
+    ancestors: {
+      type: "readonly Ancestor[]",
+      required: true,
+      description:
+        "Pages ordered from the root to the immediate parent. Each can include href, children, siblings, and groupTitle.",
+    },
+    onNavigate: {
+      type: "(pageId: string) => void",
+      description: "Handles page selection for entries without an href.",
+    },
+    onUpdate: {
+      type: '(update: Pick<UpdatePageParams, "title" | "icon">) => void',
+      description: "Enables editing the current page title and icon.",
+    },
+    readOnly: {
+      type: "boolean",
+      description: "Disables editing even when onUpdate is provided.",
+    },
+    className: {
+      type: "string",
+      description: "Classes applied to the breadcrumb navigation.",
+    },
+    "aria-label": {
+      type: "string",
+      default: '"Page path"',
+      description: "Accessible name for the navigation landmark.",
     },
   }}
 />

@@ -4,6 +4,7 @@ import { tzOffset } from "@date-fns/tz";
 import { cn } from "@notion-kit/cn";
 
 import {
+  MenuItem,
   Select,
   SelectContent,
   SelectEmpty,
@@ -47,6 +48,8 @@ export function TimezoneMenu({
     [defaultTz, timezones],
   );
 
+  const trigger = renderTrigger({ tz: defaultTz, gmt: getGmtStr(defaultTz) });
+
   return (
     <SelectFilter autoHighlight="always">
       <Select
@@ -57,7 +60,8 @@ export function TimezoneMenu({
       >
         <SelectTrigger
           aria-label="Timezone"
-          render={renderTrigger({ tz: defaultTz, gmt: getGmtStr(defaultTz) })}
+          nativeButton={trigger.type !== MenuItem}
+          render={trigger}
         />
         <SelectContent className={cn("w-[342px]", className)}>
           <SelectInput
