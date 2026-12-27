@@ -1,0 +1,40 @@
+---
+title: Card
+description: Group a title, description, content and actions in a bordered surface.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/card
+---
+
+<RegistryStory name="card-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="card-default" />
+
+## Anatomy
+
+```
+<Card>
+  <CardHeader>
+    <CardTitle />
+    <CardDescription />
+  </CardHeader>
+  <CardContent />
+  <CardFooter />
+</Card>
+```
+
+## API Reference
+
+### Card
+
+<TypeTable
+  type={{
+    asButton: {
+      type: "boolean",
+      description: "Adds button semantics, a tab stop and hover styling.",
+      default: "false",
+    },
+  }}
+/>

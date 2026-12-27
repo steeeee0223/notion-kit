@@ -6,34 +6,9 @@ links:
     href: https://base-ui.com/react/components/dialog
 ---
 
-<RegistryStory name="dialog-default" />
+<RegistryStory name="dialog-default" showCode />
 
 The preview uses `AlertModal` for a confirmation action with a loading indicator.
-
-```tsx
-import { useState } from "react";
-
-import { AlertModal } from "@notion-kit/ui/alert-modal";
-import { Button, Dialog, DialogTrigger } from "@notion-kit/ui/primitives";
-
-export default function ConfirmationDialog() {
-  const [open, setOpen] = useState(false);
-  return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button size="md">Open</Button>} />
-      <AlertModal
-        title="This action cannot be undone. This will permanently delete your account and remove your data from our servers."
-        primary="Continue"
-        secondary="Cancel"
-        onTrigger={async () => {
-          await new Promise((resolve) => setTimeout(resolve, 1500));
-          setOpen(false);
-        }}
-      />
-    </Dialog>
-  );
-}
-```
 
 ## Installation
 
@@ -82,61 +57,9 @@ import {
 </Dialog>;
 ```
 
-## API reference
-
-### Dialog
-
-Wraps Base UI's `Dialog.Root` and does not render a DOM element.
-Common root props are listed below. Other props follow [Base UI's root reference](https://base-ui.com/react/components/dialog#root).
-
-<TypeTable
-  type={{
-    open: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/dialog#DialogRoot-open",
-      description: "The controlled open state.",
-    },
-    defaultOpen: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/dialog#DialogRoot-defaultOpen",
-      default: "false",
-      description: "The initial open state of an uncontrolled dialog.",
-    },
-    onOpenChange: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/dialog#DialogRoot-onOpenChange",
-      description: "Called when the dialog opens or closes.",
-    },
-    onOpenChangeComplete: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/dialog#DialogRoot-onOpenChangeComplete",
-      description: "Called after the opening or closing animation finishes.",
-    },
-    modal: {
-      type: 'boolean | "trap-focus"',
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/dialog#DialogRoot-modal",
-      default: "true",
-      description:
-        "Controls focus trapping and interaction outside the dialog.",
-    },
-    disablePointerDismissal: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/dialog#DialogRoot-disablePointerDismissal",
-      default: "false",
-      description: "Prevents outside presses from closing the dialog.",
-    },
-  }}
-/>
+## API Reference
 
 ### DialogContent
-
-Accepts Base UI's `Dialog.Popup` props and these additions.
 
 <TypeTable
   type={{
@@ -162,8 +85,6 @@ Accepts Base UI's `Dialog.Popup` props and these additions.
 
 ### DialogTitle and DialogDescription
 
-Accept the corresponding Base UI title and description props, plus `typography`.
-
 <TypeTable
   type={{
     typography: {
@@ -174,20 +95,9 @@ Accept the corresponding Base UI title and description props, plus `typography`.
   }}
 />
 
-### Other parts
-
-These parts retain their underlying props:
-
-- `DialogTrigger` accepts Base UI's `Dialog.Trigger` props. Its `render` prop composes with `Button`.
-- `DialogClose` accepts Base UI's `Dialog.Close` props. It renders `CloseButton` unless `render` supplies a replacement.
-- `DialogPortal` and `DialogOverlay` accept Base UI's portal and backdrop props.
-- `DialogHeader`, `DialogFooter`, and `DialogIcon` accept HTML `<div>` props and provide layout styles.
-
 ### AlertModal
 
-Imported from `@notion-kit/ui/alert-modal`. Renders confirmation content inside a parent `Dialog`, including a title and two action buttons.
-The primary action displays a spinner while `onTrigger` is pending. The secondary action closes the dialog.
-Resolving `onTrigger` does not close the dialog automatically.
+Use `AlertModal` from `@notion-kit/ui/alert-modal` inside a `Dialog`. Close the dialog after `onTrigger` succeeds.
 
 <TypeTable
   type={{

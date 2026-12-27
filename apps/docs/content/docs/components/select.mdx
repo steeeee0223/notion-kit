@@ -1,34 +1,12 @@
 ---
 title: Select
 description: A button that opens a list of options.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/select
 ---
 
-<RegistryStory name="select-default" />
-
-```tsx
-<Select
-  value={value}
-  onValueChange={(nextValue) => {
-    if (nextValue !== null) setValue(nextValue);
-  }}
-  items={options}
->
-  <SelectTrigger>
-    <SelectValue />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectGroup>
-      {options.map((option) => (
-        <SelectItem
-          key={option.value}
-          value={option.value}
-          label={option.label}
-        />
-      ))}
-    </SelectGroup>
-  </SelectContent>
-</Select>
-```
+<RegistryStory name="select-default" showCode />
 
 ## Installation
 
@@ -46,74 +24,115 @@ Or if you prefer using Shadcn primitives, use
 
 ### Custom Options
 
-<RegistryStory name="select-custom" />
+<RegistryStory name="select-custom" showCode />
 
-```tsx
-<Select
-  items={options}
-  value={value}
-  onValueChange={(nextValue) => {
-    if (nextValue !== null) setValue(nextValue);
-  }}
->
-  <SelectTrigger>
-    <SelectValue>
-      <div>{selectedOption.label}</div>
-    </SelectValue>
-  </SelectTrigger>
-  <SelectContent>{/* SelectGroup + SelectItem */}</SelectContent>
-</Select>
-```
+### Filterable Select
+
+Use a filterable Select when a button opens a popup with a search field. For an editable field that opens suggestions as you type, use [Combobox](./combobox).
+
+<RegistryStory name="select-filter" showCode />
 
 ## API Reference
 
 ### Select
 
-A `Select` follows Base UI's composition API. Compose `Select`,
-`SelectTrigger`, `SelectValue`, `SelectContent`, `SelectGroup`, and
-`SelectItem` directly. Pass option data to `Select` with Base UI's `items`
-prop when you want `SelectValue` to render item labels automatically.
+`Multiple` defaults to `false`.
 
 <TypeTable
   type={{
     items: {
-      type: "object",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-items",
-      description: "Optional item data used by Base UI value lookup.",
+      type: "Record<string, React.ReactNode> | readonly { label: React.ReactNode; value: any }[] | readonly Group<any>[]",
+      description: "Options or grouped options.",
     },
-    value: {
-      type: "Value | Value[] | null",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-value",
-      description: "The selected value.",
+    multiple: {
+      type: "Multiple",
+      description: "Allows multiple selections.",
+      default: "false",
     },
     defaultValue: {
-      type: "Value | Value[] | null",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-defaultValue",
-      description: "The uncontrolled initial value.",
+      type: "(Multiple extends true ? readonly Value[] : Value) | null",
+      description: "Initial selection in uncontrolled mode.",
     },
-    disabled: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-disabled",
-      description: "Whether the select is disabled.",
+    value: {
+      type: "(Multiple extends true ? readonly Value[] : Value) | null",
+      description: "Current selection in controlled mode.",
     },
     onValueChange: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectRoot-onValueChange",
-      description: "Handler called when an option is selected.",
+      type: "(value: Multiple extends true ? Value[] : Value | null, eventDetails: SelectRoot.ChangeEventDetails) => void",
+      description: "Called when the selection changes.",
+      parameters: [
+        {
+          name: "value",
+          type: "Multiple extends true ? Value[] : Value | null",
+          description:
+            "Selected values in multiple mode, or the selected value or null in single mode.",
+        },
+        {
+          name: "eventDetails",
+          type: "SelectRoot.ChangeEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+    onItemHighlighted: {
+      type: "(itemValue: Value | undefined, eventDetails: SelectRoot.HighlightEventDetails) => void",
+      description: "Called when the highlighted option changes.",
+      parameters: [
+        {
+          name: "itemValue",
+          type: "Value | undefined",
+          description: "The highlighted value, or undefined when cleared.",
+        },
+        {
+          name: "eventDetails",
+          type: "SelectRoot.HighlightEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+    itemToStringLabel: {
+      type: "(itemValue: Value) => string",
+      description: "Converts an option value to its display label.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+      ],
+      returns: "string",
+    },
+    itemToStringValue: {
+      type: "(itemValue: Value) => string",
+      description: "Converts an option value to a form submission string.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+      ],
+      returns: "string",
+    },
+    isItemEqualToValue: {
+      type: "(itemValue: Value, value: Value) => boolean",
+      description: "Tests whether the option matches the selection.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+        { name: "value", type: "Value", description: "The selected value." },
+      ],
+      returns: "boolean",
     },
   }}
 />
 
-### SelectTrigger
+### SelectFilter
 
-The trigger renders a Button. Use `outline` for a primary outline or
-`ghost:primary` for primary text without a border. The `ghost` shorthand
-uses secondary text.
+Wrap `Select` in `SelectFilter` to enable filtering. The provider owns the search query. The root owns the selected value. Set `autoHighlight="always"` to highlight a match even with an empty query.
+
+### SelectInput and SelectClear
+
+Place `SelectInput` inside `SelectContent` before `SelectList`. Give the input an accessible name. Its built-in `SelectClear` clears the search text and keeps selected values.
+
+### SelectEmpty and SelectList
+
+Place `SelectEmpty` beside the list to show a message when no options match. Put groups inside `SelectList` so the search field stays visible while the options scroll.
+
+### SelectTrigger
 
 <TypeTable
   type={{
@@ -130,19 +149,23 @@ uses secondary text.
   }}
 />
 
-### SelectGroup
-
-Groups related options. Every `SelectItem` must be rendered inside a `SelectGroup`.
+### SelectContent
 
 <TypeTable
   type={{
-    children: {
-      type: "React.ReactNode",
-      typeDescriptionLink: "https://base-ui.com/react/components/select#group",
-      description: "The grouped items.",
+    sideOffset: {
+      type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/select#SelectPositioner-sideOffset",
+      default: "4",
+      description: "Distance from the trigger in pixels.",
     },
   }}
 />
+
+### SelectGroup
+
+Place every `SelectItem` inside a `SelectGroup`.
 
 ### SelectLabel
 
@@ -159,22 +182,11 @@ A non-interactive label used to title a group of options.
 
 ### SelectItem
 
-A single selectable option.
+Use a string `label` for matching. Pass children to customize the visible label.
 
 <TypeTable
   type={{
-    value: {
-      type: "any",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectItem-value",
-      description: "The option value.",
-    },
-    label: {
-      type: "string",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/select#SelectItem-label",
-      description: "The option label.",
-    },
+    value: { type: "any", description: "The option value used for selection." },
     icon: {
       type: "React.ReactNode",
       description: "An optional leading icon.",

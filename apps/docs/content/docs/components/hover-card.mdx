@@ -1,0 +1,38 @@
+---
+title: Hover Card
+description: Preview a link when a pointer rests on it or it receives focus.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/preview-card
+---
+
+<RegistryStory name="hover-card-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="hover-card-default" />
+
+## Anatomy
+
+```
+<HoverCard>
+  <HoverCardTrigger />
+  <HoverCardContent />
+</HoverCard>
+```
+
+## API Reference
+
+### HoverCardContent
+
+<TypeTable
+  type={{
+    sideOffset: {
+      type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/preview-card#PreviewCardPositioner-sideOffset",
+      description: "Distance from the link in pixels.",
+      default: "4",
+    },
+  }}
+/>

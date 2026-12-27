@@ -4,16 +4,65 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
-import { Button, type ButtonProps } from "./button";
-import { popup, positioner } from "./design";
-import { MenuGroup, MenuItem, MenuItemCheck, MenuLabel } from "./menu";
+import { Button, CloseButton, type ButtonProps } from "./button";
+import { inputFieldClassName, popup, positioner } from "./design";
+import {
+  MenuGroup,
+  MenuItem,
+  MenuItemCheck,
+  MenuLabel,
+  MenuList,
+} from "./menu";
 import { Separator } from "./separator";
-import type { MenuItemVariants } from "./variants";
+import { inputVariants, type MenuItemVariants } from "./variants";
 
-function Select<Value = string, Multiple extends boolean | undefined = false>({
-  ...props
-}: SelectPrimitive.Root.Props<Value, Multiple>) {
-  return <SelectPrimitive.Root data-slot="select" {...props} />;
+const Select = SelectPrimitive.Root;
+const SelectFilter = SelectPrimitive.FilterProvider;
+
+function SelectInput({ className, ...props }: SelectPrimitive.Input.Props) {
+  return (
+    <div className="mx-3 mt-3 mb-2 shrink-0">
+      <div className={cn(inputVariants({ className }))}>
+        <SelectPrimitive.Input
+          data-slot="select-input"
+          className={inputFieldClassName}
+          {...props}
+        />
+        <SelectClear />
+      </div>
+    </div>
+  );
+}
+
+function SelectClear(props: SelectPrimitive.Clear.Props) {
+  return (
+    <SelectPrimitive.Clear
+      data-slot="select-clear"
+      aria-label="Clear search"
+      render={<CloseButton />}
+      {...props}
+    />
+  );
+}
+
+function SelectEmpty({ className, ...props }: SelectPrimitive.Empty.Props) {
+  return (
+    <SelectPrimitive.Empty
+      data-slot="select-empty"
+      className={cn("px-3 py-2 text-sm text-texSec empty:hidden", className)}
+      {...props}
+    />
+  );
+}
+
+function SelectList({ ...props }: SelectPrimitive.List.Props) {
+  return (
+    <SelectPrimitive.List
+      data-slot="select-list"
+      render={<MenuList />}
+      {...props}
+    />
+  );
 }
 
 function SelectGroup({ ...props }: SelectPrimitive.Group.Props) {
@@ -55,6 +104,18 @@ function SelectTrigger({
   children,
   ...props
 }: SelectTriggerProps) {
+  if (props.render) {
+    return (
+      <SelectPrimitive.Trigger
+        data-slot="select-trigger"
+        className={className}
+        {...props}
+      >
+        {children}
+      </SelectPrimitive.Trigger>
+    );
+  }
+
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -142,11 +203,7 @@ function SelectContent({
           className={cn(popup({ type: "select" }), className)}
           {...props}
         >
-          <SelectScrollUpButton />
-          <SelectPrimitive.List data-slot="select-list">
-            {children}
-          </SelectPrimitive.List>
-          <SelectScrollDownButton />
+          {children}
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
@@ -179,6 +236,7 @@ interface SelectItemProps
 function SelectItem({
   className,
   hideCheck = false,
+  children,
   icon,
   label,
   desc,
@@ -189,7 +247,12 @@ function SelectItem({
       data-slot="select-item"
       label={label}
       render={
-        <MenuItem className={className} icon={icon} label={label} desc={desc}>
+        <MenuItem
+          className={className}
+          icon={icon}
+          label={children ?? label}
+          desc={desc}
+        >
           {!hideCheck && (
             <SelectPrimitive.ItemIndicator
               data-slot="select-item-indicator"
@@ -215,6 +278,11 @@ function SelectSeparator({ ...props }: SelectPrimitive.Separator.Props) {
 
 export {
   Select,
+  SelectFilter,
+  SelectInput,
+  SelectClear,
+  SelectList,
+  SelectEmpty,
   SelectGroup,
   SelectValue,
   SelectIcon,

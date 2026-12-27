@@ -1,0 +1,35 @@
+---
+title: Theme
+description: Apply a light, dark or system theme using next-themes.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/dark-mode
+---
+
+<RegistryStory name="theme-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="theme-default" />
+
+## Anatomy
+
+```
+<ThemeProvider>
+  <ThemeToggle />
+</ThemeProvider>
+```
+
+## API Reference
+
+### ThemeProvider
+
+`ThemeProvider` accepts `ThemeProvider` props from `next-themes`.
+
+### ThemeToggle
+
+`ThemeToggle` accepts no props.
+
+### useTheme
+
+`useTheme()` returns `UseThemeProps` from `next-themes`.

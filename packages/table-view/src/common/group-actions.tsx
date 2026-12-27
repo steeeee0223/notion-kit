@@ -88,7 +88,6 @@ function GroupActionsContent({ className, row }: GroupActionsProps) {
             <DropdownMenuItem
               icon={<Icon.Trash />}
               label="Delete rows"
-              closeOnClick={false}
               onClick={() => setShowDeleteConfirm(true)}
             />
           </DropdownMenuGroup>

@@ -51,7 +51,8 @@
     "@notion-kit/ui": "workspace:*",
     "@notion-kit/utils": "workspace:*",
     "lodash.groupby": "catalog:fns",
-    "maplibre-gl": "catalog:"
+    "maplibre-gl": "catalog:",
+    "react-hook-form": "catalog:ui"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",

@@ -4,18 +4,17 @@ import { tzOffset } from "@date-fns/tz";
 import { cn } from "@notion-kit/cn";
 
 import {
-  Autocomplete,
-  AutocompleteCollection,
-  AutocompleteContent,
-  AutocompleteGroup,
-  AutocompleteInput,
-  AutocompleteItem,
-  AutocompleteLabel,
-  AutocompleteList,
-  MenuItemCheck,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
+  MenuItem,
+  Select,
+  SelectContent,
+  SelectEmpty,
+  SelectFilter,
+  SelectGroup,
+  SelectInput,
+  SelectItem,
+  SelectLabel,
+  SelectList,
+  SelectTrigger,
 } from "@/primitives";
 
 interface TimezoneMenuProps extends React.PropsWithChildren {
@@ -49,46 +48,45 @@ export function TimezoneMenu({
     [defaultTz, timezones],
   );
 
+  const trigger = renderTrigger({ tz: defaultTz, gmt: getGmtStr(defaultTz) });
+
   return (
-    <Popover>
-      <PopoverTrigger
-        render={renderTrigger({ tz: defaultTz, gmt: getGmtStr(defaultTz) })}
-      />
-      <PopoverContent className={cn("w-[342px]", className)}>
-        <Autocomplete<string>
-          items={timezoneGroups}
-          itemToStringValue={(tz) => tz}
-          open
-          autoHighlight="always"
-          openOnInputClick
-        >
-          <AutocompleteInput placeholder="Search cities, timezones..." />
-          <AutocompleteContent variant="inline">
-            <AutocompleteList className="max-h-100">
-              {(group: (typeof timezoneGroups)[number]) => (
-                <AutocompleteGroup key={group.label} items={group.items}>
-                  <AutocompleteLabel title={group.label} />
-                  <AutocompleteCollection>
-                    {(tz: string) => (
-                      <AutocompleteItem
-                        key={tz}
-                        className="h-11"
-                        value={tz}
-                        label={tz.replace("_", " ")}
-                        desc={getGmtStr(tz)}
-                        onClick={() => onChange(tz)}
-                      >
-                        {tz === defaultTz && <MenuItemCheck />}
-                      </AutocompleteItem>
-                    )}
-                  </AutocompleteCollection>
-                </AutocompleteGroup>
-              )}
-            </AutocompleteList>
-          </AutocompleteContent>
-        </Autocomplete>
-      </PopoverContent>
-    </Popover>
+    <SelectFilter autoHighlight="always">
+      <Select
+        value={defaultTz}
+        onValueChange={(tz) => {
+          if (tz !== null) onChange(tz);
+        }}
+      >
+        <SelectTrigger
+          aria-label="Timezone"
+          nativeButton={trigger.type !== MenuItem}
+          render={trigger}
+        />
+        <SelectContent className={cn("w-[342px]", className)}>
+          <SelectInput
+            aria-label="Search timezones"
+            placeholder="Search cities, timezones..."
+          />
+          <SelectEmpty>No timezones found.</SelectEmpty>
+          <SelectList>
+            {timezoneGroups.map((group) => (
+              <SelectGroup key={group.label}>
+                <SelectLabel title={group.label} />
+                {group.items.map((tz) => (
+                  <SelectItem
+                    key={tz}
+                    value={tz}
+                    label={tz.replaceAll("_", " ")}
+                    desc={getGmtStr(tz)}
+                  />
+                ))}
+              </SelectGroup>
+            ))}
+          </SelectList>
+        </SelectContent>
+      </Select>
+    </SelectFilter>
   );
 }
 

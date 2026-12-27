@@ -1,0 +1,62 @@
+---
+title: Table
+description: Display rows and columns with a scrollable viewport.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/table
+---
+
+<RegistryStory name="table-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="table-default" />
+
+## Anatomy
+
+```
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead />
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell />
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+## Examples
+
+### Empty state
+
+Use `TableEmptyCell` in a single row. Set `colSpan` to the number of visible columns.
+
+<RegistryStory name="table-empty" showCode />
+
+### Pinned column
+
+Set `data-pinned="start"` on the first header and every cell in that column. The column stays at the start edge during horizontal scrolling.
+
+<RegistryStory name="table-pinned" showCode />
+
+### Striped rows
+
+<RegistryStory name="table-striped" showCode />
+
+## API Reference
+
+### Table
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"default" | "striped"',
+      description: "Choose horizontal borders or alternating row backgrounds.",
+      default: '"default"',
+    },
+  }}
+/>

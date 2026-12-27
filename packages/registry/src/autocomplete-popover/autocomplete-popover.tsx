@@ -45,7 +45,7 @@ export default function AutocompletePopover() {
         }
       />
       <PopoverContent>
-        <Autocomplete<string>
+        <Autocomplete
           items={GROUPS}
           open
           autoHighlight="always"

@@ -1,39 +1,12 @@
 ---
 title: Autocomplete
 description: A Base UI autocomplete composed with Notion-style menu groups, items, labels, and separators.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/autocomplete
 ---
 
-<RegistryStory name="autocomplete-default" />
-
-```tsx
-<Autocomplete items={groups} open autoHighlight="always" openOnInputClick>
-  <AutocompleteInput placeholder="Search workspace..." />
-  <AutocompleteContent>
-    <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
-    <AutocompleteList>
-      {(group) => (
-        <AutocompleteGroup key={group.label} items={group.items}>
-          <AutocompleteLabel title={group.label} />
-          <AutocompleteCollection>
-            {(item) => (
-              <AutocompleteItem
-                key={item}
-                value={item}
-                label={item}
-                icon={group.icon}
-              >
-                <MenuItemAction className="text-xs text-texTer">
-                  {group.label.slice(0, -1)}
-                </MenuItemAction>
-              </AutocompleteItem>
-            )}
-          </AutocompleteCollection>
-        </AutocompleteGroup>
-      )}
-    </AutocompleteList>
-  </AutocompleteContent>
-</Autocomplete>
-```
+<RegistryStory name="autocomplete-default" showCode />
 
 ## Installation
 
@@ -47,48 +20,7 @@ description: A Base UI autocomplete composed with Notion-style menu groups, item
 
 Use `AutocompleteContent variant="inline"` when another primitive owns the overlay positioning. This keeps existing popover menus as `Popover` + `Autocomplete`.
 
-<RegistryStory name="autocomplete-popover" />
-
-```tsx
-<Popover>
-  <PopoverTrigger
-    render={
-      <Button variant="ghost" size="sm">
-        Open menu
-      </Button>
-    }
-  />
-  <PopoverContent>
-    <Autocomplete items={groups} open autoHighlight="always" openOnInputClick>
-      <AutocompleteInput placeholder="Search workspace..." />
-      <AutocompleteContent variant="inline">
-        <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
-        <AutocompleteList>
-          {(group) => (
-            <AutocompleteGroup key={group.label} items={group.items}>
-              <AutocompleteLabel title={group.label} />
-              <AutocompleteCollection>
-                {(item) => (
-                  <AutocompleteItem
-                    key={item}
-                    value={item}
-                    label={item}
-                    icon={group.icon}
-                  >
-                    <MenuItemAction className="text-xs text-texTer">
-                      {group.label.slice(0, -1)}
-                    </MenuItemAction>
-                  </AutocompleteItem>
-                )}
-              </AutocompleteCollection>
-            </AutocompleteGroup>
-          )}
-        </AutocompleteList>
-      </AutocompleteContent>
-    </Autocomplete>
-  </PopoverContent>
-</Popover>
-```
+<RegistryStory name="autocomplete-popover" showCode />
 
 ## Anatomy
 
@@ -134,70 +66,65 @@ For grouped root items, render groups from `AutocompleteList`:
 
 ### Autocomplete
 
-The Base UI autocomplete root. It owns the input value, filtering, highlight state, and item collection.
+For grouped options, `ItemValue` is inferred from each group’s `items` array.
 
 <TypeTable
   type={{
     items: {
-      type: "Item[] | { items: Item[] }[]",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-items",
-      description: (
-        <>
-          {" "}
-          Items to filter and render through <code>AutocompleteCollection</code>
-          .{" "}
-        </>
-      ),
-    },
-    itemToStringValue: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-itemToStringValue",
-      description: "Converts object items to searchable text.",
-    },
-    value: {
-      type: "string",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-value",
-      description: "Controlled input value.",
-    },
-    onValueChange: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-onValueChange",
-      description: "Handler called when the input value changes.",
-    },
-    filter: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-filter",
-      description:
-        "Optional custom filter. Prefer the internal filter by default.",
+      type: "readonly ItemValue[] | readonly Group<ItemValue>[]",
+      description: "Options or groups with an items array.",
     },
     filteredItems: {
-      type: "Item[] | { items: Item[] }[]",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-filteredItems",
-      description: "Controlled filtered result set.",
+      type: "readonly ItemValue[] | readonly Group<ItemValue>[]",
+      description: "Externally filtered options or groups.",
     },
-    open: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-open",
-      description: "Whether the autocomplete popup/list is open.",
+    filter: {
+      type: "null | ((item: ItemValue, query: string, itemToString?: (item: ItemValue) => string) => boolean)",
+      description:
+        "Tests whether an option matches. Pass null to disable built-in filtering.",
+      parameters: [
+        { name: "item", type: "ItemValue", description: "The option to test." },
+        {
+          name: "query",
+          type: "string",
+          description: "The current search text.",
+        },
+        {
+          name: "itemToString",
+          type: "((item: ItemValue) => string) | undefined",
+          description: "Optional text conversion for the option.",
+        },
+      ],
+      returns: "boolean",
     },
-    autoHighlight: {
-      type: '"always" | "input" | "none" | boolean',
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-autoHighlight",
-      description: "How Base UI highlights a matching item.",
+    itemToStringValue: {
+      type: "(itemValue: ItemValue) => string",
+      description: "Converts an option to text for the input.",
+      parameters: [
+        {
+          name: "itemValue",
+          type: "ItemValue",
+          description: "The option value.",
+        },
+      ],
+      returns: "string",
     },
-    openOnInputClick: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteRoot-openOnInputClick",
-      description: "Opens the list when the input is clicked.",
+    onItemHighlighted: {
+      type: "(highlightedValue: ItemValue | undefined, eventDetails: AutocompleteRoot.HighlightEventDetails) => void",
+      description: "Called when the highlighted option changes.",
+      parameters: [
+        {
+          name: "highlightedValue",
+          type: "ItemValue | undefined",
+          description: "The highlighted option, or undefined when cleared.",
+        },
+        {
+          name: "eventDetails",
+          type: "AutocompleteRoot.HighlightEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
     },
   }}
 />
@@ -210,27 +137,17 @@ The search input uses Base UI Input and Clear. It includes a search icon and sho
 
 <TypeTable
   type={{
-    placeholder: {
-      type: "string",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#input",
-      description: "Placeholder text for the input.",
-    },
     variant: {
       type: '"default" | "flat"',
       default: '"default"',
       description: "Bordered field or full-width header with a bottom divider.",
-    },
-    className: {
-      type: "string",
-      description: "Classes for the styled field container.",
     },
   }}
 />
 
 Other input props, including `ref`, `render`, and accessible labels, follow Base UI Input. `AutocompleteInputProps` exports this contract.
 
-The former `search`, `clear`, and `onCancel` props and standalone `AutocompleteClear` export are removed. Observe changes through the root's `onValueChange` when the application needs the query. Native clearing uses that same callback.
+Observe changes through the root's `onValueChange` when the application needs the query. Native clearing uses that same callback.
 
 ### AutocompleteContent
 
@@ -242,13 +159,6 @@ The popup surface. Floating content is positioned by Base UI; inline content ren
       type: '"floating" | "inline"',
       default: '"floating"',
       description: "Whether to render a positioned popup or in-flow content.",
-    },
-    side: {
-      type: "Side",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompletePositioner-side",
-      default: '"bottom"',
-      description: "Preferred side for floating content.",
     },
     align: {
       type: "Align",
@@ -264,79 +174,8 @@ The popup surface. Floating content is positioned by Base UI; inline content ren
       default: "4",
       description: "Distance from the anchor for floating content.",
     },
-    alignOffset: {
-      type: "number | OffsetFunction",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompletePositioner-alignOffset",
-      description: "Alignment offset for floating content.",
-    },
-    collisionPadding: {
-      type: "number | Padding",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompletePositioner-collisionPadding",
-      description: "Padding used when avoiding viewport collisions.",
-    },
-    anchor: {
-      type: "Element",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompletePositioner-anchor",
-      description: "Custom anchor for floating content.",
-    },
   }}
 />
-
-### AutocompleteList
-
-The scrollable list viewport. When the root receives grouped items, pass a render function as children and render one `AutocompleteGroup` per group.
-
-<TypeTable
-  type={{
-    children: {
-      type: "React.ReactNode | function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteList-children",
-      description: "Static content or a Base UI item/group renderer.",
-    },
-  }}
-/>
-
-### AutocompleteCollection
-
-Renders the filtered items from the nearest root or group.
-
-<TypeTable
-  type={{
-    children: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteCollection-children",
-      description: "Renderer for each filtered item.",
-    },
-  }}
-/>
-
-### AutocompleteGroup
-
-Groups related autocomplete items with menu spacing.
-
-<TypeTable
-  type={{
-    items: {
-      type: "Item[]",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteGroup-items",
-      description: (
-        <>
-          {" "}
-          Group items. Use only when rendering a grouped root item from{" "}
-          <code>AutocompleteList</code>.{" "}
-        </>
-      ),
-    },
-  }}
-/>
-
-For flat root items, keep the visual group item-less and let `AutocompleteCollection` read the root filtered items.
 
 ### AutocompleteLabel
 
@@ -358,8 +197,8 @@ A single selectable autocomplete row. Extends the shared `MenuItem` visual props
 <TypeTable
   type={{
     value: {
-      type: "Item",
-      description: "The generic item value selected by Base UI.",
+      type: "ItemValue",
+      description: "The value represented by this option.",
     },
     label: {
       type: "React.ReactNode",
@@ -375,21 +214,9 @@ A single selectable autocomplete row. Extends the shared `MenuItem` visual props
       description: "An optional description below the label.",
     },
     variant: {
-      type: '"default" | "secondary" | "sidebar" | "warning" | "error"',
+      type: '"default" | "secondary" | "sidebar" | "warning" | "error" | null',
       default: '"default"',
       description: "The visual style of the item.",
-    },
-    disabled: {
-      type: "boolean",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteItem-disabled",
-      description: "Whether the item is disabled.",
-    },
-    onClick: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/autocomplete#AutocompleteItem-onClick",
-      description: "Handler called when the item is clicked.",
     },
   }}
 />
@@ -407,7 +234,3 @@ A visual divider between autocomplete groups.
 ### AutocompleteTrigger
 
 Optional trigger for autocomplete compositions that need a trigger affordance.
-
-### AutocompleteStatus
-
-Displays Base UI autocomplete status text.

@@ -72,7 +72,7 @@ export function TransitEntitySearch<T>({
         }
       />
       <PopoverContent align="start" className="w-[342px] p-0">
-        <Autocomplete<TransitSearchItem<T>>
+        <Autocomplete
           items={groups}
           itemToStringValue={(item) => item.searchText}
           open

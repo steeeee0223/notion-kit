@@ -6,7 +6,7 @@ links:
     href: https://ui.shadcn.com/docs/components/separator
 ---
 
-<RegistryStory name="separator-demo" />
+<RegistryStory name="separator-demo" showCode />
 
 ## Installation
 
@@ -19,17 +19,9 @@ links:
 <TypeTable
   type={{
     orientation: {
-      type: "Orientation",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/separator#Separator-orientation",
+      type: '"horizontal" | "vertical"',
       default: '"horizontal"',
-      description: "The orientation of the separator.",
-    },
-    decorative: {
-      type: "boolean",
-      default: "true",
-      description:
-        "Whether or not the component is purely decorative. When true, accessibility-related attributes are updated so that that the rendered element is removed from the accessibility tree.",
+      description: "Sets the axis of the divider.",
     },
   }}
 />

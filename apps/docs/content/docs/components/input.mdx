@@ -6,11 +6,7 @@ links:
     href: https://ui.shadcn.com/docs/components/input
 ---
 
-<RegistryStory name="input-default" />
-
-```tsx
-<Input className="w-80" />
-```
+<RegistryStory name="input-default" showCode />
 
 ## Installation
 
@@ -22,27 +18,11 @@ links:
 
 ### Without Border
 
-<RegistryStory name="input-flat" />
-
-```tsx
-<Input variant="flat" className="w-80" placeholder="Enter something..." />
-```
+<RegistryStory name="input-flat" showCode />
 
 ### Search Input
 
-<RegistryStory name="input-search" />
-
-```tsx
-<Input
-  className="w-80"
-  value={value}
-  onChange={(e) => setValue(e.target.value)}
-  onCancel={() => setValue("")}
-  placeholder="Enter something..."
-  search
-  clear
-/>
-```
+<RegistryStory name="input-search" showCode />
 
 ## API Reference
 
@@ -53,12 +33,13 @@ links:
 <TypeTable
   type={{
     variant: {
-      type: '"default" | "plain" | "flat"',
+      type: '"default" | "plain" | "flat" | null',
       default: '"default"',
       description: "The visual style of the input.",
     },
     "data-size": {
-      type: 'InputVariants["size"]',
+      type: '"default" | "lg" | null',
+      default: '"default"',
       description: "The visual size of the input.",
     },
     search: {

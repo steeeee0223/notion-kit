@@ -1,0 +1,60 @@
+---
+title: Navigation Menu
+description: Group page links under expandable navigation items.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/navigation-menu
+---
+
+<RegistryStory name="navigation-menu-default" showCode />
+
+## Installation
+
+<Installation
+  packages="@notion-kit/ui"
+  registryName="navigation-menu-default"
+/>
+
+## Anatomy
+
+```
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger />
+      <NavigationMenuContent>
+        <NavigationMenuLink />
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink />
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+## API Reference
+
+### NavigationMenu
+
+`NavigationMenu` accepts Base UI `NavigationMenu.Root` props.
+
+### NavigationMenuList
+
+`NavigationMenuList` accepts Base UI `NavigationMenu.List` props.
+
+### NavigationMenuItem
+
+`NavigationMenuItem` accepts Base UI `NavigationMenu.Item` props.
+
+### NavigationMenuTrigger
+
+`NavigationMenuTrigger` accepts Base UI `NavigationMenu.Trigger` props.
+
+### NavigationMenuContent
+
+`NavigationMenuContent` accepts Base UI `NavigationMenu.Content` props.
+
+### NavigationMenuLink
+
+`NavigationMenuLink` accepts Base UI `NavigationMenu.Link` props.

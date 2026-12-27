@@ -1,0 +1,64 @@
+---
+title: Field
+description: Arrange a control with its label, help text and validation feedback.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/field
+---
+
+<RegistryStory name="field-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="field-default" />
+
+## Anatomy
+
+```
+<FieldGroup>
+  <Field>
+    <FieldLabel />
+    <Input />
+    <FieldDescription />
+    <FieldError />
+  </Field>
+</FieldGroup>
+```
+
+## API Reference
+
+### Field
+
+<TypeTable
+  type={{
+    orientation: {
+      type: '"vertical" | "horizontal" | "responsive" | null',
+      description: "Label and control layout.",
+      default: '"vertical"',
+    },
+  }}
+/>
+
+### FieldLegend
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"legend" | "label"',
+      description: "Sets the legend text size.",
+      default: '"legend"',
+    },
+  }}
+/>
+
+### FieldError
+
+<TypeTable
+  type={{
+    errors: {
+      type: "({ message?: string } | undefined)[]",
+      description:
+        "Displays distinct validation messages when children are absent.",
+    },
+  }}
+/>

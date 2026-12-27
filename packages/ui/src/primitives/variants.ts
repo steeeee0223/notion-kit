@@ -4,20 +4,8 @@ const typographyVariants = cva("", {
   variants: {
     type: {
       h1: "text-[40px]/tight font-bold",
-      /**
-       * @prop h2
-       * @note tx-heading-17-semi
-       */
       h2: "text-lg/[22px] font-semibold",
-      /**
-       * @prop h3
-       * @note tx-uiregular-14-semi
-       */
       h3: "text-sm/5 font-semibold",
-      /**
-       * @prop body
-       * @note tx-body-14-reg
-       */
       body: "text-sm/5 font-normal",
       label: "text-xs/4.5 font-medium",
       desc: "text-xs/4",
@@ -145,7 +133,8 @@ export const menuItemVariants = cva(
         secondary: "fill-icoSec text-texSec",
         sidebar:
           "fill-icoSec text-texAccPri aria-selected:bg-bacTerTra aria-selected:text-texPri",
-        warning: "hover:fill-redIcoAccPri hover:text-redTexAccPri",
+        warning:
+          "data-highlighted:fill-redIcoAccPri data-highlighted:text-redTexAccPri",
         error: "fill-redIcoAccPri text-redTexAccPri",
       },
     },
@@ -169,9 +158,6 @@ export const inputVariants = cva(
       variant: {
         default: [inputBorder, "focus-within:shadow-notion"],
         plain: inputBorder,
-        /**
-         * transparent and without border
-         */
         flat: "bg-transparent",
       },
       size: {

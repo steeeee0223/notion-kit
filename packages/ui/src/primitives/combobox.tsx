@@ -8,39 +8,24 @@ import { Badge } from "./badge";
 import { Button, CloseButton } from "./button";
 import { popup, positioner } from "./design";
 import * as _Icon from "./icons";
-import { MenuGroup, MenuItem, MenuItemCheck, MenuLabel } from "./menu";
+import {
+  MenuGroup,
+  MenuItem,
+  MenuItemCheck,
+  MenuLabel,
+  MenuList,
+} from "./menu";
 import { Separator } from "./separator";
 
 const comboboxInputClassName =
   "flex-1 bg-transparent outline-hidden placeholder:text-texTer disabled:cursor-not-allowed";
-
-interface ComboboxAnchorContextValue {
-  anchor: React.RefObject<HTMLElement | null>;
-  ref: React.RefCallback<HTMLElement>;
-}
-
-const ComboboxAnchorContext =
-  React.createContext<ComboboxAnchorContextValue | null>(null);
 
 function Combobox<
   Value,
   Multiple extends boolean | undefined = false,
   Item = Value,
 >(props: ComboboxPrimitive.Root.Props<Value, Multiple, Item>) {
-  const anchor = React.useRef<HTMLElement | null>(null);
-  const setAnchor = React.useCallback((node: HTMLElement | null) => {
-    anchor.current = node;
-  }, []);
-  const ctx = React.useMemo<ComboboxAnchorContextValue>(
-    () => ({ anchor, ref: setAnchor }),
-    [setAnchor],
-  );
-
-  return (
-    <ComboboxAnchorContext.Provider value={ctx}>
-      <ComboboxPrimitive.Root {...props} />
-    </ComboboxAnchorContext.Provider>
-  );
+  return <ComboboxPrimitive.Root {...props} />;
 }
 
 Combobox.createItems = ComboboxPrimitive.createItems;
@@ -89,12 +74,9 @@ function ComboboxInput({
   className,
   ...props
 }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Input>) {
-  const comboboxAnchor = React.useContext(ComboboxAnchorContext);
-
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-input"
-      ref={comboboxAnchor?.ref}
       className={cn(comboboxInputClassName, className)}
       {...props}
     />
@@ -118,8 +100,6 @@ function ComboboxContent({
   > & {
     variant?: "floating" | "inline";
   }) {
-  const comboboxAnchor = React.useContext(ComboboxAnchorContext);
-
   if (variant === "inline") {
     return (
       <div
@@ -142,7 +122,7 @@ function ComboboxContent({
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
-        anchor={anchor ?? comboboxAnchor?.anchor}
+        anchor={anchor}
         className={cn(positioner())}
       >
         <ComboboxPrimitive.Popup
@@ -151,7 +131,7 @@ function ComboboxContent({
           style={style}
           className={cn(
             popup({ type: "combobox" }),
-            "max-h-[min(calc(var(--available-height)-8px),300px)] min-w-(--anchor-width)",
+            "min-w-(--anchor-width)",
             className,
           )}
           {...props}
@@ -161,14 +141,11 @@ function ComboboxContent({
   );
 }
 
-function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
+function ComboboxList({ ...props }: ComboboxPrimitive.List.Props) {
   return (
     <ComboboxPrimitive.List
       data-slot="combobox-list"
-      className={cn(
-        "max-h-75 overflow-auto overflow-x-hidden focus-visible:outline-none",
-        className,
-      )}
+      render={<MenuList />}
       {...props}
     />
   );
@@ -311,14 +288,12 @@ function ComboboxChips({
   hideClearButton,
   ...props
 }: ComboboxChipsProps) {
-  const comboboxAnchor = React.useContext(ComboboxAnchorContext);
   const isInline = variant === "inline";
 
-  return (
+  const chips = (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       data-variant={variant}
-      ref={comboboxAnchor?.ref}
       className={cn(
         "relative min-h-[34px] cursor-text border-borPriTra bg-bacSecTra text-sm transition-[color,box-shadow] outline-none",
         "flex flex-wrap gap-1",
@@ -331,6 +306,8 @@ function ComboboxChips({
       {...props}
     />
   );
+
+  return isInline ? chips : <ComboboxPrimitive.InputGroup render={chips} />;
 }
 
 function ComboboxChip({

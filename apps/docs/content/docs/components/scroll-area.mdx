@@ -1,0 +1,33 @@
+---
+title: Scroll Area
+description: Scroll long content inside a constrained viewport.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/scroll-area
+---
+
+<RegistryStory name="scroll-area-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="scroll-area-default" />
+
+Set a height or max height on `ScrollArea`. It includes a vertical scrollbar.
+
+## API Reference
+
+### ScrollArea
+
+`ScrollArea` accepts Base UI `ScrollArea.Root` props.
+
+### ScrollBar
+
+<TypeTable
+  type={{
+    orientation: {
+      type: '"horizontal" | "vertical"',
+      default: '"vertical"',
+      description: "Sets the axis of the scrollbar.",
+    },
+  }}
+/>

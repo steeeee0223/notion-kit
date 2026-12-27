@@ -6,11 +6,7 @@ links:
     href: https://ui.shadcn.com/docs/components/button
 ---
 
-<RegistryStory name="button-default" />
-
-```tsx
-<Button>Button</Button>
-```
+<RegistryStory name="button-default" showCode />
 
 ## Installation
 
@@ -18,7 +14,7 @@ links:
 
 ## Variants and colors
 
-<RegistryStory name="button-variants" />
+<RegistryStory name="button-variants" showCode />
 
 | Variant                             | When to use it                                                                                                    |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -48,7 +44,7 @@ Text stays at 14px. Square icon buttons need an accessible name. Use `CloseButto
 
 Horizontal padding applies to text buttons. Icon buttons center their content without padding.
 
-<RegistryStory name="button-sizes" />
+<RegistryStory name="button-sizes" showCode />
 
 ## Examples
 
@@ -56,78 +52,35 @@ Horizontal padding applies to text buttons. Icon buttons center their content wi
 
 ### Supporting action
 
-<RegistryStory name="button-hint" />
-
-```tsx
-<Button variant="ghost" size="xs">
-  <CircleHelp className="mr-1.5 size-3.5" />
-  Learn more about this feature
-</Button>
-```
+<RegistryStory name="button-hint" showCode />
 
 ### Warning
 
-<RegistryStory name="button-warning" />
-
-```tsx
-<Button variant="soft:red" size="md">
-  Delete this project
-</Button>
-```
+<RegistryStory name="button-warning" showCode />
 
 ### Nav Icon
 
-<RegistryStory name="button-nav-icon" />
-
-```tsx
-<Button variant="ghost" size="icon-sm" aria-label="Comments">
-  <MessageSquareIcon />
-</Button>
-```
+<RegistryStory name="button-nav-icon" showCode />
 
 ### Icon Button
 
-<RegistryStory name="button-icon-button" />
-
-```tsx
-<Button size="icon-lg" aria-label="Bold">
-  <BoldIcon />
-</Button>
-```
+<RegistryStory name="button-icon-button" showCode />
 
 ### Disabled
 
-<RegistryStory name="button-disabled" />
-
-```tsx
-<Button disabled size="md">
-  <RefreshCw /> Please wait
-</Button>
-```
+<RegistryStory name="button-disabled" showCode />
 
 ### Text link
 
-<RegistryStory name="button-text-link" />
+<RegistryStory name="button-text-link" showCode />
 
 `TextLink` inherits the surrounding typography and wraps with the sentence. The default variant underlines the text. Use blue for an inline action. Both turn red on hover. Keyboard focus adds a thicker underline.
 
-```tsx
-<TextLink render={<a href="/help">Learn more</a>} />
-<TextLink variant="blue" onClick={resetPassword}>Forgot your password?</TextLink>
-```
-
 ### Button group
 
-<RegistryStory name="button-group" />
+<RegistryStory name="button-group" showCode />
 
 `ButtonGroup` joins adjacent buttons horizontally. Name the group with `aria-label` or `aria-labelledby`. Each button keeps its own Tab stop. Ghost buttons share the popover background without visible dividers. Use `ButtonGroupSeparator` between solid buttons for a full-height divider tinted to match the preceding button.
-
-```tsx
-<ButtonGroup aria-label="Page actions">
-  <Button variant="ghost">Edit</Button>
-  <Button variant="ghost">Duplicate</Button>
-</ButtonGroup>
-```
 
 ## API Reference
 
@@ -160,10 +113,6 @@ Horizontal padding applies to text buttons. Icon buttons center their content wi
       type: '"default" | "blue"',
       default: '"default"',
       description: "Inline link appearance.",
-    },
-    render: {
-      type: "ReactElement | RenderFunction",
-      description: "Supply an anchor or router link for navigation.",
     },
   }}
 />

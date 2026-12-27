@@ -6,11 +6,7 @@ links:
     href: https://base-ui.com/react/components/meter
 ---
 
-<RegistryStory name="meter-demo" />
-
-```tsx
-<MeterBar value={72} trackColor="#2383e2" />
-```
+<RegistryStory name="meter-demo" showCode />
 
 ## Installation
 
@@ -22,67 +18,6 @@ Use `MeterBar` for linear progress and `MeterRing` for compact circular progress
 Add `MeterLabel` and `MeterValue` when the value needs to be announced or displayed inside the meter root.
 
 ## API Reference
-
-### Meter
-
-`Meter` extends the Base UI Meter root and renders a `<div>`.
-
-<TypeTable
-  type={{
-    value: {
-      type: "number",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterRoot-value",
-      description: "The current value.",
-    },
-    min: {
-      type: "number",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterRoot-min",
-      default: "0",
-      description: "The minimum value.",
-    },
-    max: {
-      type: "number",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterRoot-max",
-      default: "100",
-      description: "The maximum value.",
-    },
-    format: {
-      type: "Intl.NumberFormatOptions",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterRoot-format",
-      description: "Options used to format the value.",
-    },
-    locale: {
-      type: "Intl.LocalesArgument",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterRoot-locale",
-      default: "runtime locale",
-      description: (
-        <>
-          {" "}
-          Locale used by <code>Intl.NumberFormat</code> when formatting the
-          value.{" "}
-        </>
-      ),
-    },
-    "aria-valuetext": {
-      type: "string",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterRoot-aria-valuetext",
-      description: "Human-readable text for the current value.",
-    },
-    getAriaValueText: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterRoot-getAriaValueText",
-      description:
-        "Returns the human-readable text alternative for the current value.",
-    },
-  }}
-/>
 
 ### MeterBar
 
@@ -103,13 +38,6 @@ Add `MeterLabel` and `MeterValue` when the value needs to be announced or displa
 
 <TypeTable
   type={{
-    max: {
-      type: "number",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterRoot-max",
-      default: "100",
-      description: "The maximum value.",
-    },
     trackColor: {
       type: "string",
       description: "CSS color for the indicator.",
@@ -120,18 +48,3 @@ Add `MeterLabel` and `MeterValue` when the value needs to be announced or displa
 ### MeterLabel
 
 `MeterLabel` extends the Base UI Meter label and renders a `<span>`.
-
-### MeterValue
-
-`MeterValue` extends the Base UI Meter value and renders a `<span>`.
-
-<TypeTable
-  type={{
-    children: {
-      type: "function",
-      typeDescriptionLink:
-        "https://base-ui.com/react/components/meter#MeterValue-children",
-      description: "Custom render function for value.",
-    },
-  }}
-/>

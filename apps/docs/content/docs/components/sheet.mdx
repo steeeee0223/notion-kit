@@ -1,0 +1,64 @@
+---
+title: Sheet
+description: Open a panel from an edge of the viewport.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/sheet
+---
+
+<RegistryStory name="sheet-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="sheet-default" />
+
+## Anatomy
+
+```
+<Sheet>
+  <SheetTrigger />
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle />
+      <SheetDescription />
+    </SheetHeader>
+    <SheetFooter />
+  </SheetContent>
+</Sheet>
+```
+
+## API Reference
+
+### SheetContent
+
+<TypeTable
+  type={{
+    side: {
+      type: '"top" | "right" | "bottom" | "left"',
+      description: "Edge that the panel opens from.",
+      default: '"right"',
+    },
+    hasOverlay: {
+      type: "boolean",
+      description: "Show the backdrop.",
+      default: "true",
+    },
+    hideClose: {
+      type: "boolean",
+      description:
+        "Hide the default close button. Provide another dismissal control.",
+    },
+  }}
+/>
+
+### SheetTitle
+
+<TypeTable
+  type={{
+    typography: {
+      type: '"h1" | "h2" | "h3" | "body" | "label" | "desc"',
+      description: "Text style of the title.",
+      default: '"h1"',
+    },
+  }}
+/>

@@ -41,100 +41,27 @@ Do not hand-edit these generated outputs:
 
 `apps/docs/src/stories/development.lazy.tsx` is maintained manually. It is not a generated output.
 
+## Primitive API conventions
+
+- Give every public primitive page a `## API Reference` section, even when the wrapper adds no props. Skip standalone pages for internal building blocks such as `Menu`.
+- Give each documented component or hook its own `### ExportName` heading. Keep composition instructions in Anatomy or Examples.
+- For inherited props, name the source in one sentence, as in “`FormItem` accepts HTML `<div>` props.” When a component takes no props, say so directly.
+- Use `TypeTable` for added props, overrides, and wrapper-specific defaults. Omit the table when there are no entries.
+
 ## Workflow
 
 1. Read `apps/docs/README.md` and nearby authored pages for structure.
 2. Read the component implementation, public exports, prop types, and defaults. Do not infer the API from existing docs or examples.
 3. Create or reuse a registry example that renders the behavior. Keep supporting files beside the example, as the JSON builder reads that directory without recursion.
 4. For a new example, add its name to `registryIndex`. Use a name that matches a group in `build-stories.ts`. If the component needs a new group, update the script's `groups` list.
-5. Write MDX in this order: frontmatter, `RegistryStory`, a short usage snippet, Installation, Anatomy when useful, Examples, API reference.
+5. Write MDX in this order: frontmatter, `RegistryStory`, a short usage snippet, Installation, Anatomy when useful, Examples, API Reference.
 6. Use a registered example name for both `RegistryStory.name` and `Installation.registryName`. Set `Installation.packages` to the packages needed for the usage snippet.
-7. Describe public props with `TypeTable`. Follow the TypeTable rules below. Copy exact types, required status, and defaults from the implementation. Omit defaults the component does not define.
+7. For primitive pages, follow the API conventions above. For each `TypeTable`, verify types, required status, and defaults against the implementation. Omit defaults the component does not define.
 8. Run the checks below and inspect the affected pages in the browser.
 
-## Write the MDX page
+## Page and API templates
 
-`RegistryStory`, `Installation`, and `TypeTable` are available through the shared MDX components. They need no per-page imports. Use fenced code blocks for usage snippets.
-
-````mdx
----
-title: Button
-description: Triggers an action with mouse, touch, or keyboard input.
----
-
-<RegistryStory name="button-default" />
-
-```tsx
-import { Button } from "@notion-kit/ui/primitives";
-
-<Button size="md">Button</Button>;
-```
-
-## Installation
-
-<Installation packages="@notion-kit/ui" registryName="button-default" />
-
-## API reference
-
-### Button
-
-<TypeTable
-	type={{
-		size: {
-			type: '"xs" | "sm" | "md" | "lg" | "circle" | null',
-			description: "The size of the button.",
-		},
-	}}
-/>
-````
-
-Extend the API reference to cover the component's public props. Inside `TypeTable` strings, union pipes need no escaping. Escape pipes as `\|` in Markdown tables.
-
-### Document TypeTable props
-
-Use `description` to explain what the prop does. Keep the displayed type in `type`.
-When `type` shows a short name or alias, use `typeDescription` for the full signature.
-For `React.MouseEventHandler<HTMLElement>`, set `typeDescription` to `(event: React.MouseEvent<HTMLElement>) => void`.
-
-For function props, apply these rules:
-
-- Add `parameters` in declaration order. Give each parameter a `name` and `description`.
-- Include the parameter's type, purpose, and optionality in its description.
-- For functions with no arguments, omit `parameters`.
-- Add `returns` with the exact return type, including `void`, promises, and unions.
-- For callback aliases, inspect the underlying signature before adding parameter and return information.
-- For unions that accept a function, preserve the union in `type` or `typeDescription`. Describe the function variant with `parameters` and `returns`.
-
-For named types, use `typeDescriptionLink` to link the displayed `type` to its reference.
-This field works without `typeDescription`. It does not link the expanded `typeDescription` text.
-Use the definition's page or heading anchor. Check the rendered anchor before adding the link.
-
-For example, document a page-selection callback and link its `Page` type:
-
-```mdx
-<TypeTable
-	type={{
-		page: {
-			type: "Page",
-			typeDescriptionLink: "/docs/objects/page",
-			description: "The selected page.",
-		},
-		onSelect: {
-			type: "(page: Page) => void",
-			parameters: [
-				{ name: "page", description: "Page. The selected page." },
-			],
-			returns: "void",
-			description: "Called when a page is selected.",
-		},
-		onClose: {
-			type: "() => void",
-			returns: "void",
-			description: "Called when the popup closes.",
-		},
-	}}
-/>
-```
+Read [component page templates](references/component-page.md) for MDX, menu examples, generic props, and TypeTable callback signatures.
 
 ## Add a development story when needed
 

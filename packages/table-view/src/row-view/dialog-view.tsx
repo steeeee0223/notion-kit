@@ -11,6 +11,7 @@ import { ViewProps } from "./view-props";
 
 export function DialogView({ children }: React.PropsWithChildren) {
   const { table } = useTableViewCtx();
+  const popup = React.useRef<HTMLDivElement>(null);
 
   return (
     <table.Subscribe selector={(state) => state.tableGlobal}>
@@ -29,6 +30,8 @@ export function DialogView({ children }: React.PropsWithChildren) {
             onOpenChange={() => table.openRow(null)}
           >
             <DialogContent
+              ref={popup}
+              initialFocus={popup}
               hideClose
               id={visibleRowId ?? undefined}
               className="m-auto flex size-[calc(100%-144px)] flex-col overflow-hidden rounded-xl p-0"

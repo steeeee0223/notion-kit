@@ -437,9 +437,10 @@ describe("TableViewReactivity", () => {
     });
     const rowActions = await tableView.openRowActions("Task 1");
     rowActions.choose("Open in side peek");
+    await rowActions.waitUntilClosed();
     expect(await screen.findByRole("dialog", { name: "Task 1" })).toBeVisible();
 
-    fireEvent.keyDown(document, { key: "Escape" });
+    await tableView.user.keyboard("{Escape}");
 
     await waitFor(() =>
       expect(

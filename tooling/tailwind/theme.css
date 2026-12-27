@@ -365,6 +365,7 @@
   --color-conBacTra: var(--nk-conBacTra);
   --color-popBac: var(--nk-popBac);
   /* End generated colors */
+  --shadow-out-md: var(--nk-shaOutMd);
   --shadow-out-lg: var(--nk-shaOutLg);
   --shadow-button-focus: var(--nk-butBluFocRin);
   --shadow-focus-ring: var(--nk-focSha);
@@ -386,7 +387,6 @@
     --alpha(var(--nk-bluBacAccPri) / 57%) 0px 0px 0px 2px inset,
     --alpha(var(--nk-bluBacAccPri) / 35%) 0px 0px 0px 1px inset;
   --shadow-l-pinned: -1px 0 0 var(--nk-borPri) inset;
-  --shadow-out-md: var(--sha-out-md);
   /* Text size */
   --leading-tight: 1.2;
   /* Animate */
@@ -404,9 +404,7 @@
 
 :root {
   --radius: 0.5rem;
-  --sha-out-md:
-    0px 8px 12px 0px #19191907, 0px 2px 6px 0px #19191907,
-    0px 0px 0px 1px #2a1c0012;
+  --max-list-height: 300px;
 
   /* Color tokens */
   --nk-bluTexPri: #264a72;
@@ -773,6 +771,9 @@
   --nk-conBacTra: #fff0;
   --nk-popBac: #fff;
   /* End color tokens */
+  --nk-shaOutMd:
+    0px 8px 12px 0px #19191907, 0px 2px 6px 0px #19191907,
+    0px 0px 0px 1px #2a1c0012;
   --nk-shaOutLg:
     0px 20px 24px 0px #1919190d, 0px 5px 8px 0px #19191907,
     0px 0px 0px 1px #2a1c0012;
@@ -782,8 +783,6 @@
   --nk-butBoxSha: inset 0 0 0 1px #0f0f0f1a, 0 1px 2px #0f0f0f1a;
 }
 .dark {
-  --sha-out-md: 0px 0px 0px 1px #383836, 0px 4px 12px -2px #19191914;
-
   --nk-bluTexPri: #e5f2fc;
   --nk-bluTexTer: #355f8b;
   --nk-bluTexDis: #233850;
@@ -1029,6 +1028,7 @@
   --nk-timDarBac: #ffffff08;
   --nk-conBacTra: #f1f1ef00;
   --nk-popBac: #252525;
+  --nk-shaOutMd: 0px 0px 0px 1px #383836, 0px 4px 12px -2px #19191914;
   --nk-shaOutLg:
     0px 0px 0px 1px #383836, 0px 14px 28px -6px #19191933,
     0px 2px 4px -1px #1919191e;

@@ -1,0 +1,34 @@
+---
+title: Calendar
+description: Select a date or date range in a month grid.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/calendar
+---
+
+<RegistryStory name="calendar-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="calendar-default" />
+
+Use `mode="single"` for one date or `mode="range"` for a date range.
+
+## API Reference
+
+### Calendar
+
+<TypeTable
+  type={{
+    showOutsideDays: {
+      type: "boolean",
+      description: "Show dates from adjacent months.",
+      default: "true",
+    },
+    fixedWeeks: {
+      type: "boolean",
+      description: "Render six weeks for each month.",
+      default: "true",
+    },
+  }}
+/>

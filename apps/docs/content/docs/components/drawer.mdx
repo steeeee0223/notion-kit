@@ -1,0 +1,61 @@
+---
+title: Drawer
+description: Open a panel that supports swipe dismissal.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/drawer
+---
+
+<RegistryStory name="drawer-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="drawer-default" />
+
+## Anatomy
+
+```
+<Drawer>
+  <DrawerTrigger />
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle />
+      <DrawerDescription />
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose />
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## API Reference
+
+### Drawer
+
+<TypeTable
+  type={{
+    direction: {
+      type: '"top" | "bottom" | "left" | "right"',
+      description: "Swipe direction when swipeDirection is unset.",
+    },
+  }}
+/>
+
+### DrawerContent
+
+<TypeTable
+  type={{
+    side: {
+      type: '"bottom" | "right"',
+      description: "Edge of the viewport.",
+      default: '"bottom"',
+    },
+    noTitle: {
+      type: "boolean",
+      description:
+        "Adds a visually hidden title. Supply an accessible name when omitting a visible title.",
+      default: "false",
+    },
+  }}
+/>

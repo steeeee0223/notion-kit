@@ -6,7 +6,7 @@ links:
     href: https://base-ui.com/react/components/tooltip
 ---
 
-<RegistryStory name="tooltip-demo" />
+<RegistryStory name="tooltip-demo" showCode />
 
 ## Installation
 
@@ -42,35 +42,21 @@ positioning. Use `render` to merge the trigger behavior into your button.
 
 ### TooltipProvider
 
-Uses [Base UI provider props](https://base-ui.com/react/components/tooltip#provider).
-The default [`delay`](https://base-ui.com/react/components/tooltip#TooltipProvider-delay)
-is `600` milliseconds. Use
-[`timeout`](https://base-ui.com/react/components/tooltip#TooltipProvider-timeout)
-to control how long subsequent tooltips skip the opening delay.
-
-### Tooltip
-
-Uses [Base UI root props](https://base-ui.com/react/components/tooltip#root),
-including [`open`](https://base-ui.com/react/components/tooltip#TooltipRoot-open)
-and [`onOpenChange`](https://base-ui.com/react/components/tooltip#TooltipRoot-onOpenChange).
-
-### TooltipTrigger
-
-Uses [Base UI trigger props](https://base-ui.com/react/components/tooltip#trigger).
-Pass a React element to
-[`render`](https://base-ui.com/react/components/tooltip#TooltipTrigger-render)
-to avoid adding a wrapper around the trigger.
+The default delay is 600 ms. See [Base UI](https://base-ui.com/react/components/tooltip#provider).
 
 ### TooltipContent
 
-Accepts [Base UI popup props](https://base-ui.com/react/components/tooltip#popup)
-plus [`align`](https://base-ui.com/react/components/tooltip#TooltipPositioner-align),
-[`alignOffset`](https://base-ui.com/react/components/tooltip#TooltipPositioner-alignOffset),
-[`anchor`](https://base-ui.com/react/components/tooltip#TooltipPositioner-anchor),
-[`collisionPadding`](https://base-ui.com/react/components/tooltip#TooltipPositioner-collisionPadding),
-[`side`](https://base-ui.com/react/components/tooltip#TooltipPositioner-side), and
-[`sideOffset`](https://base-ui.com/react/components/tooltip#TooltipPositioner-sideOffset).
-Its default `sideOffset` is `4`.
+<TypeTable
+  type={{
+    sideOffset: {
+      type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/tooltip#TooltipPositioner-sideOffset",
+      default: "4",
+      description: "Distance from the trigger in pixels.",
+    },
+  }}
+/>
 
 ### TooltipDescription
 
@@ -86,9 +72,26 @@ Its default `sideOffset` is `4`.
       default: '"primary"',
       description: "Controls the description treatment.",
     },
-    className: {
-      type: "string",
-      description: "Adds local presentation classes.",
+  }}
+/>
+
+### TooltipPreset
+
+Wrap a single trigger element with `TooltipPreset` to supply a description without composing the popup manually.
+
+<TypeTable
+  type={{
+    description: {
+      type: "React.ReactNode",
+      required: true,
+      description: "Text or custom content displayed in the tooltip.",
+    },
+    side: {
+      type: "Side",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/tooltip#TooltipPositioner-side",
+      default: '"bottom"',
+      description: "Preferred placement relative to the trigger.",
     },
   }}
 />

@@ -1,6 +1,14 @@
 import { useState } from "react";
 
-import { Input } from "@notion-kit/ui/primitives";
+import {
+  Input,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@notion-kit/ui/primitives";
 
 import theme from "../../../../../tooling/tailwind/theme.css?raw";
 
@@ -53,7 +61,7 @@ function Swatch({ name, mode }: { name: string; mode: "light" | "dark" }) {
       (ref, key: string) => values.get(key) ?? ref,
     );
   return (
-    <td className="py-2">
+    <TableCell className="py-2">
       <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
         <div
           className="w-16 overflow-hidden rounded-md ring-1 ring-borPriTra"
@@ -63,7 +71,7 @@ function Swatch({ name, mode }: { name: string; mode: "light" | "dark" }) {
         </div>
         <span className="font-mono text-xs break-all">{value}</span>
       </div>
-    </td>
+    </TableCell>
   );
 }
 
@@ -119,34 +127,31 @@ export function ColorPalette() {
               {names.length}
             </span>
           </h2>
-          <table
-            aria-label={label}
-            className="w-full table-fixed text-left text-sm"
-          >
-            <thead className="text-texSec">
-              <tr>
+          <Table aria-label={label} className="table-fixed">
+            <TableHeader>
+              <TableRow>
                 {["Token", "Light", "Dark"].map((title) => (
-                  <th key={title} scope="col" className="pb-2 font-medium">
+                  <TableHead key={title} scope="col">
                     {title}
-                  </th>
+                  </TableHead>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {names.map((name) => (
-                <tr key={name} className="border-t border-borPriTra">
-                  <th
+                <TableRow key={name}>
+                  <TableHead
                     scope="row"
-                    className="pr-2 font-mono text-xs font-medium break-all"
+                    className="pr-2 font-mono break-all text-texPri"
                   >
                     {name}
-                  </th>
+                  </TableHead>
                   <Swatch name={name} mode="light" />
                   <Swatch name={name} mode="dark" />
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </section>
       ))}
     </div>

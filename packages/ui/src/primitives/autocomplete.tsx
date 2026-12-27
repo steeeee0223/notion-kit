@@ -5,33 +5,16 @@ import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
 import { CloseButton } from "./button";
-import { popup, positioner } from "./design";
+import { inputFieldClassName, popup, positioner } from "./design";
 import * as _Icon from "./icons";
-import { inputFieldClassName } from "./input-styles";
-import { MenuGroup, MenuItem, MenuLabel } from "./menu";
+import { MenuGroup, MenuItem, MenuLabel, MenuList } from "./menu";
 import { Separator } from "./separator";
 import { inputVariants } from "./variants";
 
-interface AutocompleteGroupItem<ItemValue> {
-  items: readonly ItemValue[];
-}
+type AutocompleteRootProps<ItemValue = string> =
+  AutocompletePrimitive.Root.Props<ItemValue>;
 
-type AutocompleteRootProps<ItemValue = string> = Omit<
-  AutocompletePrimitive.Root.Props<ItemValue>,
-  "items"
-> & {
-  items?: readonly ItemValue[] | readonly AutocompleteGroupItem<ItemValue>[];
-};
-
-function Autocomplete<ItemValue = string>({
-  ...props
-}: AutocompleteRootProps<ItemValue>) {
-  const Root = AutocompletePrimitive.Root as React.ComponentType<
-    AutocompleteRootProps<ItemValue>
-  >;
-
-  return <Root {...props} />;
-}
+const Autocomplete = AutocompletePrimitive.Root;
 
 function AutocompleteInputGroup({
   className,
@@ -180,17 +163,11 @@ function AutocompleteContent({
   );
 }
 
-function AutocompleteList({
-  className,
-  ...props
-}: AutocompletePrimitive.List.Props) {
+function AutocompleteList({ ...props }: AutocompletePrimitive.List.Props) {
   return (
     <AutocompletePrimitive.List
       data-slot="autocomplete-list"
-      className={cn(
-        "max-h-75 overflow-x-hidden overflow-y-auto focus-visible:outline-none",
-        className,
-      )}
+      render={<MenuList />}
       {...props}
     />
   );
@@ -209,9 +186,7 @@ function AutocompleteRow({
   );
 }
 
-function useAutocompleteFilteredItems<T>() {
-  return AutocompletePrimitive.useFilteredItems<T>();
-}
+const useAutocompleteFilteredItems = AutocompletePrimitive.useFilteredItems;
 
 function AutocompleteGroup({
   className,

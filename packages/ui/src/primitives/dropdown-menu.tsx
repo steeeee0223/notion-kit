@@ -5,9 +5,8 @@ import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
 import { CloseButton } from "./button";
-import { popup, positioner } from "./design";
+import { inputFieldClassName, popup, positioner } from "./design";
 import * as _Icon from "./icons";
-import { inputFieldClassName } from "./input-styles";
 import {
   MenuGroup,
   MenuItem,
@@ -15,6 +14,7 @@ import {
   MenuItemCheck,
   MenuItemShortcut,
   MenuLabel,
+  MenuList,
 } from "./menu";
 import { Separator } from "./separator";
 import { Switch } from "./switch";
@@ -288,11 +288,11 @@ function DropdownMenuLabel({ title, ...props }: DropdownMenuLabelProps) {
   );
 }
 
-function DropdownMenuSeparator({ className, ...props }: Menu.Separator.Props) {
+function DropdownMenuSeparator({ ...props }: Menu.Separator.Props) {
   return (
     <Menu.Separator
       data-slot="dropdown-menu-separator"
-      render={<Separator className={className} />}
+      render={<Separator />}
       {...props}
     />
   );
@@ -304,7 +304,6 @@ function DropdownMenuShortcut({
   return <MenuItemShortcut data-slot="dropdown-menu-shortcut" {...props} />;
 }
 
-/* Menu filtering */
 function DropdownMenuFilter({ ...props }: Menu.FilterProvider.Props) {
   return <Menu.FilterProvider data-slot="dropdown-menu-filter" {...props} />;
 }
@@ -313,7 +312,7 @@ function DropdownMenuInput({ className, ...props }: Menu.Input.Props) {
   return (
     <div
       data-slot="dropdown-menu-input-wrapper"
-      className="sticky top-0 flex min-w-0 flex-auto flex-col bg-popBac px-3 pt-3 pb-2"
+      className="flex min-w-0 shrink-0 flex-col bg-popBac px-3 pt-3 pb-2"
     >
       <div className={cn(inputVariants({ className }))}>
         <Menu.Input
@@ -335,11 +334,11 @@ function DropdownMenuInput({ className, ...props }: Menu.Input.Props) {
   );
 }
 
-function DropdownMenuList({ className, ...props }: Menu.List.Props) {
+function DropdownMenuList({ ...props }: Menu.List.Props) {
   return (
     <Menu.List
       data-slot="dropdown-menu-list"
-      className={cn("max-h-75 overflow-x-hidden overflow-y-auto", className)}
+      render={<MenuList />}
       {...props}
     />
   );

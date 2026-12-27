@@ -74,7 +74,7 @@ export function TrashBox({
           sideOffset={-4}
           align="start"
         >
-          <Autocomplete<Page>
+          <Autocomplete
             open
             items={options}
             itemToStringValue={(page) => page.title}

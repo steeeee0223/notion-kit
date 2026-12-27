@@ -1,0 +1,47 @@
+---
+title: Toolbar
+description: Group related controls and move between them with arrow keys.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/toolbar
+---
+
+<RegistryStory name="toolbar-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="toolbar-default" />
+
+## Anatomy
+
+```
+<Toolbar>
+  <ToolbarGroup>
+    <ToolbarButton />
+    <ToolbarButton />
+  </ToolbarGroup>
+  <ToolbarSeparator />
+  <ToolbarLink />
+</Toolbar>
+```
+
+## API Reference
+
+### ToolbarButton
+
+<TypeTable
+  type={{
+    variant: {
+      type: 'ButtonVariants["variant"]',
+      typeDescriptionLink: "/docs/components/button#button",
+      description: "Button appearance.",
+      default: '"ghost:primary"',
+    },
+    size: {
+      type: 'ButtonVariants["size"]',
+      typeDescriptionLink: "/docs/components/button#button",
+      description: "Button size.",
+      default: '"sm"',
+    },
+  }}
+/>

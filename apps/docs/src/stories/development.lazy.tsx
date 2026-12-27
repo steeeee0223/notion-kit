@@ -623,14 +623,6 @@ export const uiInput = {
   ),
 };
 
-export const uiPopover = {
-  DetachExample: lazy(() =>
-    import("./development/ui/popover.examples").then((module) => ({
-      default: module.DetachExample,
-    })),
-  ),
-};
-
 export const uiSelectableSelectable = {
   BasicExample: lazy(() =>
     import("./development/ui/selectable/selectable.examples").then(
@@ -666,28 +658,5 @@ export const uiSelectableSelectable = {
         default: module.WithDraggableItemsExample,
       }),
     ),
-  ),
-};
-
-export const uiTableTable = {
-  DefaultExample: lazy(() =>
-    import("./development/ui/table/table.examples").then((module) => ({
-      default: module.DefaultExample,
-    })),
-  ),
-  EmptyExample: lazy(() =>
-    import("./development/ui/table/table.examples").then((module) => ({
-      default: module.EmptyExample,
-    })),
-  ),
-  PinnedExample: lazy(() =>
-    import("./development/ui/table/table.examples").then((module) => ({
-      default: module.PinnedExample,
-    })),
-  ),
-  StripedExample: lazy(() =>
-    import("./development/ui/table/table.examples").then((module) => ({
-      default: module.StripedExample,
-    })),
   ),
 };

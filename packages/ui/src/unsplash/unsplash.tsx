@@ -107,7 +107,7 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
   const groups = useMemo(() => [{ items: images }], [images]);
 
   return (
-    <Autocomplete<UnsplashImage>
+    <Autocomplete
       grid
       inline
       open

@@ -1,87 +1,225 @@
 ---
 title: Combobox
 description: A Base UI combobox with Notion-style chip input, floating and inline variants, and creatable items.
+links:
+  - label: Base UI
+    href: https://base-ui.com/react/components/combobox
 ---
 
-<RegistryStory name="combobox-basic" />
-
-```tsx
-<ComboboxBasic />
-```
+<RegistryStory name="combobox-basic" showCode />
 
 ## Installation
 
 <Installation packages="@notion-kit/ui" registryName="combobox-basic" />
 
+For a button that opens a popup with a search field, use a [filterable Select](./select#filterable-select).
+
 ## Examples
 
 ---
 
-### Select by ID
+### Multiple Floating
 
-Use `Combobox.createItems()` when selection stores an ID and the list renders object records. The basic example above uses grouped records with `id` and `name` fields.
+Use the floating variant for a positioned popup. This example supports creatable items and a configurable chip limit.
+
+<RegistryStory name="combobox-multiple-floating" showCode />
+
+### Multiple Inline
+
+Use `<Combobox inline open>` with the inline content variant when the list is part of the surrounding menu surface. The root's `inline` prop keeps selection and filtering in inline mode. This example supports creatable items and a configurable chip limit.
+
+<RegistryStory name="combobox-multiple-inline" showCode />
+
+## API Reference
+
+### Combobox
+
+`Value` is the selection type. `Item` defaults to `Value` and represents the original record when using `Combobox.createItems`. `Multiple` defaults to `false`.
+
+<TypeTable
+  type={{
+    items: {
+      type: "ComboboxItemCollection<Item, Value> | readonly any[] | readonly Group<any>[]",
+      description: "Options or grouped options.",
+    },
+    multiple: {
+      type: "Multiple",
+      description: "Allows multiple selections.",
+      default: "false",
+    },
+    defaultValue: {
+      type: "(Multiple extends true ? readonly Value[] : Value) | null",
+      description: "Initial selection in uncontrolled mode.",
+    },
+    value: {
+      type: "(Multiple extends true ? readonly Value[] : Value) | null",
+      description: "Current selection in controlled mode.",
+    },
+    onValueChange: {
+      type: "(value: Multiple extends true ? Value[] : Value | null, eventDetails: ComboboxRoot.ChangeEventDetails) => void",
+      description: "Called when the selection changes.",
+      parameters: [
+        {
+          name: "value",
+          type: "Multiple extends true ? Value[] : Value | null",
+          description:
+            "Selected values in multiple mode, or the selected value or null in single mode.",
+        },
+        {
+          name: "eventDetails",
+          type: "ComboboxRoot.ChangeEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+    onItemHighlighted: {
+      type: "(highlightedValue: Value | undefined, eventDetails: ComboboxRoot.HighlightEventDetails) => void",
+      description: "Called when the highlighted option changes.",
+      parameters: [
+        {
+          name: "highlightedValue",
+          type: "Value | undefined",
+          description: "The highlighted value, or undefined when cleared.",
+        },
+        {
+          name: "eventDetails",
+          type: "ComboboxRoot.HighlightEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+    itemToStringLabel: {
+      type: "(itemValue: Value) => string",
+      description: "Converts an option value to its display label.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+      ],
+      returns: "string",
+    },
+    itemToStringValue: {
+      type: "(itemValue: Value) => string",
+      description: "Converts an option value to a form submission string.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+      ],
+      returns: "string",
+    },
+    isItemEqualToValue: {
+      type: "(itemValue: Value, value: Value) => boolean",
+      description: "Tests whether the option matches the selection.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+        { name: "value", type: "Value", description: "The selected value." },
+      ],
+      returns: "boolean",
+    },
+    filteredItems: {
+      type: "readonly Item[] | readonly Group<Item>[]",
+      description: "Externally filtered options or groups.",
+    },
+    filter: {
+      type: "null | ((item: Item, query: string, itemToString?: (item: Item) => string) => boolean)",
+      description:
+        "Tests whether an option matches. Pass null to disable built-in filtering.",
+      parameters: [
+        { name: "item", type: "Item", description: "The option to test." },
+        {
+          name: "query",
+          type: "string",
+          description: "The current search text.",
+        },
+        {
+          name: "itemToString",
+          type: "((item: Item) => string) | undefined",
+          description: "Optional text conversion for the option.",
+        },
+      ],
+      returns: "boolean",
+    },
+  }}
+/>
+
+### Combobox.createItems
+
+Map records to options with `getValue` and `getLabel`. Pass the collection to `items`. For grouped options, give each group an `items` array.
+
+Use the unique ID from `getValue` as `ComboboxItem.value`. Selection callbacks receive IDs, while list callbacks receive the original records.
 
 ```tsx
 const items = Combobox.createItems(users, {
   getValue: (user) => user.id,
   getLabel: (user) => user.name,
 });
-
-<Combobox items={items} defaultValue="user-1">
-  <ComboboxInput aria-label="User" />
-  <ComboboxContent>
-    <ComboboxList>
-      <ComboboxGroup>
-        <ComboboxCollection>
-          {(user: User) => (
-            <ComboboxItem key={user.id} value={user.id} label={user.name} />
-          )}
-        </ComboboxCollection>
-      </ComboboxGroup>
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>;
 ```
 
-Pass the derived ID to `ComboboxItem value`. Selection values and `onValueChange` use IDs; list callbacks receive the original records. `getLabel` supplies the text for the input and filtering.
+### ComboboxContent
 
-Create static collections outside the component. For changing data, memoize `Combobox.createItems(data, accessors)` with `useMemo` keyed by the data. Each record must have a unique value. String-only lists can still pass their arrays directly.
+<TypeTable
+  type={{
+    variant: {
+      type: '"floating" | "inline"',
+      default: '"floating"',
+      description:
+        "Position the popup at the input or render the list in the surrounding layout.",
+    },
+    align: {
+      type: "Align",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/combobox#ComboboxPositioner-align",
+      default: '"start"',
+      description: "Alignment along the anchor edge.",
+    },
+    sideOffset: {
+      type: "number | OffsetFunction",
+      typeDescriptionLink:
+        "https://base-ui.com/react/components/combobox#ComboboxPositioner-sideOffset",
+      default: "8",
+      description: "Distance from the input or chips container in pixels.",
+    },
+  }}
+/>
 
-### Multiple Floating
+### ComboboxItem
 
-Use the floating variant for a positioned popup. This example supports creatable items and a configurable chip limit.
+<TypeTable
+  type={{
+    value: { type: "any", description: "The option value used for selection." },
+    label: {
+      type: "React.ReactNode",
+      default: "String(value)",
+      description: "Visible label for the option.",
+    },
+    icon: {
+      type: "React.ReactNode",
+      description: "Leading icon.",
+    },
+    desc: {
+      type: "string",
+      description: "Supporting text below the label.",
+    },
+    showIndicator: {
+      type: "boolean",
+      default: "true",
+      description: "Show a check mark on selected options.",
+    },
+  }}
+/>
 
-<RegistryStory name="combobox-multiple-floating" />
+### ComboboxChips
 
-```tsx
-<ComboboxMultipleFloating maxChips={3} />
-```
-
-### Multiple Inline
-
-Use `<Combobox inline open>` with the inline content variant when the list is part of the surrounding menu surface. The root's `inline` prop keeps selection and filtering in inline mode. This example supports creatable items and a configurable chip limit.
-
-<RegistryStory name="combobox-multiple-inline" />
-
-```tsx
-<ComboboxMultipleInline maxChips={3} />
-```
-
-## API Reference
-
-### Composition
-
-Use `Combobox` as the Base UI root and compose the lower-level parts directly:
-
-- `ComboboxInput`, `ComboboxTrigger`, `ComboboxContent`, `ComboboxList`, `ComboboxGroup`, and `ComboboxItem` for a basic floating combobox.
-- `ComboboxChips`, `ComboboxValue`, `ComboboxChip`, and `ComboboxChipsInput` for multiple selection.
-- `ComboboxCreatableItem` for unmatched search values that should become new options.
-- `Combobox inline open` with `ComboboxContent variant="inline"` when the list should render in-flow instead of as a floating overlay.
-
-### Combobox.createItems
-
-Accepts a flat array of records or an array of groups with `items` arrays, plus `getValue` and `getLabel` accessors. Both accessors receive a record. Pass the returned collection to `Combobox items`.
-
-`Combobox` accepts the type parameters `<Value, Multiple, Item = Value>`. With a collection, `Value` is the ID type and `Item` is the source record type. These types are inferred from `items`; when specifying them explicitly, use all three, such as `<Combobox<string, true, User>>`.
-
-This helper maps existing records to selection values. Use `ComboboxCreatableItem` and application state to add new options.
+<TypeTable
+  type={{
+    variant: {
+      type: '"floating" | "inline"',
+      default: '"floating"',
+      description:
+        "Use a bordered control or an inline field with a bottom divider.",
+    },
+    hideClearButton: {
+      type: "boolean",
+      description: "Remove the extra space reserved for the clear button.",
+    },
+  }}
+/>

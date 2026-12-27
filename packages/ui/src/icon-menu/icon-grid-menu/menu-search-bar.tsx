@@ -10,7 +10,7 @@ interface MenuSearchBarProps {
 
 export function MenuSearchBar({ onRandomSelect, Palette }: MenuSearchBarProps) {
   return (
-    <div className="flex w-full items-center gap-x-1.5">
+    <div className="flex items-center gap-1.5 px-3 pt-3 pb-2 [&>[data-slot=autocomplete-input-wrapper]]:p-0">
       <AutocompleteInput
         onKeyDown={(e) => e.stopPropagation()}
         placeholder="Filter..."

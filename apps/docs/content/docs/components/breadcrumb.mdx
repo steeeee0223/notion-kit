@@ -1,0 +1,43 @@
+---
+title: Breadcrumb
+description: Show the current page within a hierarchy.
+links:
+  - label: Shadcn UI
+    href: https://ui.shadcn.com/docs/components/breadcrumb
+---
+
+<RegistryStory name="breadcrumb-default" showCode />
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="breadcrumb-default" />
+
+## Anatomy
+
+```
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink />
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage />
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## API Reference
+
+### BreadcrumbSeparator
+
+<TypeTable
+  type={{
+    children: {
+      type: "React.ReactNode",
+      description: "Decorative separator hidden from assistive technology.",
+      default: '"/"',
+    },
+  }}
+/>
