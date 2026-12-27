@@ -36,10 +36,11 @@ Compose `@notion-kit/ui/primitives`; they encode styling, a11y, variants, librar
 9. Use primitive defaults without adding `className` unless a concrete requirement needs different styling. Prefer existing variants for appearance changes. Keep caller-specific layout and sizing local. When shared styling needs improvement, propose an update to the primitive's default classes and obtain approval instead of repeating the adjustment across callers.
 10. Use the primitive's composition API: Radix uses `asChild`; Base UI uses `render`.
 11. Give every interactive control an accessible name. A Base UI `SelectTrigger` has `role="combobox"`, whose name does not come from its mutable `SelectValue` or placeholder. Associate a visible field label when available; otherwise use a fixed `aria-label` that describes the control, such as `Property select` or `Operator select`. Never build that label from a record id, selected value, or other mutable data.
+12. For a single menu search field, prefer `AutocompleteFilterHeader`, `DropdownMenuFilterHeader`, `SelectFilterHeader`, or `ComboboxFilterHeader`. Each includes its own header and input. Keep it outside the scrolling list. For adjacent actions or a row without an input, compose `MenuHeader` directly.
 
 ## Composition references
 
-For inline and floating menus, grouped filtering, and creatable items, see [menu anatomy](references/menus.md).
+For header variants, Icon Menu actions, inline and floating menus, grouped filtering, and creatable items, see [menu anatomy](references/menus.md).
 
 ## Common Mistakes
 

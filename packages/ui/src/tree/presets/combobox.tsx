@@ -7,8 +7,8 @@ import {
   Autocomplete,
   AutocompleteCollection,
   AutocompleteContent,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   Button,
@@ -102,7 +102,8 @@ function ComboboxTreeInput({
   highlightedId,
 }: ComboboxTreeInputProps) {
   return (
-    <AutocompleteInput
+    <AutocompleteFilterHeader
+      aria-label="Search tree"
       placeholder="Type to search..."
       onKeyDown={(e) => {
         // only handle in browse mode

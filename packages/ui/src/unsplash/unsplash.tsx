@@ -4,8 +4,8 @@ import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   AutocompleteRow,
@@ -119,7 +119,11 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
       onValueChange={onValueChange}
       itemToStringValue={(image) => image.id}
     >
-      <AutocompleteInput id="unsplash" placeholder="Search for an image..." />
+      <AutocompleteFilterHeader
+        id="unsplash"
+        aria-label="Search images"
+        placeholder="Search for an image..."
+      />
       <AutocompleteContent variant="inline" aria-busy={isLoading || undefined}>
         <AutocompleteStatus className="flex items-center gap-2">
           {isLoading ? (

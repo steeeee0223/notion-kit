@@ -6,8 +6,8 @@ import {
   AutocompleteCollection,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteLabel,
   AutocompleteList,
@@ -51,7 +51,10 @@ export default function AutocompletePopover() {
           autoHighlight="always"
           openOnInputClick
         >
-          <AutocompleteInput placeholder="Search workspace..." />
+          <AutocompleteFilterHeader
+            aria-label="Search workspace"
+            placeholder="Search workspace..."
+          />
           <AutocompleteContent variant="inline">
             <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
             <AutocompleteList>

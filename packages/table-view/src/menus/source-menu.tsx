@@ -1,8 +1,8 @@
 import { Icon } from "@notion-kit/icons";
 import {
   DropdownMenuEmpty,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuList,
@@ -37,7 +37,7 @@ export function SourceMenu() {
         title="Source"
         onBack={() => table.setTableMenuState({ open: true, page: null })}
       />
-      <DropdownMenuInput
+      <DropdownMenuFilterHeader
         aria-label="Search data sources"
         placeholder="Link to a data source..."
       />

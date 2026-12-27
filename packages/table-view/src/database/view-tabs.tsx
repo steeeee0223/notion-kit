@@ -10,8 +10,8 @@ import {
   DropdownMenuContent,
   DropdownMenuEmpty,
   DropdownMenuFilter,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuList,
   DropdownMenuSeparator,
@@ -350,7 +350,7 @@ function ViewListMenu({ database, isSearching, onEdit }: ViewListMenuProps) {
 
   return (
     <>
-      <DropdownMenuInput
+      <DropdownMenuFilterHeader
         aria-label="Search views"
         placeholder="Search for a view..."
       />

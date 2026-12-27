@@ -26,7 +26,7 @@ Use `AutocompleteContent variant="inline"` when another primitive owns the overl
 
 ```
 <Autocomplete>
-  <AutocompleteInput />
+  <AutocompleteFilterHeader aria-label="Search pages" />
   <AutocompleteContent>
     <AutocompleteEmpty />
     <AutocompleteList>
@@ -45,7 +45,7 @@ For grouped root items, render groups from `AutocompleteList`:
 
 ```
 <Autocomplete items={groups}>
-  <AutocompleteInput />
+  <AutocompleteFilterHeader aria-label="Search pages" />
   <AutocompleteContent>
     <AutocompleteEmpty />
     <AutocompleteList>
@@ -129,18 +129,26 @@ For grouped options, `ItemValue` is inferred from each group’s `items` array.
   }}
 />
 
+### AutocompleteFilterHeader
+
+Use `AutocompleteFilterHeader` for a search field above a list. It provides the header spacing, a search icon and Base UI's clear button. Pass `searchIcon={false}` to hide the icon.
+
 ### AutocompleteInput
 
-The search input uses Base UI Input and Clear. It includes a search icon and shows the native clear button when the input has text. Use an uncontrolled root unless the query also drives application behavior.
-
-`default` renders a bordered field with inset spacing. `flat` renders a full-width header with a bottom divider. Both styles include the search icon and native clear button.
+Use `AutocompleteInput` inside `MenuHeader` when the row includes other actions. The input does not add header spacing.
 
 <TypeTable
   type={{
+    searchIcon: {
+      type: "boolean",
+      default: "true",
+      description: "Show a search icon before the input.",
+    },
     variant: {
       type: '"default" | "flat"',
       default: '"default"',
-      description: "Bordered field or full-width header with a bottom divider.",
+      description:
+        "Use a bordered field or a transparent field without a ring.",
     },
   }}
 />

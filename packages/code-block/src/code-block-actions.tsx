@@ -7,8 +7,8 @@ import {
   DropdownMenuContent,
   DropdownMenuEmpty,
   DropdownMenuFilter,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuList,
@@ -48,7 +48,7 @@ function CodeSubmenu({
       <DropdownMenuSub>
         <DropdownMenuSubTrigger label={label} icon={icon} />
         <DropdownMenuContent side="left" className="w-60">
-          <DropdownMenuInput
+          <DropdownMenuFilterHeader
             aria-label={placeholder}
             placeholder={placeholder}
           />
@@ -76,7 +76,7 @@ export function CodeBlockActions() {
 
   return (
     <>
-      <DropdownMenuInput
+      <DropdownMenuFilterHeader
         aria-label="Search actions"
         placeholder="Search actions..."
       />

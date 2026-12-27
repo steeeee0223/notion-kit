@@ -1,7 +1,12 @@
 import React from "react";
 import { Shuffle } from "lucide-react";
 
-import { AutocompleteInput, Button, TooltipPreset } from "@/primitives";
+import {
+  AutocompleteInput,
+  Button,
+  MenuHeader,
+  TooltipPreset,
+} from "@/primitives";
 
 interface MenuSearchBarProps {
   onRandomSelect: () => void;
@@ -10,9 +15,10 @@ interface MenuSearchBarProps {
 
 export function MenuSearchBar({ onRandomSelect, Palette }: MenuSearchBarProps) {
   return (
-    <div className="flex items-center gap-1.5 px-3 pt-3 pb-2 [&>[data-slot=autocomplete-input-wrapper]]:p-0">
+    <MenuHeader>
       <AutocompleteInput
         onKeyDown={(e) => e.stopPropagation()}
+        aria-label="Filter icons"
         placeholder="Filter..."
       />
       <TooltipPreset description="Random">
@@ -21,6 +27,6 @@ export function MenuSearchBar({ onRandomSelect, Palette }: MenuSearchBarProps) {
         </Button>
       </TooltipPreset>
       {Palette}
-    </div>
+    </MenuHeader>
   );
 }

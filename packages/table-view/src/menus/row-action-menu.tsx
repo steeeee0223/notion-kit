@@ -6,8 +6,8 @@ import { ROW_VIEW_OPTIONS } from "@notion-kit/table-hook";
 import type { IconData } from "@notion-kit/ui/icon-block";
 import { IconMenu } from "@notion-kit/ui/icon-menu";
 import {
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuList,
@@ -175,7 +175,7 @@ export function RowActionMenu({
 
   return (
     <>
-      <DropdownMenuInput
+      <DropdownMenuFilterHeader
         aria-label="Search actions"
         placeholder="Search actions..."
         onKeyDown={(event) => {

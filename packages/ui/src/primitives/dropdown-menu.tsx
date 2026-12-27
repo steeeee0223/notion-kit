@@ -9,6 +9,8 @@ import { inputFieldClassName, popup, positioner } from "./design";
 import * as _Icon from "./icons";
 import {
   MenuGroup,
+  MenuHeader,
+  MenuInput,
   MenuItem,
   MenuItemAction,
   MenuItemCheck,
@@ -18,7 +20,6 @@ import {
 } from "./menu";
 import { Separator } from "./separator";
 import { Switch } from "./switch";
-import { inputVariants } from "./variants";
 
 function DropdownMenu({ ...props }: Menu.Root.Props) {
   return <Menu.Root data-slot="dropdown-menu" {...props} />;
@@ -308,29 +309,40 @@ function DropdownMenuFilter({ ...props }: Menu.FilterProvider.Props) {
   return <Menu.FilterProvider data-slot="dropdown-menu-filter" {...props} />;
 }
 
-function DropdownMenuInput({ className, ...props }: Menu.Input.Props) {
+type DropdownMenuInputProps = Menu.Input.Props & {
+  searchIcon?: boolean;
+};
+
+function DropdownMenuInput({
+  className,
+  searchIcon,
+  ...props
+}: DropdownMenuInputProps) {
   return (
-    <div
-      data-slot="dropdown-menu-input-wrapper"
-      className="flex min-w-0 shrink-0 flex-col bg-popBac px-3 pt-3 pb-2"
-    >
-      <div className={cn(inputVariants({ className }))}>
-        <Menu.Input
-          data-slot="dropdown-menu-input"
-          className={inputFieldClassName}
-          {...props}
-        />
-        <Menu.Clear
-          data-slot="dropdown-menu-clear"
-          aria-label="Clear input"
-          render={
-            <CloseButton className="ml-1 focus-visible:shadow-notion">
-              <_Icon.Clear />
-            </CloseButton>
-          }
-        />
-      </div>
-    </div>
+    <MenuInput searchIcon={searchIcon} className={cn(className)}>
+      <Menu.Input
+        data-slot="dropdown-menu-input"
+        className={inputFieldClassName}
+        {...props}
+      />
+      <Menu.Clear
+        data-slot="dropdown-menu-clear"
+        aria-label="Clear input"
+        render={
+          <CloseButton className="ml-1 focus-visible:shadow-notion">
+            <_Icon.Clear />
+          </CloseButton>
+        }
+      />
+    </MenuInput>
+  );
+}
+
+function DropdownMenuFilterHeader(props: DropdownMenuInputProps) {
+  return (
+    <MenuHeader>
+      <DropdownMenuInput {...props} />
+    </MenuHeader>
   );
 }
 
@@ -363,6 +375,7 @@ export {
   DropdownMenuContent,
   DropdownMenuEmpty,
   DropdownMenuFilter,
+  DropdownMenuFilterHeader,
   DropdownMenuInput,
   DropdownMenuList,
   DropdownMenuItem,

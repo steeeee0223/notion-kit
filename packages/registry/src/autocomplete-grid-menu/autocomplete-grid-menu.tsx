@@ -7,8 +7,8 @@ import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteLabel,
   AutocompleteList,
@@ -226,7 +226,10 @@ export default function AutocompleteGridMenu() {
             openOnInputClick
             itemToStringValue={getIconStringValue}
           >
-            <AutocompleteInput placeholder="Search icon..." />
+            <AutocompleteFilterHeader
+              aria-label="Search icons"
+              placeholder="Search icon..."
+            />
             <AutocompleteContent variant="inline">
               <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
               <AutocompleteList>

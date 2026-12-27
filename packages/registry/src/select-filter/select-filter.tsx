@@ -5,8 +5,8 @@ import {
   SelectContent,
   SelectEmpty,
   SelectFilter,
+  SelectFilterHeader,
   SelectGroup,
-  SelectInput,
   SelectItem,
   SelectList,
   SelectTrigger,
@@ -28,7 +28,7 @@ export default function FilterableSelect() {
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectInput
+          <SelectFilterHeader
             aria-label="Search cities"
             placeholder="Search cities..."
           />

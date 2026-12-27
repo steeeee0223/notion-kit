@@ -9,8 +9,8 @@ import {
   ComboboxChipsInput,
   ComboboxCollection,
   ComboboxContent,
+  ComboboxFilterHeader,
   ComboboxGroup,
-  ComboboxInput,
   ComboboxItem,
   ComboboxList,
   ComboboxValue,
@@ -40,7 +40,7 @@ describe("Combobox", () => {
           onValueChange(value);
         }}
       >
-        <ComboboxInput aria-label="User" />
+        <ComboboxFilterHeader aria-label="User" />
         <ComboboxContent>
           <ComboboxList>
             <ComboboxGroup>
@@ -70,6 +70,48 @@ describe("Combobox", () => {
 
     expect(input).toHaveValue("Grace");
     expect(onValueChange).toHaveBeenLastCalledWith("user-2");
+  });
+
+  it("keeps filtering available after removing a chip in a filled header", async () => {
+    const user = userEvent.setup();
+    const names = ["Ada", "Grace", "Lin"];
+    render(
+      <Combobox multiple inline open items={names} defaultValue={["Ada"]}>
+        <ComboboxFilterHeader variant="filled" aria-label="Search people">
+          <ComboboxValue>
+            {(values: string[]) =>
+              values.map((name) => (
+                <ComboboxChip key={name}>{name}</ComboboxChip>
+              ))
+            }
+          </ComboboxValue>
+        </ComboboxFilterHeader>
+        <ComboboxContent variant="inline">
+          <ComboboxList>
+            <ComboboxGroup>
+              <ComboboxCollection>
+                {(name: string) => (
+                  <ComboboxItem key={name} value={name} label={name} />
+                )}
+              </ComboboxCollection>
+            </ComboboxGroup>
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>,
+    );
+    await user.click(screen.getByRole("button", { name: "Remove" }));
+    expect(
+      screen.queryByRole("button", { name: "Remove" }),
+    ).not.toBeInTheDocument();
+    await user.type(
+      screen.getByRole("combobox", { name: "Search people" }),
+      "Gra",
+    );
+    expect(
+      screen.queryByRole("option", { name: "Lin" }),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole("option", { name: "Grace" }));
+    expect(screen.getByRole("button", { name: "Remove" })).toBeVisible();
   });
 
   it("keeps grouped selections by ID when records are replaced and chips are removed", async () => {

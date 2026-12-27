@@ -10,6 +10,8 @@ import { popup, positioner } from "./design";
 import * as _Icon from "./icons";
 import {
   MenuGroup,
+  MenuHeader,
+  MenuInput,
   MenuItem,
   MenuItemCheck,
   MenuLabel,
@@ -80,6 +82,47 @@ function ComboboxInput({
       className={cn(comboboxInputClassName, className)}
       {...props}
     />
+  );
+}
+
+type ComboboxFilterHeaderProps = Omit<
+  React.ComponentProps<typeof ComboboxInput>,
+  "children"
+> &
+  (
+    | { variant?: "default"; children?: never }
+    | { variant: "filled"; children?: React.ReactNode }
+  );
+
+function ComboboxFilterHeader({
+  variant = "default",
+  children,
+  ...props
+}: ComboboxFilterHeaderProps) {
+  if (variant === "filled") {
+    if (children != null) {
+      return (
+        <ComboboxPrimitive.Chips
+          render={<MenuHeader variant="filled" />}
+          className="relative z-10 max-h-60 cursor-text flex-wrap gap-1 overflow-y-auto text-sm"
+        >
+          {children}
+          <ComboboxChipsInput {...props} />
+        </ComboboxPrimitive.Chips>
+      );
+    }
+    return (
+      <MenuHeader variant="filled">
+        <ComboboxInput {...props} />
+      </MenuHeader>
+    );
+  }
+  return (
+    <MenuHeader>
+      <MenuInput>
+        <ComboboxInput {...props} />
+      </MenuInput>
+    </MenuHeader>
   );
 }
 
@@ -371,6 +414,7 @@ export {
   ComboboxCreatableItem,
   ComboboxEmpty,
   ComboboxGroup,
+  ComboboxFilterHeader,
   ComboboxInput,
   ComboboxItem,
   ComboboxLabel,

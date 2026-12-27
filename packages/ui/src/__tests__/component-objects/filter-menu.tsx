@@ -11,8 +11,8 @@ import {
   DropdownMenuContent,
   DropdownMenuEmpty,
   DropdownMenuFilter,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuList,
@@ -32,7 +32,7 @@ export class FilterMenuObject {
         <Root>
           <Trigger render={<button type="button">Actions</button>} />
           <Content aria-label="Actions">
-            <DropdownMenuInput aria-label="Search actions" />
+            <DropdownMenuFilterHeader aria-label="Search actions" />
             <DropdownMenuEmpty>No results</DropdownMenuEmpty>
             <DropdownMenuList>
               <DropdownMenuGroup>

@@ -1,5 +1,24 @@
 # Menu anatomy
 
+## Menu headers
+
+Keep the header above the scrolling list. Choose its appearance independently of `inline` or `floating` content positioning.
+
+- **Single field** — Use the matching `FilterHeader` directly. Give it a fixed accessible name. Autocomplete shows a search icon by default. Select and DropdownMenu opt in with `searchIcon`.
+- **[Icon Menu](../../../../packages/ui/src/icon-menu/icon-grid-menu/menu-search-bar.tsx)** — Use the default `MenuHeader` with `AutocompleteInput` and sibling actions. Avoid nesting a filter header, which would add spacing twice.
+- **[Select cell](../../../../packages/table-view/src/plugins/select/select-menu/select-menu.tsx)** — Use `ComboboxFilterHeader variant="filled"`. Pass `ComboboxValue` with the selected chips as children. The header renders the input. Only the Combobox filter header supports `filled`.
+- **No input** — Place the title or actions directly inside `MenuHeader`.
+
+```tsx
+<MenuHeader>
+  <AutocompleteInput aria-label="Filter icons" placeholder="Filter..." />
+  <Button size="icon-sm" aria-label="Random" onClick={onRandomSelect}>
+    <Shuffle size={16} />
+  </Button>
+  {Palette}
+</MenuHeader>
+```
+
 ## Filter with explicit groups
 
 [Select](../../../../packages/ui/src/timezone-menu/index.tsx) for values · [DropdownMenu](../../../../packages/registry/src/dropdown-menu-filter/dropdown-menu-filter.tsx) for actions
@@ -9,7 +28,7 @@
   <Select>
     <SelectTrigger aria-label="City"><SelectValue /></SelectTrigger>
     <SelectContent>
-      <SelectInput aria-label="Search cities" />
+      <SelectFilterHeader aria-label="Search cities" />
       <SelectEmpty>No matches</SelectEmpty>
       <SelectList>
         <SelectGroup>
@@ -39,7 +58,7 @@ const groups = [
 ];
 
 <Autocomplete items={groups}>
-  <AutocompleteInput aria-label="Search cities" />
+  <AutocompleteFilterHeader aria-label="Search cities" />
   <AutocompleteContent>
     <AutocompleteEmpty>No matches</AutocompleteEmpty>
     <AutocompleteList>
@@ -60,7 +79,7 @@ const groups = [
 
 ```tsx
 <Autocomplete items={groups} open>
-  <AutocompleteInput aria-label="Search cities" />
+  <AutocompleteFilterHeader aria-label="Search cities" />
   <AutocompleteContent variant="inline">
     <AutocompleteList>{renderGroup}</AutocompleteList>
   </AutocompleteContent>
@@ -85,10 +104,9 @@ const groups = [
 
 ```tsx
 <Combobox multiple items={groups} inline open>
-  <ComboboxChips variant="inline" hideClearButton>
+  <ComboboxFilterHeader variant="filled" aria-label="Search tags">
     <ComboboxValue>{renderChips}</ComboboxValue>
-    <ComboboxChipsInput aria-label="Search tags" />
-  </ComboboxChips>
+  </ComboboxFilterHeader>
   <ComboboxContent variant="inline">
     <ComboboxList>{renderGroup}</ComboboxList>
   </ComboboxContent>

@@ -7,8 +7,8 @@ import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   AutocompleteRow,
@@ -221,7 +221,7 @@ export function NotionIcons() {
         onItemHighlighted={(item) => setHighlighted(item?.name)}
       >
         <div ref={ref}>
-          <AutocompleteInput
+          <AutocompleteFilterHeader
             ref={searchRef}
             aria-label="Search Notion icons"
             placeholder={`Search ${icons.length} icons...`}

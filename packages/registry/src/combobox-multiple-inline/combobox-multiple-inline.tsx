@@ -7,11 +7,10 @@ import {
   Button,
   Combobox,
   ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
   ComboboxCollection,
   ComboboxContent,
   ComboboxCreatableItem,
+  ComboboxFilterHeader,
   ComboboxGroup,
   ComboboxItem,
   ComboboxLabel,
@@ -115,23 +114,24 @@ export default function ComboboxMultipleInline({
         onInputValueChange={setInputValue}
         items={items}
       >
-        <ComboboxChips variant="inline" hideClearButton>
+        <ComboboxFilterHeader
+          variant="filled"
+          aria-label="Search options"
+          placeholder="Search for an option..."
+        >
           <ComboboxValue>
-            {(selected: string[]) => (
-              <>
-                {selected.map((option) => (
-                  <ComboboxChip
-                    key={option}
-                    style={{ backgroundColor: COLORS[option] }}
-                  >
-                    {option}
-                  </ComboboxChip>
-                ))}
-                <ComboboxChipsInput placeholder="Search for an option..." />
-              </>
-            )}
+            {(selected: string[]) =>
+              selected.map((option) => (
+                <ComboboxChip
+                  key={option}
+                  style={{ backgroundColor: COLORS[option] }}
+                >
+                  {option}
+                </ComboboxChip>
+              ))
+            }
           </ComboboxValue>
-        </ComboboxChips>
+        </ComboboxFilterHeader>
         <ComboboxContent variant="inline">
           <ComboboxList>
             {(group: GroupOption) => (

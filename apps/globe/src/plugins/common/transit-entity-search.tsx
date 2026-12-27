@@ -6,8 +6,8 @@ import {
   AutocompleteCollection,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteLabel,
   AutocompleteList,
@@ -79,7 +79,10 @@ export function TransitEntitySearch<T>({
           autoHighlight="always"
           openOnInputClick
         >
-          <AutocompleteInput placeholder={placeholder} />
+          <AutocompleteFilterHeader
+            aria-label={placeholder}
+            placeholder={placeholder}
+          />
           <AutocompleteContent variant="inline">
             {!isLoading && (
               <AutocompleteEmpty className="py-6 text-center text-sm text-texSec">

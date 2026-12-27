@@ -8,29 +8,41 @@ import { Button, CloseButton, type ButtonProps } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
 import {
   MenuGroup,
+  MenuHeader,
+  MenuInput,
   MenuItem,
   MenuItemCheck,
   MenuLabel,
   MenuList,
 } from "./menu";
 import { Separator } from "./separator";
-import { inputVariants, type MenuItemVariants } from "./variants";
+import type { MenuItemVariants } from "./variants";
 
 const Select = SelectPrimitive.Root;
 const SelectFilter = SelectPrimitive.FilterProvider;
 
-function SelectInput({ className, ...props }: SelectPrimitive.Input.Props) {
+type SelectInputProps = SelectPrimitive.Input.Props & {
+  searchIcon?: boolean;
+};
+
+function SelectInput({ className, searchIcon, ...props }: SelectInputProps) {
   return (
-    <div className="mx-3 mt-3 mb-2 shrink-0">
-      <div className={cn(inputVariants({ className }))}>
-        <SelectPrimitive.Input
-          data-slot="select-input"
-          className={inputFieldClassName}
-          {...props}
-        />
-        <SelectClear />
-      </div>
-    </div>
+    <MenuInput searchIcon={searchIcon} className={cn(className)}>
+      <SelectPrimitive.Input
+        data-slot="select-input"
+        className={inputFieldClassName}
+        {...props}
+      />
+      <SelectClear />
+    </MenuInput>
+  );
+}
+
+function SelectFilterHeader(props: SelectInputProps) {
+  return (
+    <MenuHeader>
+      <SelectInput {...props} />
+    </MenuHeader>
   );
 }
 
@@ -279,6 +291,7 @@ function SelectSeparator({ ...props }: SelectPrimitive.Separator.Props) {
 export {
   Select,
   SelectFilter,
+  SelectFilterHeader,
   SelectInput,
   SelectClear,
   SelectList,

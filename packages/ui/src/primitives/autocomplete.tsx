@@ -7,9 +7,15 @@ import { Icon } from "@notion-kit/icons";
 import { CloseButton } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
 import * as _Icon from "./icons";
-import { MenuGroup, MenuItem, MenuLabel, MenuList } from "./menu";
+import {
+  MenuGroup,
+  MenuHeader,
+  MenuInput,
+  MenuItem,
+  MenuLabel,
+  MenuList,
+} from "./menu";
 import { Separator } from "./separator";
-import { inputVariants } from "./variants";
 
 type AutocompleteRootProps<ItemValue = string> =
   AutocompletePrimitive.Root.Props<ItemValue>;
@@ -30,50 +36,47 @@ function AutocompleteInputGroup({
 }
 
 type AutocompleteInputProps = AutocompletePrimitive.Input.Props & {
+  searchIcon?: boolean;
   variant?: "default" | "flat";
 };
 
 function AutocompleteInput({
   className,
-  variant = "default",
+  searchIcon = true,
+  variant,
   ...props
 }: AutocompleteInputProps) {
   return (
-    <div
-      data-slot="autocomplete-input-wrapper"
-      className={cn(
-        "sticky top-0 z-10 flex min-w-0 flex-col bg-inherit",
-        variant === "flat"
-          ? "h-12 w-full shrink-0 grow-0 border-b px-1"
-          : "flex-auto px-3 pt-3 pb-2",
-      )}
+    <MenuInput
+      searchIcon={searchIcon}
+      variant={variant}
+      className={cn(className)}
     >
-      <div
-        className={cn(
-          inputVariants({ variant }),
-          variant === "flat" && "size-full min-w-0 px-3 text-lg/[27px]",
-          className,
-        )}
-      >
-        <div className="mr-1.5">
-          <_Icon.Search />
-        </div>
-        <AutocompletePrimitive.Input
-          data-slot="autocomplete-input"
-          className={inputFieldClassName}
-          {...props}
-        />
-        <AutocompletePrimitive.Clear
-          data-slot="autocomplete-clear"
-          aria-label="Clear input"
-          render={
-            <CloseButton>
-              <_Icon.Clear />
-            </CloseButton>
-          }
-        />
-      </div>
-    </div>
+      <AutocompletePrimitive.Input
+        data-slot="autocomplete-input"
+        className={inputFieldClassName}
+        {...props}
+      />
+      <AutocompletePrimitive.Clear
+        data-slot="autocomplete-clear"
+        aria-label="Clear input"
+        render={
+          <CloseButton>
+            <_Icon.Clear />
+          </CloseButton>
+        }
+      />
+    </MenuInput>
+  );
+}
+
+function AutocompleteFilterHeader(
+  props: Omit<AutocompleteInputProps, "variant">,
+) {
+  return (
+    <MenuHeader>
+      <AutocompleteInput {...props} />
+    </MenuHeader>
   );
 }
 
@@ -316,6 +319,7 @@ export {
   AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteGroup,
+  AutocompleteFilterHeader,
   AutocompleteInput,
   AutocompleteInputGroup,
   AutocompleteItem,

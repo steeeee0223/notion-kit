@@ -207,6 +207,25 @@ const items = Combobox.createItems(users, {
   }}
 />
 
+### ComboboxFilterHeader
+
+Use the default header for an inset search field. Choose `filled` for a shaded row with a bottom divider. Set the content position separately on `ComboboxContent`.
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"default" | "filled"',
+      default: '"default"',
+      description: "Appearance of the search row.",
+    },
+    children: {
+      type: "React.ReactNode",
+      description:
+        "Selected chips before the input in a filled header. Pass ComboboxValue with ComboboxChip items. The header supplies the input.",
+    },
+  }}
+/>
+
 ### ComboboxChips
 
 <TypeTable

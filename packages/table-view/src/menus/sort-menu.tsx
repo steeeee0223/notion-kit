@@ -9,8 +9,8 @@ import {
   DropdownMenuContent,
   DropdownMenuEmpty,
   DropdownMenuFilter,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuList,
   DropdownMenuSub,
@@ -211,7 +211,7 @@ function PropSelectMenu({ onSelect }: { onSelect: () => void }) {
 
         return (
           <>
-            <DropdownMenuInput
+            <DropdownMenuFilterHeader
               placeholder="Search for a property..."
               aria-label="Search sort properties"
             />

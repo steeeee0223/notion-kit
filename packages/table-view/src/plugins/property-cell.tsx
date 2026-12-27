@@ -1,7 +1,11 @@
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 import { cn } from "@notion-kit/cn";
-import { ComboboxChips, ComboboxChipsInput } from "@notion-kit/ui/primitives";
+import {
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxFilterHeader,
+} from "@notion-kit/ui/primitives";
 
 import { CellRenderer, DefaultIcon } from "@/common";
 import { selectEditorPopover } from "@/common/editor-styles";
@@ -142,18 +146,28 @@ export function PropertySearch({
   variant?: "inline" | "floating";
   onClose?: () => void;
 }) {
+  const inputProps = {
+    "aria-label": label,
+    placeholder,
+    onKeyDownCapture(event: KeyboardEvent<HTMLInputElement>) {
+      // The inline combobox stays open. Escape dismisses the cell editor.
+      if (event.key !== "Escape" || !onClose) return;
+      event.preventDefault();
+      event.stopPropagation();
+      onClose();
+    },
+  };
+  if (variant === "inline" && !addon) {
+    return (
+      <ComboboxFilterHeader variant="filled" {...inputProps}>
+        {children}
+      </ComboboxFilterHeader>
+    );
+  }
   const input = (
     <ComboboxChipsInput
-      aria-label={label}
-      placeholder={placeholder}
+      {...inputProps}
       className={variant === "floating" ? "px-1.5" : undefined}
-      onKeyDownCapture={(event) => {
-        // The inline combobox stays open. Escape dismisses the cell editor.
-        if (event.key !== "Escape" || !onClose) return;
-        event.preventDefault();
-        event.stopPropagation();
-        onClose();
-      }}
     />
   );
   return (

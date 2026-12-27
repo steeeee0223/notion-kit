@@ -4,8 +4,8 @@ import {
   DropdownMenuContent,
   DropdownMenuEmpty,
   DropdownMenuFilter,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuList,
@@ -22,7 +22,7 @@ export default function Demo() {
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button size="md">Open</Button>} />
         <DropdownMenuContent className="w-56">
-          <DropdownMenuInput
+          <DropdownMenuFilterHeader
             aria-label="Search actions"
             placeholder="Search actions..."
           />
