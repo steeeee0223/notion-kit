@@ -8,7 +8,7 @@ links:
     href: https://ui.shadcn.com/docs/components/context-menu
 ---
 
-<RegistryStory name="context-menu" />
+<RegistryStory name="context-menu" showCode />
 
 ## Installation
 
@@ -35,35 +35,6 @@ links:
       </ContextMenuSubContent>
     </ContextMenuSub>
     <ContextMenuCheckboxItem />
-  </ContextMenuContent>
-</ContextMenu>
-```
-
-## Examples
-
----
-
-### Default
-
-A context menu with groups, shortcuts, submenus, checkbox items, and a destructive action.
-
-<RegistryStory name="context-menu" />
-
-```tsx
-<ContextMenu>
-  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuGroup>
-      <ContextMenuLabel title="Action" />
-      <ContextMenuItem label="Back">
-        <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-      </ContextMenuItem>
-      <ContextMenuItem label="Reload">
-        <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-      </ContextMenuItem>
-    </ContextMenuGroup>
-    <ContextMenuSeparator />
-    <ContextMenuCheckboxItem checked label="Show Bookmarks" />
   </ContextMenuContent>
 </ContextMenu>
 ```

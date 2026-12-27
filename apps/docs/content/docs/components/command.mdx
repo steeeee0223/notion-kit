@@ -6,45 +6,7 @@ links:
     href: https://ui.shadcn.com/docs/components/command
 ---
 
-<RegistryStory name="command-dialog" />
-
-```tsx
-<>
-  <Button size="sm" onClick={() => setOpen(true)}>
-    Open command
-  </Button>
-  <CommandDialog
-    open={open}
-    onOpenChange={setOpen}
-    items={actions}
-    itemToStringValue={(action) => action.label}
-    title="Workspace command palette"
-  >
-    <CommandInput placeholder="Search actions..." />
-    <CommandList>
-      <CommandGroup heading="Actions">
-        <CommandCollection>
-          {(action) => (
-            <CommandItem
-              key={action.value}
-              value={action}
-              label={action.label}
-              icon={action.icon}
-              onClick={() => setOpen(false)}
-            >
-              <MenuItemAction className="flex items-center gap-2 text-xs text-texTer">
-                <span>{action.section}</span>
-                <span>{action.shortcut}</span>
-              </MenuItemAction>
-            </CommandItem>
-          )}
-        </CommandCollection>
-      </CommandGroup>
-      <CommandEmpty>No commands found.</CommandEmpty>
-    </CommandList>
-  </CommandDialog>
-</>
-```
+<RegistryStory name="command-dialog" showCode />
 
 ## Installation
 

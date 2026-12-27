@@ -6,37 +6,7 @@ links:
     href: https://base-ui.com/react/components/autocomplete
 ---
 
-<RegistryStory name="autocomplete-default" />
-
-```tsx
-<Autocomplete items={groups} open autoHighlight="always" openOnInputClick>
-  <AutocompleteInput placeholder="Search workspace..." />
-  <AutocompleteContent>
-    <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
-    <AutocompleteList>
-      {(group) => (
-        <AutocompleteGroup key={group.label} items={group.items}>
-          <AutocompleteLabel title={group.label} />
-          <AutocompleteCollection>
-            {(item) => (
-              <AutocompleteItem
-                key={item}
-                value={item}
-                label={item}
-                icon={group.icon}
-              >
-                <MenuItemAction className="text-xs text-texTer">
-                  {group.label.slice(0, -1)}
-                </MenuItemAction>
-              </AutocompleteItem>
-            )}
-          </AutocompleteCollection>
-        </AutocompleteGroup>
-      )}
-    </AutocompleteList>
-  </AutocompleteContent>
-</Autocomplete>
-```
+<RegistryStory name="autocomplete-default" showCode />
 
 ## Installation
 
@@ -50,48 +20,7 @@ links:
 
 Use `AutocompleteContent variant="inline"` when another primitive owns the overlay positioning. This keeps existing popover menus as `Popover` + `Autocomplete`.
 
-<RegistryStory name="autocomplete-popover" />
-
-```tsx
-<Popover>
-  <PopoverTrigger
-    render={
-      <Button variant="ghost" size="sm">
-        Open menu
-      </Button>
-    }
-  />
-  <PopoverContent>
-    <Autocomplete items={groups} open autoHighlight="always" openOnInputClick>
-      <AutocompleteInput placeholder="Search workspace..." />
-      <AutocompleteContent variant="inline">
-        <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
-        <AutocompleteList>
-          {(group) => (
-            <AutocompleteGroup key={group.label} items={group.items}>
-              <AutocompleteLabel title={group.label} />
-              <AutocompleteCollection>
-                {(item) => (
-                  <AutocompleteItem
-                    key={item}
-                    value={item}
-                    label={item}
-                    icon={group.icon}
-                  >
-                    <MenuItemAction className="text-xs text-texTer">
-                      {group.label.slice(0, -1)}
-                    </MenuItemAction>
-                  </AutocompleteItem>
-                )}
-              </AutocompleteCollection>
-            </AutocompleteGroup>
-          )}
-        </AutocompleteList>
-      </AutocompleteContent>
-    </Autocomplete>
-  </PopoverContent>
-</Popover>
-```
+<RegistryStory name="autocomplete-popover" showCode />
 
 ## Anatomy
 

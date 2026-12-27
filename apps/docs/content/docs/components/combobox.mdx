@@ -6,11 +6,7 @@ links:
     href: https://base-ui.com/react/components/combobox
 ---
 
-<RegistryStory name="combobox-basic" />
-
-```tsx
-<ComboboxBasic />
-```
+<RegistryStory name="combobox-basic" showCode />
 
 ## Installation
 
@@ -20,61 +16,25 @@ links:
 
 ---
 
-### Select by ID
-
-Use `Combobox.createItems()` when selection stores an ID and the list renders object records. The basic example above uses grouped records with `id` and `name` fields.
-
-```tsx
-const items = Combobox.createItems(users, {
-  getValue: (user) => user.id,
-  getLabel: (user) => user.name,
-});
-
-<Combobox items={items} defaultValue="user-1">
-  <ComboboxInput aria-label="User" />
-  <ComboboxContent>
-    <ComboboxList>
-      <ComboboxGroup>
-        <ComboboxCollection>
-          {(user: User) => (
-            <ComboboxItem key={user.id} value={user.id} label={user.name} />
-          )}
-        </ComboboxCollection>
-      </ComboboxGroup>
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>;
-```
-
-Pass the derived ID to `ComboboxItem value`. Selection values and `onValueChange` use IDs; list callbacks receive the original records. `getLabel` supplies the text for the input and filtering.
-
-Create static collections outside the component. For changing data, memoize `Combobox.createItems(data, accessors)` with `useMemo` keyed by the data. Each record must have a unique value. String-only lists can still pass their arrays directly.
-
 ### Multiple Floating
 
 Use the floating variant for a positioned popup. This example supports creatable items and a configurable chip limit.
 
-<RegistryStory name="combobox-multiple-floating" />
-
-```tsx
-<ComboboxMultipleFloating maxChips={3} />
-```
+<RegistryStory name="combobox-multiple-floating" showCode />
 
 ### Multiple Inline
 
 Use `<Combobox inline open>` with the inline content variant when the list is part of the surrounding menu surface. The root's `inline` prop keeps selection and filtering in inline mode. This example supports creatable items and a configurable chip limit.
 
-<RegistryStory name="combobox-multiple-inline" />
-
-```tsx
-<ComboboxMultipleInline maxChips={3} />
-```
+<RegistryStory name="combobox-multiple-inline" showCode />
 
 ## API Reference
 
 ### Combobox.createItems
 
 Map records to options with `getValue` and `getLabel`. Pass the collection to `items`. For grouped options, give each group an `items` array.
+
+Use the unique ID from `getValue` as `ComboboxItem.value`. Selection callbacks receive IDs, while list callbacks receive the original records.
 
 ```tsx
 const items = Combobox.createItems(users, {

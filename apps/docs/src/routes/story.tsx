@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { I18nProvider } from "@notion-kit/i18n";
 import { registryIndex } from "@notion-kit/registry";
-import { Toaster } from "@notion-kit/ui/primitives";
+import { Spinner, Toaster } from "@notion-kit/ui/primitives";
 
 import { registryStories } from "@/stories/registry.story";
 import styles from "@/styles/story.css?url";
@@ -43,7 +43,11 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
 clientLoader.hydrate = true as const;
 
 export function HydrateFallback() {
-  return <p>Loading example…</p>;
+  return (
+    <div className="grid min-h-screen place-items-center bg-bacPri text-texSec">
+      <Spinner />
+    </div>
+  );
 }
 
 export default function StoryPage({ loaderData }: Route.ComponentProps) {

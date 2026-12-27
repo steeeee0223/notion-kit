@@ -6,32 +6,7 @@ links:
     href: https://base-ui.com/react/components/select
 ---
 
-<RegistryStory name="select-default" />
-
-```tsx
-<Select
-  value={value}
-  onValueChange={(nextValue) => {
-    if (nextValue !== null) setValue(nextValue);
-  }}
-  items={options}
->
-  <SelectTrigger>
-    <SelectValue />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectGroup>
-      {options.map((option) => (
-        <SelectItem
-          key={option.value}
-          value={option.value}
-          label={option.label}
-        />
-      ))}
-    </SelectGroup>
-  </SelectContent>
-</Select>
-```
+<RegistryStory name="select-default" showCode />
 
 ## Installation
 
@@ -49,24 +24,7 @@ Or if you prefer using Shadcn primitives, use
 
 ### Custom Options
 
-<RegistryStory name="select-custom" />
-
-```tsx
-<Select
-  items={options}
-  value={value}
-  onValueChange={(nextValue) => {
-    if (nextValue !== null) setValue(nextValue);
-  }}
->
-  <SelectTrigger>
-    <SelectValue>
-      <div>{selectedOption.label}</div>
-    </SelectValue>
-  </SelectTrigger>
-  <SelectContent>{/* SelectGroup + SelectItem */}</SelectContent>
-</Select>
-```
+<RegistryStory name="select-custom" showCode />
 
 ## API Reference
 

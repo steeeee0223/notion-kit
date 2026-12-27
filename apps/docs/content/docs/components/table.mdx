@@ -6,33 +6,7 @@ links:
     href: https://ui.shadcn.com/docs/components/table
 ---
 
-<RegistryStory name="table-default" />
-
-```tsx
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@notion-kit/ui/primitives";
-
-<Table>
-  <TableHeader>
-    <TableRow>
-      <TableHead scope="col">Task</TableHead>
-      <TableHead scope="col">Status</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow>
-      <TableHead scope="row">Review the draft</TableHead>
-      <TableCell>Complete</TableCell>
-    </TableRow>
-  </TableBody>
-</Table>;
-```
+<RegistryStory name="table-default" showCode />
 
 ## Installation
 
@@ -61,17 +35,17 @@ import {
 
 Use `TableEmptyCell` in a single row. Set `colSpan` to the number of visible columns.
 
-<RegistryStory name="table-empty" />
+<RegistryStory name="table-empty" showCode />
 
 ### Pinned column
 
 Set `data-pinned="start"` on the first header and every cell in that column. The column stays at the start edge during horizontal scrolling.
 
-<RegistryStory name="table-pinned" />
+<RegistryStory name="table-pinned" showCode />
 
 ### Striped rows
 
-<RegistryStory name="table-striped" />
+<RegistryStory name="table-striped" showCode />
 
 ## API Reference
 

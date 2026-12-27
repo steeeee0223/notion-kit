@@ -6,7 +6,7 @@ links:
     href: https://base-ui.com/react/utils/use-render
 ---
 
-<RegistryStory name="sortable-list" />
+<RegistryStory name="sortable-list" showCode />
 
 ## Installation
 
@@ -25,30 +25,7 @@ links:
 </Sortable.Root>
 ```
 
-## Examples
-
----
-
-### Menu List
-
 Use `getSortableItemsAfterDrag` in `onDragEnd` to update ordered state after a successful drop.
-
-<RegistryStory name="sortable-list" />
-
-```tsx
-<Sortable.Root onDragEnd={...}>
-  <Sortable.List render={<MenuGroup />}>
-    {items.map((item, index) => (
-      <Sortable.Item
-        key={item.id}
-        id={item.id}
-        index={index}
-        render={<MenuItem label={item.label} icon={<Sortable.Handle />} />}
-      />
-    ))}
-  </Sortable.List>
-</Sortable.Root>
-```
 
 ## API Reference
 

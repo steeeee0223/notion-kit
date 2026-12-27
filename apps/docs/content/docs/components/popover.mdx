@@ -6,29 +6,7 @@ links:
     href: https://base-ui.com/react/components/popover
 ---
 
-<RegistryStory name="popover-default" />
-
-```tsx
-import {
-  Button,
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverTrigger,
-} from "@notion-kit/ui/primitives";
-
-export default function PageInfo() {
-  return (
-    <Popover>
-      <PopoverTrigger render={<Button />}>Page info</PopoverTrigger>
-      <PopoverContent className="p-3 text-sm" aria-label="Page info">
-        <p>Edited by Ada yesterday.</p>
-        <PopoverClose className="absolute top-3 right-3" />
-      </PopoverContent>
-    </Popover>
-  );
-}
-```
+<RegistryStory name="popover-default" showCode />
 
 ## Installation
 
@@ -51,7 +29,7 @@ export default function PageInfo() {
 
 Share a `Popover.createHandle()` across triggers and pass each trigger its own `payload`.
 
-<RegistryStory name="popover-detached" />
+<RegistryStory name="popover-detached" showCode />
 
 ## API Reference
 

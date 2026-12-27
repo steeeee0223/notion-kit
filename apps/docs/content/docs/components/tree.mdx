@@ -3,47 +3,13 @@ title: Tree
 description: A collapsible tree for nested items such as folders and files.
 ---
 
-<RegistryStory name="tree-default" />
-
-```tsx
-const tree = useTree(folderNodes, {});
-return (
-  <Tree tree={tree}>
-    <TreeList nodeIds={tree.entity.rootIds} />
-  </Tree>
-);
-```
+<RegistryStory name="tree-default" showCode />
 
 ## Installation
 
 <Installation packages="@notion-kit/ui" registryName="tree-default" />
 
-## Usage
-
 `useTree` builds a tree from flat records with `id` and `parentId` fields.
-
-### Basic Example
-
-```tsx
-import { Tree, useTree } from "@notion-kit/ui/tree";
-import { TreeList } from "@notion-kit/ui/tree/presets";
-
-const data = [
-  { id: "1", parentId: null, title: "Folder 1" },
-  { id: "1.a", parentId: "1", title: "File A" },
-  { id: "2", parentId: null, title: "Folder 2" },
-];
-
-export default function MyTree() {
-  const tree = useTree(data, {});
-
-  return (
-    <Tree tree={tree}>
-      <TreeList nodeIds={tree.entity.rootIds} />
-    </Tree>
-  );
-}
-```
 
 ## Examples
 
@@ -53,41 +19,25 @@ export default function MyTree() {
 
 Disable collapsing to show all nodes expanded by default.
 
-<RegistryStory name="tree-non-collapsible" />
-
-```tsx
-useTree(data, { collapsible: false });
-```
+<RegistryStory name="tree-non-collapsible" showCode />
 
 ### Multi-Select
 
 Enable selection of multiple tree items.
 
-<RegistryStory name="tree-multi-select" />
-
-```tsx
-useTree(data, { selectionMode: "multiple" });
-```
+<RegistryStory name="tree-multi-select" showCode />
 
 ### Show Empty Children
 
 Display an indicator when a folder has no children.
 
-<RegistryStory name="tree-show-empty" />
-
-```tsx
-useTree(data, { showEmptyChild: true });
-```
+<RegistryStory name="tree-show-empty" showCode />
 
 ### Combobox Tree
 
 A searchable tree interface using a combobox.
 
-<RegistryStory name="tree-combobox" />
-
-```tsx
-<ComboboxTree tree={tree} />
-```
+<RegistryStory name="tree-combobox" showCode />
 
 ## API Reference
 
