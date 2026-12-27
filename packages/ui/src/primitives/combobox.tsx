@@ -14,32 +14,12 @@ import { Separator } from "./separator";
 const comboboxInputClassName =
   "flex-1 bg-transparent outline-hidden placeholder:text-texTer disabled:cursor-not-allowed";
 
-interface ComboboxAnchorContextValue {
-  anchor: HTMLElement | null;
-  ref: React.RefCallback<HTMLElement>;
-}
-
-const ComboboxAnchorContext =
-  React.createContext<ComboboxAnchorContextValue | null>(null);
-
 function Combobox<
   Value,
   Multiple extends boolean | undefined = false,
   Item = Value,
 >(props: ComboboxPrimitive.Root.Props<Value, Multiple, Item>) {
-  // Let Base UI anchor single-value popups to the input. A chip list
-  // needs the full container so its popup follows the wrapped rows.
-  const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
-  const ctx = React.useMemo<ComboboxAnchorContextValue>(
-    () => ({ anchor, ref: setAnchor }),
-    [anchor],
-  );
-
-  return (
-    <ComboboxAnchorContext.Provider value={ctx}>
-      <ComboboxPrimitive.Root {...props} />
-    </ComboboxAnchorContext.Provider>
-  );
+  return <ComboboxPrimitive.Root {...props} />;
 }
 
 Combobox.createItems = ComboboxPrimitive.createItems;
@@ -114,8 +94,6 @@ function ComboboxContent({
   > & {
     variant?: "floating" | "inline";
   }) {
-  const comboboxAnchor = React.useContext(ComboboxAnchorContext);
-
   if (variant === "inline") {
     return (
       <div
@@ -138,7 +116,7 @@ function ComboboxContent({
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
-        anchor={anchor ?? comboboxAnchor?.anchor}
+        anchor={anchor}
         className={cn(positioner())}
       >
         <ComboboxPrimitive.Popup
@@ -307,14 +285,12 @@ function ComboboxChips({
   hideClearButton,
   ...props
 }: ComboboxChipsProps) {
-  const comboboxAnchor = React.useContext(ComboboxAnchorContext);
   const isInline = variant === "inline";
 
-  return (
+  const chips = (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       data-variant={variant}
-      ref={comboboxAnchor?.ref}
       className={cn(
         "relative min-h-[34px] cursor-text border-borPriTra bg-bacSecTra text-sm transition-[color,box-shadow] outline-none",
         "flex flex-wrap gap-1",
@@ -327,6 +303,8 @@ function ComboboxChips({
       {...props}
     />
   );
+
+  return isInline ? chips : <ComboboxPrimitive.InputGroup render={chips} />;
 }
 
 function ComboboxChip({

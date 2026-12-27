@@ -64,6 +64,71 @@ For grouped root items, render groups from `AutocompleteList`:
 
 ## API Reference
 
+### Autocomplete
+
+For grouped options, `ItemValue` is inferred from each group’s `items` array.
+
+<TypeTable
+  type={{
+    items: {
+      type: "readonly ItemValue[] | readonly Group<ItemValue>[]",
+      description: "Options or groups with an items array.",
+    },
+    filteredItems: {
+      type: "readonly ItemValue[] | readonly Group<ItemValue>[]",
+      description: "Externally filtered options or groups.",
+    },
+    filter: {
+      type: "null | ((item: ItemValue, query: string, itemToString?: (item: ItemValue) => string) => boolean)",
+      description:
+        "Tests whether an option matches. Pass null to disable built-in filtering.",
+      parameters: [
+        { name: "item", type: "ItemValue", description: "The option to test." },
+        {
+          name: "query",
+          type: "string",
+          description: "The current search text.",
+        },
+        {
+          name: "itemToString",
+          type: "((item: ItemValue) => string) | undefined",
+          description: "Optional text conversion for the option.",
+        },
+      ],
+      returns: "boolean",
+    },
+    itemToStringValue: {
+      type: "(itemValue: ItemValue) => string",
+      description: "Converts an option to text for the input.",
+      parameters: [
+        {
+          name: "itemValue",
+          type: "ItemValue",
+          description: "The option value.",
+        },
+      ],
+      returns: "string",
+    },
+    onItemHighlighted: {
+      type: "(highlightedValue: ItemValue | undefined, eventDetails: AutocompleteRoot.HighlightEventDetails) => void",
+      description: "Called when the highlighted option changes.",
+      parameters: [
+        {
+          name: "highlightedValue",
+          type: "ItemValue | undefined",
+          description: "The highlighted option, or undefined when cleared.",
+        },
+        {
+          name: "eventDetails",
+          type: "AutocompleteRoot.HighlightEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+  }}
+/>
+
 ### AutocompleteInput
 
 The search input uses Base UI Input and Clear. It includes a search icon and shows the native clear button when the input has text. Use an uncontrolled root unless the query also drives application behavior.
@@ -131,6 +196,10 @@ A single selectable autocomplete row. Extends the shared `MenuItem` visual props
 
 <TypeTable
   type={{
+    value: {
+      type: "ItemValue",
+      description: "The value represented by this option.",
+    },
     label: {
       type: "React.ReactNode",
       default: "String(value)",

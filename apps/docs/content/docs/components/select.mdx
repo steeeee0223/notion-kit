@@ -26,7 +26,111 @@ Or if you prefer using Shadcn primitives, use
 
 <RegistryStory name="select-custom" showCode />
 
+### Filterable Select
+
+Use a filterable Select when a button opens a popup with a search field. For an editable field that opens suggestions as you type, use [Combobox](./combobox).
+
+<RegistryStory name="select-filter" showCode />
+
 ## API Reference
+
+### Select
+
+`Multiple` defaults to `false`.
+
+<TypeTable
+  type={{
+    items: {
+      type: "Record<string, React.ReactNode> | readonly { label: React.ReactNode; value: any }[] | readonly Group<any>[]",
+      description: "Options or grouped options.",
+    },
+    multiple: {
+      type: "Multiple",
+      description: "Allows multiple selections.",
+      default: "false",
+    },
+    defaultValue: {
+      type: "(Multiple extends true ? readonly Value[] : Value) | null",
+      description: "Initial selection in uncontrolled mode.",
+    },
+    value: {
+      type: "(Multiple extends true ? readonly Value[] : Value) | null",
+      description: "Current selection in controlled mode.",
+    },
+    onValueChange: {
+      type: "(value: Multiple extends true ? Value[] : Value | null, eventDetails: SelectRoot.ChangeEventDetails) => void",
+      description: "Called when the selection changes.",
+      parameters: [
+        {
+          name: "value",
+          type: "Multiple extends true ? Value[] : Value | null",
+          description:
+            "Selected values in multiple mode, or the selected value or null in single mode.",
+        },
+        {
+          name: "eventDetails",
+          type: "SelectRoot.ChangeEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+    onItemHighlighted: {
+      type: "(itemValue: Value | undefined, eventDetails: SelectRoot.HighlightEventDetails) => void",
+      description: "Called when the highlighted option changes.",
+      parameters: [
+        {
+          name: "itemValue",
+          type: "Value | undefined",
+          description: "The highlighted value, or undefined when cleared.",
+        },
+        {
+          name: "eventDetails",
+          type: "SelectRoot.HighlightEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+    itemToStringLabel: {
+      type: "(itemValue: Value) => string",
+      description: "Converts an option value to its display label.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+      ],
+      returns: "string",
+    },
+    itemToStringValue: {
+      type: "(itemValue: Value) => string",
+      description: "Converts an option value to a form submission string.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+      ],
+      returns: "string",
+    },
+    isItemEqualToValue: {
+      type: "(itemValue: Value, value: Value) => boolean",
+      description: "Tests whether the option matches the selection.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+        { name: "value", type: "Value", description: "The selected value." },
+      ],
+      returns: "boolean",
+    },
+  }}
+/>
+
+### SelectFilter
+
+Wrap `Select` in `SelectFilter` to enable filtering. The provider owns the search query. The root owns the selected value. Set `autoHighlight="always"` to highlight a match even with an empty query.
+
+### SelectInput and SelectClear
+
+Place `SelectInput` inside `SelectContent` before `SelectList`. Give the input an accessible name. Its built-in `SelectClear` clears the search text and keeps selected values.
+
+### SelectEmpty and SelectList
+
+Place `SelectEmpty` beside the list to show a message when no options match. Put groups inside `SelectList` so the search field stays visible while the options scroll.
 
 ### SelectTrigger
 
@@ -78,10 +182,11 @@ A non-interactive label used to title a group of options.
 
 ### SelectItem
 
-A single selectable option. Use the Base UI option label for the visible text and keyboard matching.
+Use a string `label` for matching. Pass children to customize the visible label.
 
 <TypeTable
   type={{
+    value: { type: "any", description: "The option value used for selection." },
     icon: {
       type: "React.ReactNode",
       description: "An optional leading icon.",

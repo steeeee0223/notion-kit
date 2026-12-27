@@ -33,12 +33,7 @@ const GROUPS = [
 export default function AutocompleteDefault() {
   return (
     <div className="w-80">
-      <Autocomplete<string>
-        items={GROUPS}
-        open
-        autoHighlight="always"
-        openOnInputClick
-      >
+      <Autocomplete items={GROUPS} open autoHighlight="always" openOnInputClick>
         <AutocompleteInput placeholder="Search workspace..." />
         <AutocompleteContent>
           <AutocompleteEmpty>No matches found.</AutocompleteEmpty>

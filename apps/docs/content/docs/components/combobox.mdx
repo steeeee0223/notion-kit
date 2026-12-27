@@ -12,6 +12,8 @@ links:
 
 <Installation packages="@notion-kit/ui" registryName="combobox-basic" />
 
+For a button that opens a popup with a search field, use a [filterable Select](./select#filterable-select).
+
 ## Examples
 
 ---
@@ -29,6 +31,115 @@ Use `<Combobox inline open>` with the inline content variant when the list is pa
 <RegistryStory name="combobox-multiple-inline" showCode />
 
 ## API Reference
+
+### Combobox
+
+`Value` is the selection type. `Item` defaults to `Value` and represents the original record when using `Combobox.createItems`. `Multiple` defaults to `false`.
+
+<TypeTable
+  type={{
+    items: {
+      type: "ComboboxItemCollection<Item, Value> | readonly any[] | readonly Group<any>[]",
+      description: "Options or grouped options.",
+    },
+    multiple: {
+      type: "Multiple",
+      description: "Allows multiple selections.",
+      default: "false",
+    },
+    defaultValue: {
+      type: "(Multiple extends true ? readonly Value[] : Value) | null",
+      description: "Initial selection in uncontrolled mode.",
+    },
+    value: {
+      type: "(Multiple extends true ? readonly Value[] : Value) | null",
+      description: "Current selection in controlled mode.",
+    },
+    onValueChange: {
+      type: "(value: Multiple extends true ? Value[] : Value | null, eventDetails: ComboboxRoot.ChangeEventDetails) => void",
+      description: "Called when the selection changes.",
+      parameters: [
+        {
+          name: "value",
+          type: "Multiple extends true ? Value[] : Value | null",
+          description:
+            "Selected values in multiple mode, or the selected value or null in single mode.",
+        },
+        {
+          name: "eventDetails",
+          type: "ComboboxRoot.ChangeEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+    onItemHighlighted: {
+      type: "(highlightedValue: Value | undefined, eventDetails: ComboboxRoot.HighlightEventDetails) => void",
+      description: "Called when the highlighted option changes.",
+      parameters: [
+        {
+          name: "highlightedValue",
+          type: "Value | undefined",
+          description: "The highlighted value, or undefined when cleared.",
+        },
+        {
+          name: "eventDetails",
+          type: "ComboboxRoot.HighlightEventDetails",
+          description: "Details of the interaction.",
+        },
+      ],
+      returns: "void",
+    },
+    itemToStringLabel: {
+      type: "(itemValue: Value) => string",
+      description: "Converts an option value to its display label.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+      ],
+      returns: "string",
+    },
+    itemToStringValue: {
+      type: "(itemValue: Value) => string",
+      description: "Converts an option value to a form submission string.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+      ],
+      returns: "string",
+    },
+    isItemEqualToValue: {
+      type: "(itemValue: Value, value: Value) => boolean",
+      description: "Tests whether the option matches the selection.",
+      parameters: [
+        { name: "itemValue", type: "Value", description: "The option value." },
+        { name: "value", type: "Value", description: "The selected value." },
+      ],
+      returns: "boolean",
+    },
+    filteredItems: {
+      type: "readonly Item[] | readonly Group<Item>[]",
+      description: "Externally filtered options or groups.",
+    },
+    filter: {
+      type: "null | ((item: Item, query: string, itemToString?: (item: Item) => string) => boolean)",
+      description:
+        "Tests whether an option matches. Pass null to disable built-in filtering.",
+      parameters: [
+        { name: "item", type: "Item", description: "The option to test." },
+        {
+          name: "query",
+          type: "string",
+          description: "The current search text.",
+        },
+        {
+          name: "itemToString",
+          type: "((item: Item) => string) | undefined",
+          description: "Optional text conversion for the option.",
+        },
+      ],
+      returns: "boolean",
+    },
+  }}
+/>
 
 ### Combobox.createItems
 
@@ -74,6 +185,7 @@ const items = Combobox.createItems(users, {
 
 <TypeTable
   type={{
+    value: { type: "any", description: "The option value used for selection." },
     label: {
       type: "React.ReactNode",
       default: "String(value)",

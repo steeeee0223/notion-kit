@@ -32,12 +32,53 @@ links:
 
 ### CommandDialog
 
+`ItemValue` defaults to `string`.
+
 The dialog-only command palette root. It wraps `Dialog` and an always-open inline `Autocomplete`.
 
 Use `CommandDialog` for command palettes. Use `Autocomplete` directly for popover menus.
 
 <TypeTable
   type={{
+    items: {
+      type: "readonly ItemValue[]",
+      description: "Flat list of commands.",
+    },
+    filteredItems: {
+      type: "readonly ItemValue[] | readonly Group<ItemValue>[]",
+      description: "Externally filtered options or groups.",
+    },
+    filter: {
+      type: "null | ((item: ItemValue, query: string, itemToString?: (item: ItemValue) => string) => boolean)",
+      description:
+        "Tests whether an option matches. Pass null to disable built-in filtering.",
+      parameters: [
+        { name: "item", type: "ItemValue", description: "The option to test." },
+        {
+          name: "query",
+          type: "string",
+          description: "The current search text.",
+        },
+        {
+          name: "itemToString",
+          type: "(item: ItemValue) => string",
+          description: "Optional text conversion for the option.",
+        },
+      ],
+      returns: "boolean",
+    },
+    itemToStringValue: {
+      type: "(itemValue: ItemValue) => string",
+      description: "Converts an option to text for the input.",
+      parameters: [
+        {
+          name: "itemValue",
+          type: "ItemValue",
+          description: "The option value.",
+        },
+      ],
+      returns: "string",
+    },
     title: {
       type: "string",
       default: '"Command Palette"',
@@ -94,6 +135,10 @@ A single command row. Extends `AutocompleteItem`.
 
 <TypeTable
   type={{
+    value: {
+      type: "ItemValue",
+      description: "The value represented by this option.",
+    },
     label: {
       type: "React.ReactNode",
       default: "String(value)",

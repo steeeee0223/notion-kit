@@ -16,9 +16,6 @@ import {
   MenuItemAction,
   MenuItemSelect,
   MenuItemShortcut,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
   Switch,
   toast,
 } from "@notion-kit/ui/primitives";
@@ -142,45 +139,26 @@ export function CodeBlockActions() {
             <AutocompleteLabel title="Code" />
             <AutocompleteCollection>
               {(action: CodeAction) => {
-                if (action.popover === "language") {
+                if (action.popover) {
+                  const Menu =
+                    action.popover === "language" ? LangMenu : ThemeMenu;
                   return (
-                    <Popover key={action.value}>
-                      <PopoverTrigger
-                        render={
-                          <AutocompleteItem
-                            value={action}
-                            icon={action.icon}
-                            label={action.name}
-                          >
-                            <MenuItemSelect />
-                          </AutocompleteItem>
-                        }
-                      />
-                      <PopoverContent side="left" className="w-60">
-                        <LangMenu />
-                      </PopoverContent>
-                    </Popover>
-                  );
-                }
-
-                if (action.popover === "theme") {
-                  return (
-                    <Popover key={action.value}>
-                      <PopoverTrigger
-                        render={
-                          <AutocompleteItem
-                            value={action}
-                            icon={action.icon}
-                            label={action.name}
-                          >
-                            <MenuItemSelect />
-                          </AutocompleteItem>
-                        }
-                      />
-                      <PopoverContent side="left" className="w-60">
-                        <ThemeMenu />
-                      </PopoverContent>
-                    </Popover>
+                    <Menu
+                      key={action.value}
+                      trigger={
+                        <AutocompleteItem
+                          value={action}
+                          // Select opens on mousedown, which Autocomplete normally suppresses.
+                          onPointerDownCapture={(event) =>
+                            event.preventBaseUIHandler()
+                          }
+                          icon={action.icon}
+                          label={action.name}
+                        >
+                          <MenuItemSelect />
+                        </AutocompleteItem>
+                      }
+                    />
                   );
                 }
 

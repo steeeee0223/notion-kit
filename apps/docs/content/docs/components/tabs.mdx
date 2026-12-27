@@ -26,3 +26,32 @@ links:
 ```
 
 Use `value` and `onValueChange` for controlled tabs.
+
+## API Reference
+
+### Tabs
+
+`TabValue` defaults to `string`.
+
+<TypeTable
+  type={{
+    defaultValue: {
+      type: "TabValue",
+      description: "Initially active tab in uncontrolled mode.",
+      default: "0",
+    },
+    value: { type: "TabValue", description: "Active tab in controlled mode." },
+    onValueChange: {
+      type: "(value: TabValue) => void",
+      description: "Called when the active tab changes.",
+      parameters: [
+        {
+          name: "value",
+          type: "TabValue",
+          description: "The newly active tab.",
+        },
+      ],
+      returns: "void",
+    },
+  }}
+/>

@@ -218,7 +218,7 @@ export default function AutocompleteGridMenu() {
           }
         />
         <PopoverContent>
-          <Autocomplete<IconOption>
+          <Autocomplete
             items={iconOptions}
             grid
             open

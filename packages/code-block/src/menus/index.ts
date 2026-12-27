@@ -1,2 +1,1 @@
-export * from "./lang-menu";
-export * from "./theme-menu";
+export * from "./code-select";

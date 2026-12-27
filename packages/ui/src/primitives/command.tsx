@@ -30,8 +30,9 @@ interface CommandDialogProps<ItemValue = string>
     React.ComponentProps<typeof Dialog>,
     Pick<
       AutocompleteRootProps<ItemValue>,
-      "items" | "itemToStringValue" | "filter" | "filteredItems"
+      "itemToStringValue" | "filter" | "filteredItems"
     > {
+  items?: readonly ItemValue[];
   className?: string;
   title?: string;
   description?: string;
