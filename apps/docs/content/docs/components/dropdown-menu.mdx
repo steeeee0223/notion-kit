@@ -57,7 +57,7 @@ Wrap the owning dropdown root or searchable submenu in `DropdownMenuFilter`. Pla
 
 Keep each label inside its `DropdownMenuGroup`. Filtering automatically hides a group and its label when none of its items match. Clearing the search restores them.
 
-Give `DropdownMenuFilterHeader` a fixed accessible name. It includes native clearing. Pass `searchIcon` to show a leading search icon. For additional controls in the same row, compose `MenuHeader` with `DropdownMenuInput` and the controls.
+Give `DropdownMenuFilterHeader` a fixed accessible name. It includes native clearing. For additional controls in the same row, compose `MenuHeader` with `DropdownMenuInput` and the controls.
 
 Base UI renders a filtered popup as a dialog, its input as a searchbox, and its list as a menu. Let the library own these roles and keyboard behavior. The same provider and content work under `ContextMenu`; wrap each searchable submenu in its own provider.
 

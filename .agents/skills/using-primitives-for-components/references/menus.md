@@ -2,16 +2,21 @@
 
 ## Menu headers
 
-Keep the header above the scrolling list. Choose its appearance independently of `inline` or `floating` content positioning.
+Place the header outside the list so it stays visible as the list scrolls. Both header styles work with `inline` and `floating` content.
 
-- **Single field** — Use the matching `FilterHeader` directly. Give it a fixed accessible name. Autocomplete shows a search icon by default. Select and DropdownMenu opt in with `searchIcon`.
-- **[Icon Menu](../../../../packages/ui/src/icon-menu/icon-grid-menu/menu-search-bar.tsx)** — Use the default `MenuHeader` with `AutocompleteInput` and sibling actions. Avoid nesting a filter header, which would add spacing twice.
-- **[Select cell](../../../../packages/table-view/src/plugins/select/select-menu/select-menu.tsx)** — Use `ComboboxFilterHeader variant="filled"`. Pass `ComboboxValue` with the selected chips as children. The header renders the input. Only the Combobox filter header supports `filled`.
-- **No input** — Place the title or actions directly inside `MenuHeader`.
+For a single search field, use `AutocompleteFilterHeader`, `SelectFilterHeader`, `DropdownMenuFilterHeader`, or `ComboboxFilterHeader`. Each renders its own input. Give the field an accessible name. Only Autocomplete includes a search icon. `CommandInput` has its own filled header.
+
+The [select cell](../../../../packages/table-view/src/plugins/select/select-menu/select-menu.tsx) uses `ComboboxFilterHeader variant="filled"`. Pass the selected chips through `ComboboxValue` and let the header render the input. Only `ComboboxFilterHeader` accepts `variant="filled"`.
+
+Use `MenuHeader` for a title or a row of actions. In the [icon menu](../../../../packages/ui/src/icon-menu/icon-grid-menu/menu-search-bar.tsx), put `AutocompleteInput` beside the buttons. A nested filter header would double the padding. Give the input `flex-1` so the buttons keep their width.
 
 ```tsx
 <MenuHeader>
-  <AutocompleteInput aria-label="Filter icons" placeholder="Filter..." />
+  <AutocompleteInput
+    className="flex-1"
+    aria-label="Filter icons"
+    placeholder="Filter..."
+  />
   <Button size="icon-sm" aria-label="Random" onClick={onRandomSelect}>
     <Shuffle size={16} />
   </Button>
@@ -21,12 +26,14 @@ Keep the header above the scrolling list. Choose its appearance independently of
 
 ## Filter with explicit groups
 
-[Select](../../../../packages/ui/src/timezone-menu/index.tsx) for values · [DropdownMenu](../../../../packages/registry/src/dropdown-menu-filter/dropdown-menu-filter.tsx) for actions
+[Select](../../../../packages/ui/src/timezone-menu/index.tsx) for values, [DropdownMenu](../../../../packages/registry/src/dropdown-menu-filter/dropdown-menu-filter.tsx) for actions
 
 ```tsx
 <SelectFilter>
   <Select>
-    <SelectTrigger aria-label="City"><SelectValue /></SelectTrigger>
+    <SelectTrigger aria-label="City">
+      <SelectValue />
+    </SelectTrigger>
     <SelectContent>
       <SelectFilterHeader aria-label="Search cities" />
       <SelectEmpty>No matches</SelectEmpty>
@@ -47,9 +54,9 @@ Keep the header above the scrolling list. Choose its appearance independently of
 </SelectFilter>
 ```
 
-## Filter with grouped data · Floating Autocomplete
+## Filter grouped data in a floating Autocomplete
 
-[Autocomplete](../../../../packages/registry/src/autocomplete-default/autocomplete-default.tsx) for search · [Combobox](../../../../packages/registry/src/combobox-multiple-floating/combobox-multiple-floating.tsx) for selection
+[Autocomplete](../../../../packages/registry/src/autocomplete-default/autocomplete-default.tsx) for search, [Combobox](../../../../packages/registry/src/combobox-multiple-floating/combobox-multiple-floating.tsx) for selection
 
 ```tsx
 const groups = [
@@ -66,13 +73,15 @@ const groups = [
         <AutocompleteGroup key={group.label} items={group.items}>
           <AutocompleteLabel title={group.label} />
           <AutocompleteCollection>
-            {(city) => <AutocompleteItem key={city} value={city} label={city} />}
+            {(city) => (
+              <AutocompleteItem key={city} value={city} label={city} />
+            )}
           </AutocompleteCollection>
         </AutocompleteGroup>
       )}
     </AutocompleteList>
   </AutocompleteContent>
-</Autocomplete>
+</Autocomplete>;
 ```
 
 ## [Inline Autocomplete](../../../../packages/registry/src/autocomplete-popover/autocomplete-popover.tsx)
@@ -115,7 +124,7 @@ const groups = [
 
 ## Creatable item
 
-[Combobox](../../../../packages/registry/src/combobox-multiple-inline/combobox-multiple-inline.tsx) · Append a group with `items: [candidate]` only for a nonempty, unique candidate. Create and select it in `onValueChange`, then clear the query.
+[Combobox](../../../../packages/registry/src/combobox-multiple-inline/combobox-multiple-inline.tsx). Append a group with `items: [candidate]` only for a nonempty, unique candidate. Create and select it in `onValueChange`, then clear the query.
 
 ```tsx
 <ComboboxList>

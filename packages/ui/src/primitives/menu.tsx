@@ -3,7 +3,6 @@ import React, { useId } from "react";
 import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 
-import { Search } from "./icons";
 import { Label } from "./label";
 import { Switch } from "./switch";
 import {
@@ -40,30 +39,16 @@ function MenuHeader({
 }
 
 interface MenuInputProps extends React.ComponentProps<"div"> {
-  searchIcon?: boolean;
   variant?: "default" | "flat";
 }
 
-function MenuInput({
-  searchIcon,
-  variant,
-  className,
-  children,
-  ...props
-}: MenuInputProps) {
+function MenuInput({ variant, className, ...props }: MenuInputProps) {
   return (
     <div
       data-slot="menu-input"
       className={cn(inputVariants({ variant }), "min-w-0", className)}
       {...props}
-    >
-      {searchIcon && (
-        <div className="mr-1.5">
-          <Search />
-        </div>
-      )}
-      {children}
-    </div>
+    />
   );
 }
 

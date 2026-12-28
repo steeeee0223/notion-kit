@@ -94,21 +94,7 @@ Use `CommandDialog` for command palettes. Use `Autocomplete` directly for popove
 
 ### CommandInput
 
-The command search input extends `AutocompleteInput`, including its built-in search icon and native clear button.
-
-`default` renders a bordered field with inset spacing. `flat` renders a full-width header with a bottom divider. Both styles include the search icon and native clear button.
-
-<TypeTable
-  type={{
-    variant: {
-      type: '"default" | "flat"',
-      default: '"default"',
-      description: "Bordered field or full-width header with a bottom divider.",
-    },
-  }}
-/>
-
-The former `search` and `clear` props are removed.
+CommandInput uses a filled menu header with a search icon and a native clear button.
 
 ### CommandList
 

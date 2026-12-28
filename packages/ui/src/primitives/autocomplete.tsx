@@ -36,22 +36,19 @@ function AutocompleteInputGroup({
 }
 
 type AutocompleteInputProps = AutocompletePrimitive.Input.Props & {
-  searchIcon?: boolean;
   variant?: "default" | "flat";
 };
 
 function AutocompleteInput({
   className,
-  searchIcon = true,
   variant,
   ...props
 }: AutocompleteInputProps) {
   return (
-    <MenuInput
-      searchIcon={searchIcon}
-      variant={variant}
-      className={cn(className)}
-    >
+    <MenuInput variant={variant} className={cn(className)}>
+      <div className="mr-1.5">
+        <_Icon.Search />
+      </div>
       <AutocompletePrimitive.Input
         data-slot="autocomplete-input"
         className={inputFieldClassName}

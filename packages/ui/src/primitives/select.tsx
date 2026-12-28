@@ -21,13 +21,9 @@ import type { MenuItemVariants } from "./variants";
 const Select = SelectPrimitive.Root;
 const SelectFilter = SelectPrimitive.FilterProvider;
 
-type SelectInputProps = SelectPrimitive.Input.Props & {
-  searchIcon?: boolean;
-};
-
-function SelectInput({ className, searchIcon, ...props }: SelectInputProps) {
+function SelectInput({ className, ...props }: SelectPrimitive.Input.Props) {
   return (
-    <MenuInput searchIcon={searchIcon} className={cn(className)}>
+    <MenuInput className={cn(className)}>
       <SelectPrimitive.Input
         data-slot="select-input"
         className={inputFieldClassName}
@@ -38,7 +34,7 @@ function SelectInput({ className, searchIcon, ...props }: SelectInputProps) {
   );
 }
 
-function SelectFilterHeader(props: SelectInputProps) {
+function SelectFilterHeader(props: SelectPrimitive.Input.Props) {
   return (
     <MenuHeader>
       <SelectInput {...props} />

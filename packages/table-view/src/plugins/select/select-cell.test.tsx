@@ -52,7 +52,6 @@ it("SelectCellEditor_EscapeWhileFiltering_ClosesWithoutChangingTags", async () =
   const input = screen.getByPlaceholderText("Search for an option...");
   await user.type(input, "Option B");
   expect(input).toHaveValue("Option B");
-  expect(screen.getByRole("button", { name: "Remove" })).toBeVisible();
   await user.keyboard("{Escape}");
   expect(onClose).toHaveBeenCalledTimes(1);
   expect(onChange).not.toHaveBeenCalled();

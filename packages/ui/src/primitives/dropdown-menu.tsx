@@ -309,17 +309,9 @@ function DropdownMenuFilter({ ...props }: Menu.FilterProvider.Props) {
   return <Menu.FilterProvider data-slot="dropdown-menu-filter" {...props} />;
 }
 
-type DropdownMenuInputProps = Menu.Input.Props & {
-  searchIcon?: boolean;
-};
-
-function DropdownMenuInput({
-  className,
-  searchIcon,
-  ...props
-}: DropdownMenuInputProps) {
+function DropdownMenuInput({ className, ...props }: Menu.Input.Props) {
   return (
-    <MenuInput searchIcon={searchIcon} className={cn(className)}>
+    <MenuInput className={cn(className)}>
       <Menu.Input
         data-slot="dropdown-menu-input"
         className={inputFieldClassName}
@@ -338,7 +330,7 @@ function DropdownMenuInput({
   );
 }
 
-function DropdownMenuFilterHeader(props: DropdownMenuInputProps) {
+function DropdownMenuFilterHeader(props: Menu.Input.Props) {
   return (
     <MenuHeader>
       <DropdownMenuInput {...props} />

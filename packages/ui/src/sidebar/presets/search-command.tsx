@@ -55,10 +55,7 @@ export function SearchCommand({
       items={pages}
       itemToStringValue={(page) => page.title}
     >
-      <CommandInput
-        variant="flat"
-        placeholder={`Search in ${workspaceName}...`}
-      />
+      <CommandInput placeholder={`Search in ${workspaceName}...`} />
       <CommandList className={cn("h-full min-h-0 grow transform")}>
         <CommandGroup className="py-2" heading="Best matches">
           <CommandCollection>

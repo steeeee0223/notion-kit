@@ -3,13 +3,13 @@ name: using-primitives-for-components
 description: Use when building React components in this repo with packages/ui/src/primitives, choosing between existing primitives and custom markup, composing forms, selects, comboboxes, menus, dialogs, fields, cards, tables, buttons, badges, icons, or overlays.
 ---
 
-# Use Primitives to Build Components
+# Build components with UI primitives
 
 ## Overview
 
 Compose `@notion-kit/ui/primitives`; they encode styling, a11y, variants, library differences.
 
-## Component Selection
+## Component selection
 
 | Need              | Use                                             |
 | ----------------- | ----------------------------------------------- |
@@ -36,13 +36,13 @@ Compose `@notion-kit/ui/primitives`; they encode styling, a11y, variants, librar
 9. Use primitive defaults without adding `className` unless a concrete requirement needs different styling. Prefer existing variants for appearance changes. Keep caller-specific layout and sizing local. When shared styling needs improvement, propose an update to the primitive's default classes and obtain approval instead of repeating the adjustment across callers.
 10. Use the primitive's composition API: Radix uses `asChild`; Base UI uses `render`.
 11. Give every interactive control an accessible name. A Base UI `SelectTrigger` has `role="combobox"`, whose name does not come from its mutable `SelectValue` or placeholder. Associate a visible field label when available; otherwise use a fixed `aria-label` that describes the control, such as `Property select` or `Operator select`. Never build that label from a record id, selected value, or other mutable data.
-12. For a single menu search field, prefer `AutocompleteFilterHeader`, `DropdownMenuFilterHeader`, `SelectFilterHeader`, or `ComboboxFilterHeader`. Each includes its own header and input. Keep it outside the scrolling list. For adjacent actions or a row without an input, compose `MenuHeader` directly.
+12. Place the matching `FilterHeader` above the scrolling list. Use `MenuHeader` when the row includes other controls or has no input.
 
 ## Composition references
 
-For header variants, Icon Menu actions, inline and floating menus, grouped filtering, and creatable items, see [menu anatomy](references/menus.md).
+See [menu examples](references/menus.md) for headers, grouped filtering, and creating options.
 
-## Common Mistakes
+## Common mistakes
 
 | Mistake                                                            | Fix                                                                                                                  |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +50,7 @@ For header variants, Icon Menu actions, inline and floating menus, grouped filte
 | One-off status colors                                              | Use `Badge` variants or semantic tokens.                                                                             |
 | A Select query needs an index or record id to distinguish controls | Scope the page object to its owner, then query the `combobox` by its fixed name instead of `data-slot` or DOM order. |
 
-## Verification Scenarios
+## Verification scenarios
 
 When evaluating this skill, use these cases and their pass criteria. If subagent evaluation is authorized, compare the baseline and revised outputs against the same criteria.
 

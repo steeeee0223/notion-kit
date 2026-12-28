@@ -7,7 +7,6 @@ import {
   AutocompleteCollection,
   AutocompleteContent,
   AutocompleteEmpty,
-  AutocompleteFilterHeader,
   AutocompleteGroup,
   AutocompleteInput,
   AutocompleteItem,
@@ -84,28 +83,18 @@ function CommandDialog<ItemValue = string>({
 }
 
 function CommandInput({
-  variant,
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteInput>) {
-  if (variant === "flat") {
-    return (
-      <MenuHeader className="h-12 border-b px-1 py-0">
-        <AutocompleteInput
-          data-slot="command-input"
-          variant="flat"
-          className={cn("size-full px-3 text-lg/[27px]", className)}
-          {...props}
-        />
-      </MenuHeader>
-    );
-  }
+}: Omit<React.ComponentProps<typeof AutocompleteInput>, "variant">) {
   return (
-    <AutocompleteFilterHeader
-      data-slot="command-input"
-      className={className}
-      {...props}
-    />
+    <MenuHeader variant="filled">
+      <AutocompleteInput
+        data-slot="command-input"
+        variant="flat"
+        className={cn("h-8 px-2 text-lg/[27px]", className)}
+        {...props}
+      />
+    </MenuHeader>
   );
 }
 
