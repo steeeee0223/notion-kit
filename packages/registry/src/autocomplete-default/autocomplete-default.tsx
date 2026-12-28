@@ -34,10 +34,7 @@ export default function AutocompleteDefault() {
   return (
     <div className="w-80">
       <Autocomplete items={GROUPS} open autoHighlight="always" openOnInputClick>
-        <AutocompleteFilterHeader
-          aria-label="Search workspace"
-          placeholder="Search workspace..."
-        />
+        <AutocompleteFilterHeader placeholder="Search workspace..." />
         <AutocompleteContent>
           <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
           <AutocompleteList>

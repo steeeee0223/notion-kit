@@ -51,10 +51,7 @@ export default function AutocompletePopover() {
           autoHighlight="always"
           openOnInputClick
         >
-          <AutocompleteFilterHeader
-            aria-label="Search workspace"
-            placeholder="Search workspace..."
-          />
+          <AutocompleteFilterHeader placeholder="Search workspace..." />
           <AutocompleteContent variant="inline">
             <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
             <AutocompleteList>

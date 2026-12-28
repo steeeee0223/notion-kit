@@ -121,7 +121,6 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
     >
       <AutocompleteFilterHeader
         id="unsplash"
-        aria-label="Search images"
         placeholder="Search for an image..."
       />
       <AutocompleteContent variant="inline" aria-busy={isLoading || undefined}>

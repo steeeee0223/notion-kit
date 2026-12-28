@@ -225,7 +225,7 @@ export function NotionIcons() {
             ref={searchRef}
             aria-label="Search Notion icons"
             placeholder={`Search ${icons.length} icons...`}
-            className="h-14 text-lg [&_input]:w-full"
+            className="h-14 text-lg"
           />
         </div>
         <AutocompleteContent variant="inline" className="mt-6">

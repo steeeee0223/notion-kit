@@ -74,7 +74,6 @@ export function SelectMenu({ menu, onClose }: SelectMenuProps) {
     >
       <ComboboxFilterHeader
         variant="filled"
-        aria-label="Search options"
         placeholder="Search for an option..."
         onKeyDownCapture={(event) => {
           // This list stays open; Escape dismisses its owning editor.

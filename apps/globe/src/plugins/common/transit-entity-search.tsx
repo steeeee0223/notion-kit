@@ -79,10 +79,7 @@ export function TransitEntitySearch<T>({
           autoHighlight="always"
           openOnInputClick
         >
-          <AutocompleteFilterHeader
-            aria-label={placeholder}
-            placeholder={placeholder}
-          />
+          <AutocompleteFilterHeader placeholder={placeholder} />
           <AutocompleteContent variant="inline">
             {!isLoading && (
               <AutocompleteEmpty className="py-6 text-center text-sm text-texSec">

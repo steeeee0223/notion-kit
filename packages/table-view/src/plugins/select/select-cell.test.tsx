@@ -49,7 +49,7 @@ it("SelectCellEditor_EscapeWhileFiltering_ClosesWithoutChangingTags", async () =
     </TableViewWrapper>,
   );
 
-  const input = screen.getByRole("combobox", { name: "Search options" });
+  const input = screen.getByPlaceholderText("Search for an option...");
   await user.type(input, "Option B");
   expect(input).toHaveValue("Option B");
   expect(screen.getByRole("button", { name: "Remove" })).toBeVisible();

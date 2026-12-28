@@ -116,7 +116,6 @@ export default function ComboboxMultipleInline({
       >
         <ComboboxFilterHeader
           variant="filled"
-          aria-label="Search options"
           placeholder="Search for an option..."
         >
           <ComboboxValue>

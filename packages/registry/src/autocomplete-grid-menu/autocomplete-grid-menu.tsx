@@ -226,10 +226,7 @@ export default function AutocompleteGridMenu() {
             openOnInputClick
             itemToStringValue={getIconStringValue}
           >
-            <AutocompleteFilterHeader
-              aria-label="Search icons"
-              placeholder="Search icon..."
-            />
+            <AutocompleteFilterHeader placeholder="Search icon..." />
             <AutocompleteContent variant="inline">
               <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
               <AutocompleteList>

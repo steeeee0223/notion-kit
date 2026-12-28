@@ -17,6 +17,7 @@ export function MenuSearchBar({ onRandomSelect, Palette }: MenuSearchBarProps) {
   return (
     <MenuHeader>
       <AutocompleteInput
+        className="flex-1"
         onKeyDown={(e) => e.stopPropagation()}
         aria-label="Filter icons"
         placeholder="Filter..."
