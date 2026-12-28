@@ -99,6 +99,7 @@ function LayoutMenuContent({
             <Button
               key={layout.value}
               variant="outline:secondary"
+              size={null}
               aria-selected={currentLayout === layout.value}
               onClick={() => table.setTableLayout(layout.value)}
               className={cn(

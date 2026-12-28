@@ -128,7 +128,7 @@ function DateTimeInput({ id, value: ts, onChange, tz }: DateTimeInputProps) {
       />
       <Separator
         orientation="vertical"
-        className="mx-3 data-[orientation=vertical]:h-3.5"
+        className="mx-3 h-3.5 data-[orientation=vertical]:self-center"
       />
       <Input
         id={`${id}:time`}

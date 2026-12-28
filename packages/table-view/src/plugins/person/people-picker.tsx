@@ -68,24 +68,23 @@ export function PeoplePicker({
         )
       }
     >
+      <PropertySearch
+        label="Search people"
+        placeholder="Search people"
+        onClose={onClose}
+      >
+        <ReferenceChips
+          getName={(id) => {
+            const reference = choices.get(id);
+            return reference && referenceLabel(reference);
+          }}
+          getIcon={(id) => {
+            const reference = choices.get(id);
+            return reference && <ReferenceAvatar reference={reference} />;
+          }}
+        />
+      </PropertySearch>
       <ComboboxContent variant="inline">
-        <PropertySearch
-          label="Search people"
-          placeholder="Search people"
-          variant="floating"
-          onClose={onClose}
-        >
-          <ReferenceChips
-            getName={(id) => {
-              const reference = choices.get(id);
-              return reference && referenceLabel(reference);
-            }}
-            getIcon={(id) => {
-              const reference = choices.get(id);
-              return reference && <ReferenceAvatar reference={reference} />;
-            }}
-          />
-        </PropertySearch>
         <ComboboxEmpty>No matches.</ComboboxEmpty>
         <ComboboxList>
           <ComboboxGroup>

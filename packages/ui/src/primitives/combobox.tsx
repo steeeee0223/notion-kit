@@ -112,7 +112,7 @@ function ComboboxFilterHeader({
       );
     }
     return (
-      <MenuHeader variant="filled">
+      <MenuHeader variant="filled" className="text-sm">
         <ComboboxInput {...props} />
       </MenuHeader>
     );

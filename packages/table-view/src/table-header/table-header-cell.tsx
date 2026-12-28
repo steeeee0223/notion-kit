@@ -144,6 +144,7 @@ export function TableHeaderCellResizer({ header }: TableHeaderCellProps) {
       <Button
         render={<div />}
         variant="ghost"
+        size={null}
         role="separator"
         aria-label={`Resize ${info.name}`}
         aria-orientation="vertical"
