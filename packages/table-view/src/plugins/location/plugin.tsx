@@ -12,7 +12,6 @@ import {
   Button,
   Combobox,
   ComboboxCollection,
-  ComboboxContent,
   ComboboxGroup,
   ComboboxItem,
   ComboboxList,
@@ -215,7 +214,6 @@ function LocationEditor({
     <>
       <Combobox
         inline
-        open
         filter={null}
         items={Combobox.createItems(items, {
           getValue: ({ id }) => id,
@@ -247,56 +245,54 @@ function LocationEditor({
             onClose();
           }}
         />
-        <ComboboxContent variant="inline">
-          <ComboboxList>
-            <ComboboxGroup>
-              <ComboboxCollection>
-                {(item: (typeof items)[number]) => {
-                  const address = item.location?.address.trim();
-                  const detail =
-                    address && address !== item.label ? address : undefined;
-                  return (
-                    <ComboboxItem
-                      key={item.id}
-                      value={item.id}
-                      aria-label={
-                        detail ? `${item.label}, ${detail}` : item.label
-                      }
-                      label={
-                        <>
-                          <div className="truncate">
-                            <MatchedPlaceText
-                              text={item.label}
-                              query={item.location ? searchQuery : ""}
-                            />
+        <ComboboxList>
+          <ComboboxGroup>
+            <ComboboxCollection>
+              {(item: (typeof items)[number]) => {
+                const address = item.location?.address.trim();
+                const detail =
+                  address && address !== item.label ? address : undefined;
+                return (
+                  <ComboboxItem
+                    key={item.id}
+                    value={item.id}
+                    aria-label={
+                      detail ? `${item.label}, ${detail}` : item.label
+                    }
+                    label={
+                      <>
+                        <div className="truncate">
+                          <MatchedPlaceText
+                            text={item.label}
+                            query={item.location ? searchQuery : ""}
+                          />
+                        </div>
+                        {detail && (
+                          <div className="truncate text-xs text-texSec">
+                            {detail}
                           </div>
-                          {detail && (
-                            <div className="truncate text-xs text-texSec">
-                              {detail}
-                            </div>
-                          )}
-                        </>
-                      }
-                      icon={
-                        {
-                          current: <Icon.Locate />,
-                          coordinates: <Icon.MapPinAlternate />,
-                        }[item.id]
-                      }
-                      disabled={item.id === "coordinates" && !item.location}
-                      showIndicator={false}
-                    />
-                  );
-                }}
-              </ComboboxCollection>
-            </ComboboxGroup>
-          </ComboboxList>
-          {(locationStatus || searchStatus) && (
-            <p role="status" className="px-3 pb-2 text-sm text-texTer">
-              {locationStatus || searchStatus}
-            </p>
-          )}
-        </ComboboxContent>
+                        )}
+                      </>
+                    }
+                    icon={
+                      {
+                        current: <Icon.Locate />,
+                        coordinates: <Icon.MapPinAlternate />,
+                      }[item.id]
+                    }
+                    disabled={item.id === "coordinates" && !item.location}
+                    showIndicator={false}
+                  />
+                );
+              }}
+            </ComboboxCollection>
+          </ComboboxGroup>
+        </ComboboxList>
+        {(locationStatus || searchStatus) && (
+          <p role="status" className="px-3 pb-2 text-sm text-texTer">
+            {locationStatus || searchStatus}
+          </p>
+        )}
       </Combobox>
       {searchQuery && (
         <footer className="border-t border-borPriTra px-3 py-2 text-xs text-texSec">

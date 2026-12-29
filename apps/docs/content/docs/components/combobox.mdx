@@ -20,15 +20,48 @@ For a button that opens a popup with a search field, use a [filterable Select](.
 
 ### Multiple Floating
 
-Use the floating variant for a positioned popup. This example supports creatable items and a configurable chip limit.
+Create tags in the popup and set a limit on selected tags.
 
 <RegistryStory name="combobox-multiple-floating" showCode />
 
 ### Multiple Inline
 
-Use `<Combobox inline open>` with the inline content variant when the list is part of the surrounding menu surface. The root's `inline` prop keeps selection and filtering in inline mode. This example supports creatable items and a configurable chip limit.
+Try the same tag picker with the list below the selected tags.
 
 <RegistryStory name="combobox-multiple-inline" showCode />
+
+## Anatomy
+
+### Floating
+
+In a form, wrap the results in `ComboboxContent`. The popup opens below the chips without pushing other fields down.
+
+```tsx
+<Combobox multiple items={groups}>
+  <ComboboxChips>
+    <ComboboxValue>{renderChips}</ComboboxValue>
+    <ComboboxChipsInput aria-label="Search tags" />
+  </ComboboxChips>
+  <ComboboxContent>
+    <ComboboxEmpty>No matches</ComboboxEmpty>
+    <ComboboxList>{renderGroup}</ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+### Inline
+
+In a table cell editor, set `inline` on the root. The filled header renders the search input after the chips. The list stays open below the header by default.
+
+```tsx
+<Combobox multiple items={groups} inline>
+  <ComboboxFilterHeader variant="filled" aria-label="Search tags">
+    <ComboboxValue>{renderChips}</ComboboxValue>
+  </ComboboxFilterHeader>
+  <ComboboxEmpty>No matches</ComboboxEmpty>
+  <ComboboxList>{renderGroup}</ComboboxList>
+</Combobox>
+```
 
 ## API Reference
 
@@ -38,6 +71,12 @@ Use `<Combobox inline open>` with the inline content variant when the list is pa
 
 <TypeTable
   type={{
+    inline: {
+      type: "boolean",
+      default: "false",
+      description:
+        "Render the list in the surrounding layout. In this mode, open defaults to true unless explicitly controlled.",
+    },
     items: {
       type: "ComboboxItemCollection<Item, Value> | readonly any[] | readonly Group<any>[]",
       description: "Options or grouped options.",
@@ -158,12 +197,6 @@ const items = Combobox.createItems(users, {
 
 <TypeTable
   type={{
-    variant: {
-      type: '"floating" | "inline"',
-      default: '"floating"',
-      description:
-        "Position the popup at the input or render the list in the surrounding layout.",
-    },
     align: {
       type: "Align",
       typeDescriptionLink:
@@ -209,7 +242,7 @@ const items = Combobox.createItems(users, {
 
 ### ComboboxFilterHeader
 
-Use the default header for an inset search field. Choose `filled` for a shaded row with a bottom divider. Set the content position separately on `ComboboxContent`.
+Use the default header for an inset search field. Choose `filled` for a shaded row with a bottom divider. Use `inline` on the root to embed the list.
 
 <TypeTable
   type={{

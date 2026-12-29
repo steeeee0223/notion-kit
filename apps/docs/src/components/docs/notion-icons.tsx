@@ -5,7 +5,6 @@ import { useCopyToClipboard, useRect } from "@notion-kit/hooks";
 import { Icon } from "@notion-kit/icons";
 import {
   Autocomplete,
-  AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteFilterHeader,
   AutocompleteGroup,
@@ -216,7 +215,6 @@ export function NotionIcons() {
         items={icons}
         itemToStringValue={(item) => item.name}
         inline
-        open
         grid
         onItemHighlighted={(item) => setHighlighted(item?.name)}
       >
@@ -228,7 +226,7 @@ export function NotionIcons() {
             className="h-14 text-lg"
           />
         </div>
-        <AutocompleteContent variant="inline" className="mt-6">
+        <div className="mt-6">
           <AutocompleteEmpty>No icons found.</AutocompleteEmpty>
           <IconGrid
             highlighted={highlighted}
@@ -236,7 +234,7 @@ export function NotionIcons() {
             columns={columns}
             onSelect={setSelected}
           />
-        </AutocompleteContent>
+        </div>
       </Autocomplete>
       {selected && (
         <IconDialog

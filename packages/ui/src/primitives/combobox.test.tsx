@@ -9,6 +9,7 @@ import {
   ComboboxChipsInput,
   ComboboxCollection,
   ComboboxContent,
+  ComboboxEmpty,
   ComboboxFilterHeader,
   ComboboxGroup,
   ComboboxItem,
@@ -76,7 +77,7 @@ describe("Combobox", () => {
     const user = userEvent.setup();
     const names = ["Ada", "Grace", "Lin"];
     render(
-      <Combobox multiple inline open items={names} defaultValue={["Ada"]}>
+      <Combobox multiple inline items={names} defaultValue={["Ada"]}>
         <ComboboxFilterHeader variant="filled" placeholder="Search people...">
           <ComboboxValue>
             {(values: string[]) =>
@@ -86,24 +87,29 @@ describe("Combobox", () => {
             }
           </ComboboxValue>
         </ComboboxFilterHeader>
-        <ComboboxContent variant="inline">
-          <ComboboxList>
-            <ComboboxGroup>
-              <ComboboxCollection>
-                {(name: string) => (
-                  <ComboboxItem key={name} value={name} label={name} />
-                )}
-              </ComboboxCollection>
-            </ComboboxGroup>
-          </ComboboxList>
-        </ComboboxContent>
+        <ComboboxEmpty>No matches</ComboboxEmpty>
+        <ComboboxList>
+          <ComboboxGroup>
+            <ComboboxCollection>
+              {(name: string) => (
+                <ComboboxItem key={name} value={name} label={name} />
+              )}
+            </ComboboxCollection>
+          </ComboboxGroup>
+        </ComboboxList>
       </Combobox>,
     );
+    expect(screen.getByRole("option", { name: "Grace" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Remove" }));
     expect(
       screen.queryByRole("button", { name: "Remove" }),
     ).not.toBeInTheDocument();
-    await user.type(screen.getByPlaceholderText("Search people..."), "Gra");
+    const input = screen.getByPlaceholderText("Search people...");
+    await user.type(input, "xyz");
+    expect(screen.getByText("No matches")).toBeVisible();
+    await user.clear(input);
+    await user.type(input, "Gra");
+    expect(screen.queryByText("No matches")).not.toBeInTheDocument();
     expect(screen.getByRole("option", { name: "Grace" })).toBeVisible();
     expect(
       screen.queryByRole("option", { name: "Lin" }),

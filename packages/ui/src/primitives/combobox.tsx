@@ -9,6 +9,7 @@ import { Button, CloseButton } from "./button";
 import { popup, positioner } from "./design";
 import * as _Icon from "./icons";
 import {
+  MenuContent,
   MenuGroup,
   MenuHeader,
   MenuInput,
@@ -27,6 +28,14 @@ function Combobox<
   Multiple extends boolean | undefined = false,
   Item = Value,
 >(props: ComboboxPrimitive.Root.Props<Value, Multiple, Item>) {
+  if (props.inline) {
+    return (
+      <ComboboxPrimitive.Root {...props} open={props.open ?? true}>
+        <MenuContent>{props.children}</MenuContent>
+      </ComboboxPrimitive.Root>
+    );
+  }
+
   return <ComboboxPrimitive.Root {...props} />;
 }
 
@@ -128,7 +137,6 @@ function ComboboxFilterHeader({
 
 function ComboboxContent({
   className,
-  variant = "floating",
   side = "bottom",
   sideOffset = 8,
   align = "start",
@@ -140,24 +148,7 @@ function ComboboxContent({
   Pick<
     ComboboxPrimitive.Positioner.Props,
     "align" | "alignOffset" | "anchor" | "side" | "sideOffset"
-  > & {
-    variant?: "floating" | "inline";
-  }) {
-  if (variant === "inline") {
-    return (
-      <div
-        data-slot="combobox-content"
-        data-variant={variant}
-        role="presentation"
-        className={cn(
-          "group/combobox-content relative w-full overflow-hidden",
-          className,
-        )}
-        {...props}
-      />
-    );
-  }
-
+  >) {
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
@@ -170,7 +161,7 @@ function ComboboxContent({
       >
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
-          data-variant={variant}
+          data-variant="floating"
           style={style}
           className={cn(
             popup({ type: "combobox" }),
@@ -298,8 +289,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
       className={cn(
-        "hidden min-h-7 items-center p-2 text-sm/tight text-texSec select-none",
-        "group-data-empty/combobox-content:flex",
+        "flex items-center text-sm/tight text-texSec select-none not-empty:min-h-7 not-empty:p-2",
         className,
       )}
       {...props}

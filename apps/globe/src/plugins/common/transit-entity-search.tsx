@@ -4,7 +4,6 @@ import { Icon } from "@notion-kit/icons";
 import {
   Autocomplete,
   AutocompleteCollection,
-  AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteFilterHeader,
   AutocompleteGroup,
@@ -75,40 +74,38 @@ export function TransitEntitySearch<T>({
         <Autocomplete
           items={groups}
           itemToStringValue={(item) => item.searchText}
-          open
+          inline
           autoHighlight="always"
           openOnInputClick
         >
           <AutocompleteFilterHeader placeholder={placeholder} />
-          <AutocompleteContent variant="inline">
-            {!isLoading && (
-              <AutocompleteEmpty className="py-6 text-center text-sm text-texSec">
-                No matches found
-              </AutocompleteEmpty>
-            )}
-            <AutocompleteList className="max-h-100">
-              {(group: (typeof groups)[number]) => {
-                if (group.label === "Recent" && group.items.length === 0) {
-                  return null;
-                }
+          {!isLoading && (
+            <AutocompleteEmpty className="py-6 text-center text-sm text-texSec">
+              No matches found
+            </AutocompleteEmpty>
+          )}
+          <AutocompleteList className="max-h-100">
+            {(group: (typeof groups)[number]) => {
+              if (group.label === "Recent" && group.items.length === 0) {
+                return null;
+              }
 
-                return (
-                  <AutocompleteGroup key={group.label} items={group.items}>
-                    <AutocompleteLabel title={group.label} />
-                    <AutocompleteCollection>
-                      {(item: TransitSearchItem<T>) => (
-                        <SearchItem
-                          key={`${group.label}-${item.key}`}
-                          item={item}
-                          onSelect={handleSelect}
-                        />
-                      )}
-                    </AutocompleteCollection>
-                  </AutocompleteGroup>
-                );
-              }}
-            </AutocompleteList>
-          </AutocompleteContent>
+              return (
+                <AutocompleteGroup key={group.label} items={group.items}>
+                  <AutocompleteLabel title={group.label} />
+                  <AutocompleteCollection>
+                    {(item: TransitSearchItem<T>) => (
+                      <SearchItem
+                        key={`${group.label}-${item.key}`}
+                        item={item}
+                        onSelect={handleSelect}
+                      />
+                    )}
+                  </AutocompleteCollection>
+                </AutocompleteGroup>
+              );
+            }}
+          </AutocompleteList>
         </Autocomplete>
       </PopoverContent>
     </Popover>

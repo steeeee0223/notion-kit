@@ -276,7 +276,7 @@ export function MenuHeaderPreview() {
               <h3>{title}</h3>
               <p className="mt-1 mb-3 text-texSec">{description}</p>
               <div className="overflow-hidden rounded-xl border bg-popBac">
-                <Combobox items={items} inline open>
+                <Combobox items={items} inline>
                   {custom ? (
                     <MenuHeader>
                       <MenuInput>
@@ -294,23 +294,21 @@ export function MenuHeaderPreview() {
                   ) : (
                     <ComboboxFilterHeader {...input} variant={variant} />
                   )}
-                  <ComboboxContent variant="inline">
-                    <ComboboxEmpty>No pages found</ComboboxEmpty>
-                    <ComboboxList className="max-h-24">
-                      <ComboboxGroup>
-                        <ComboboxCollection>
-                          {(page: string) => (
-                            <ComboboxItem
-                              key={page}
-                              value={page}
-                              label={page}
-                              icon={<Icon.Link />}
-                            />
-                          )}
-                        </ComboboxCollection>
-                      </ComboboxGroup>
-                    </ComboboxList>
-                  </ComboboxContent>
+                  <ComboboxEmpty>No pages found</ComboboxEmpty>
+                  <ComboboxList className="max-h-24">
+                    <ComboboxGroup>
+                      <ComboboxCollection>
+                        {(page: string) => (
+                          <ComboboxItem
+                            key={page}
+                            value={page}
+                            label={page}
+                            icon={<Icon.Link />}
+                          />
+                        )}
+                      </ComboboxCollection>
+                    </ComboboxGroup>
+                  </ComboboxList>
                 </Combobox>
               </div>
             </section>

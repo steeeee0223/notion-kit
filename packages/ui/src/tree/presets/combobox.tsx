@@ -6,7 +6,6 @@ import { Icon } from "@notion-kit/icons";
 import {
   Autocomplete,
   AutocompleteCollection,
-  AutocompleteContent,
   AutocompleteFilterHeader,
   AutocompleteGroup,
   AutocompleteItem,
@@ -35,7 +34,7 @@ function ComboboxTree<T extends TreeItemData>({ tree }: ComboboxTreeProps<T>) {
       value={input}
       onValueChange={setInput}
       onItemHighlighted={(id) => setHighlightedId(id)}
-      open
+      inline
       autoHighlight="always"
       openOnInputClick
     >
@@ -44,48 +43,46 @@ function ComboboxTree<T extends TreeItemData>({ tree }: ComboboxTreeProps<T>) {
         value={input}
         highlightedId={highlightedId}
       />
-      <AutocompleteContent variant="inline">
-        {mode === "browse" ? (
-          <AutocompleteList>
-            <AutocompleteGroup>
-              <TreePrimitive tree={tree}>
-                <ComboboxTreeList nodeIds={tree.entity.rootIds} />
-              </TreePrimitive>
-            </AutocompleteGroup>
-          </AutocompleteList>
-        ) : (
-          <AutocompleteList>
-            <AutocompleteGroup items={nodeIds}>
-              <AutocompleteCollection>
-                {(id: string) => {
-                  const node = tree.entity.nodes.get(id);
-                  if (!node) return null;
+      {mode === "browse" ? (
+        <AutocompleteList>
+          <AutocompleteGroup>
+            <TreePrimitive tree={tree}>
+              <ComboboxTreeList nodeIds={tree.entity.rootIds} />
+            </TreePrimitive>
+          </AutocompleteGroup>
+        </AutocompleteList>
+      ) : (
+        <AutocompleteList>
+          <AutocompleteGroup items={nodeIds}>
+            <AutocompleteCollection>
+              {(id: string) => {
+                const node = tree.entity.nodes.get(id);
+                if (!node) return null;
 
-                  return (
-                    <AutocompleteItem
-                      key={id}
-                      value={id}
-                      data-slot="tree-item"
-                      variant="sidebar"
-                      className="focus:shadow-notion"
-                      icon={
-                        <Button
-                          variant="ghost"
-                          size="icon-2xs"
-                          className="relative"
-                        >
-                          {node.icon}
-                        </Button>
-                      }
-                      label={node.title}
-                    />
-                  );
-                }}
-              </AutocompleteCollection>
-            </AutocompleteGroup>
-          </AutocompleteList>
-        )}
-      </AutocompleteContent>
+                return (
+                  <AutocompleteItem
+                    key={id}
+                    value={id}
+                    data-slot="tree-item"
+                    variant="sidebar"
+                    className="focus:shadow-notion"
+                    icon={
+                      <Button
+                        variant="ghost"
+                        size="icon-2xs"
+                        className="relative"
+                      >
+                        {node.icon}
+                      </Button>
+                    }
+                    label={node.title}
+                  />
+                );
+              }}
+            </AutocompleteCollection>
+          </AutocompleteGroup>
+        </AutocompleteList>
+      )}
     </Autocomplete>
   );
 }

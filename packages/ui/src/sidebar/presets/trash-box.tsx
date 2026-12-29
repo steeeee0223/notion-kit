@@ -6,7 +6,6 @@ import { IconBlock } from "@/icon-block";
 import {
   Autocomplete,
   AutocompleteCollection,
-  AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteFilterHeader,
   AutocompleteGroup,
@@ -75,12 +74,12 @@ export function TrashBox({
           align="start"
         >
           <Autocomplete
-            open
+            inline
             items={options}
             itemToStringValue={(page) => page.title}
           >
             <AutocompleteFilterHeader placeholder="Search pages in Trash" />
-            <AutocompleteContent variant="inline" className="h-full">
+            <div className="h-full">
               <AutocompleteEmpty className="size-full flex-col items-center justify-center gap-2">
                 <Icon.Trash className="size-9 shrink-0 fill-current" />
                 <span className="font-semibold">No results</span>
@@ -143,7 +142,7 @@ export function TrashBox({
                   </AutocompleteGroup>
                 )}
               </AutocompleteList>
-            </AutocompleteContent>
+            </div>
           </Autocomplete>
           <footer className="sticky bottom-0 z-10 mt-0.5 shrink-0 border-t bg-bluBacAccPri/5 px-2 py-1.5 shadow-sm">
             <div className="flex items-center justify-between text-xs text-texSec">

@@ -4,7 +4,6 @@ import { Icon } from "@notion-kit/icons";
 import {
   Autocomplete,
   AutocompleteCollection,
-  AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteFilterHeader,
   AutocompleteGroup,
@@ -47,35 +46,33 @@ export default function AutocompletePopover() {
       <PopoverContent>
         <Autocomplete
           items={GROUPS}
-          open
+          inline
           autoHighlight="always"
           openOnInputClick
         >
           <AutocompleteFilterHeader placeholder="Search workspace..." />
-          <AutocompleteContent variant="inline">
-            <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
-            <AutocompleteList>
-              {(group: (typeof GROUPS)[number]) => (
-                <AutocompleteGroup key={group.label} items={group.items}>
-                  <AutocompleteLabel title={group.label} />
-                  <AutocompleteCollection>
-                    {(item: string) => (
-                      <AutocompleteItem
-                        key={item}
-                        value={item}
-                        label={item}
-                        icon={group.icon}
-                      >
-                        <MenuItemAction className="text-xs text-texTer">
-                          {group.label.slice(0, -1)}
-                        </MenuItemAction>
-                      </AutocompleteItem>
-                    )}
-                  </AutocompleteCollection>
-                </AutocompleteGroup>
-              )}
-            </AutocompleteList>
-          </AutocompleteContent>
+          <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
+          <AutocompleteList>
+            {(group: (typeof GROUPS)[number]) => (
+              <AutocompleteGroup key={group.label} items={group.items}>
+                <AutocompleteLabel title={group.label} />
+                <AutocompleteCollection>
+                  {(item: string) => (
+                    <AutocompleteItem
+                      key={item}
+                      value={item}
+                      label={item}
+                      icon={group.icon}
+                    >
+                      <MenuItemAction className="text-xs text-texTer">
+                        {group.label.slice(0, -1)}
+                      </MenuItemAction>
+                    </AutocompleteItem>
+                  )}
+                </AutocompleteCollection>
+              </AutocompleteGroup>
+            )}
+          </AutocompleteList>
         </Autocomplete>
       </PopoverContent>
     </Popover>

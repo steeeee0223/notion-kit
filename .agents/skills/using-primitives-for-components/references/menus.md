@@ -2,7 +2,7 @@
 
 ## Menu headers
 
-Place the header outside the list so it stays visible as the list scrolls. Both header styles work with `inline` and `floating` content.
+Place the header outside the list so it stays visible as the list scrolls.
 
 For a single search field, use `AutocompleteFilterHeader`, `SelectFilterHeader`, `DropdownMenuFilterHeader`, or `ComboboxFilterHeader`. Each renders its own input. Give the field an accessible name. Only Autocomplete includes a search icon. `CommandInput` has its own filled header.
 
@@ -54,6 +54,12 @@ Use `MenuHeader` for a title or a row of actions. In the [icon menu](../../../..
 </SelectFilter>
 ```
 
+## Where the list goes
+
+If a popover or cell editor already positions the menu, set `inline` on `Autocomplete` or `Combobox`. Put the list directly under the root. It stays open by default.
+
+For a popup anchored to the input, wrap the list in `AutocompleteContent` or `ComboboxContent`. Keep the input outside that wrapper.
+
 ## Filter grouped data in a floating Autocomplete
 
 [Autocomplete](../../../../packages/registry/src/autocomplete-default/autocomplete-default.tsx) for search, [Combobox](../../../../packages/registry/src/combobox-multiple-floating/combobox-multiple-floating.tsx) for selection
@@ -87,11 +93,9 @@ const groups = [
 ## [Inline Autocomplete](../../../../packages/registry/src/autocomplete-popover/autocomplete-popover.tsx)
 
 ```tsx
-<Autocomplete items={groups} open>
+<Autocomplete items={groups} inline>
   <AutocompleteFilterHeader aria-label="Search cities" />
-  <AutocompleteContent variant="inline">
-    <AutocompleteList>{renderGroup}</AutocompleteList>
-  </AutocompleteContent>
+  <AutocompleteList>{renderGroup}</AutocompleteList>
 </Autocomplete>
 ```
 
@@ -112,13 +116,11 @@ const groups = [
 ## [Inline Combobox](../../../../packages/registry/src/combobox-multiple-inline/combobox-multiple-inline.tsx)
 
 ```tsx
-<Combobox multiple items={groups} inline open>
+<Combobox multiple items={groups} inline>
   <ComboboxFilterHeader variant="filled" aria-label="Search tags">
     <ComboboxValue>{renderChips}</ComboboxValue>
   </ComboboxFilterHeader>
-  <ComboboxContent variant="inline">
-    <ComboboxList>{renderGroup}</ComboboxList>
-  </ComboboxContent>
+  <ComboboxList>{renderGroup}</ComboboxList>
 </Combobox>
 ```
 

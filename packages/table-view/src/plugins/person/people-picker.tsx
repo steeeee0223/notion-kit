@@ -8,7 +8,6 @@ import {
 import {
   Combobox,
   ComboboxCollection,
-  ComboboxContent,
   ComboboxEmpty,
   ComboboxGroup,
   ComboboxItem,
@@ -55,7 +54,6 @@ export function PeoplePicker({
   return (
     <Combobox
       inline
-      open
       multiple
       items={items}
       value={value.map(({ id }) => id)}
@@ -84,28 +82,24 @@ export function PeoplePicker({
           }}
         />
       </PropertySearch>
-      <ComboboxContent variant="inline">
-        <ComboboxEmpty>No matches.</ComboboxEmpty>
-        <ComboboxList>
-          <ComboboxGroup>
-            <ComboboxLabel
-              title={
-                single ? "Select one person" : "Select as many as you like"
-              }
-            />
-            <ComboboxCollection>
-              {(item: PropertyReference) => (
-                <ComboboxItem
-                  key={item.id}
-                  value={item.id}
-                  label={referenceLabel(item)}
-                  icon={<ReferenceAvatar reference={item} />}
-                />
-              )}
-            </ComboboxCollection>
-          </ComboboxGroup>
-        </ComboboxList>
-      </ComboboxContent>
+      <ComboboxEmpty>No matches.</ComboboxEmpty>
+      <ComboboxList>
+        <ComboboxGroup>
+          <ComboboxLabel
+            title={single ? "Select one person" : "Select as many as you like"}
+          />
+          <ComboboxCollection>
+            {(item: PropertyReference) => (
+              <ComboboxItem
+                key={item.id}
+                value={item.id}
+                label={referenceLabel(item)}
+                icon={<ReferenceAvatar reference={item} />}
+              />
+            )}
+          </ComboboxCollection>
+        </ComboboxGroup>
+      </ComboboxList>
     </Combobox>
   );
 }

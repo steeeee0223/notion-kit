@@ -13,6 +13,17 @@ import {
   type MenuItemVariants,
 } from "./variants";
 
+function MenuContent({ children }: React.PropsWithChildren) {
+  return (
+    <div
+      data-slot="menu-content"
+      className="relative flex min-h-0 w-full flex-auto flex-col overflow-hidden"
+    >
+      {children}
+    </div>
+  );
+}
+
 interface MenuHeaderProps extends React.ComponentProps<"div"> {
   variant?: "default" | "filled";
 }
@@ -252,6 +263,7 @@ function MenuFooter({ className, ...props }: React.ComponentProps<"footer">) {
 }
 
 export {
+  MenuContent,
   MenuHeader,
   MenuInput,
   MenuList,

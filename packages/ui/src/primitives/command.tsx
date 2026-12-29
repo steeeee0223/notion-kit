@@ -5,7 +5,6 @@ import { cn } from "@notion-kit/cn";
 import {
   Autocomplete,
   AutocompleteCollection,
-  AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteGroup,
   AutocompleteInput,
@@ -65,17 +64,17 @@ function CommandDialog<ItemValue = string>({
           itemToStringValue={itemToStringValue}
           filter={filter}
           filteredItems={filteredItems}
-          open
+          inline
           autoHighlight="always"
           openOnInputClick
         >
-          <AutocompleteContent
+          <div
             data-slot="command"
-            variant="inline"
+
             className="flex size-full flex-col overflow-hidden rounded-md bg-bacEle text-texPri focus-visible:outline-none"
           >
             {children}
-          </AutocompleteContent>
+          </div>
         </Autocomplete>
       </DialogContent>
     </Dialog>

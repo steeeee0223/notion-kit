@@ -8,6 +8,7 @@ import { CloseButton } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
 import * as _Icon from "./icons";
 import {
+  MenuContent,
   MenuGroup,
   MenuHeader,
   MenuInput,
@@ -20,7 +21,23 @@ import { Separator } from "./separator";
 type AutocompleteRootProps<ItemValue = string> =
   AutocompletePrimitive.Root.Props<ItemValue>;
 
-const Autocomplete = AutocompletePrimitive.Root;
+const Autocomplete: typeof AutocompletePrimitive.Root = <ItemValue,>(
+  props: AutocompleteRootProps<ItemValue>,
+) => {
+  // Forward both grouped and flat items after Base UI's public overloads infer ItemValue.
+  const Root = AutocompletePrimitive.Root as React.ComponentType<
+    AutocompleteRootProps<ItemValue>
+  >;
+  if (props.inline) {
+    return (
+      <Root {...props} open={props.open ?? true}>
+        <MenuContent>{props.children}</MenuContent>
+      </Root>
+    );
+  }
+
+  return <Root {...props} />;
+};
 
 function AutocompleteInputGroup({
   className,
@@ -108,14 +125,11 @@ type AutocompletePositionerProps = Pick<
   | "sideOffset"
 >;
 
-interface AutocompleteContentProps
-  extends AutocompletePrimitive.Popup.Props, AutocompletePositionerProps {
-  variant?: "floating" | "inline";
-}
+type AutocompleteContentProps = AutocompletePrimitive.Popup.Props &
+  AutocompletePositionerProps;
 
 function AutocompleteContent({
   className,
-  variant = "floating",
   align = "start",
   side = "bottom",
   sideOffset = 4,
@@ -125,21 +139,6 @@ function AutocompleteContent({
   style,
   ...props
 }: AutocompleteContentProps) {
-  if (variant === "inline") {
-    return (
-      <div
-        data-slot="autocomplete-content"
-        data-variant={variant}
-        role="presentation"
-        className={cn(
-          "group/autocomplete-content relative w-full overflow-hidden",
-          className,
-        )}
-        {...props}
-      />
-    );
-  }
-
   return (
     <AutocompletePrimitive.Portal>
       <AutocompletePrimitive.Positioner
@@ -153,7 +152,7 @@ function AutocompleteContent({
       >
         <AutocompletePrimitive.Popup
           data-slot="autocomplete-content"
-          data-variant={variant}
+          data-variant="floating"
           style={style}
           className={cn(popup({ type: "autocomplete" }), className)}
           {...props}

@@ -14,7 +14,6 @@ import type { IconData } from "@notion-kit/ui/icon-block";
 import {
   Button,
   Combobox,
-  ComboboxContent,
   ComboboxCreatableItem,
   ComboboxEmpty,
   ComboboxGroup,
@@ -217,7 +216,6 @@ export function RelationEditor({
     <Combobox
       multiple
       inline
-      open
       items={Combobox.createItems<PropertyReference, string>(groups, {
         getValue: ({ id }) => id,
         getLabel: referenceLabel,
@@ -252,19 +250,19 @@ export function RelationEditor({
         <span className="order-last flex max-w-1/2 shrink-0 items-center gap-1 text-texSec">
           In
           <DataSourceIcon icon={target.icon} inline />
-          <span className="truncate font-medium text-texPri">{target.name}</span>
+          <span className="truncate font-medium text-texPri">
+            {target.name}
+          </span>
         </span>
       </PropertySearch>
-      <ComboboxContent variant="inline">
-        <ComboboxEmpty>No matches.</ComboboxEmpty>
-        <ComboboxList>
-          {(group: RowGroup) => (
-            <ComboboxGroup key={group.label} items={group.items}>
-              {renderGroup(group)}
-            </ComboboxGroup>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
+      <ComboboxEmpty>No matches.</ComboboxEmpty>
+      <ComboboxList>
+        {(group: RowGroup) => (
+          <ComboboxGroup key={group.label} items={group.items}>
+            {renderGroup(group)}
+          </ComboboxGroup>
+        )}
+      </ComboboxList>
     </Combobox>
   );
 }

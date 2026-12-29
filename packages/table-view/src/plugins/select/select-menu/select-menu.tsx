@@ -1,7 +1,6 @@
 import {
   Combobox,
   ComboboxChip,
-  ComboboxContent,
   ComboboxCreatableItem,
   ComboboxFilterHeader,
   ComboboxGroup,
@@ -65,7 +64,6 @@ export function SelectMenu({ menu, onClose }: SelectMenuProps) {
     <Combobox<string, true>
       multiple
       inline
-      open
       value={tags.map((tag) => tag.value)}
       inputValue={search}
       onInputValueChange={setSearch}
@@ -104,55 +102,53 @@ export function SelectMenu({ menu, onClose }: SelectMenuProps) {
           }
         </ComboboxValue>
       </ComboboxFilterHeader>
-      <ComboboxContent variant="inline">
-        <ComboboxList>
-          {(group: GroupOption) => (
-            <ComboboxGroup key={group.label} items={group.items}>
-              <ComboboxLabel title={group.label} />
-              {group.creatable && optionSuggestion ? (
-                <ComboboxCreatableItem
-                  value={optionSuggestion.name}
-                  onClick={addOption}
-                >
-                  <div className="flex items-center gap-2 px-1">
-                    Create
-                    <OptionTag
-                      name={optionSuggestion.name}
-                      color={optionSuggestion.color}
-                    />
-                  </div>
-                </ComboboxCreatableItem>
-              ) : (
-                <Sortable.Root
-                  disabled={search !== ""}
-                  onDragEnd={(e) => {
-                    reorderOptions(getSortableItemsAfterDrag(group.items, e));
-                  }}
-                >
-                  <Sortable.List>
-                    {group.items.map((name, index) => {
-                      const option = config.options.items[name];
-                      if (!option) return;
-                      return (
-                        <OptionItem
-                          key={option.name}
-                          option={option}
-                          index={index}
-                          draggable={search === ""}
-                          onSelect={selectTag}
-                          onUpdate={(data) => updateOption(name, data)}
-                          onDelete={() => deleteOption(name)}
-                          validateName={validateOptionName}
-                        />
-                      );
-                    })}
-                  </Sortable.List>
-                </Sortable.Root>
-              )}
-            </ComboboxGroup>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
+      <ComboboxList>
+        {(group: GroupOption) => (
+          <ComboboxGroup key={group.label} items={group.items}>
+            <ComboboxLabel title={group.label} />
+            {group.creatable && optionSuggestion ? (
+              <ComboboxCreatableItem
+                value={optionSuggestion.name}
+                onClick={addOption}
+              >
+                <div className="flex items-center gap-2 px-1">
+                  Create
+                  <OptionTag
+                    name={optionSuggestion.name}
+                    color={optionSuggestion.color}
+                  />
+                </div>
+              </ComboboxCreatableItem>
+            ) : (
+              <Sortable.Root
+                disabled={search !== ""}
+                onDragEnd={(e) => {
+                  reorderOptions(getSortableItemsAfterDrag(group.items, e));
+                }}
+              >
+                <Sortable.List>
+                  {group.items.map((name, index) => {
+                    const option = config.options.items[name];
+                    if (!option) return;
+                    return (
+                      <OptionItem
+                        key={option.name}
+                        option={option}
+                        index={index}
+                        draggable={search === ""}
+                        onSelect={selectTag}
+                        onUpdate={(data) => updateOption(name, data)}
+                        onDelete={() => deleteOption(name)}
+                        validateName={validateOptionName}
+                      />
+                    );
+                  })}
+                </Sortable.List>
+              </Sortable.Root>
+            )}
+          </ComboboxGroup>
+        )}
+      </ComboboxList>
     </Combobox>
   );
 }

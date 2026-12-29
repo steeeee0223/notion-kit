@@ -2,7 +2,6 @@ import { useMemo } from "react";
 
 import {
   Autocomplete,
-  AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteFilterHeader,
   AutocompleteGroup,
@@ -110,7 +109,6 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
     <Autocomplete
       grid
       inline
-      open
       autoHighlight="always"
       openOnInputClick
       items={groups}
@@ -123,7 +121,7 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
         id="unsplash"
         placeholder="Search for an image..."
       />
-      <AutocompleteContent variant="inline" aria-busy={isLoading || undefined}>
+      <div aria-busy={isLoading || undefined}>
         <AutocompleteStatus className="flex items-center gap-2">
           {isLoading ? (
             <>
@@ -136,7 +134,7 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
         </AutocompleteStatus>
         <AutocompleteEmpty>No result found.</AutocompleteEmpty>
         <UnsplashImageGrid onSelect={onSelect} />
-      </AutocompleteContent>
+      </div>
     </Autocomplete>
   );
 }
