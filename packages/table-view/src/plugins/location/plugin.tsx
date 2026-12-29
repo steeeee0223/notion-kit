@@ -260,20 +260,12 @@ function LocationEditor({
                       detail ? `${item.label}, ${detail}` : item.label
                     }
                     label={
-                      <>
-                        <div className="truncate">
-                          <MatchedPlaceText
-                            text={item.label}
-                            query={item.location ? searchQuery : ""}
-                          />
-                        </div>
-                        {detail && (
-                          <div className="truncate text-xs text-texSec">
-                            {detail}
-                          </div>
-                        )}
-                      </>
+                      <MatchedPlaceText
+                        text={item.label}
+                        query={item.location ? searchQuery : ""}
+                      />
                     }
+                    desc={detail}
                     icon={
                       {
                         current: <Icon.Locate />,
