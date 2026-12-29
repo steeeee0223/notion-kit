@@ -107,6 +107,25 @@ describe("Unsplash", () => {
     expect(setQuery).toHaveBeenCalledExactlyOnceWith("", expect.any(Object));
   });
 
+  it("marks the grid busy without announcing an empty result while searching", () => {
+    const search = {
+      images: [],
+      query: "mountain",
+      status: null,
+      onValueChange: setQuery,
+    };
+    mockUseUnsplash.mockReturnValueOnce({ ...search, isLoading: true });
+    const { rerender } = render(<Unsplash apiKey="test-key" />);
+    expect(screen.getByRole("grid", { busy: true })).toBeInTheDocument();
+    expect(screen.getByText(/Searching/)).toBeVisible();
+    expect(screen.queryByText(/No result found/)).not.toBeInTheDocument();
+
+    mockUseUnsplash.mockReturnValueOnce({ ...search, isLoading: false });
+    rerender(<Unsplash apiKey="test-key" />);
+    expect(screen.getByRole("grid")).not.toHaveAttribute("aria-busy");
+    expect(screen.getByText(/No result found/)).toBeVisible();
+  });
+
   it("Unsplash_Loaded_RendersImageGridOptions", () => {
     render(<Unsplash apiKey="test-key" />);
 

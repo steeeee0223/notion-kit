@@ -56,7 +56,7 @@ function CommandDialog<ItemValue = string>({
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
       <DialogContent
-        className={cn("overflow-hidden p-0 shadow-lg", className)}
+        className={cn("overflow-hidden p-0 text-texPri shadow-lg", className)}
         hideClose
       >
         <Autocomplete
@@ -68,13 +68,7 @@ function CommandDialog<ItemValue = string>({
           autoHighlight="always"
           openOnInputClick
         >
-          <div
-            data-slot="command"
-
-            className="flex size-full flex-col overflow-hidden rounded-md bg-bacEle text-texPri focus-visible:outline-none"
-          >
-            {children}
-          </div>
+          {children}
         </Autocomplete>
       </DialogContent>
     </Dialog>

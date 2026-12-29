@@ -6,8 +6,8 @@ import { Icon } from "@notion-kit/icons";
 import {
   Autocomplete,
   AutocompleteEmpty,
-  AutocompleteFilterHeader,
   AutocompleteGroup,
+  AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   AutocompleteRow,
@@ -15,6 +15,7 @@ import {
   Dialog,
   DialogContent,
   DialogTitle,
+  MenuHeader,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -218,23 +219,22 @@ export function NotionIcons() {
         grid
         onItemHighlighted={(item) => setHighlighted(item?.name)}
       >
-        <div ref={ref}>
-          <AutocompleteFilterHeader
+        <MenuHeader ref={ref} className="mb-6">
+          <AutocompleteInput
             ref={searchRef}
             aria-label="Search Notion icons"
             placeholder={`Search ${icons.length} icons...`}
             className="h-14 text-lg"
           />
-        </div>
-        <div className="mt-6">
-          <AutocompleteEmpty>No icons found.</AutocompleteEmpty>
-          <IconGrid
-            highlighted={highlighted}
-            disabled={selected !== null}
-            columns={columns}
-            onSelect={setSelected}
-          />
-        </div>
+        </MenuHeader>
+
+        <AutocompleteEmpty>No icons found.</AutocompleteEmpty>
+        <IconGrid
+          highlighted={highlighted}
+          disabled={selected !== null}
+          columns={columns}
+          onSelect={setSelected}
+        />
       </Autocomplete>
       {selected && (
         <IconDialog
