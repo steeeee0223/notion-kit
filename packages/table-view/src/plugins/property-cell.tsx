@@ -1,11 +1,7 @@
-import type { KeyboardEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@notion-kit/cn";
-import {
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxFilterHeader,
-} from "@notion-kit/ui/primitives";
+import { ComboboxFilterHeader } from "@notion-kit/ui/primitives";
 
 import { CellRenderer, DefaultIcon } from "@/common";
 import { selectEditorPopover } from "@/common/editor-styles";
@@ -135,56 +131,27 @@ export function PropertySearch({
   children,
   label,
   placeholder,
-  addon,
-  variant = "inline",
   onClose,
 }: {
   children?: ReactNode;
   label: string;
   placeholder: string;
-  addon?: ReactNode;
-  variant?: "inline" | "floating";
   onClose?: () => void;
 }) {
-  const inputProps = {
-    "aria-label": label,
-    placeholder,
-    onKeyDownCapture(event: KeyboardEvent<HTMLInputElement>) {
-      // The inline combobox stays open. Escape dismisses the cell editor.
-      if (event.key !== "Escape" || !onClose) return;
-      event.preventDefault();
-      event.stopPropagation();
-      onClose();
-    },
-  };
-  if (variant === "inline" && !addon) {
-    return (
-      <ComboboxFilterHeader variant="filled" {...inputProps}>
-        {children}
-      </ComboboxFilterHeader>
-    );
-  }
-  const input = (
-    <ComboboxChipsInput
-      {...inputProps}
-      className={variant === "floating" ? "px-1.5" : undefined}
-    />
-  );
   return (
-    <ComboboxChips
-      variant={variant}
-      hideClearButton
-      className={cn("z-10 max-h-60", variant === "floating" && "m-2")}
+    <ComboboxFilterHeader
+      variant="filled"
+      aria-label={label}
+      placeholder={placeholder}
+      onKeyDownCapture={(event) => {
+        // The inline combobox stays open. Escape dismisses the cell editor.
+        if (event.key !== "Escape" || !onClose) return;
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+      }}
     >
       {children}
-      {addon ? (
-        <div className="flex min-w-0 basis-full items-center gap-1">
-          {input}
-          {addon}
-        </div>
-      ) : (
-        input
-      )}
-    </ComboboxChips>
+    </ComboboxFilterHeader>
   );
 }

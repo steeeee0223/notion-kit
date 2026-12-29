@@ -237,30 +237,25 @@ export function RelationEditor({
         if (reference) setLinked(reference, added !== undefined);
       }}
     >
+      <PropertySearch
+        label={searchLabel}
+        placeholder={`${searchLabel}...`}
+        onClose={close}
+      >
+        <ReferenceChips
+          getName={(id) => {
+            const reference = choices.get(id);
+            return reference && referenceLabel(reference);
+          }}
+          getIcon={(id) => <ReferenceRowIcon icon={icons?.get(id)} />}
+        />
+        <span className="order-last flex max-w-1/2 shrink-0 items-center gap-1 text-texSec">
+          In
+          <DataSourceIcon icon={target.icon} inline />
+          <span className="truncate font-medium text-texPri">{target.name}</span>
+        </span>
+      </PropertySearch>
       <ComboboxContent variant="inline">
-        <PropertySearch
-          label={searchLabel}
-          placeholder={`${searchLabel}...`}
-          variant="floating"
-          onClose={close}
-          addon={
-            <span className="flex max-w-1/2 shrink-0 items-center gap-1 pr-1.5 text-texSec">
-              In
-              <DataSourceIcon icon={target.icon} inline />
-              <span className="truncate font-medium text-texPri">
-                {target.name}
-              </span>
-            </span>
-          }
-        >
-          <ReferenceChips
-            getName={(id) => {
-              const reference = choices.get(id);
-              return reference && referenceLabel(reference);
-            }}
-            getIcon={(id) => <ReferenceRowIcon icon={icons?.get(id)} />}
-          />
-        </PropertySearch>
         <ComboboxEmpty>No matches.</ComboboxEmpty>
         <ComboboxList>
           {(group: RowGroup) => (
