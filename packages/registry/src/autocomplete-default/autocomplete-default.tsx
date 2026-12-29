@@ -6,8 +6,8 @@ import {
   AutocompleteCollection,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteLabel,
   AutocompleteList,
@@ -34,7 +34,7 @@ export default function AutocompleteDefault() {
   return (
     <div className="w-80">
       <Autocomplete items={GROUPS} open autoHighlight="always" openOnInputClick>
-        <AutocompleteInput placeholder="Search workspace..." />
+        <AutocompleteFilterHeader placeholder="Search workspace..." />
         <AutocompleteContent>
           <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
           <AutocompleteList>

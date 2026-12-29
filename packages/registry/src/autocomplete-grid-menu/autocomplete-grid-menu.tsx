@@ -5,10 +5,9 @@ import React from "react";
 import { Icon } from "@notion-kit/icons";
 import {
   Autocomplete,
-  AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteLabel,
   AutocompleteList,
@@ -221,29 +220,27 @@ export default function AutocompleteGridMenu() {
           <Autocomplete
             items={iconOptions}
             grid
-            open
+            inline
             autoHighlight="always"
             openOnInputClick
             itemToStringValue={getIconStringValue}
           >
-            <AutocompleteInput placeholder="Search icon..." />
-            <AutocompleteContent variant="inline">
-              <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
-              <AutocompleteList>
-                {(group: IconGroup) => (
-                  <AutocompleteGroup key={group.label} items={group.items}>
-                    <AutocompleteLabel title={group.label} />
-                    {chunk(group.items, GRID_COLUMNS).map((row, rowIndex) => (
-                      <AutocompleteRow key={`${group.label}:${rowIndex}`}>
-                        {row.map((item) => (
-                          <GridItem key={item.value} item={item} />
-                        ))}
-                      </AutocompleteRow>
-                    ))}
-                  </AutocompleteGroup>
-                )}
-              </AutocompleteList>
-            </AutocompleteContent>
+            <AutocompleteFilterHeader placeholder="Search icon..." />
+            <AutocompleteEmpty>No matches found.</AutocompleteEmpty>
+            <AutocompleteList>
+              {(group: IconGroup) => (
+                <AutocompleteGroup key={group.label} items={group.items}>
+                  <AutocompleteLabel title={group.label} />
+                  {chunk(group.items, GRID_COLUMNS).map((row, rowIndex) => (
+                    <AutocompleteRow key={`${group.label}:${rowIndex}`}>
+                      {row.map((item) => (
+                        <GridItem key={item.value} item={item} />
+                      ))}
+                    </AutocompleteRow>
+                  ))}
+                </AutocompleteGroup>
+              )}
+            </AutocompleteList>
           </Autocomplete>
         </PopoverContent>
       </Popover>

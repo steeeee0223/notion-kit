@@ -5,7 +5,6 @@ import { cn } from "@notion-kit/cn";
 import {
   Autocomplete,
   AutocompleteCollection,
-  AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteGroup,
   AutocompleteInput,
@@ -23,7 +22,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./dialog";
-import { MenuItemShortcut } from "./menu";
+import { MenuHeader, MenuItemShortcut } from "./menu";
 
 interface CommandDialogProps<ItemValue = string>
   extends
@@ -57,7 +56,7 @@ function CommandDialog<ItemValue = string>({
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
       <DialogContent
-        className={cn("overflow-hidden p-0 shadow-lg", className)}
+        className={cn("overflow-hidden p-0 text-texPri shadow-lg", className)}
         hideClose
       >
         <Autocomplete
@@ -65,17 +64,11 @@ function CommandDialog<ItemValue = string>({
           itemToStringValue={itemToStringValue}
           filter={filter}
           filteredItems={filteredItems}
-          open
+          inline
           autoHighlight="always"
           openOnInputClick
         >
-          <AutocompleteContent
-            data-slot="command"
-            variant="inline"
-            className="flex size-full flex-col overflow-hidden rounded-md bg-bacEle text-texPri focus-visible:outline-none"
-          >
-            {children}
-          </AutocompleteContent>
+          {children}
         </Autocomplete>
       </DialogContent>
     </Dialog>
@@ -83,9 +76,19 @@ function CommandDialog<ItemValue = string>({
 }
 
 function CommandInput({
+  className,
   ...props
-}: React.ComponentProps<typeof AutocompleteInput>) {
-  return <AutocompleteInput data-slot="command-input" {...props} />;
+}: Omit<React.ComponentProps<typeof AutocompleteInput>, "variant">) {
+  return (
+    <MenuHeader variant="filled">
+      <AutocompleteInput
+        data-slot="command-input"
+        variant="flat"
+        className={cn("h-8 px-2 text-lg/[27px]", className)}
+        {...props}
+      />
+    </MenuHeader>
+  );
 }
 
 function CommandList({

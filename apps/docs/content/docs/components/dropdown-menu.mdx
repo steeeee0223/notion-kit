@@ -49,7 +49,7 @@ links:
 
 ### Filtering
 
-Wrap the owning dropdown root or searchable submenu in `DropdownMenuFilter`. Place the input outside `DropdownMenuList`, which contains the groups and actions. The popup uses the smaller of the available height and `--max-list-height` (300px by default). The list scrolls while the input stays visible. Add `className` only when the menu requires different styling.
+Wrap the owning dropdown root or searchable submenu in `DropdownMenuFilter`. Place `DropdownMenuFilterHeader` before `DropdownMenuList`, which contains the groups and actions. The popup uses the smaller of the available height and `--max-list-height` (300px by default). The list scrolls while the input stays visible. Add `className` only when the menu requires different styling.
 
 <RegistryStory name="dropdown-menu-filter" showCode />
 
@@ -57,7 +57,7 @@ Wrap the owning dropdown root or searchable submenu in `DropdownMenuFilter`. Pla
 
 Keep each label inside its `DropdownMenuGroup`. Filtering automatically hides a group and its label when none of its items match. Clearing the search restores them.
 
-`DropdownMenuInput` includes native clearing and displays no search icon. Give the input a fixed accessible name.
+Give `DropdownMenuFilterHeader` a fixed accessible name. It includes native clearing. For additional controls in the same row, compose `MenuHeader` with `DropdownMenuInput` and the controls.
 
 Base UI renders a filtered popup as a dialog, its input as a searchbox, and its list as a menu. Let the library own these roles and keyboard behavior. The same provider and content work under `ContextMenu`; wrap each searchable submenu in its own provider.
 

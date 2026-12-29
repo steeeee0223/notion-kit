@@ -5,8 +5,8 @@ import {
   SelectContent,
   SelectEmpty,
   SelectFilter,
+  SelectFilterHeader,
   SelectGroup,
-  SelectInput,
   SelectItem,
   SelectLabel,
   SelectList,
@@ -28,7 +28,7 @@ export function LangMenu({ trigger }: { trigger: ReactElement }) {
       >
         {trigger}
         <SelectContent className="w-60">
-          <SelectInput
+          <SelectFilterHeader
             aria-label="Search languages"
             placeholder="Search for a language..."
           />

@@ -1,10 +1,22 @@
 ---
 title: Menu
-description: Compare menu rows across actions, search, selection and navigation.
+description: Compare menu headers and rows across actions, search, selection and navigation.
 full: true
 ---
 
-import { MenuExamples, MenuItemPreview } from "@/components/design-system/menu";
+import {
+  MenuExamples,
+  MenuHeaderPreview,
+  MenuItemPreview,
+} from "@/components/design-system/menu";
+
+## Menu header
+
+Place `MenuHeader` above the scrollable list to keep controls visible as the results move. The `default` variant adds space around the controls. The `filled` variant shades the whole row and adds a bottom divider.
+
+<div className="not-prose mx-auto max-w-[980px]">
+  <MenuHeaderPreview />
+</div>
 
 ## Menu item
 

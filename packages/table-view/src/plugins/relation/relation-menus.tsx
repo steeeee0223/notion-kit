@@ -18,8 +18,8 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuEmpty,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuList,
@@ -135,7 +135,7 @@ export function RelatedToMenu({ propId }: { propId: string }) {
   return (
     <>
       <MenuHeader title="Related to" />
-      <DropdownMenuInput
+      <DropdownMenuFilterHeader
         aria-label="Search data sources"
         placeholder="Link to a data source..."
       />

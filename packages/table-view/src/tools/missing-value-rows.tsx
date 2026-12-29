@@ -6,8 +6,8 @@ import {
   DropdownMenuContent,
   DropdownMenuEmpty,
   DropdownMenuFilter,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuList,
   DropdownMenuTrigger,
@@ -124,7 +124,7 @@ function MissingValueRowsMenu({
           }
         />
         <DropdownMenuContent align="end" className="w-72">
-          <DropdownMenuInput
+          <DropdownMenuFilterHeader
             aria-label="Search pages"
             placeholder="Search for a page..."
           />

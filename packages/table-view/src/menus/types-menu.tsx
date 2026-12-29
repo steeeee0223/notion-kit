@@ -4,8 +4,8 @@ import { TableViewMenuPage } from "@notion-kit/table-hook";
 import type { PluginType } from "@notion-kit/table-hook";
 import type { CellPlugin } from "@notion-kit/table-hook/plugins";
 import {
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuList,
@@ -111,7 +111,7 @@ export function TypesMenu({
       >
         {({ grouped, hasOtherId }) => (
           <>
-            <DropdownMenuInput
+            <DropdownMenuFilterHeader
               placeholder={
                 propId
                   ? "Search for property type"

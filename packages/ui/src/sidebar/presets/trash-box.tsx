@@ -6,15 +6,16 @@ import { IconBlock } from "@/icon-block";
 import {
   Autocomplete,
   AutocompleteCollection,
-  AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   Button,
   Dialog,
   DialogTrigger,
+  EmptyMedia,
+  EmptyTitle,
   MenuItemAction,
   Popover,
   PopoverContent,
@@ -69,83 +70,84 @@ export function TrashBox({
           }
         />
         <PopoverContent
-          className="relative h-[50vh] w-100"
+          className="relative flex h-[50vh] w-100 flex-col"
           side="right"
           sideOffset={-4}
           align="start"
         >
           <Autocomplete
-            open
+            inline
             items={options}
             itemToStringValue={(page) => page.title}
           >
-            <AutocompleteInput placeholder="Search pages in Trash" />
-            <AutocompleteContent variant="inline" className="h-full">
-              <AutocompleteEmpty className="size-full flex-col items-center justify-center gap-2">
-                <Icon.Trash className="size-9 shrink-0 fill-current" />
-                <span className="font-semibold">No results</span>
-              </AutocompleteEmpty>
-              <AutocompleteList>
-                {(group: (typeof options)[number]) => (
-                  <AutocompleteGroup key={group.value} items={group.items}>
-                    <AutocompleteCollection>
-                      {(page: Page) => (
-                        <AutocompleteItem
-                          key={page.id}
-                          value={page}
-                          icon={
-                            <IconBlock
-                              icon={
-                                page.icon ?? { type: "text", src: page.title }
-                              }
-                            />
-                          }
-                          label={page.title}
-                          onClick={() => handleSelect(page)}
-                        >
-                          <MenuItemAction className="flex items-center gap-1">
-                            <TooltipPreset description="Restore">
-                              <Button
-                                variant="ghost"
-                                size="icon-2xs"
-                                aria-label="Restore"
-                                onClick={(e) => handleRestore(e, page.id)}
-                              >
-                                <Icon.Undo />
-                              </Button>
-                            </TooltipPreset>
-                            <Dialog>
-                              <TooltipPreset description="Delete from Trash">
-                                <DialogTrigger
-                                  render={
-                                    <Button
-                                      variant="ghost"
-                                      size="icon-2xs"
-                                      aria-label="Delete from Trash"
-                                      onClick={(e) => e.stopPropagation()}
-                                    >
-                                      <Icon.Trash />
-                                    </Button>
-                                  }
-                                />
-                              </TooltipPreset>
-                              <AlertModal
-                                title="Are you sure you want to delete this page from Trash?"
-                                primary="Yes. Delete this page"
-                                secondary="Cancel"
-                                onTrigger={() => onDelete?.(page.id)}
+            <AutocompleteFilterHeader placeholder="Search pages in Trash" />
+
+            <AutocompleteEmpty>
+              <EmptyMedia variant="icon">
+                <Icon.Trash />
+              </EmptyMedia>
+              <EmptyTitle>No results</EmptyTitle>
+            </AutocompleteEmpty>
+            <AutocompleteList className="max-h-none">
+              {(group: (typeof options)[number]) => (
+                <AutocompleteGroup key={group.value} items={group.items}>
+                  <AutocompleteCollection>
+                    {(page: Page) => (
+                      <AutocompleteItem
+                        key={page.id}
+                        value={page}
+                        icon={
+                          <IconBlock
+                            icon={
+                              page.icon ?? { type: "text", src: page.title }
+                            }
+                          />
+                        }
+                        label={page.title}
+                        onClick={() => handleSelect(page)}
+                      >
+                        <MenuItemAction className="flex items-center gap-1">
+                          <TooltipPreset description="Restore">
+                            <Button
+                              variant="ghost"
+                              size="icon-2xs"
+                              aria-label="Restore"
+                              onClick={(e) => handleRestore(e, page.id)}
+                            >
+                              <Icon.Undo />
+                            </Button>
+                          </TooltipPreset>
+                          <Dialog>
+                            <TooltipPreset description="Delete from Trash">
+                              <DialogTrigger
+                                render={
+                                  <Button
+                                    variant="ghost"
+                                    size="icon-2xs"
+                                    aria-label="Delete from Trash"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    <Icon.Trash />
+                                  </Button>
+                                }
                               />
-                            </Dialog>
-                          </MenuItemAction>
-                        </AutocompleteItem>
-                      )}
-                    </AutocompleteCollection>
-                  </AutocompleteGroup>
-                )}
-              </AutocompleteList>
-            </AutocompleteContent>
+                            </TooltipPreset>
+                            <AlertModal
+                              title="Are you sure you want to delete this page from Trash?"
+                              primary="Yes. Delete this page"
+                              secondary="Cancel"
+                              onTrigger={() => onDelete?.(page.id)}
+                            />
+                          </Dialog>
+                        </MenuItemAction>
+                      </AutocompleteItem>
+                    )}
+                  </AutocompleteCollection>
+                </AutocompleteGroup>
+              )}
+            </AutocompleteList>
           </Autocomplete>
-          <footer className="sticky bottom-0 z-10 mt-0.5 shrink-0 border-t bg-bluBacAccPri/5 px-2 py-1.5 shadow-sm">
+          <footer className="mt-0.5 shrink-0 border-t bg-bluBacAccPri/5 px-2 py-1.5 shadow-sm">
             <div className="flex items-center justify-between text-xs text-texSec">
               <span>
                 Pages in Trash for over 30 days will be automatically deleted

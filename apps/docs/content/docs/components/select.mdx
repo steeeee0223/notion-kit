@@ -124,9 +124,13 @@ Use a filterable Select when a button opens a popup with a search field. For an 
 
 Wrap `Select` in `SelectFilter` to enable filtering. The provider owns the search query. The root owns the selected value. Set `autoHighlight="always"` to highlight a match even with an empty query.
 
+### SelectFilterHeader
+
+Place `SelectFilterHeader` inside `SelectContent` before `SelectList`.
+
 ### SelectInput and SelectClear
 
-Place `SelectInput` inside `SelectContent` before `SelectList`. Give the input an accessible name. Its built-in `SelectClear` clears the search text and keeps selected values.
+Use `MenuHeader` with `SelectInput` for a row with extra controls. Give the input an accessible name. Its built-in `SelectClear` clears the search text and keeps selected values.
 
 ### SelectEmpty and SelectList
 

@@ -2,10 +2,9 @@ import { useMemo } from "react";
 
 import {
   Autocomplete,
-  AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   AutocompleteRow,
@@ -38,9 +37,12 @@ interface UnsplashGroup {
   items: UnsplashImage[];
 }
 
-function UnsplashImageGrid({ onSelect }: Pick<UnsplashProps, "onSelect">) {
+function UnsplashImageGrid({
+  isLoading,
+  onSelect,
+}: Pick<UnsplashProps, "onSelect"> & { isLoading: boolean }) {
   return (
-    <AutocompleteList>
+    <AutocompleteList aria-busy={isLoading || undefined}>
       {(group: UnsplashGroup) => (
         <AutocompleteGroup>
           {chunk(group.items, 4).map((row) => (
@@ -110,7 +112,6 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
     <Autocomplete
       grid
       inline
-      open
       autoHighlight="always"
       openOnInputClick
       items={groups}
@@ -119,21 +120,23 @@ export function Unsplash({ apiKey, onSelect }: UnsplashProps) {
       onValueChange={onValueChange}
       itemToStringValue={(image) => image.id}
     >
-      <AutocompleteInput id="unsplash" placeholder="Search for an image..." />
-      <AutocompleteContent variant="inline" aria-busy={isLoading || undefined}>
-        <AutocompleteStatus className="flex items-center gap-2">
-          {isLoading ? (
-            <>
-              <Spinner className="fill-icoTer" />
-              Searching...
-            </>
-          ) : (
-            status
-          )}
-        </AutocompleteStatus>
-        <AutocompleteEmpty>No result found.</AutocompleteEmpty>
-        <UnsplashImageGrid onSelect={onSelect} />
-      </AutocompleteContent>
+      <AutocompleteFilterHeader
+        id="unsplash"
+        placeholder="Search for an image..."
+      />
+
+      <AutocompleteStatus className="flex items-center gap-2">
+        {isLoading ? (
+          <>
+            <Spinner className="fill-icoTer" />
+            Searching...
+          </>
+        ) : (
+          status
+        )}
+      </AutocompleteStatus>
+      <AutocompleteEmpty>{!isLoading && "No result found."}</AutocompleteEmpty>
+      <UnsplashImageGrid isLoading={isLoading} onSelect={onSelect} />
     </Autocomplete>
   );
 }

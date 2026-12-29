@@ -3,8 +3,8 @@ import type { ColumnInfo, TableInstance } from "@notion-kit/table-hook";
 import { IconBlock } from "@notion-kit/ui/icon-block";
 import {
   DropdownMenuEmpty,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuList,
   MenuItemCheck,
@@ -72,7 +72,7 @@ export function SelectGroupMenu() {
                 })
               }
             />
-            <DropdownMenuInput
+            <DropdownMenuFilterHeader
               placeholder="Search for a property"
               aria-label="Search grouping properties"
             />
@@ -102,9 +102,7 @@ export function SelectGroupMenu() {
                 ))}
               </DropdownMenuGroup>
             </DropdownMenuList>
-            <DropdownMenuEmpty className="px-3 text-start text-texTer">
-              No results
-            </DropdownMenuEmpty>
+            <DropdownMenuEmpty>No results</DropdownMenuEmpty>
           </>
         );
       }}

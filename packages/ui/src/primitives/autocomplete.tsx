@@ -6,15 +6,39 @@ import { Icon } from "@notion-kit/icons";
 
 import { CloseButton } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
+import { Empty } from "./empty";
 import * as _Icon from "./icons";
-import { MenuGroup, MenuItem, MenuLabel, MenuList } from "./menu";
+import {
+  MenuContent,
+  MenuGroup,
+  MenuHeader,
+  MenuInput,
+  MenuItem,
+  MenuLabel,
+  MenuList,
+} from "./menu";
 import { Separator } from "./separator";
-import { inputVariants } from "./variants";
 
 type AutocompleteRootProps<ItemValue = string> =
   AutocompletePrimitive.Root.Props<ItemValue>;
 
-const Autocomplete = AutocompletePrimitive.Root;
+const Autocomplete: typeof AutocompletePrimitive.Root = <ItemValue,>(
+  props: AutocompleteRootProps<ItemValue>,
+) => {
+  // Forward both grouped and flat items after Base UI's public overloads infer ItemValue.
+  const Root = AutocompletePrimitive.Root as React.ComponentType<
+    AutocompleteRootProps<ItemValue>
+  >;
+  if (props.inline) {
+    return (
+      <Root {...props} open={props.open ?? true}>
+        <MenuContent>{props.children}</MenuContent>
+      </Root>
+    );
+  }
+
+  return <Root {...props} />;
+};
 
 function AutocompleteInputGroup({
   className,
@@ -35,45 +59,39 @@ type AutocompleteInputProps = AutocompletePrimitive.Input.Props & {
 
 function AutocompleteInput({
   className,
-  variant = "default",
+  variant,
   ...props
 }: AutocompleteInputProps) {
   return (
-    <div
-      data-slot="autocomplete-input-wrapper"
-      className={cn(
-        "sticky top-0 z-10 flex min-w-0 flex-col bg-inherit",
-        variant === "flat"
-          ? "h-12 w-full shrink-0 grow-0 border-b px-1"
-          : "flex-auto px-3 pt-3 pb-2",
-      )}
-    >
-      <div
-        className={cn(
-          inputVariants({ variant }),
-          variant === "flat" && "size-full min-w-0 px-3 text-lg/[27px]",
-          className,
-        )}
-      >
-        <div className="mr-1.5">
-          <_Icon.Search />
-        </div>
-        <AutocompletePrimitive.Input
-          data-slot="autocomplete-input"
-          className={inputFieldClassName}
-          {...props}
-        />
-        <AutocompletePrimitive.Clear
-          data-slot="autocomplete-clear"
-          aria-label="Clear input"
-          render={
-            <CloseButton>
-              <_Icon.Clear />
-            </CloseButton>
-          }
-        />
+    <MenuInput variant={variant} className={cn(className)}>
+      <div className="mr-1.5">
+        <_Icon.Search />
       </div>
-    </div>
+      <AutocompletePrimitive.Input
+        data-slot="autocomplete-input"
+        className={inputFieldClassName}
+        {...props}
+      />
+      <AutocompletePrimitive.Clear
+        data-slot="autocomplete-clear"
+        aria-label="Clear input"
+        render={
+          <CloseButton>
+            <_Icon.Clear />
+          </CloseButton>
+        }
+      />
+    </MenuInput>
+  );
+}
+
+function AutocompleteFilterHeader(
+  props: Omit<AutocompleteInputProps, "variant">,
+) {
+  return (
+    <MenuHeader>
+      <AutocompleteInput {...props} />
+    </MenuHeader>
   );
 }
 
@@ -108,14 +126,11 @@ type AutocompletePositionerProps = Pick<
   | "sideOffset"
 >;
 
-interface AutocompleteContentProps
-  extends AutocompletePrimitive.Popup.Props, AutocompletePositionerProps {
-  variant?: "floating" | "inline";
-}
+type AutocompleteContentProps = AutocompletePrimitive.Popup.Props &
+  AutocompletePositionerProps;
 
 function AutocompleteContent({
   className,
-  variant = "floating",
   align = "start",
   side = "bottom",
   sideOffset = 4,
@@ -125,21 +140,6 @@ function AutocompleteContent({
   style,
   ...props
 }: AutocompleteContentProps) {
-  if (variant === "inline") {
-    return (
-      <div
-        data-slot="autocomplete-content"
-        data-variant={variant}
-        role="presentation"
-        className={cn(
-          "group/autocomplete-content relative w-full overflow-hidden",
-          className,
-        )}
-        {...props}
-      />
-    );
-  }
-
   return (
     <AutocompletePrimitive.Portal>
       <AutocompletePrimitive.Positioner
@@ -153,7 +153,7 @@ function AutocompleteContent({
       >
         <AutocompletePrimitive.Popup
           data-slot="autocomplete-content"
-          data-variant={variant}
+          data-variant="floating"
           style={style}
           className={cn(popup({ type: "autocomplete" }), className)}
           {...props}
@@ -270,17 +270,11 @@ function AutocompleteSeparator({
   );
 }
 
-function AutocompleteEmpty({
-  className,
-  ...props
-}: AutocompletePrimitive.Empty.Props) {
+function AutocompleteEmpty({ ...props }: AutocompletePrimitive.Empty.Props) {
   return (
     <AutocompletePrimitive.Empty
       data-slot="autocomplete-empty"
-      className={cn(
-        "flex min-h-7 items-center p-2 text-sm/tight text-texSec select-none empty:hidden",
-        className,
-      )}
+      render={<Empty />}
       {...props}
     />
   );
@@ -316,6 +310,7 @@ export {
   AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteGroup,
+  AutocompleteFilterHeader,
   AutocompleteInput,
   AutocompleteInputGroup,
   AutocompleteItem,

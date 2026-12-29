@@ -7,11 +7,9 @@ import {
   Button,
   Combobox,
   ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
   ComboboxCollection,
-  ComboboxContent,
   ComboboxCreatableItem,
+  ComboboxFilterHeader,
   ComboboxGroup,
   ComboboxItem,
   ComboboxLabel,
@@ -108,59 +106,56 @@ export default function ComboboxMultipleInline({
       <Combobox<string, true>
         multiple
         inline
-        open
         value={value}
         onValueChange={commitValue}
         inputValue={inputValue}
         onInputValueChange={setInputValue}
         items={items}
       >
-        <ComboboxChips variant="inline" hideClearButton>
+        <ComboboxFilterHeader
+          variant="filled"
+          placeholder="Search for an option..."
+        >
           <ComboboxValue>
-            {(selected: string[]) => (
-              <>
-                {selected.map((option) => (
-                  <ComboboxChip
-                    key={option}
-                    style={{ backgroundColor: COLORS[option] }}
-                  >
-                    {option}
-                  </ComboboxChip>
-                ))}
-                <ComboboxChipsInput placeholder="Search for an option..." />
-              </>
-            )}
+            {(selected: string[]) =>
+              selected.map((option) => (
+                <ComboboxChip
+                  key={option}
+                  style={{ backgroundColor: COLORS[option] }}
+                >
+                  {option}
+                </ComboboxChip>
+              ))
+            }
           </ComboboxValue>
-        </ComboboxChips>
-        <ComboboxContent variant="inline">
-          <ComboboxList>
-            {(group: GroupOption) => (
-              <ComboboxGroup key={group.label} items={group.items}>
-                <ComboboxLabel title={group.label} />
-                {group.creatable ? (
-                  <ComboboxCreatableItem value={inputValue} />
-                ) : (
-                  <ComboboxCollection>
-                    {(option: string) => (
-                      <ComboboxItem
-                        key={option}
-                        value={option}
-                        label={
-                          <Badge
-                            variant="tag"
-                            style={{ backgroundColor: COLORS[option] }}
-                          >
-                            {option}
-                          </Badge>
-                        }
-                      />
-                    )}
-                  </ComboboxCollection>
-                )}
-              </ComboboxGroup>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
+        </ComboboxFilterHeader>
+        <ComboboxList>
+          {(group: GroupOption) => (
+            <ComboboxGroup key={group.label} items={group.items}>
+              <ComboboxLabel title={group.label} />
+              {group.creatable ? (
+                <ComboboxCreatableItem value={inputValue} />
+              ) : (
+                <ComboboxCollection>
+                  {(option: string) => (
+                    <ComboboxItem
+                      key={option}
+                      value={option}
+                      label={
+                        <Badge
+                          variant="tag"
+                          style={{ backgroundColor: COLORS[option] }}
+                        >
+                          {option}
+                        </Badge>
+                      }
+                    />
+                  )}
+                </ComboboxCollection>
+              )}
+            </ComboboxGroup>
+          )}
+        </ComboboxList>
       </Combobox>
       <div className="flex items-center justify-between gap-2 border-t border-borPriTra p-2">
         <Badge variant="tag">Max {maxChips}</Badge>

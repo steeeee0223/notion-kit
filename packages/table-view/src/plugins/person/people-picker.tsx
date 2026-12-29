@@ -8,7 +8,6 @@ import {
 import {
   Combobox,
   ComboboxCollection,
-  ComboboxContent,
   ComboboxEmpty,
   ComboboxGroup,
   ComboboxItem,
@@ -55,7 +54,6 @@ export function PeoplePicker({
   return (
     <Combobox
       inline
-      open
       multiple
       items={items}
       value={value.map(({ id }) => id)}
@@ -68,45 +66,40 @@ export function PeoplePicker({
         )
       }
     >
-      <ComboboxContent variant="inline">
-        <PropertySearch
-          label="Search people"
-          placeholder="Search people"
-          variant="floating"
-          onClose={onClose}
-        >
-          <ReferenceChips
-            getName={(id) => {
-              const reference = choices.get(id);
-              return reference && referenceLabel(reference);
-            }}
-            getIcon={(id) => {
-              const reference = choices.get(id);
-              return reference && <ReferenceAvatar reference={reference} />;
-            }}
+      <PropertySearch
+        label="Search people"
+        placeholder="Search people"
+        onClose={onClose}
+      >
+        <ReferenceChips
+          getName={(id) => {
+            const reference = choices.get(id);
+            return reference && referenceLabel(reference);
+          }}
+          getIcon={(id) => {
+            const reference = choices.get(id);
+            return reference && <ReferenceAvatar reference={reference} />;
+          }}
+        />
+      </PropertySearch>
+      <ComboboxEmpty>No matches.</ComboboxEmpty>
+      <ComboboxList>
+        <ComboboxGroup>
+          <ComboboxLabel
+            title={single ? "Select one person" : "Select as many as you like"}
           />
-        </PropertySearch>
-        <ComboboxEmpty>No matches.</ComboboxEmpty>
-        <ComboboxList>
-          <ComboboxGroup>
-            <ComboboxLabel
-              title={
-                single ? "Select one person" : "Select as many as you like"
-              }
-            />
-            <ComboboxCollection>
-              {(item: PropertyReference) => (
-                <ComboboxItem
-                  key={item.id}
-                  value={item.id}
-                  label={referenceLabel(item)}
-                  icon={<ReferenceAvatar reference={item} />}
-                />
-              )}
-            </ComboboxCollection>
-          </ComboboxGroup>
-        </ComboboxList>
-      </ComboboxContent>
+          <ComboboxCollection>
+            {(item: PropertyReference) => (
+              <ComboboxItem
+                key={item.id}
+                value={item.id}
+                label={referenceLabel(item)}
+                icon={<ReferenceAvatar reference={item} />}
+              />
+            )}
+          </ComboboxCollection>
+        </ComboboxGroup>
+      </ComboboxList>
     </Combobox>
   );
 }

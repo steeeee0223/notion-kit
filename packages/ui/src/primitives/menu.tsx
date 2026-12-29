@@ -7,10 +7,61 @@ import { Label } from "./label";
 import { Switch } from "./switch";
 import {
   groupVariants,
+  inputVariants,
   menuItemVariants,
   typography,
   type MenuItemVariants,
 } from "./variants";
+
+function MenuContent({ children }: React.PropsWithChildren) {
+  return (
+    <div
+      data-slot="menu-content"
+      className="relative flex min-h-0 w-full flex-auto flex-col overflow-hidden"
+    >
+      {children}
+    </div>
+  );
+}
+
+interface MenuHeaderProps extends React.ComponentProps<"div"> {
+  variant?: "default" | "filled";
+}
+
+function MenuHeader({
+  variant = "default",
+  className,
+  ...props
+}: MenuHeaderProps) {
+  return (
+    <div
+      data-slot="menu-header"
+      data-variant={variant}
+      className={cn(
+        "flex min-w-0 shrink-0 items-center gap-1.5",
+        variant === "filled"
+          ? "border-b bg-bacSecTra p-2"
+          : "bg-inherit px-3 pt-3 pb-2",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+interface MenuInputProps extends React.ComponentProps<"div"> {
+  variant?: "default" | "flat";
+}
+
+function MenuInput({ variant, className, ...props }: MenuInputProps) {
+  return (
+    <div
+      data-slot="menu-input"
+      className={cn(inputVariants({ variant }), "min-w-0", className)}
+      {...props}
+    />
+  );
+}
 
 function MenuList({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -212,6 +263,9 @@ function MenuFooter({ className, ...props }: React.ComponentProps<"footer">) {
 }
 
 export {
+  MenuContent,
+  MenuHeader,
+  MenuInput,
   MenuList,
   MenuGroup,
   MenuLabel,

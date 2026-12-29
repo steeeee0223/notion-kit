@@ -8,8 +8,8 @@ import { IconBlock } from "@notion-kit/ui/icon-block";
 import {
   Button,
   DropdownMenuEmpty,
+  DropdownMenuFilterHeader,
   DropdownMenuGroup,
-  DropdownMenuInput,
   DropdownMenuItem,
   DropdownMenuList,
   DropdownMenuSeparator,
@@ -75,7 +75,7 @@ export function PropsMenu({
               title="Properties"
               onBack={() => navigate({ open: true, page: null })}
             />
-            <DropdownMenuInput
+            <DropdownMenuFilterHeader
               aria-label="Search properties"
               placeholder="Search for a property..."
             />

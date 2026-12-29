@@ -9,8 +9,8 @@ import {
   SelectContent,
   SelectEmpty,
   SelectFilter,
+  SelectFilterHeader,
   SelectGroup,
-  SelectInput,
   SelectItem,
   SelectLabel,
   SelectList,
@@ -64,7 +64,7 @@ export function TimezoneMenu({
           render={trigger}
         />
         <SelectContent className={cn("w-[342px]", className)}>
-          <SelectInput
+          <SelectFilterHeader
             aria-label="Search timezones"
             placeholder="Search cities, timezones..."
           />

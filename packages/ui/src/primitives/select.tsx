@@ -6,31 +6,40 @@ import { Icon } from "@notion-kit/icons";
 
 import { Button, CloseButton, type ButtonProps } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
+import { Empty } from "./empty";
 import {
   MenuGroup,
+  MenuHeader,
+  MenuInput,
   MenuItem,
   MenuItemCheck,
   MenuLabel,
   MenuList,
 } from "./menu";
 import { Separator } from "./separator";
-import { inputVariants, type MenuItemVariants } from "./variants";
+import type { MenuItemVariants } from "./variants";
 
 const Select = SelectPrimitive.Root;
 const SelectFilter = SelectPrimitive.FilterProvider;
 
 function SelectInput({ className, ...props }: SelectPrimitive.Input.Props) {
   return (
-    <div className="mx-3 mt-3 mb-2 shrink-0">
-      <div className={cn(inputVariants({ className }))}>
-        <SelectPrimitive.Input
-          data-slot="select-input"
-          className={inputFieldClassName}
-          {...props}
-        />
-        <SelectClear />
-      </div>
-    </div>
+    <MenuInput className={cn(className)}>
+      <SelectPrimitive.Input
+        data-slot="select-input"
+        className={inputFieldClassName}
+        {...props}
+      />
+      <SelectClear />
+    </MenuInput>
+  );
+}
+
+function SelectFilterHeader(props: SelectPrimitive.Input.Props) {
+  return (
+    <MenuHeader>
+      <SelectInput {...props} />
+    </MenuHeader>
   );
 }
 
@@ -45,11 +54,11 @@ function SelectClear(props: SelectPrimitive.Clear.Props) {
   );
 }
 
-function SelectEmpty({ className, ...props }: SelectPrimitive.Empty.Props) {
+function SelectEmpty({ ...props }: SelectPrimitive.Empty.Props) {
   return (
     <SelectPrimitive.Empty
       data-slot="select-empty"
-      className={cn("px-3 py-2 text-sm text-texSec empty:hidden", className)}
+      render={<Empty />}
       {...props}
     />
   );
@@ -279,6 +288,7 @@ function SelectSeparator({ ...props }: SelectPrimitive.Separator.Props) {
 export {
   Select,
   SelectFilter,
+  SelectFilterHeader,
   SelectInput,
   SelectClear,
   SelectList,

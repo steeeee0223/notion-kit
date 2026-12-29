@@ -7,9 +7,13 @@ import { Icon } from "@notion-kit/icons";
 import { Badge } from "./badge";
 import { Button, CloseButton } from "./button";
 import { popup, positioner } from "./design";
+import { Empty } from "./empty";
 import * as _Icon from "./icons";
 import {
+  MenuContent,
   MenuGroup,
+  MenuHeader,
+  MenuInput,
   MenuItem,
   MenuItemCheck,
   MenuLabel,
@@ -25,6 +29,14 @@ function Combobox<
   Multiple extends boolean | undefined = false,
   Item = Value,
 >(props: ComboboxPrimitive.Root.Props<Value, Multiple, Item>) {
+  if (props.inline) {
+    return (
+      <ComboboxPrimitive.Root {...props} open={props.open ?? true}>
+        <MenuContent>{props.children}</MenuContent>
+      </ComboboxPrimitive.Root>
+    );
+  }
+
   return <ComboboxPrimitive.Root {...props} />;
 }
 
@@ -83,9 +95,49 @@ function ComboboxInput({
   );
 }
 
+type ComboboxFilterHeaderProps = Omit<
+  React.ComponentProps<typeof ComboboxInput>,
+  "children"
+> &
+  (
+    | { variant?: "default"; children?: never }
+    | { variant: "filled"; children?: React.ReactNode }
+  );
+
+function ComboboxFilterHeader({
+  variant = "default",
+  children,
+  ...props
+}: ComboboxFilterHeaderProps) {
+  if (variant === "filled") {
+    if (children != null) {
+      return (
+        <ComboboxPrimitive.Chips
+          render={<MenuHeader variant="filled" />}
+          className="relative z-10 max-h-60 cursor-text flex-wrap gap-1 overflow-y-auto text-sm"
+        >
+          {children}
+          <ComboboxChipsInput {...props} />
+        </ComboboxPrimitive.Chips>
+      );
+    }
+    return (
+      <MenuHeader variant="filled" className="text-sm">
+        <ComboboxInput {...props} />
+      </MenuHeader>
+    );
+  }
+  return (
+    <MenuHeader>
+      <MenuInput>
+        <ComboboxInput {...props} />
+      </MenuInput>
+    </MenuHeader>
+  );
+}
+
 function ComboboxContent({
   className,
-  variant = "floating",
   side = "bottom",
   sideOffset = 8,
   align = "start",
@@ -97,24 +149,7 @@ function ComboboxContent({
   Pick<
     ComboboxPrimitive.Positioner.Props,
     "align" | "alignOffset" | "anchor" | "side" | "sideOffset"
-  > & {
-    variant?: "floating" | "inline";
-  }) {
-  if (variant === "inline") {
-    return (
-      <div
-        data-slot="combobox-content"
-        data-variant={variant}
-        role="presentation"
-        className={cn(
-          "group/combobox-content relative w-full overflow-hidden",
-          className,
-        )}
-        {...props}
-      />
-    );
-  }
-
+  >) {
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
@@ -127,7 +162,7 @@ function ComboboxContent({
       >
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
-          data-variant={variant}
+          data-variant="floating"
           style={style}
           className={cn(
             popup({ type: "combobox" }),
@@ -250,15 +285,11 @@ function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   );
 }
 
-function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
+function ComboboxEmpty({ ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
-      className={cn(
-        "hidden min-h-7 items-center p-2 text-sm/tight text-texSec select-none",
-        "group-data-empty/combobox-content:flex",
-        className,
-      )}
+      render={<Empty />}
       {...props}
     />
   );
@@ -371,6 +402,7 @@ export {
   ComboboxCreatableItem,
   ComboboxEmpty,
   ComboboxGroup,
+  ComboboxFilterHeader,
   ComboboxInput,
   ComboboxItem,
   ComboboxLabel,

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { cn } from "@notion-kit/cn";
-import { ComboboxChips, ComboboxChipsInput } from "@notion-kit/ui/primitives";
+import { ComboboxFilterHeader } from "@notion-kit/ui/primitives";
 
 import { CellRenderer, DefaultIcon } from "@/common";
 import { selectEditorPopover } from "@/common/editor-styles";
@@ -131,22 +131,18 @@ export function PropertySearch({
   children,
   label,
   placeholder,
-  addon,
-  variant = "inline",
   onClose,
 }: {
   children?: ReactNode;
   label: string;
   placeholder: string;
-  addon?: ReactNode;
-  variant?: "inline" | "floating";
   onClose?: () => void;
 }) {
-  const input = (
-    <ComboboxChipsInput
+  return (
+    <ComboboxFilterHeader
+      variant="filled"
       aria-label={label}
       placeholder={placeholder}
-      className={variant === "floating" ? "px-1.5" : undefined}
       onKeyDownCapture={(event) => {
         // The inline combobox stays open. Escape dismisses the cell editor.
         if (event.key !== "Escape" || !onClose) return;
@@ -154,23 +150,8 @@ export function PropertySearch({
         event.stopPropagation();
         onClose();
       }}
-    />
-  );
-  return (
-    <ComboboxChips
-      variant={variant}
-      hideClearButton
-      className={cn("z-10 max-h-60", variant === "floating" && "m-2")}
     >
       {children}
-      {addon ? (
-        <div className="flex min-w-0 basis-full items-center gap-1">
-          {input}
-          {addon}
-        </div>
-      ) : (
-        input
-      )}
-    </ComboboxChips>
+    </ComboboxFilterHeader>
   );
 }

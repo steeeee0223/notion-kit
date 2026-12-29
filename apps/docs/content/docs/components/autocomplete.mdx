@@ -18,48 +18,57 @@ links:
 
 ### Popover Menu
 
-Use `AutocompleteContent variant="inline"` when another primitive owns the overlay positioning. This keeps existing popover menus as `Popover` + `Autocomplete`.
+The popover opens from a button and contains both the search field and the results.
 
 <RegistryStory name="autocomplete-popover" showCode />
 
 ## Anatomy
 
-```
-<Autocomplete>
-  <AutocompleteInput />
-  <AutocompleteContent>
-    <AutocompleteEmpty />
-    <AutocompleteList>
-      <AutocompleteGroup>
-        <AutocompleteLabel />
-        <AutocompleteCollection>
-          <AutocompleteItem />
-        </AutocompleteCollection>
-      </AutocompleteGroup>
-    </AutocompleteList>
-  </AutocompleteContent>
-</Autocomplete>
-```
+### Floating
 
-For grouped root items, render groups from `AutocompleteList`:
+`AutocompleteContent` anchors the results to the search field. Keep the field outside the popup.
 
-```
+```tsx
 <Autocomplete items={groups}>
-  <AutocompleteInput />
+  <AutocompleteFilterHeader aria-label="Search pages" />
   <AutocompleteContent>
-    <AutocompleteEmpty />
-    <AutocompleteList>
-      {(group) => (
-        <AutocompleteGroup items={group.items}>
-          <AutocompleteLabel title={group.label} />
-          <AutocompleteCollection>
-            {(item) => <AutocompleteItem value={item} label={item} />}
-          </AutocompleteCollection>
-        </AutocompleteGroup>
-      )}
-    </AutocompleteList>
+    <AutocompleteEmpty>No matches</AutocompleteEmpty>
+    <AutocompleteList>{renderGroup}</AutocompleteList>
   </AutocompleteContent>
 </Autocomplete>
+```
+
+### Inline
+
+When a popover already positions the menu, set `inline` on the root. The list stays open below the field while the popover is open.
+
+```tsx
+<PopoverContent>
+  <Autocomplete items={groups} inline>
+    <AutocompleteFilterHeader aria-label="Search pages" />
+    <AutocompleteEmpty>No matches</AutocompleteEmpty>
+    <AutocompleteList>{renderGroup}</AutocompleteList>
+  </Autocomplete>
+</PopoverContent>
+```
+
+### Grouped results
+
+Both examples use the same `renderGroup` callback.
+
+```tsx
+function renderGroup(group: { label: string; items: string[] }) {
+  return (
+    <AutocompleteGroup key={group.label} items={group.items}>
+      <AutocompleteLabel title={group.label} />
+      <AutocompleteCollection>
+        {(item: string) => (
+          <AutocompleteItem key={item} value={item} label={item} />
+        )}
+      </AutocompleteCollection>
+    </AutocompleteGroup>
+  );
+}
 ```
 
 ## API Reference
@@ -70,6 +79,12 @@ For grouped options, `ItemValue` is inferred from each group’s `items` array.
 
 <TypeTable
   type={{
+    inline: {
+      type: "boolean",
+      default: "false",
+      description:
+        "Render the list in the surrounding layout. In this mode, open defaults to true unless explicitly controlled.",
+    },
     items: {
       type: "readonly ItemValue[] | readonly Group<ItemValue>[]",
       description: "Options or groups with an items array.",
@@ -129,18 +144,21 @@ For grouped options, `ItemValue` is inferred from each group’s `items` array.
   }}
 />
 
+### AutocompleteFilterHeader
+
+Use `AutocompleteFilterHeader` for a search field above a list. It provides the header spacing, a search icon and Base UI's clear button.
+
 ### AutocompleteInput
 
-The search input uses Base UI Input and Clear. It includes a search icon and shows the native clear button when the input has text. Use an uncontrolled root unless the query also drives application behavior.
-
-`default` renders a bordered field with inset spacing. `flat` renders a full-width header with a bottom divider. Both styles include the search icon and native clear button.
+Use `AutocompleteInput` inside `MenuHeader` when the row includes other actions. The input does not add header spacing.
 
 <TypeTable
   type={{
     variant: {
       type: '"default" | "flat"',
       default: '"default"',
-      description: "Bordered field or full-width header with a bottom divider.",
+      description:
+        "Use a bordered field or a transparent field without a ring.",
     },
   }}
 />
@@ -151,15 +169,10 @@ Observe changes through the root's `onValueChange` when the application needs th
 
 ### AutocompleteContent
 
-The popup surface. Floating content is positioned by Base UI; inline content renders in-flow for composed menus.
+Base UI positions this floating popup relative to its anchor.
 
 <TypeTable
   type={{
-    variant: {
-      type: '"floating" | "inline"',
-      default: '"floating"',
-      description: "Whether to render a positioned popup or in-flow content.",
-    },
     align: {
       type: "Align",
       typeDescriptionLink:

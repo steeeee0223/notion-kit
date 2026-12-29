@@ -9,8 +9,9 @@ import {
   ComboboxChipsInput,
   ComboboxCollection,
   ComboboxContent,
+  ComboboxEmpty,
+  ComboboxFilterHeader,
   ComboboxGroup,
-  ComboboxInput,
   ComboboxItem,
   ComboboxList,
   ComboboxValue,
@@ -40,7 +41,7 @@ describe("Combobox", () => {
           onValueChange(value);
         }}
       >
-        <ComboboxInput aria-label="User" />
+        <ComboboxFilterHeader aria-label="User" />
         <ComboboxContent>
           <ComboboxList>
             <ComboboxGroup>
@@ -70,6 +71,49 @@ describe("Combobox", () => {
 
     expect(input).toHaveValue("Grace");
     expect(onValueChange).toHaveBeenLastCalledWith("user-2");
+  });
+
+  it("can filter options after removing the last chip", async () => {
+    const user = userEvent.setup();
+    const names = ["Ada", "Grace", "Lin"];
+    render(
+      <Combobox multiple inline items={names} defaultValue={["Ada"]}>
+        <ComboboxFilterHeader variant="filled" placeholder="Search people...">
+          <ComboboxValue>
+            {(values: string[]) =>
+              values.map((name) => (
+                <ComboboxChip key={name}>{name}</ComboboxChip>
+              ))
+            }
+          </ComboboxValue>
+        </ComboboxFilterHeader>
+        <ComboboxEmpty>No matches</ComboboxEmpty>
+        <ComboboxList>
+          <ComboboxGroup>
+            <ComboboxCollection>
+              {(name: string) => (
+                <ComboboxItem key={name} value={name} label={name} />
+              )}
+            </ComboboxCollection>
+          </ComboboxGroup>
+        </ComboboxList>
+      </Combobox>,
+    );
+    expect(screen.getByRole("option", { name: "Grace" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Remove" }));
+    expect(
+      screen.queryByRole("button", { name: "Remove" }),
+    ).not.toBeInTheDocument();
+    const input = screen.getByPlaceholderText("Search people...");
+    await user.type(input, "xyz");
+    expect(screen.getByText("No matches")).toBeVisible();
+    await user.clear(input);
+    await user.type(input, "Gra");
+    expect(screen.queryByText("No matches")).not.toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Grace" })).toBeVisible();
+    expect(
+      screen.queryByRole("option", { name: "Lin" }),
+    ).not.toBeInTheDocument();
   });
 
   it("keeps grouped selections by ID when records are replaced and chips are removed", async () => {

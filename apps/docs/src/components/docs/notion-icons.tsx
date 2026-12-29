@@ -5,7 +5,6 @@ import { useCopyToClipboard, useRect } from "@notion-kit/hooks";
 import { Icon } from "@notion-kit/icons";
 import {
   Autocomplete,
-  AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteGroup,
   AutocompleteInput,
@@ -16,6 +15,7 @@ import {
   Dialog,
   DialogContent,
   DialogTitle,
+  MenuHeader,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -216,27 +216,25 @@ export function NotionIcons() {
         items={icons}
         itemToStringValue={(item) => item.name}
         inline
-        open
         grid
         onItemHighlighted={(item) => setHighlighted(item?.name)}
       >
-        <div ref={ref}>
+        <MenuHeader ref={ref} className="mb-6">
           <AutocompleteInput
             ref={searchRef}
             aria-label="Search Notion icons"
             placeholder={`Search ${icons.length} icons...`}
-            className="h-14 text-lg [&_input]:w-full"
+            className="h-14 text-lg"
           />
-        </div>
-        <AutocompleteContent variant="inline" className="mt-6">
-          <AutocompleteEmpty>No icons found.</AutocompleteEmpty>
-          <IconGrid
-            highlighted={highlighted}
-            disabled={selected !== null}
-            columns={columns}
-            onSelect={setSelected}
-          />
-        </AutocompleteContent>
+        </MenuHeader>
+
+        <AutocompleteEmpty>No icons found.</AutocompleteEmpty>
+        <IconGrid
+          highlighted={highlighted}
+          disabled={selected !== null}
+          columns={columns}
+          onSelect={setSelected}
+        />
       </Autocomplete>
       {selected && (
         <IconDialog

@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 
 import { Icon } from "@notion-kit/icons";
 import { PageBreadcrumb } from "@notion-kit/ui/navbar/presets";
@@ -7,8 +7,8 @@ import {
   AutocompleteCollection,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteFilterHeader,
   AutocompleteGroup,
-  AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   Button,
@@ -16,6 +16,7 @@ import {
   ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxFilterHeader,
   ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
@@ -31,8 +32,9 @@ import {
   DropdownMenuItem,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-  inputVariants,
   MenuGroup,
+  MenuHeader,
+  MenuInput,
   MenuItem,
   MenuItemCheck,
   MenuItemSelect,
@@ -220,6 +222,103 @@ const variants = [
 const layout =
   "rounded-xl border border-borPriTra bg-bacPri p-4 text-sm text-texPri [&_h3]:text-base [&_h3]:font-semibold";
 
+const sortedPages = [
+  ...pages,
+  "Design system",
+  "Engineering wiki",
+  "Feedback",
+  "Interview notes",
+  "Launch checklist",
+  "Meeting notes",
+  "Onboarding",
+  "Product specs",
+  "Project plan",
+  "Quarterly goals",
+  "Sprint planning",
+  "Weekly updates",
+].sort();
+const headerExamples = [
+  {
+    variant: "default",
+    title: "Default",
+    description: "An inset field for searching pages.",
+  },
+  {
+    variant: "filled",
+    title: "Filled",
+    description: "A shaded row for editing a table cell.",
+  },
+  {
+    variant: "default",
+    action: true,
+    title: "Default with action",
+    description: "A sort button next to the field.",
+  },
+] as const;
+
+export function MenuHeaderPreview() {
+  const [descending, setDescending] = useState(false);
+
+  return (
+    <div className={layout}>
+      <div className="grid gap-5 lg:grid-cols-3">
+        {headerExamples.map((example) => {
+          const { title, description, variant } = example;
+          const custom = "action" in example;
+          const items =
+            custom && descending ? [...sortedPages].reverse() : sortedPages;
+          const input = {
+            "aria-label": `Search pages (${title})`,
+            placeholder: "Search pages...",
+          };
+          return (
+            <section key={title} className="min-w-0">
+              <h3>{title}</h3>
+              <p className="mt-1 mb-3 text-texSec">{description}</p>
+              <div className="overflow-hidden rounded-xl border bg-popBac">
+                <Combobox items={items} inline>
+                  {custom ? (
+                    <MenuHeader>
+                      <MenuInput>
+                        <ComboboxInput {...input} />
+                      </MenuInput>
+                      <Button
+                        size="sm"
+                        aria-label="Sort descending"
+                        aria-pressed={descending}
+                        onClick={() => setDescending((value) => !value)}
+                      >
+                        {descending ? "Z–A" : "A–Z"}
+                      </Button>
+                    </MenuHeader>
+                  ) : (
+                    <ComboboxFilterHeader {...input} variant={variant} />
+                  )}
+                  <ComboboxEmpty>No pages found</ComboboxEmpty>
+                  <ComboboxList className="max-h-24">
+                    <ComboboxGroup>
+                      <ComboboxCollection>
+                        {(page: string) => (
+                          <ComboboxItem
+                            key={page}
+                            value={page}
+                            label={page}
+                            icon={<Icon.Link />}
+                          />
+                        )}
+                      </ComboboxCollection>
+                    </ComboboxGroup>
+                  </ComboboxList>
+                </Combobox>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function MenuItemPreview() {
   return (
     <div className={layout}>
@@ -344,8 +443,7 @@ function SearchMenus() {
         <h3>Combobox</h3>
         <div className="w-full max-w-60">
           <Combobox items={pages} openOnInputClick>
-            <ComboboxInput
-              className={inputVariants()}
+            <ComboboxFilterHeader
               aria-label="Choose a page"
               placeholder="Choose a page"
             />
@@ -373,7 +471,7 @@ function SearchMenus() {
         <h3>Autocomplete</h3>
         <div className="w-full max-w-60">
           <Autocomplete items={pages} openOnInputClick>
-            <AutocompleteInput
+            <AutocompleteFilterHeader
               aria-label="Search pages"
               placeholder="Search pages"
             />

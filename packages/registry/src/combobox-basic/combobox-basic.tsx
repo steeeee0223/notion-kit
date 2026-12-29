@@ -5,8 +5,8 @@ import {
   ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxFilterHeader,
   ComboboxGroup,
-  ComboboxInput,
   ComboboxItem,
   ComboboxLabel,
   ComboboxList,
@@ -45,7 +45,7 @@ const items = Combobox.createItems(OPTIONS, {
 export default function ComboboxBasic() {
   return (
     <Combobox items={items} defaultValue="react">
-      <ComboboxInput
+      <ComboboxFilterHeader
         aria-label="Framework or package"
         placeholder="Select a framework"
       />
