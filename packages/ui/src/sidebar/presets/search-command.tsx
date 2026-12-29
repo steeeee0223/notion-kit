@@ -50,7 +50,7 @@ export function SearchCommand({
 
   return (
     <CommandDialog
-      className="h-[max(50vh,570px)] grid-rows-[minmax(0,1fr)] w-full max-w-[755px] rounded-[12px]"
+      className="h-[max(50vh,570px)] w-full max-w-[755px] grid-rows-[minmax(0,1fr)] rounded-[12px]"
       open={open}
       onOpenChange={onOpenChange}
       items={pages}
