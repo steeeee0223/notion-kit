@@ -6,6 +6,7 @@ import { Icon } from "@notion-kit/icons";
 
 import { CloseButton } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
+import { Empty } from "./empty";
 import * as _Icon from "./icons";
 import {
   MenuGroup,
@@ -348,16 +349,9 @@ function DropdownMenuList({ ...props }: Menu.List.Props) {
   );
 }
 
-function DropdownMenuEmpty({ className, ...props }: Menu.Empty.Props) {
+function DropdownMenuEmpty({ ...props }: Menu.Empty.Props) {
   return (
-    <Menu.Empty
-      data-slot="dropdown-menu-empty"
-      className={cn(
-        "flex min-h-7 items-center p-2 text-sm/tight text-texSec select-none empty:hidden",
-        className,
-      )}
-      {...props}
-    />
+    <Menu.Empty data-slot="dropdown-menu-empty" render={<Empty />} {...props} />
   );
 }
 

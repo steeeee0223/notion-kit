@@ -54,7 +54,7 @@ export function IconGridMenu({
           Searching...
         </AutocompleteStatus>
       )}
-      <AutocompleteEmpty className="h-[214px] justify-center">
+      <AutocompleteEmpty className="not-empty:h-[214px]">
         No results
       </AutocompleteEmpty>
       <VirtualizedIconGrid factory={factory} onSelect={onSelect} />

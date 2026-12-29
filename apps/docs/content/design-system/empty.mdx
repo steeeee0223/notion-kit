@@ -1,0 +1,25 @@
+---
+title: Empty
+description: Show what’s missing and give people a way to continue when a search returns no matches.
+full: true
+---
+
+import { EmptyExamples, EmptyMenu } from "@/components/design-system/empty";
+
+## Menu search
+
+Clear the search to see all pages. Type `notes` to narrow the list or `budget` to bring back the empty state.
+
+<div className="not-prose mx-auto max-w-[980px]">
+  <EmptyMenu />
+</div>
+
+`AutocompleteEmpty`, `ComboboxEmpty`, `CommandEmpty`, `DropdownMenuEmpty` and `SelectEmpty` share the same centered layout. Put the message inside the matching [menu](/design-system/menu) component so it appears only when there are no matches.
+
+## Icons and actions
+
+An icon can identify an empty collection, as in Trash. When another search might help, explain where to look and offer a direct action.
+
+<div className="not-prose mx-auto max-w-[980px]">
+  <EmptyExamples />
+</div>

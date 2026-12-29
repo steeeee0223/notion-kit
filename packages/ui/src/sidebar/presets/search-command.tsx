@@ -1,4 +1,3 @@
-import { cn } from "@notion-kit/cn";
 import { Icon } from "@notion-kit/icons";
 import type { Page } from "@notion-kit/schemas";
 import { toDateString } from "@notion-kit/utils";
@@ -13,6 +12,8 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
+  EmptyDescription,
+  EmptyTitle,
   MenuItemAction,
   TextLink,
 } from "@/primitives";
@@ -49,15 +50,18 @@ export function SearchCommand({
 
   return (
     <CommandDialog
-      className="max-h-[max(50vh,570px)] min-h-[max(50vh,570px)] w-full max-w-[755px] rounded-[12px]"
+      className="h-[max(50vh,570px)] grid-rows-[minmax(0,1fr)] w-full max-w-[755px] rounded-[12px]"
       open={open}
       onOpenChange={onOpenChange}
       items={pages}
       itemToStringValue={(page) => page.title}
     >
       <CommandInput placeholder={`Search in ${workspaceName}...`} />
-      <CommandList className={cn("h-full min-h-0 grow transform")}>
-        <CommandGroup className="py-2" heading="Best matches">
+      <CommandList className="max-h-none flex-1 transform">
+        <CommandGroup
+          className="py-2 not-has-[[role=option]]:hidden"
+          heading="Best matches"
+        >
           <CommandCollection>
             {(page: Page) => (
               <CommandItem
@@ -85,23 +89,15 @@ export function SearchCommand({
             )}
           </CommandCollection>
         </CommandGroup>
-        <CommandEmpty className="my-auto flex w-full items-center py-8 leading-tight select-none">
-          <div className="mx-3 min-w-0 flex-auto">
-            <div className="truncate">
-              <div role="alert" className="m-0 font-medium text-texSec">
-                No results
-              </div>
-            </div>
-            <div className="overflow-hidden text-sm text-ellipsis whitespace-normal">
-              <div className="text-texTer">
-                Some results may be in your deleted pages.
-                <br />
-                <TextLink variant="blue" onClick={jumpToTrash}>
-                  Search deleted pages
-                </TextLink>
-              </div>
-            </div>
-          </div>
+        <CommandEmpty className="not-empty:h-full">
+          <EmptyTitle>No results</EmptyTitle>
+          <EmptyDescription>
+            Some results may be in your deleted pages.
+            <br />
+            <TextLink variant="blue" onClick={jumpToTrash}>
+              Search deleted pages
+            </TextLink>
+          </EmptyDescription>
         </CommandEmpty>
       </CommandList>
       <CommandSeparator />

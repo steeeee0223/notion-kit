@@ -14,6 +14,8 @@ import {
   Button,
   Dialog,
   DialogTrigger,
+  EmptyMedia,
+  EmptyTitle,
   MenuItemAction,
   Popover,
   PopoverContent,
@@ -68,7 +70,7 @@ export function TrashBox({
           }
         />
         <PopoverContent
-          className="relative h-[50vh] w-100"
+          className="relative flex h-[50vh] w-100 flex-col"
           side="right"
           sideOffset={-4}
           align="start"
@@ -79,12 +81,14 @@ export function TrashBox({
             itemToStringValue={(page) => page.title}
           >
             <AutocompleteFilterHeader placeholder="Search pages in Trash" />
-            <div className="h-full">
-              <AutocompleteEmpty className="size-full flex-col items-center justify-center gap-2">
-                <Icon.Trash className="size-9 shrink-0 fill-current" />
-                <span className="font-semibold">No results</span>
+            <div className="min-h-0 flex-1">
+              <AutocompleteEmpty className="not-empty:h-full">
+                <EmptyMedia variant="icon">
+                  <Icon.Trash />
+                </EmptyMedia>
+                <EmptyTitle>No results</EmptyTitle>
               </AutocompleteEmpty>
-              <AutocompleteList>
+              <AutocompleteList className="max-h-full">
                 {(group: (typeof options)[number]) => (
                   <AutocompleteGroup key={group.value} items={group.items}>
                     <AutocompleteCollection>
@@ -144,7 +148,7 @@ export function TrashBox({
               </AutocompleteList>
             </div>
           </Autocomplete>
-          <footer className="sticky bottom-0 z-10 mt-0.5 shrink-0 border-t bg-bluBacAccPri/5 px-2 py-1.5 shadow-sm">
+          <footer className="mt-0.5 shrink-0 border-t bg-bluBacAccPri/5 px-2 py-1.5 shadow-sm">
             <div className="flex items-center justify-between text-xs text-texSec">
               <span>
                 Pages in Trash for over 30 days will be automatically deleted

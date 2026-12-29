@@ -6,6 +6,7 @@ import { Icon } from "@notion-kit/icons";
 
 import { CloseButton } from "./button";
 import { inputFieldClassName, popup, positioner } from "./design";
+import { Empty } from "./empty";
 import * as _Icon from "./icons";
 import {
   MenuContent,
@@ -269,17 +270,11 @@ function AutocompleteSeparator({
   );
 }
 
-function AutocompleteEmpty({
-  className,
-  ...props
-}: AutocompletePrimitive.Empty.Props) {
+function AutocompleteEmpty({ ...props }: AutocompletePrimitive.Empty.Props) {
   return (
     <AutocompletePrimitive.Empty
       data-slot="autocomplete-empty"
-      className={cn(
-        "flex min-h-7 items-center p-2 text-sm/tight text-texSec select-none empty:hidden",
-        className,
-      )}
+      render={<Empty />}
       {...props}
     />
   );

@@ -7,6 +7,7 @@ import { Icon } from "@notion-kit/icons";
 import { Badge } from "./badge";
 import { Button, CloseButton } from "./button";
 import { popup, positioner } from "./design";
+import { Empty } from "./empty";
 import * as _Icon from "./icons";
 import {
   MenuContent,
@@ -284,14 +285,11 @@ function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   );
 }
 
-function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
+function ComboboxEmpty({ ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
-      className={cn(
-        "flex items-center text-sm/tight text-texSec select-none not-empty:min-h-7 not-empty:p-2",
-        className,
-      )}
+      render={<Empty />}
       {...props}
     />
   );

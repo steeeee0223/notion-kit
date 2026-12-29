@@ -80,9 +80,7 @@ export function TransitEntitySearch<T>({
         >
           <AutocompleteFilterHeader placeholder={placeholder} />
           {!isLoading && (
-            <AutocompleteEmpty className="py-6 text-center text-sm text-texSec">
-              No matches found
-            </AutocompleteEmpty>
+            <AutocompleteEmpty>No matches found</AutocompleteEmpty>
           )}
           <AutocompleteList className="max-h-100">
             {(group: (typeof groups)[number]) => {

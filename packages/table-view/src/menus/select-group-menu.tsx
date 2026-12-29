@@ -102,9 +102,7 @@ export function SelectGroupMenu() {
                 ))}
               </DropdownMenuGroup>
             </DropdownMenuList>
-            <DropdownMenuEmpty className="px-3 text-start text-texTer">
-              No results
-            </DropdownMenuEmpty>
+            <DropdownMenuEmpty>No results</DropdownMenuEmpty>
           </>
         );
       }}
