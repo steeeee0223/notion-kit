@@ -88,6 +88,8 @@ export const registryIndex = [
   "select-custom",
   "select-default",
   "select-filter",
+  "selectable-grid",
+  "selectable-blocks",
   "separator-demo",
   "settings-panel-connections-table",
   "settings-panel-guests-table",

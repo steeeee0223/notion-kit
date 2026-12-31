@@ -35,6 +35,7 @@ export const groups = [
   "resizable",
   "scroll-area",
   "select",
+  "selectable",
   "separator",
   "settings-panel",
   "sheet",

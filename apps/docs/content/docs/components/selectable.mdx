@@ -1,0 +1,556 @@
+---
+title: Selectable
+description: Select blocks with a marquee, then drag the selection to reorder, nest, or create columns.
+---
+
+<RegistryStory name="selectable-blocks" showCode />
+
+Drag either selected handle to the left or right edge of another block. A vertical line marks a new column. Drop in the center to nest the selection, or along the top or bottom to reorder it.
+
+```tsx
+import { Selectable } from "@notion-kit/ui/selectable";
+
+<Selectable.Root>
+  <Selectable.Container id="notes" className="space-y-2 p-4">
+    <Selectable.Item id="brief">Project brief</Selectable.Item>
+    <Selectable.Item id="review">Design review</Selectable.Item>
+    <Selectable.Marquee />
+  </Selectable.Container>
+</Selectable.Root>;
+```
+
+## Installation
+
+<Installation packages="@notion-kit/ui" registryName="selectable-blocks" />
+
+For unstyled parts and the same hooks, install and import from `@notion-kit/selectable`.
+
+## Anatomy
+
+```
+<Selectable.Root>
+  <Selectable.ScrollArea>
+    <Selectable.Container>
+      <Selectable.Item>
+        <Selectable.DropTarget>
+          <Selectable.DragHandle />
+        </Selectable.DropTarget>
+      </Selectable.Item>
+      <Selectable.Marquee />
+    </Selectable.Container>
+  </Selectable.ScrollArea>
+  <Selectable.DragOverlay />
+  <Selectable.DropIndicator />
+</Selectable.Root>
+```
+
+For selection alone, use `Root`, `Container`, and `Item`. Add `Marquee` to show the selection rectangle and `ScrollArea` for auto-scroll.
+
+Inside an `Item`, use `DragHandle` for a dedicated grip or `DragArea` for a draggable row. `DropTarget` inherits the item's ID. Place one `DragOverlay` and one `DropIndicator` under `Root`.
+
+## Examples
+
+### Select a range
+
+Start in a gap and drag over the tiles. Set `contain` to require full enclosure. Shift-click extends a range and Cmd/Ctrl-click toggles one item.
+
+<RegistryStory name="selectable-grid" showCode />
+
+### Select across columns
+
+Keep all columns inside one `Container` and let their items share its default group. A marquee starts in the empty space between items and stays within that container. Use a separate `Group` per sibling list only when selection should stay within one branch.
+
+Sharing a `Root` lets you drag between containers. Each container still has its own marquee boundary.
+
+### Control selection
+
+Pass both props when another control needs to read or change the selection. For an initial selection only, use `defaultSelection`.
+
+```tsx
+const [selection, setSelection] = useState<ReadonlySet<string>>(new Set());
+
+<Selectable.Root selection={selection} onSelectionChange={setSelection}>
+  {children}
+</Selectable.Root>;
+```
+
+### Customize the drag preview
+
+Style the surface with `className`. Render a child that calls `useSelectableDrag` to replace the default list of IDs. Here each row uses the title passed to `Item.data`. A bounded width keeps long labels from covering the destination.
+
+```tsx
+import { Selectable, useSelectableDrag } from "@notion-kit/ui/selectable";
+
+function Preview() {
+  const drag = useSelectableDrag();
+  if (!drag) return null;
+
+  return (
+    <div className="grid w-60 max-w-[75vw] gap-1">
+      {drag.sources.map(({ id, data }) => (
+        <div key={id} className="truncate rounded-md bg-bacTerTra px-3 py-2">
+          {String(data ?? id)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Inside Selectable.Root
+<Selectable.DragOverlay className="rounded-xl p-1 shadow-lg">
+  <Preview />
+</Selectable.DragOverlay>;
+```
+
+### Apply a drop
+
+The application owns the document. In `onDrop`, read `sources` in document order and use `target.id` to find the destination. Each source and target includes `id`, `containerId`, and `data`.
+
+| Direction     | How the blocks example updates the document                                                                            |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| above / below | Remove moving blocks first, then find the target and insert the group before or after it.                              |
+| onto          | Append the group to the target's children. A standalone heading target can move blocks back to the top level.          |
+| left / right  | Place the group in a new column beside the target. Remove empty columns and unwrap a row when only one column remains. |
+
+Reject descendants in `accept` when your tree lives in application data. Move each selected subtree only once. For `operation === "copy"`, create new IDs if your application supports copying. The demo implements moves only.
+
+## API Reference
+
+### Selectable.Root
+
+<TypeTable
+  type={{
+    children: {
+      type: "ReactNode",
+      required: true,
+      description: "Parts that share selection and drag state.",
+    },
+    selection: {
+      type: "ReadonlySet<string>",
+      description: "Controlled item IDs.",
+    },
+    defaultSelection: {
+      type: "ReadonlySet<string>",
+      description: "Initial uncontrolled item IDs.",
+    },
+    onSelectionChange: {
+      type: "(selection: ReadonlySet<string>, details: SelectionChangeDetails) => void",
+      parameters: [
+        {
+          name: "selection",
+          type: "ReadonlySet<string>",
+          description: "Next selection.",
+        },
+        {
+          name: "details",
+          type: "SelectionChangeDetails",
+          description: "The reason for the change.",
+        },
+      ],
+      returns: "void",
+      description: "Receives selection changes.",
+    },
+    onDragStart: {
+      type: "(event: DragStartEvent) => void",
+      parameters: [
+        {
+          name: "event",
+          type: "DragStartEvent",
+          description: "Active block and ordered sources.",
+        },
+      ],
+      returns: "void",
+      description: "Active block and ordered sources.",
+    },
+    onDragCancel: {
+      type: "(event: DragCancelEvent) => void",
+      parameters: [
+        {
+          name: "event",
+          type: "DragCancelEvent",
+          description: "Canceled drag.",
+        },
+      ],
+      returns: "void",
+      description: "Canceled drag.",
+    },
+    onDragEnd: {
+      type: "(event: DragEndEvent) => void",
+      parameters: [
+        {
+          name: "event",
+          type: "DragEndEvent",
+          description: "Final drag with a drop or null.",
+        },
+      ],
+      returns: "void",
+      description: "Final drag with a drop or null.",
+    },
+    onDrop: {
+      type: "(event: SelectableDropEvent) => void",
+      parameters: [
+        {
+          name: "event",
+          type: "SelectableDropEvent",
+          description: "Accepted drop when the target has no handler.",
+        },
+      ],
+      returns: "void",
+      description: "Accepted drop when the target has no handler.",
+    },
+  }}
+/>
+
+### Selectable.Container
+
+Accepts HTML `<div>` props. Use padding to give the pointer a clear starting area.
+
+<TypeTable
+  type={{
+    id: {
+      type: "string",
+      required: true,
+      description: "Identifies this selection surface.",
+    },
+    mode: {
+      type: '"intersect" | "contain"',
+      description:
+        "By default, touching an item selects it. Use contain to require full enclosure.",
+    },
+  }}
+/>
+
+### Selectable.Group
+
+Accepts React children and creates a sibling selection boundary without adding a DOM element.
+
+### Selectable.Item
+
+Accepts HTML `<div>` props. Style states with `data-selected`, `data-selecting`, `data-dragging`, and `data-drag-source`.
+
+<TypeTable
+  type={{
+    id: {
+      type: "string",
+      required: true,
+      description: "Stable logical block ID.",
+    },
+    data: {
+      type: "unknown",
+      description: "Payload available to previews and drop handlers.",
+    },
+    disabled: {
+      type: "boolean",
+      default: "false",
+      description: "Prevents selection and dragging.",
+    },
+  }}
+/>
+
+### Selectable.DragHandle
+
+Accepts HTML `<button>` props. Provide an accessible name. Focus the handle and press Space or Enter to lift, use the arrow keys to move, and press Escape to cancel.
+
+### Selectable.DragArea
+
+Accepts HTML `<div>` props. Place inside an item to make a larger surface draggable.
+
+### Selectable.DropTarget
+
+Accepts HTML `<div>` props with a custom drop event. A standalone target needs an explicit ID inside a container.
+
+<TypeTable
+  type={{
+    id: {
+      type: "string",
+      description: "Inherits the nearest item ID when omitted.",
+    },
+    directions: {
+      type: "readonly DropDirection[]",
+      required: true,
+      description: "Allowed positions from above, below, onto, left and right.",
+    },
+    data: {
+      type: "unknown",
+      description: "Overrides the inherited item payload.",
+    },
+    accept: {
+      type: "(context: DropContext) => boolean",
+      parameters: [
+        {
+          name: "context",
+          type: "DropContext",
+          description:
+            "Drag sources, candidate target, operation and direction.",
+        },
+      ],
+      returns: "boolean",
+      description: "Filter individual candidates before drawing the indicator.",
+    },
+    onDrop: {
+      type: "(event: SelectableDropEvent) => void",
+      parameters: [
+        {
+          name: "event",
+          type: "SelectableDropEvent",
+          description:
+            "Accepted source group, target, operation and direction.",
+        },
+      ],
+      returns: "void",
+      description: "Takes precedence over the root drop handler.",
+    },
+  }}
+/>
+
+### Selectable.Ignore
+
+Accepts HTML `<div>` props. Wrap interactive content that should not start selection or dragging.
+
+### Selectable.ScrollArea
+
+Accepts HTML `<div>` props. Auto-scroll uses the bounds of mounted elements.
+
+<TypeTable
+  type={{
+    axis: {
+      type: '"vertical" | "horizontal" | "both"',
+      default: '"both"',
+      description: "Axes that can scroll during selection and dragging.",
+    },
+  }}
+/>
+
+### Selectable.Marquee
+
+Accepts HTML `<div>` props. Draws the selection rectangle in a portal.
+
+### Selectable.DragOverlay
+
+<TypeTable
+  type={{
+    className: {
+      type: "string",
+      description: "Classes for the floating preview surface.",
+    },
+    children: {
+      type: "ReactNode",
+      description: "Custom preview content. Defaults to the source IDs.",
+    },
+  }}
+/>
+
+### Selectable.DropIndicator
+
+Accepts HTML `<div>` props. Use `data-direction` to style the active position and `data-hint` for alternate indentation levels.
+
+### useSelectable
+
+Call inside `Selectable.Root`. The returned object groups selection state, actions, and container metadata.
+
+<TypeTable
+  type={{
+    "state.selectedIds": {
+      type: "ReadonlySet<string>",
+      required: true,
+      description: "Committed selection across the root.",
+    },
+    "state.previewIds": {
+      type: "ReadonlySet<string>",
+      required: true,
+      description: "Items hit by the active marquee.",
+    },
+    "state.interaction": {
+      type: '"idle" | "selecting" | "dragging"',
+      required: true,
+      description: "Current gesture phase.",
+    },
+    "actions.select": {
+      type: "(id: string) => void",
+      required: true,
+      description: "Select one item and set the range anchor.",
+      returns: "void",
+      parameters: [
+        { name: "id", type: "string", description: "Item to select." },
+      ],
+    },
+    "actions.selectMany": {
+      type: "(ids: readonly string[]) => void",
+      required: true,
+      description: "Replace the selection.",
+      returns: "void",
+      parameters: [
+        {
+          name: "ids",
+          type: "readonly string[]",
+          description: "Item IDs to keep selected.",
+        },
+      ],
+    },
+    "actions.selectRange": {
+      type: "(id: string) => void",
+      required: true,
+      description:
+        "Select from the anchor through this item in document order.",
+      returns: "void",
+      parameters: [
+        {
+          name: "id",
+          type: "string",
+          description: "Inclusive end of the range.",
+        },
+      ],
+    },
+    "actions.toggle": {
+      type: "(id: string) => void",
+      required: true,
+      description: "Add or remove one item.",
+      returns: "void",
+      parameters: [
+        { name: "id", type: "string", description: "Item to toggle." },
+      ],
+    },
+    "actions.selectAll": {
+      type: "(containerId: string) => void",
+      required: true,
+      description: "Select all enabled items in a container.",
+      returns: "void",
+      parameters: [
+        {
+          name: "containerId",
+          type: "string",
+          description: "Container to select from.",
+        },
+      ],
+    },
+    "actions.clear": {
+      type: "() => void",
+      required: true,
+      description: "Clear the selection and range anchor.",
+      returns: "void",
+    },
+    "actions.cancel": {
+      type: "() => void",
+      required: true,
+      description: "Cancel the current gesture.",
+      returns: "void",
+    },
+    "meta.containerId": {
+      type: "string | null",
+      required: true,
+      description: "Nearest container ID, or null outside a container.",
+    },
+  }}
+/>
+
+### useSelectableItem
+
+Call inside `Selectable.Item` to read and update that item.
+
+<TypeTable
+  type={{
+    "state.selected": {
+      type: "boolean",
+      required: true,
+      description: "The item belongs to the committed selection.",
+    },
+    "state.selecting": {
+      type: "boolean",
+      required: true,
+      description: "The active marquee hits the item.",
+    },
+    "state.dragging": {
+      type: "boolean",
+      required: true,
+      description: "The item is one of the dragged sources.",
+    },
+    "state.dragSource": {
+      type: "boolean",
+      required: true,
+      description: "The drag started from this item.",
+    },
+    "actions.select": {
+      type: "() => void",
+      required: true,
+      description: "Select only this item.",
+      returns: "void",
+    },
+    "actions.toggle": {
+      type: "() => void",
+      required: true,
+      description: "Toggle this item without clearing the others.",
+      returns: "void",
+    },
+    "meta.id": {
+      type: "string",
+      required: true,
+      description: "Logical item ID.",
+    },
+    "meta.data": {
+      type: "unknown",
+      required: true,
+      description: "Payload supplied to the item.",
+    },
+    "meta.disabled": {
+      type: "boolean",
+      required: true,
+      description: "Whether the item is disabled.",
+    },
+  }}
+/>
+
+### useSelectableDrag
+
+Returns `SelectableDrag | null`. While a drag is active, the object contains these fields.
+
+<TypeTable
+  type={{
+    active: {
+      type: "SelectableSource",
+      required: true,
+      description: "Item that started the drag.",
+      typeDescription: "{ id: string; containerId: string; data: unknown }",
+    },
+    sources: {
+      type: "readonly SelectableSource[]",
+      required: true,
+      description: "Dragged items in document order.",
+      typeDescription:
+        "readonly { id: string; containerId: string; data: unknown }[]",
+    },
+    operation: {
+      type: '"move" | "copy"',
+      required: true,
+      description: "Operation requested by the gesture.",
+    },
+  }}
+/>
+
+### useSelectableDrop
+
+Returns `SelectableDrop | null`. The value is null when there is no valid destination.
+
+<TypeTable
+  type={{
+    target: {
+      type: "SelectableTarget",
+      required: true,
+      description: "Resolved destination.",
+      typeDescription: "{ id: string; containerId: string; data: unknown }",
+    },
+    direction: {
+      type: "DropDirection",
+      required: true,
+      description: "Placement relative to the target.",
+      typeDescription: '"above" | "below" | "left" | "right" | "onto"',
+    },
+    hints: {
+      type: "readonly DropHint[]",
+      required: true,
+      description:
+        "Alternate placements excluding the resolved target and direction.",
+      typeDescription:
+        "readonly { target: SelectableTarget; direction: DropDirection }[]",
+    },
+  }}
+/>

@@ -48,6 +48,7 @@
     "@notion-kit/hooks": "workspace:*",
     "@notion-kit/icons": "workspace:*",
     "@notion-kit/schemas": "workspace:*",
+    "@notion-kit/selectable": "workspace:*",
     "@notion-kit/utils": "workspace:*",
     "@tanstack/react-virtual": "catalog:ui",
     "@uidotdev/usehooks": "^2.4.1",
