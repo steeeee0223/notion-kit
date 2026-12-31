@@ -39,15 +39,15 @@
     "@notion-kit/eslint-config": "workspace:*",
     "@notion-kit/prettier-config": "workspace:*",
     "@notion-kit/tsconfig": "workspace:*",
+    "@testing-library/react": "catalog:rtl",
     "babel-plugin-react-compiler": "catalog:react-compiler",
     "eslint": "catalog:",
+    "jsdom": "catalog:rtl",
     "prettier": "catalog:",
     "react-compiler-runtime": "catalog:react-compiler",
     "tsdown": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:test",
-    "jsdom": "catalog:rtl",
-    "@testing-library/react": "catalog:rtl"
+    "vitest": "catalog:test"
   },
   "peerDependencies": {
     "react": "catalog:react19",
