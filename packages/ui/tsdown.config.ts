@@ -2,7 +2,7 @@ import { defineConfig } from "tsdown";
 
 import { withReactCompiler } from "@notion-kit/config/tsdown";
 
-const EXTERNAL_NOTION_KIT = /^@notion-kit\/(cn|utils|hooks|schemas|auth)/;
+const EXTERNAL_NOTION_KIT = /^@notion-kit\/(cn|utils|hooks|schemas|selectable|auth)/;
 
 const THIRD_PARTY = [
   /^@better-fetch\//,

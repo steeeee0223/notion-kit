@@ -1,53 +1,25 @@
-import { defineStory } from "@/lib/story";
-import { uiSelectableSelectable } from "@/stories/development.lazy";
+import { lazy } from "react";
 
-export const Basic = defineStory({
-  Component: uiSelectableSelectable.BasicExample,
-  displayName: "Basic",
-  args: { initial: {} },
-  frame: {
-    src: "/story/development/ui/selectable/selectable/Basic",
-    width: 1280,
-    height: 800,
-  },
+import { defineStory } from "@/lib/story";
+
+const Blocks = lazy(() => import("@notion-kit/registry/selectable-blocks"));
+const path = "/story/development/ui/selectable/selectable";
+
+export const Select = defineStory({
+  Component: lazy(() => import("@notion-kit/registry/selectable-grid")),
+  displayName: "Select",
+  args: { initial: { contain: false, showMarquee: true } },
+  frame: { src: `${path}/Select`, height: 440 },
 });
-export const SelectContain = defineStory({
-  Component: uiSelectableSelectable.SelectContainExample,
-  displayName: "Select Contain",
-  args: { initial: { mode: "contain" } },
-  frame: {
-    src: "/story/development/ui/selectable/selectable/SelectContain",
-    width: 1280,
-    height: 800,
-  },
+export const NestedTree = defineStory({
+  Component: Blocks,
+  displayName: "Nested tree",
+  args: { initial: { multiColumn: false, showPreview: true } },
+  frame: { src: `${path}/NestedTree`, height: 640 },
 });
-export const MultiSelect = defineStory({
-  Component: uiSelectableSelectable.MultiSelectExample,
-  displayName: "Multi Select",
-  args: { initial: { multiple: true } },
-  frame: {
-    src: "/story/development/ui/selectable/selectable/MultiSelect",
-    width: 1280,
-    height: 800,
-  },
-});
-export const NoOverlay = defineStory({
-  Component: uiSelectableSelectable.NoOverlayExample,
-  displayName: "No Overlay",
-  args: { initial: {} },
-  frame: {
-    src: "/story/development/ui/selectable/selectable/NoOverlay",
-    width: 1280,
-    height: 800,
-  },
-});
-export const WithDraggableItems = defineStory({
-  Component: uiSelectableSelectable.WithDraggableItemsExample,
-  displayName: "With Draggable Items",
-  args: { initial: {} },
-  frame: {
-    src: "/story/development/ui/selectable/selectable/WithDraggableItems",
-    width: 1280,
-    height: 800,
-  },
+export const MultiColumnBlocks = defineStory({
+  Component: Blocks,
+  displayName: "Multi-column blocks",
+  args: { initial: { multiColumn: true, showPreview: true } },
+  frame: { src: `${path}/MultiColumnBlocks`, height: 560 },
 });

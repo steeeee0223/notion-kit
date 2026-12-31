@@ -11,6 +11,8 @@ import { storyTitle } from "@/lib/story";
 import { groupRegistry, groups } from "./registry-groups";
 
 const registryDefaults: Partial<Record<RegistryIndex, object>> = {
+  "selectable-grid": { contain: false, showMarquee: true },
+  "selectable-blocks": { multiColumn: true, showPreview: true },
   "select-default": { variant: "outline", size: "sm" },
   "select-custom": { variant: "outline:secondary", size: "sm" },
 };
@@ -32,7 +34,9 @@ ${registryIndex
   .map((name) => {
     const initial = registryDefaults[name] ?? {};
     const height =
-      /^(calendar|settings-panel|sidebar|table-view|timeline|kanban)/.test(name)
+      /^(calendar|selectable|settings-panel|sidebar|table-view|timeline|kanban)/.test(
+        name,
+      )
         ? 800
         : name.startsWith("map-")
           ? 600
